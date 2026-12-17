@@ -10,3 +10,15 @@ export function formatDate(date: Date, options: Intl.DateTimeFormatOptions = { d
 export function formatNumber(value: number, options?: Intl.NumberFormatOptions) {
   return new Intl.NumberFormat(i18n.language, options).format(value);
 }
+
+// "14:05" for today, "gestern 14:05" / "yesterday 2:05 PM", else "12. Dez." / "Dec 12".
+export function formatPostTime(iso: string): string {
+  const date = new Date(iso);
+  const dayKey = (d: Date) => formatDate(d, { year: 'numeric', month: '2-digit', day: '2-digit' });
+  const now = new Date();
+  const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+  const time = formatDate(date, { hour: '2-digit', minute: '2-digit' });
+  if (dayKey(date) === dayKey(now)) return time;
+  if (dayKey(date) === dayKey(yesterday)) return `${i18n.t('common.yesterday')} ${time}`;
+  return formatDate(date, { day: 'numeric', month: 'short' });
+}

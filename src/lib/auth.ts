@@ -1,0 +1,124 @@
+import * as AppleAuthentication from 'expo-apple-authentication';
+import { makeRedirectUri } from 'expo-auth-session';
+import * as Crypto from 'expo-crypto';
+import * as WebBrowser from 'expo-web-browser';
+import { Platform } from 'react-native';
+
+import { queryClient } from './queryClient';
+import { supabase } from './supabase';
+
+// Closes the login browser window correctly after Google login.
+WebBrowser.maybeCompleteAuthSession();
+
+// ---------- Sign in with Apple (iOS only) ----------
+
+export async function isAppleSignInAvailable() {
+  return Platform.OS === 'ios' && (await AppleAuthentication.isAvailableAsync());
+}
+
+// Returns false if the user cancelled.
+export async function signInWithApple(): Promise<boolean> {
+  // A "nonce" protects against replaying an old login token.
+  const rawNonce = Crypto.randomUUID();
+  const hashedNonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, rawNonce);
+  try {
+    const credential = await AppleAuthentication.signInAsync({
+      requestedScopes: [
+        AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+        AppleAuthentication.AppleAuthenticationScope.EMAIL,
+      ],
+      nonce: hashedNonce,
+    });
+    if (!credential.identityToken) throw new Error('No identity token from Apple');
+    const { error } = await supabase.auth.signInWithIdToken({
+      provider: 'apple',
+      token: credential.identityToken,
+      nonce: rawNonce,
+    });
+    if (error) throw error;
+    return true;
+  } catch (e) {
+    if (e && typeof e === 'object' && 'code' in e && e.code === 'ERR_REQUEST_CANCELED') return false;
+    throw e;
+  }
+}
+
+// ---------- Google (via browser, works in Expo Go) ----------
+
+// Returns false if the user closed the browser.
+export async function signInWithGoogle(): Promise<boolean> {
+  // In Expo Go this is exp://..., in the real app quo://auth/callback
+  const redirectTo = makeRedirectUri({ scheme: 'quo', path: 'auth/callback' });
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo, skipBrowserRedirect: true },
+  });
+  if (error) throw error;
+
+  const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+  if (result.type !== 'success') return false;
+
+  const url = new URL(result.url);
+  const code = url.searchParams.get('code');
+  const oauthError = url.searchParams.get('error_description');
+  if (oauthError) throw new Error(oauthError);
+  if (!code) throw new Error('No login code received');
+
+  const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+  if (exchangeError) throw exchangeError;
+  return true;
+}
+
+// ---------- E-mail with one-time code ----------
+
+export async function sendEmailCode(email: string) {
+  const { error } = await supabase.auth.signInWithOtp({
+    email: email.trim().toLowerCase(),
+    options: { shouldCreateUser: true },
+  });
+  if (error) throw error;
+}
+
+export async function verifyEmailCode(email: string, code: string) {
+  const { error } = await supabase.auth.verifyOtp({
+    email: email.trim().toLowerCase(),
+    token: code.trim(),
+    type: 'email',
+  });
+  if (error) throw error;
+}
+
+// ---------- Phone number with SMS code (behind feature flag) ----------
+
+export async function sendSmsCode(phone: string) {
+  const { error } = await supabase.auth.signInWithOtp({ phone: normalizePhone(phone) });
+  if (error) throw error;
+}
+
+export async function verifySmsCode(phone: string, code: string) {
+  const { error } = await supabase.auth.verifyOtp({
+    phone: normalizePhone(phone),
+    token: code.trim(),
+    type: 'sms',
+  });
+  if (error) throw error;
+}
+
+export function normalizePhone(phone: string) {
+  return phone.replace(/[\s()/-]/g, '');
+}
+
+export function isValidPhone(phone: string) {
+  return /^\+[1-9]\d{6,14}$/.test(normalizePhone(phone));
+}
+
+export function isValidEmail(email: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+}
+
+// ---------- Sign out ----------
+
+export async function signOut() {
+  await supabase.auth.signOut();
+  queryClient.clear(); // forget all cached data of this user
+}

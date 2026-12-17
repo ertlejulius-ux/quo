@@ -1,0 +1,261 @@
+{
+ "type": "FeatureCollection",
+ "_comment": "PLACEHOLDER: approximate district centers only. Replace the Point geometries with real Polygon/MultiPolygon boundaries (keep properties.id). See README.md.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-01",
+    "number": 1,
+    "name": "Innere Stadt"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.4395,
+     47.0707
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-02",
+    "number": 2,
+    "name": "St. Leonhard"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.458,
+     47.073
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-03",
+    "number": 3,
+    "name": "Geidorf"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.445,
+     47.085
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-04",
+    "number": 4,
+    "name": "Lend"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.425,
+     47.078
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-05",
+    "number": 5,
+    "name": "Gries"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.425,
+     47.062
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-06",
+    "number": 6,
+    "name": "Jakomini"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.448,
+     47.06
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-07",
+    "number": 7,
+    "name": "Liebenau"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.455,
+     47.035
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-08",
+    "number": 8,
+    "name": "St. Peter"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.48,
+     47.055
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-09",
+    "number": 9,
+    "name": "Waltendorf"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.48,
+     47.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-10",
+    "number": 10,
+    "name": "Ries"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.49,
+     47.085
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-11",
+    "number": 11,
+    "name": "Mariatrost"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.49,
+     47.105
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-12",
+    "number": 12,
+    "name": "Andritz"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.425,
+     47.115
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-13",
+    "number": 13,
+    "name": "Gösting"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.395,
+     47.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-14",
+    "number": 14,
+    "name": "Eggenberg"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.39,
+     47.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-15",
+    "number": 15,
+    "name": "Wetzelsdorf"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.39,
+     47.055
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-16",
+    "number": 16,
+    "name": "Straßgang"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.395,
+     47.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "graz-17",
+    "number": 17,
+    "name": "Puntigam"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.43,
+     47.025
+    ]
+   }
+  }
+ ]
+}

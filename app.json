@@ -8,16 +8,34 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "bundleIdentifier": "at.quoapp.quo",
+      "usesAppleSignIn": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "CFBundleLocalizations": ["de", "en"],
+        "CFBundleDevelopmentRegion": "de"
+      }
     },
     "android": {
+      "package": "at.quoapp.quo",
       "adaptiveIcon": {
-        "backgroundColor": "#F4EEE4",
+        "backgroundColor": "#2F3818",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "locales": {
+      "de": "./src/i18n/native/de.json",
+      "en": "./src/i18n/native/en.json"
     },
     "plugins": [
       "expo-router",
@@ -33,7 +51,40 @@
       ],
       "expo-localization",
       "expo-web-browser",
-      "expo-image"
-    ]
+      "expo-image",
+      "expo-apple-authentication",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Quo needs the camera for the live photo that proves your quest.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Quo checks once whether you are at the quest place. Your location is never shown to others."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Quo lets you pick a profile picture. Quest proofs always use the live camera.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#2F3818"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }

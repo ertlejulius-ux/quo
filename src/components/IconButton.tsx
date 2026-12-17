@@ -1,0 +1,41 @@
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet } from 'react-native';
+
+import { layout, radius } from '@/theme';
+
+type Props = {
+  icon: ReactNode;
+  onPress: () => void;
+  accessibilityLabel: string;
+  disabled?: boolean;
+};
+
+// Icon-only button with a 44x44 touch area and a screen reader label.
+export function IconButton({ icon, onPress, accessibilityLabel, disabled }: Props) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled: !!disabled }}
+      hitSlop={4}
+      style={({ pressed }) => [styles.button, (pressed || disabled) && styles.pressed]}
+    >
+      {icon}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    minWidth: layout.minTouchSize,
+    minHeight: layout.minTouchSize,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressed: {
+    opacity: 0.5,
+  },
+});

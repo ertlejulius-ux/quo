@@ -1,5 +1,5 @@
 import { getLocales } from 'expo-localization';
-import i18n from 'i18next';
+import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import de from './locales/de.json';
@@ -28,6 +28,8 @@ export function getDeviceLanguage(): LanguageCode {
   }
   return fallbackLanguage;
 }
+
+const i18n = createInstance();
 
 i18n.use(initReactI18next).init({
   resources,

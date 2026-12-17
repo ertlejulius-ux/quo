@@ -1,0 +1,85 @@
+import { Clock, MapPin } from 'lucide-react-native';
+import { StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import type { Quest } from '@/api/types';
+import { colors, spacing } from '@/theme';
+
+import { AppText } from './AppText';
+import { Button } from './Button';
+import { Card } from './Card';
+import { Chip } from './Chip';
+
+type Props = {
+  quest: Quest;
+  variant: 'main' | 'easy' | 'boss';
+  done?: boolean;
+  disabled?: boolean;
+  onStart: () => void;
+  index?: number;
+};
+
+export function QuestCard({ quest, variant, done = false, disabled = false, onStart, index = 0 }: Props) {
+  const { t } = useTranslation();
+  const isMain = variant === 'main';
+
+  return (
+    <Card index={index} dashed={variant === 'easy'}>
+      <View style={styles.chips}>
+        <Chip label={t(`tiers.${quest.tier}`)} tone={variant === 'boss' ? 'olive' : 'clay'} />
+        <Chip label={t('quest.xp', { xp: quest.xp })} tone="outline" />
+        {variant === 'easy' ? <Chip label={t('today.easyAlternative')} tone="outline" /> : null}
+      </View>
+
+      <AppText variant={isMain ? 'title' : 'heading'}>{quest.title}</AppText>
+      {isMain || variant === 'boss' ? (
+        <AppText variant="secondary">{quest.description}</AppText>
+      ) : null}
+
+      <View style={styles.meta}>
+        {quest.duration_minutes ? (
+          <View style={styles.metaItem}>
+            <Clock size={16} color={colors.stone} />
+            <AppText variant="secondary">{t('quest.minutes', { count: quest.duration_minutes })}</AppText>
+          </View>
+        ) : null}
+        <View style={styles.metaItem}>
+          <MapPin size={16} color={colors.stone} />
+          <AppText variant="secondary">
+            {quest.district_name ?? (quest.latitude ? t('quest.fixedPlace') : t('quest.anywhere'))}
+          </AppText>
+        </View>
+      </View>
+
+      {done ? (
+        <Chip label={t('today.done')} tone="olive" />
+      ) : (
+        <Button
+          title={isMain ? t('today.startQuest') : t('today.startThisQuest')}
+          variant={isMain ? 'primary' : 'secondary'}
+          disabled={disabled}
+          onPress={onStart}
+          accessibilityHint={quest.title}
+        />
+      )}
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
+  meta: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.lg,
+  },
+  metaItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+});

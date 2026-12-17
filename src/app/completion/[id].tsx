@@ -1,0 +1,189 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { useLocalSearchParams } from 'expo-router';
+import { MoreHorizontal, Send } from 'lucide-react-native';
+import { useState } from 'react';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
+
+import { addComment, deleteComment } from '@/api/social';
+import type { Comment } from '@/api/types';
+import { ActionSheet } from '@/components/ActionSheet';
+import { AppText } from '@/components/AppText';
+import { IconButton } from '@/components/IconButton';
+import { ModalHeader } from '@/components/ModalHeader';
+import { ProofPhoto } from '@/components/ProofPhoto';
+import { ErrorView, LoadingView } from '@/components/StateViews';
+import { TextField } from '@/components/TextField';
+import { useComments, useFeed } from '@/hooks/queries';
+import { useSafetyActions } from '@/hooks/useSafetyActions';
+import { formatPostTime } from '@/i18n/format';
+import { errorMessage } from '@/lib/errors';
+import { useUserId } from '@/store/session';
+import { colors, layout, radius, spacing } from '@/theme';
+
+const MAX_LENGTH = 300;
+
+// One proof with its comments.
+export default function CompletionScreen() {
+  const { t } = useTranslation();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const userId = useUserId();
+  const queryClient = useQueryClient();
+  const feed = useFeed();
+  const comments = useComments(id);
+  const safety = useSafetyActions();
+  const [text, setText] = useState('');
+  const [sending, setSending] = useState(false);
+
+  const item = feed.data?.pages.flat().find((f) => f.completion_id === id);
+
+  async function onSend() {
+    if (!userId || !text.trim()) return;
+    setSending(true);
+    try {
+      await addComment(id, userId, text);
+      setText('');
+      queryClient.invalidateQueries({ queryKey: ['comments', id] });
+      queryClient.invalidateQueries({ queryKey: ['feed'] });
+    } catch (e) {
+      Alert.alert(errorMessage(e));
+    } finally {
+      setSending(false);
+    }
+  }
+
+  function onCommentMenu(comment: Comment) {
+    const canDelete = comment.is_own || item?.is_own;
+    safety.openMenu(undefined, [
+      ...(canDelete
+        ? [
+            {
+              label: t('comments.delete'),
+              destructive: true,
+              onPress: async () => {
+                try {
+                  await deleteComment(comment.id);
+                  queryClient.invalidateQueries({ queryKey: ['comments', id] });
+                  queryClient.invalidateQueries({ queryKey: ['feed'] });
+                } catch (e) {
+                  Alert.alert(errorMessage(e));
+                }
+              },
+            },
+          ]
+        : []),
+      ...(!comment.is_own
+        ? [
+            { label: t('report.comment'), onPress: () => safety.openReport('comment', comment.id) },
+            {
+              label: t('block.action'),
+              destructive: true,
+              onPress: () => safety.confirmBlock(comment.user_id, comment.display_name),
+            },
+          ]
+        : []),
+    ]);
+  }
+
+  return (
+    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          <ModalHeader title={item?.quest_title ?? t('comments.title')} />
+          {item ? (
+            <ProofPhoto backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+          ) : null}
+
+          <AppText variant="heading" accessibilityRole="header">
+            {t('comments.title')}
+          </AppText>
+          {comments.isPending ? (
+            <LoadingView />
+          ) : comments.isError ? (
+            <ErrorView error={comments.error} onRetry={() => comments.refetch()} />
+          ) : comments.data.length === 0 ? (
+            <AppText variant="secondary">{t('comments.empty')}</AppText>
+          ) : (
+            comments.data.map((c) => (
+              <View key={c.id} style={styles.comment}>
+                <View style={styles.commentHeader}>
+                  <View style={styles.flex}>
+                    <AppText variant="bodyStrong">{c.is_own ? t('feed.you') : c.display_name}</AppText>
+                    <AppText variant="label">{formatPostTime(c.created_at)}</AppText>
+                  </View>
+                  <IconButton
+                    icon={<MoreHorizontal size={20} color={colors.stone} />}
+                    onPress={() => onCommentMenu(c)}
+                    accessibilityLabel={t('comments.optionsA11y')}
+                  />
+                </View>
+                <AppText variant="body">{c.body}</AppText>
+              </View>
+            ))
+          )}
+        </ScrollView>
+
+        <View style={styles.inputRow}>
+          <View style={styles.flex}>
+            <TextField
+              label={t('comments.inputLabel')}
+              placeholder={t('comments.placeholder')}
+              value={text}
+              onChangeText={setText}
+              maxLength={MAX_LENGTH}
+              multiline
+            />
+          </View>
+          <View style={styles.send}>
+            <IconButton
+              icon={<Send size={22} color={text.trim() ? colors.ink : colors.stone} />}
+              onPress={onSend}
+              disabled={!text.trim() || sending}
+              accessibilityLabel={t('comments.send')}
+            />
+          </View>
+        </View>
+      </KeyboardAvoidingView>
+      <ActionSheet
+        visible={!!safety.sheet}
+        title={safety.sheet?.title}
+        options={safety.sheet?.options ?? []}
+        onClose={safety.closeSheet}
+      />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: colors.sand },
+  flex: { flex: 1 },
+  content: {
+    paddingHorizontal: layout.screenPadding,
+    paddingBottom: spacing.xl,
+    gap: spacing.md,
+  },
+  comment: {
+    backgroundColor: colors.paper,
+    borderRadius: radius.button,
+    padding: spacing.md,
+    gap: spacing.xs,
+  },
+  commentHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  inputRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: spacing.sm,
+    paddingHorizontal: layout.screenPadding,
+    paddingVertical: spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+    backgroundColor: colors.sand,
+  },
+  send: {
+    paddingBottom: 4,
+  },
+});

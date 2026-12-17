@@ -1,8 +1,210 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { router } from 'expo-router';
+import { UserPlus } from 'lucide-react-native';
+import { useState } from 'react';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { respondDuel, respondFriendRequest, setFlame } from '@/api/social';
+import type { FeedItem } from '@/api/types';
+import { ActionSheet } from '@/components/ActionSheet';
+import { AppText } from '@/components/AppText';
+import { Avatar } from '@/components/Avatar';
+import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
+import { DuelCard } from '@/components/DuelCard';
+import { FeedCard } from '@/components/FeedCard';
+import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
+import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
+import { useDuels, useFeed, useFriends, useMyProfile } from '@/hooks/queries';
+import { useSafetyActions } from '@/hooks/useSafetyActions';
+import { errorMessage } from '@/lib/errors';
+import { useUserId } from '@/store/session';
+import { colors, spacing } from '@/theme';
 
 export default function FriendsScreen() {
   const { t } = useTranslation();
-  return <Screen title={t('friends.title')} subtitle={t('friends.subtitle')} />;
+  const queryClient = useQueryClient();
+  const userId = useUserId();
+  const profile = useMyProfile();
+  const friends = useFriends();
+  const duels = useDuels();
+  const feed = useFeed();
+  const safety = useSafetyActions();
+  const [duelBusy, setDuelBusy] = useState(false);
+
+  const received = (friends.data ?? []).filter((f) => f.status === 'request_received');
+  const friendCount = (friends.data ?? []).filter((f) => f.status === 'friends').length;
+  // The duel of this week (not finished) comes first, otherwise last week's result.
+  const duel = (duels.data ?? []).find((d) => !d.finished) ?? (duels.data ?? [])[0] ?? null;
+  const items = feed.data?.pages.flat() ?? [];
+
+  const refreshing = feed.isRefetching || friends.isRefetching || duels.isRefetching;
+  const onRefresh = () => {
+    feed.refetch();
+    friends.refetch();
+    duels.refetch();
+  };
+
+  async function onRespondRequest(requestId: string, accept: boolean) {
+    try {
+      await respondFriendRequest(requestId, accept);
+      queryClient.invalidateQueries({ queryKey: ['friends'] });
+      queryClient.invalidateQueries({ queryKey: ['feed'] });
+    } catch (e) {
+      Alert.alert(errorMessage(e));
+    }
+  }
+
+  async function onRespondDuel(accept: boolean) {
+    if (!duel) return;
+    setDuelBusy(true);
+    try {
+      await respondDuel(duel.id, accept);
+      await queryClient.invalidateQueries({ queryKey: ['duels'] });
+    } catch (e) {
+      Alert.alert(errorMessage(e));
+    } finally {
+      setDuelBusy(false);
+    }
+  }
+
+  async function onToggleFlame(item: FeedItem) {
+    if (!userId) return;
+    try {
+      await setFlame(item.completion_id, userId, !item.i_reacted);
+      queryClient.invalidateQueries({ queryKey: ['feed'] });
+    } catch (e) {
+      Alert.alert(errorMessage(e));
+    }
+  }
+
+  function onOpenMenu(item: FeedItem) {
+    if (item.is_own) {
+      safety.openMenu(undefined, [
+        { label: t('feed.openComments'), onPress: () => openComments(item) },
+      ]);
+      return;
+    }
+    safety.openMenu(item.display_name, [
+      { label: t('report.photo'), onPress: () => safety.openReport('completion', item.completion_id) },
+      { label: t('report.user'), onPress: () => safety.openReport('user', item.user_id) },
+      { label: t('friends.remove'), onPress: () => safety.confirmRemove(item.user_id, item.display_name) },
+      { label: t('block.action'), destructive: true, onPress: () => safety.confirmBlock(item.user_id, item.display_name) },
+    ]);
+  }
+
+  function openComments(item: FeedItem) {
+    router.push({ pathname: '/completion/[id]', params: { id: item.completion_id } });
+  }
+
+  return (
+    <Screen
+      title={t('friends.title')}
+      refreshing={refreshing}
+      onRefresh={onRefresh}
+      headerRight={
+        <IconButton
+          icon={<UserPlus size={24} color={colors.ink} />}
+          onPress={() => router.push('/friends/add')}
+          accessibilityLabel={t('friends.addA11y')}
+        />
+      }
+    >
+      <DuelCard
+        duel={duel}
+        myName={profile.data?.display_name ?? ''}
+        myAvatarPath={profile.data?.avatar_path}
+        busy={duelBusy}
+        onChallenge={() => (friendCount > 0 ? router.push('/duel/new') : router.push('/friends/add'))}
+        onRespond={onRespondDuel}
+      />
+
+      {received.length > 0 ? (
+        <Card>
+          <AppText variant="heading" accessibilityRole="header">
+            {t('friends.requests', { count: received.length })}
+          </AppText>
+          {received.map((r) => (
+            <View key={r.friendship_id} style={styles.requestRow}>
+              <Avatar name={r.display_name} path={r.avatar_path} />
+              <View style={styles.flex}>
+                <AppText variant="bodyStrong">{r.display_name}</AppText>
+                <AppText variant="label">@{r.username}</AppText>
+              </View>
+              <Button title={t('friends.accept')} onPress={() => onRespondRequest(r.friendship_id, true)} style={styles.smallButton} />
+              <Button
+                title={t('friends.decline')}
+                variant="ghost"
+                onPress={() => onRespondRequest(r.friendship_id, false)}
+                style={styles.smallButton}
+              />
+            </View>
+          ))}
+        </Card>
+      ) : null}
+
+      <AppText variant="heading" accessibilityRole="header">
+        {t('feed.title')}
+      </AppText>
+
+      {feed.isPending ? (
+        <LoadingView />
+      ) : feed.isError ? (
+        <ErrorView error={feed.error} onRetry={() => feed.refetch()} />
+      ) : items.length === 0 ? (
+        <View>
+          <EmptyView
+            title={friendCount === 0 ? t('feed.emptyNoFriendsTitle') : t('feed.emptyTitle')}
+            text={friendCount === 0 ? t('feed.emptyNoFriendsText') : t('feed.emptyText')}
+          />
+          {friendCount === 0 ? (
+            <Button title={t('friends.find')} variant="secondary" onPress={() => router.push('/friends/add')} />
+          ) : null}
+        </View>
+      ) : (
+        <>
+          {items.map((item, index) => (
+            <FeedCard
+              key={item.completion_id}
+              item={item}
+              index={index}
+              onToggleFlame={() => onToggleFlame(item)}
+              onOpenComments={() => openComments(item)}
+              onOpenMenu={() => onOpenMenu(item)}
+            />
+          ))}
+          {feed.hasNextPage ? (
+            <Button
+              title={t('feed.loadMore')}
+              variant="secondary"
+              loading={feed.isFetchingNextPage}
+              onPress={() => feed.fetchNextPage()}
+            />
+          ) : null}
+        </>
+      )}
+
+      <ActionSheet
+        visible={!!safety.sheet}
+        title={safety.sheet?.title}
+        options={safety.sheet?.options ?? []}
+        onClose={safety.closeSheet}
+      />
+    </Screen>
+  );
 }
+
+const styles = StyleSheet.create({
+  requestRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  flex: { flex: 1 },
+  smallButton: {
+    minHeight: 44,
+    paddingHorizontal: spacing.md,
+  },
+});

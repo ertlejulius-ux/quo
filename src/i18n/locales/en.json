@@ -1,7 +1,15 @@
 {
   "common": {
     "appName": "quo",
-    "comingSoon": "Coming soon."
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "continue": "Continue",
+    "done": "Done",
+    "loading": "Loading …",
+    "retry": "Try again",
+    "save": "Save",
+    "yesterday": "yesterday"
   },
   "tabs": {
     "today": "Today",
@@ -9,22 +17,356 @@
     "map": "Map",
     "profile": "Profile"
   },
+  "welcome": {
+    "headline": "Get out. Every day.",
+    "text": "One small quest a day in your city. Prove it with a photo, keep your streak, battle your friends.",
+    "start": "Let's go"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "subtitle": "Choose how you want to sign in. New here? We'll create your account right away.",
+    "google": "Continue with Google",
+    "or": "or",
+    "tabEmail": "Email",
+    "tabPhone": "Phone",
+    "emailLabel": "Email address",
+    "phoneLabel": "Phone number",
+    "phoneHint": "With country code, e.g. +43 660 1234567",
+    "sendCode": "Send code",
+    "invalidEmail": "Please enter a valid email address.",
+    "invalidPhone": "Please enter your number with country code, e.g. +43 660 1234567."
+  },
+  "verify": {
+    "title": "Enter code",
+    "subtitleEmail": "We sent a code to {{target}}.",
+    "subtitlePhone": "We sent a code by text message to {{target}}.",
+    "codeLabel": "Code",
+    "submit": "Confirm",
+    "wrongCode": "The code is wrong or has expired.",
+    "resend": "Send code again",
+    "resendIn": "New code in {{seconds}} s"
+  },
+  "onboarding": {
+    "stepOf": "Step {{step}} of {{total}}"
+  },
+  "age": {
+    "title": "When is your birthday?",
+    "subtitle": "Quo is for people aged 18 and over.",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "dayPlaceholder": "DD",
+    "monthPlaceholder": "MM",
+    "yearPlaceholder": "YYYY",
+    "invalid": "This date doesn't exist. Please check your input.",
+    "privacy": "Nobody but you sees your birthday. We only need it for the age check."
+  },
+  "courage": {
+    "title": "How brave are you?",
+    "subtitle": "We use this for your daily main quest. You can change it later.",
+    "levelBadge": "Courage level {{level}}",
+    "level1": {
+      "title": "Easygoing",
+      "description": "Discover new corners, nice and relaxed."
+    },
+    "level2": {
+      "title": "A little brave",
+      "description": "Talk to strangers now and then."
+    },
+    "level3": {
+      "title": "Bring it on",
+      "description": "Out of your comfort zone, every day."
+    }
+  },
+  "city": {
+    "title": "Your city",
+    "subtitle": "This is where you get your quests.",
+    "notificationsTitle": "Daily reminder",
+    "notificationsText": "We remind you of your quest at 10 am, and in the evening if your streak is in danger.",
+    "notificationsAllow": "Allow reminders",
+    "notificationsOn": "Reminders are on.",
+    "notificationsDenied": "No problem. You can turn on reminders later in the settings."
+  },
+  "cities": {
+    "vienna": "Vienna",
+    "graz": "Graz"
+  },
+  "profileSetup": {
+    "title": "Your profile",
+    "subtitle": "This is how your friends see you. There are no public profiles.",
+    "avatar": "Choose profile picture",
+    "avatarOptional": "Profile picture (optional)",
+    "displayName": "Display name",
+    "username": "Username",
+    "usernameHint": "3–20 characters: a–z, 0–9, dot and underscore",
+    "usernameFree": "This name is available.",
+    "usernameTaken": "Sorry, this name is already taken.",
+    "usernameInvalid": "Only a–z, 0–9, dot and underscore, 3–20 characters.",
+    "termsA11y": "I agree to the terms and the privacy policy",
+    "termsBefore": "I agree to the ",
+    "terms": "terms",
+    "termsMiddle": " and the ",
+    "privacy": "privacy policy",
+    "termsAfter": ".",
+    "finish": "Let's go"
+  },
+  "blocked": {
+    "title": "Quo is 18+",
+    "text": "According to your birthday you are not 18 yet, so you can't use Quo yet. We'd love to see you back later."
+  },
+  "tiers": {
+    "easy": "Easy",
+    "explore": "Explore",
+    "social_light": "Social Light",
+    "brave": "Brave",
+    "boss": "Boss"
+  },
+  "stats": {
+    "courage": "Courage",
+    "curiosity": "Curiosity",
+    "social": "Social",
+    "explorer": "Explorer"
+  },
+  "quest": {
+    "xp": "{{xp}} XP",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "fixedPlace": "Specific place",
+    "anywhere": "Anywhere in your city"
+  },
   "today": {
     "title": "Today",
-    "subtitle": "Your quest for today will show up here soon."
+    "startQuest": "Start quest",
+    "startThisQuest": "Do this quest",
+    "easyAlternative": "Alternative",
+    "done": "Done",
+    "allDone": "Done for today. Your next quest is waiting tomorrow.",
+    "streakAtRisk_one": "Your {{count}}-day streak is in danger. Do a quest today.",
+    "streakAtRisk_other": "Your {{count}}-day streak is in danger. Do a quest today.",
+    "bossTitle": "Boss of the week",
+    "thisWeek": "This week",
+    "dayDone": "done",
+    "dayOpen": "open",
+    "streakA11y_one": "Streak: {{count}} day",
+    "streakA11y_other": "Streak: {{count}} days"
+  },
+  "progress": {
+    "level": "Level {{level}}",
+    "xpToNext": "{{xp}} XP to level {{level}}",
+    "levelA11y": "Progress in level {{level}}"
+  },
+  "proof": {
+    "cameraTitle": "Allow camera",
+    "cameraText": "Your proof needs a live photo. Photos from your gallery don't count.",
+    "cameraAllow": "Allow camera",
+    "openSettings": "Open settings",
+    "hintPlace": "Photograph the place, not strangers.",
+    "hintSelfie": "Now a selfie of you.",
+    "stepPlace": "Photo of the place",
+    "stepSelfie": "Selfie",
+    "stepCheckIn": "Location check-in",
+    "stepSend": "Send proof",
+    "shutterPlace": "Take photo of the place",
+    "shutterSelfie": "Take selfie",
+    "retake": "Retake",
+    "send": "Send proof",
+    "statusLocation": "Checking location …",
+    "statusUpload": "Uploading photos …",
+    "statusSaving": "Saving …",
+    "tooFar": "You are still about {{meters}} m away from the quest place. Get closer and try again.",
+    "a11yBackCamera": "Camera preview, back camera",
+    "a11yFrontCamera": "Camera preview, selfie camera",
+    "a11yPreview": "Preview of your first photo"
+  },
+  "success": {
+    "title": "Quest done",
+    "levelUp": "Level {{level}} reached",
+    "streakDays_one": "day in a row",
+    "streakDays_other": "days in a row",
+    "locationVerified": "Place reached: yes",
+    "statsTitle": "Your stats",
+    "duelTitle": "Time for a duel?",
+    "duelText": "Challenge a friend. Whoever collects more XP this week wins.",
+    "duelButton": "Go to friends"
   },
   "friends": {
     "title": "Friends",
-    "subtitle": "Soon you'll see your duel and what your friends have done here."
+    "addA11y": "Find friends",
+    "addTitle": "Find friends",
+    "searchLabel": "Username",
+    "searchPlaceholder": "e.g. anna_w",
+    "noResults": "Nobody found.",
+    "add": "Add",
+    "accept": "Accept",
+    "decline": "Decline",
+    "statusFriends": "Friends",
+    "statusSent": "Requested",
+    "requests_one": "{{count}} friend request",
+    "requests_other": "{{count}} friend requests",
+    "sentRequests": "Sent requests",
+    "cancelRequest": "Withdraw",
+    "myFriends_one": "{{count}} friend",
+    "myFriends_other": "{{count}} friends",
+    "noFriendsYet": "No friends yet. Search for usernames above.",
+    "friendMeta_one": "Level {{level}} · {{count}}-day streak",
+    "friendMeta_other": "Level {{level}} · {{count}}-day streak",
+    "optionsA11y": "Options for {{name}}",
+    "find": "Find friends",
+    "remove": "Remove friend",
+    "removeConfirm": "Remove {{name}} as a friend?",
+    "removed": "{{name}} is no longer on your friends list."
+  },
+  "feed": {
+    "title": "Feed",
+    "you": "You",
+    "placeReached": "Place reached",
+    "photoA11y": "Proof photo for {{quest}}",
+    "moreA11y": "More options",
+    "flameA11y_one": "Give a flame, {{count}} flame",
+    "flameA11y_other": "Give a flame, {{count}} flames",
+    "commentsA11y_one": "{{count}} comment",
+    "commentsA11y_other": "{{count}} comments",
+    "openComments": "View comments",
+    "loadMore": "Load more",
+    "emptyTitle": "Quiet in here",
+    "emptyText": "As soon as you or your friends finish a quest, you'll see it here.",
+    "emptyNoFriendsTitle": "It's boring alone",
+    "emptyNoFriendsText": "Add friends to see their quests and challenge them to a duel."
+  },
+  "comments": {
+    "title": "Comments",
+    "empty": "No comments yet.",
+    "inputLabel": "Comment",
+    "placeholder": "Write something nice",
+    "send": "Send comment",
+    "delete": "Delete comment",
+    "optionsA11y": "Options for this comment"
+  },
+  "duel": {
+    "title": "XP duel",
+    "empty": "Challenge a friend. Whoever collects more XP by Sunday wins.",
+    "challenge": "Start a duel",
+    "vs": "vs",
+    "waiting": "Waiting for {{name}} to answer.",
+    "invited": "{{name}} challenges you.",
+    "until": "Runs until {{date}}.",
+    "won": "You won.",
+    "lost": "Close one. Rematch next week.",
+    "draw": "It's a draw.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "scoreA11y": "You have {{me}} XP, {{name}} has {{them}} XP.",
+    "newTitle": "Start a duel",
+    "newText": "Choose a friend. The duel runs this week, Monday to Sunday.",
+    "send": "Challenge"
+  },
+  "report": {
+    "title": "Why are you reporting this?",
+    "photo": "Report photo",
+    "comment": "Report comment",
+    "user": "Report person",
+    "thanks": "Thanks. We'll look into it. Reported photos and comments are hidden until then.",
+    "reasons": {
+      "inappropriate": "Inappropriate",
+      "harassment": "Harassment",
+      "privacy": "Shows strangers",
+      "spam": "Spam",
+      "other": "Something else"
+    }
+  },
+  "block": {
+    "action": "Block",
+    "confirmTitle": "Block {{name}}?",
+    "confirmText": "You will no longer be friends and can't find each other. They won't be notified.",
+    "confirm": "Block",
+    "done": "{{name}} is blocked.",
+    "unblock": "Unblock"
   },
   "map": {
     "title": "Map",
-    "subtitle": "All the places you've discovered will show up here soon."
+    "summary": "{{places}} places · {{districts}} of {{total}} districts discovered",
+    "privateHint": "Only you can see this map.",
+    "a11y": "Map of your city with {{places}} completed places"
   },
   "profile": {
     "title": "Profile",
-    "subtitle": "Your level, streak and stats will live here soon.",
-    "memberSince": "Member since {{date}}",
-    "xpTotal": "{{xp}} XP"
+    "memberSince": "member since {{date}}",
+    "level": "Level",
+    "xp": "XP",
+    "streak": "Streak",
+    "longestStreak_one": "Longest streak: {{count}} day",
+    "longestStreak_other": "Longest streak: {{count}} days",
+    "statsTitle": "Stats",
+    "explorerTitle": "Discovered",
+    "places": "Places",
+    "districts": "Districts",
+    "districtsA11y_one": "{{count}} of {{total}} districts discovered",
+    "districtsA11y_other": "{{count}} of {{total}} districts discovered",
+    "monthTitle": "Your {{month}}",
+    "monthQuests": "Quests",
+    "monthXp": "XP",
+    "monthDays": "active days",
+    "monthDistricts": "new districts"
+  },
+  "settings": {
+    "title": "Settings",
+    "profileSection": "Profile",
+    "editProfile": "Edit profile",
+    "changeAvatar": "Change profile picture",
+    "usernameFixed": "The username can't be changed.",
+    "changesFromTomorrow": "Changes to courage level and city apply from tomorrow's quest.",
+    "blockedUsers": "Blocked people",
+    "blockedText": "Blocked people can't find you or see anything from you.",
+    "blockedEmpty": "You haven't blocked anyone.",
+    "language": "Language",
+    "languages": {
+      "system": "Same as device",
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "notifications": "Notifications",
+    "reminders": "Reminders",
+    "remindersText": "Every day at 10 am, and in the evening if your streak is in danger.",
+    "remindersDenied": "Notifications are turned off in your system settings.",
+    "legal": "Legal",
+    "terms": "Terms",
+    "privacy": "Privacy policy",
+    "support": "Contact support",
+    "signOut": "Sign out",
+    "deleteAccount": "Delete account",
+    "deleteTitle": "Really delete your account?",
+    "deleteText": "All your data and photos will be deleted for good. This can't be undone.",
+    "deleteConfirm": "Delete for good"
+  },
+  "notifications": {
+    "channelName": "Reminders",
+    "dailyTitle": "Your quest is waiting",
+    "dailyBody": "Time to get out. Today's quest is ready.",
+    "eveningTitle": "No quest yet today",
+    "eveningBody": "There's still time for the easy quest.",
+    "eveningBodyStreak_one": "Your {{count}}-day streak is in danger. The easy quest only takes a few minutes.",
+    "eveningBodyStreak_other": "Your {{count}}-day streak is in danger. The easy quest only takes a few minutes."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "NETWORK": "No internet connection. Please check your network.",
+    "USERNAME_TAKEN": "Sorry, this username is already taken.",
+    "AGE_NOT_CONFIRMED": "Please confirm your age first.",
+    "TERMS_NOT_ACCEPTED": "Please accept the terms and the privacy policy.",
+    "INVALID_BIRTHDATE": "This birthday is not valid.",
+    "NO_QUESTS_AVAILABLE": "There are no quests for your city right now. Check back later.",
+    "QUEST_NOT_ASSIGNED": "This quest is no longer current. Please reload.",
+    "ALREADY_COMPLETED": "You already completed a quest today.",
+    "INVALID_PHOTO_PATH": "The photo couldn't be saved. Please try again.",
+    "PHOTO_NOT_UPLOADED": "The photo couldn't be uploaded. Please try again.",
+    "LOCATION_REQUIRED": "This quest needs your location once. Please allow location access.",
+    "OUT_OF_RANGE": "You are not at the quest place yet.",
+    "MOCK_LOCATION": "Your location seems to be faked. Please turn off fake GPS apps.",
+    "USER_NOT_FOUND": "This person doesn't exist.",
+    "CANNOT_ADD_SELF": "You can't add yourself.",
+    "NOT_FRIENDS": "You are not friends.",
+    "DUEL_ALREADY_EXISTS": "One of you already has a duel this week.",
+    "DUEL_NOT_FOUND": "This duel no longer exists.",
+    "REQUEST_NOT_FOUND": "This request no longer exists."
   }
 }

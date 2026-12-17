@@ -1,37 +1,123 @@
 import '@/i18n'; // starts the translations before any screen renders
 
+import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
-import { colors, fontAssets } from '@/theme';
+import { Button } from '@/components/Button';
+import { ErrorView, LoadingView } from '@/components/StateViews';
+import { useMyProfile } from '@/hooks/queries';
+import { signOut } from '@/lib/auth';
+import { queryClient } from '@/lib/queryClient';
+import { startSessionListener, useSessionStore } from '@/store/session';
+import '@/store/settings'; // loads the saved language setting
+import { colors, fontAssets, layout } from '@/theme';
 
-// Keep the splash screen visible until the fonts are loaded.
+// Keep the splash screen visible until fonts, login and profile are loaded.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
-  const ready = fontsLoaded || !!fontError; // on error, continue with system fonts
+
+  useEffect(() => startSessionListener(), []);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <StatusBar style="dark" />
+      <RootNavigator fontsReady={fontsLoaded || !!fontError} />
+    </QueryClientProvider>
+  );
+}
+
+function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
+  const { t } = useTranslation();
+  const session = useSessionStore((s) => s.session);
+  const sessionReady = useSessionStore((s) => s.initialized);
+  const profile = useMyProfile();
+
+  const loggedIn = !!session;
+  const profileReady = !loggedIn || profile.isSuccess || profile.isError;
+  const ready = fontsReady && sessionReady && profileReady;
+
+  const ageBlocked = !!profile.data?.age_blocked;
+  const onboarded = !!profile.data?.onboarding_completed_at;
 
   useEffect(() => {
     if (ready) SplashScreen.hide();
   }, [ready]);
 
-  if (!ready) return null;
+  // Before the first screen the splash screen is still visible; later (e.g. right
+  // after login while the profile loads) we show a small spinner.
+  if (!ready) {
+    return (
+      <View style={styles.loading}>
+        <LoadingView />
+      </View>
+    );
+  }
+
+  // Logged in, but the profile could not be loaded (e.g. no internet).
+  if (loggedIn && profile.isError && !profile.data) {
+    return (
+      <View style={styles.errorScreen}>
+        <ErrorView error={profile.error} onRetry={() => profile.refetch()} />
+        <Button title={t('settings.signOut')} variant="ghost" onPress={signOut} />
+      </View>
+    );
+  }
 
   return (
-    <>
-      <StatusBar style="dark" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.sand },
-        }}
-      >
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.sand },
+      }}
+    >
+      {/* Not logged in: welcome + login */}
+      <Stack.Protected guard={!loggedIn}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+
+      {/* Under 18: no access */}
+      <Stack.Protected guard={loggedIn && ageBlocked}>
+        <Stack.Screen name="blocked" />
+      </Stack.Protected>
+
+      {/* Logged in, onboarding not finished */}
+      <Stack.Protected guard={loggedIn && !ageBlocked && !onboarded}>
+        <Stack.Screen name="(onboarding)" />
+      </Stack.Protected>
+
+      {/* The real app */}
+      <Stack.Protected guard={loggedIn && !ageBlocked && onboarded}>
         <Stack.Screen name="(tabs)" />
-      </Stack>
-    </>
+        <Stack.Screen name="quest/[id]" options={{ presentation: 'fullScreenModal' }} />
+        <Stack.Screen name="quest/success" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+        <Stack.Screen name="completion/[id]" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="friends/add" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="duel/new" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="settings/index" />
+        <Stack.Screen name="settings/edit-profile" />
+        <Stack.Screen name="settings/blocked" />
+      </Stack.Protected>
+    </Stack>
   );
 }
+
+const styles = StyleSheet.create({
+  loading: {
+    flex: 1,
+    backgroundColor: colors.sand,
+  },
+  errorScreen: {
+    flex: 1,
+    backgroundColor: colors.sand,
+    justifyContent: 'center',
+    padding: layout.screenPadding,
+  },
+});

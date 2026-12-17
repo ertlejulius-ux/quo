@@ -1,0 +1,32 @@
+import * as Location from 'expo-location';
+
+import { AppError } from './errors';
+
+export type CheckInLocation = { latitude: number; longitude: number; accuracy: number | null };
+
+// Gets the current position ONCE for the check-in. We never track the user.
+// required = the quest has a place, so we can't continue without location.
+export async function getCheckInLocation(required: boolean): Promise<CheckInLocation | null> {
+  const permission = await Location.requestForegroundPermissionsAsync();
+  if (!permission.granted) {
+    if (required) throw new AppError('LOCATION_REQUIRED');
+    return null;
+  }
+
+  try {
+    const position = await Location.getCurrentPositionAsync({
+      accuracy: Location.Accuracy.High,
+    });
+    // Android tells us when a fake-GPS app is used.
+    if (position.mocked) throw new AppError('MOCK_LOCATION');
+    return {
+      latitude: position.coords.latitude,
+      longitude: position.coords.longitude,
+      accuracy: position.coords.accuracy ?? null,
+    };
+  } catch (e) {
+    if (e instanceof AppError) throw e;
+    if (required) throw new AppError('LOCATION_REQUIRED');
+    return null;
+  }
+}

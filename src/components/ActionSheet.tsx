@@ -1,0 +1,107 @@
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
+
+import { colors, layout, radius, spacing } from '@/theme';
+
+import { AppText } from './AppText';
+
+export type SheetOption = {
+  label: string;
+  onPress: () => void;
+  destructive?: boolean;
+};
+
+type Props = {
+  visible: boolean;
+  title?: string;
+  options: SheetOption[];
+  onClose: () => void;
+};
+
+// A simple menu that slides up from the bottom (works the same on iOS and Android).
+export function ActionSheet({ visible, title, options, onClose }: Props) {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable
+        style={styles.backdrop}
+        onPress={onClose}
+        accessibilityRole="button"
+        accessibilityLabel={t('common.close')}
+      />
+      <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]}>
+        {title ? (
+          <AppText variant="label" style={styles.title} accessibilityRole="header">
+            {title}
+          </AppText>
+        ) : null}
+        {options.map((option) => (
+          <Pressable
+            key={option.label}
+            accessibilityRole="button"
+            onPress={() => {
+              onClose();
+              // Wait until the sheet is gone (iOS can't show an alert during the animation).
+              setTimeout(option.onPress, 300);
+            }}
+            style={({ pressed }) => [styles.option, pressed && styles.pressed]}
+          >
+            <AppText
+              variant="bodyStrong"
+              style={option.destructive ? styles.destructive : undefined}
+            >
+              {option.label}
+            </AppText>
+          </Pressable>
+        ))}
+        <Pressable
+          accessibilityRole="button"
+          onPress={onClose}
+          style={({ pressed }) => [styles.option, styles.cancel, pressed && styles.pressed]}
+        >
+          <AppText variant="bodyStrong">{t('common.cancel')}</AppText>
+        </Pressable>
+      </View>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(33,30,25,0.4)',
+  },
+  sheet: {
+    backgroundColor: colors.paper,
+    borderTopLeftRadius: radius.cardLarge,
+    borderTopRightRadius: radius.cardLarge,
+    paddingHorizontal: layout.screenPadding,
+    paddingTop: spacing.lg,
+    gap: spacing.xs,
+  },
+  title: {
+    textAlign: 'center',
+    marginBottom: spacing.sm,
+  },
+  option: {
+    minHeight: 52,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.button,
+  },
+  pressed: {
+    backgroundColor: colors.sand,
+  },
+  destructive: {
+    color: colors.terracotta,
+  },
+  cancel: {
+    marginTop: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.line,
+    alignItems: 'center',
+  },
+});

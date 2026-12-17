@@ -1,0 +1,53 @@
+import i18n from '@/i18n';
+
+// Our database functions raise short codes like 'USERNAME_TAKEN'.
+// This turns any error into a translated, friendly sentence.
+const KNOWN_CODES = [
+  'USERNAME_TAKEN',
+  'AGE_NOT_CONFIRMED',
+  'TERMS_NOT_ACCEPTED',
+  'INVALID_BIRTHDATE',
+  'NO_QUESTS_AVAILABLE',
+  'QUEST_NOT_ASSIGNED',
+  'ALREADY_COMPLETED',
+  'INVALID_PHOTO_PATH',
+  'PHOTO_NOT_UPLOADED',
+  'LOCATION_REQUIRED',
+  'OUT_OF_RANGE',
+  'USER_NOT_FOUND',
+  'CANNOT_ADD_SELF',
+  'NOT_FRIENDS',
+  'DUEL_ALREADY_EXISTS',
+  'DUEL_NOT_FOUND',
+  'REQUEST_NOT_FOUND',
+  'MOCK_LOCATION',
+  'NETWORK',
+] as const;
+
+export type ErrorCode = (typeof KNOWN_CODES)[number];
+
+export class AppError extends Error {
+  constructor(public code: ErrorCode) {
+    super(code);
+  }
+}
+
+export function getErrorCode(error: unknown): ErrorCode | null {
+  const message =
+    error instanceof Error
+      ? error.message
+      : typeof error === 'object' && error && 'message' in error
+        ? String((error as { message: unknown }).message)
+        : '';
+  const found = KNOWN_CODES.find((code) => message.includes(code));
+  if (found) return found;
+  if (/network request failed|fetch failed/i.test(message)) return 'NETWORK';
+  return null;
+}
+
+export function errorMessage(error: unknown): string {
+  const code = getErrorCode(error);
+  if (code) return i18n.t(`errors.${code}`);
+  if (__DEV__) console.warn(error);
+  return i18n.t('errors.generic');
+}

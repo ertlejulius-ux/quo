@@ -1,0 +1,145 @@
+import Constants from 'expo-constants';
+import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { useState } from 'react';
+import { Alert, Linking, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { deleteMyAccount, updateMyProfile } from '@/api/profile';
+import { AppText } from '@/components/AppText';
+import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
+import { ChoiceCard } from '@/components/ChoiceCard';
+import { SettingsRow } from '@/components/SettingsRow';
+import { SubScreen } from '@/components/SubScreen';
+import { links } from '@/config/links';
+import i18n from '@/i18n';
+import { signOut } from '@/lib/auth';
+import { errorMessage } from '@/lib/errors';
+import { cancelAllReminders, requestNotificationPermission } from '@/lib/notifications';
+import { useUserId } from '@/store/session';
+import { type LanguageSetting, useSettingsStore } from '@/store/settings';
+import { colors, spacing } from '@/theme';
+
+const LANGUAGES: LanguageSetting[] = ['system', 'de', 'en'];
+
+export default function SettingsScreen() {
+  const { t } = useTranslation();
+  const userId = useUserId();
+  const language = useSettingsStore((s) => s.language);
+  const setLanguage = useSettingsStore((s) => s.setLanguage);
+  const remindersEnabled = useSettingsStore((s) => s.remindersEnabled);
+  const setRemindersEnabled = useSettingsStore((s) => s.setRemindersEnabled);
+  const [deleting, setDeleting] = useState(false);
+
+  async function onChangeLanguage(value: LanguageSetting) {
+    setLanguage(value);
+    // Quest texts come from the server in this language.
+    if (userId) updateMyProfile(userId, { language: i18n.language }).catch(() => {});
+  }
+
+  async function onToggleReminders(value: boolean) {
+    if (value) {
+      const granted = await requestNotificationPermission();
+      if (!granted) {
+        Alert.alert(t('settings.remindersDenied'), undefined, [
+          { text: t('common.cancel'), style: 'cancel' },
+          { text: t('proof.openSettings'), onPress: () => Linking.openSettings() },
+        ]);
+        return;
+      }
+      setRemindersEnabled(true); // the Today screen schedules them
+    } else {
+      setRemindersEnabled(false);
+      await cancelAllReminders();
+    }
+  }
+
+  function onDeleteAccount() {
+    Alert.alert(t('settings.deleteTitle'), t('settings.deleteText'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('settings.deleteConfirm'),
+        style: 'destructive',
+        onPress: async () => {
+          setDeleting(true);
+          try {
+            await deleteMyAccount();
+            await cancelAllReminders();
+            await signOut();
+          } catch (e) {
+            Alert.alert(errorMessage(e));
+          } finally {
+            setDeleting(false);
+          }
+        },
+      },
+    ]);
+  }
+
+  return (
+    <SubScreen title={t('settings.title')}>
+      <Card>
+        <AppText variant="heading" accessibilityRole="header">
+          {t('settings.profileSection')}
+        </AppText>
+        <SettingsRow label={t('settings.editProfile')} onPress={() => router.push('/settings/edit-profile')} />
+        <SettingsRow label={t('settings.blockedUsers')} onPress={() => router.push('/settings/blocked')} />
+      </Card>
+
+      <Card>
+        <AppText variant="heading" accessibilityRole="header">
+          {t('settings.language')}
+        </AppText>
+        <View style={styles.choices} accessibilityRole="radiogroup">
+          {LANGUAGES.map((l) => (
+            <ChoiceCard
+              key={l}
+              title={t(`settings.languages.${l}`)}
+              selected={language === l}
+              onPress={() => onChangeLanguage(l)}
+            />
+          ))}
+        </View>
+      </Card>
+
+      <Card>
+        <AppText variant="heading" accessibilityRole="header">
+          {t('settings.notifications')}
+        </AppText>
+        <SettingsRow
+          label={t('settings.reminders')}
+          description={t('settings.remindersText')}
+          value={remindersEnabled}
+          onValueChange={onToggleReminders}
+        />
+      </Card>
+
+      <Card>
+        <AppText variant="heading" accessibilityRole="header">
+          {t('settings.legal')}
+        </AppText>
+        <SettingsRow label={t('settings.terms')} onPress={() => WebBrowser.openBrowserAsync(links.terms)} />
+        <SettingsRow label={t('settings.privacy')} onPress={() => WebBrowser.openBrowserAsync(links.privacy)} />
+        <SettingsRow label={t('settings.support')} onPress={() => Linking.openURL(links.support)} />
+      </Card>
+
+      <Button title={t('settings.signOut')} variant="secondary" onPress={signOut} />
+      <Button title={t('settings.deleteAccount')} variant="danger" onPress={onDeleteAccount} loading={deleting} />
+
+      <AppText variant="label" style={styles.version}>
+        quo {Constants.expoConfig?.version ?? ''}
+      </AppText>
+    </SubScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  choices: {
+    gap: spacing.sm,
+  },
+  version: {
+    textAlign: 'center',
+    color: colors.stone,
+  },
+});

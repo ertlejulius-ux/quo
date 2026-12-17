@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Quo",
+    "NSCameraUsageDescription": "Quo braucht die Kamera für das Live-Foto, mit dem du deine Quest beweist.",
+    "NSLocationWhenInUseUsageDescription": "Quo prüft einmalig, ob du am Quest-Ort bist. Dein Standort wird anderen nie angezeigt.",
+    "NSPhotoLibraryUsageDescription": "Quo lässt dich ein Profilbild auswählen. Quest-Beweise kommen immer aus der Live-Kamera."
+  }
+}
