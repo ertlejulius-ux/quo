@@ -1,0 +1,30 @@
+{
+  "common": {
+    "appName": "quo",
+    "comingSoon": "Coming soon."
+  },
+  "tabs": {
+    "today": "Today",
+    "friends": "Friends",
+    "map": "Map",
+    "profile": "Profile"
+  },
+  "today": {
+    "title": "Today",
+    "subtitle": "Your quest for today will show up here soon."
+  },
+  "friends": {
+    "title": "Friends",
+    "subtitle": "Soon you'll see your duel and what your friends have done here."
+  },
+  "map": {
+    "title": "Map",
+    "subtitle": "All the places you've discovered will show up here soon."
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Your level, streak and stats will live here soon.",
+    "memberSince": "Member since {{date}}",
+    "xpTotal": "{{xp}} XP"
+  }
+}

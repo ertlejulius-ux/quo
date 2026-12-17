@@ -1,0 +1,30 @@
+{
+  "common": {
+    "appName": "quo",
+    "comingSoon": "Kommt bald."
+  },
+  "tabs": {
+    "today": "Heute",
+    "friends": "Freunde",
+    "map": "Karte",
+    "profile": "Profil"
+  },
+  "today": {
+    "title": "Heute",
+    "subtitle": "Hier erscheint bald deine Quest für heute."
+  },
+  "friends": {
+    "title": "Freunde",
+    "subtitle": "Hier siehst du bald dein Duell und was deine Freunde erledigt haben."
+  },
+  "map": {
+    "title": "Karte",
+    "subtitle": "Hier erscheinen bald alle Orte, die du entdeckt hast."
+  },
+  "profile": {
+    "title": "Profil",
+    "subtitle": "Level, Streak und deine Stats findest du bald hier.",
+    "memberSince": "Dabei seit {{date}}",
+    "xpTotal": "{{xp}} XP"
+  }
+}
