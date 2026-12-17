@@ -31,7 +31,9 @@
           "backgroundColor": "#F4EEE4"
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      "expo-web-browser",
+      "expo-image"
     ]
   }
 }
