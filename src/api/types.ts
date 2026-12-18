@@ -104,6 +104,7 @@ export type UnlockedAchievement = {
 export type WeekDay = { date: string; done: boolean; frozen?: boolean; joined?: boolean };
 
 export type CompletionResult = {
+  together?: boolean;
   completion_id: string;
   slot: 'main' | 'easy' | 'boss';
   quest_title?: string;

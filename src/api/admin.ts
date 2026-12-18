@@ -249,7 +249,17 @@ export const fetchBroadcasts = () => selectAll<BroadcastRow>('broadcasts', 'crea
 
 // ---------- Quests & live-ops ----------
 
-export type AdminQuest = {
+type OutingFields = {
+  kind: 'weekend' | 'campus' | 'city_events';
+  partner: string | null;
+  place: string;
+  source_url: string | null;
+  starts_at: string | null;
+  ends_at: string | null;
+  published: boolean;
+};
+
+export type AdminQuest = Partial<OutingFields> & {
   id: string;
   slug: string;
   tier: QuestTier;
@@ -270,8 +280,21 @@ export type AdminQuest = {
   completions_total: number;
 };
 
-export const fetchQuests = (lang: string) => rpc<AdminQuest[]>('admin_list_quests', { p_lang: lang });
-export const upsertQuest = (q: Record<string, unknown>) => rpc<string>('admin_upsert_quest', { p: q });
+export async function fetchQuests(lang: string) {
+  const [quests, outings] = await Promise.all([
+    rpc<AdminQuest[]>('admin_list_quests', { p_lang: lang }),
+    supabase.rpc('admin_outings'),
+  ]);
+  if (outings.error && outings.error.code !== 'PGRST202') throw outings.error;
+  const byId: Record<string, OutingFields> = outings.data ?? {};
+  return quests.map((quest) => {
+    const outing = byId[quest.id];
+    return outing ? { ...quest, ...outing, active: outing.published } : quest;
+  });
+}
+export const publishOuting = (id: string, active: boolean) =>
+  rpc<void>('admin_publish_outing', { p_id: id, p_active: active });
+export const upsertQuest = (q: Record<string, unknown>) => rpc<string>(q.kind ? 'admin_save_outing' : 'admin_upsert_quest', { p: q });
 export const setQuestActive = (questId: string, active: boolean) =>
   rpc<void>('admin_set_quest_active', { p_quest_id: questId, p_active: active });
 

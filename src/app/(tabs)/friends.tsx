@@ -1,8 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { ChevronRight, Hand, Trophy, UserPlus } from 'lucide-react-native';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -18,6 +18,7 @@ import { DuelCard } from '@/components/DuelCard';
 import { FeedCard } from '@/components/FeedCard';
 import { IconButton } from '@/components/IconButton';
 import { InviteCard } from '@/components/InviteCard';
+import { ParticipationInbox } from '@/components/ParticipationInbox';
 import { Screen } from '@/components/Screen';
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
 import { useDuels, useFeed, useFriends, useLeaderboard, useMyProfile } from '@/hooks/queries';
@@ -56,7 +57,12 @@ export default function FriendsScreen() {
   const items = feed.data?.pages.flat() ?? [];
 
   const refreshing = feed.isRefetching || friends.isRefetching || duels.isRefetching;
+  useFocusEffect(useCallback(() => {
+    void queryClient.invalidateQueries({ queryKey: ['together'] });
+  }, [queryClient]));
+
   const onRefresh = () => {
+    void queryClient.invalidateQueries({ queryKey: ['together'] });
     feed.refetch();
     friends.refetch();
     duels.refetch();
@@ -141,6 +147,7 @@ export default function FriendsScreen() {
         />
       }
     >
+      <ParticipationInbox />
       {received.length > 0 ? (
         <Card>
           <AppText variant="heading" accessibilityRole="header">

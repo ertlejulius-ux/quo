@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Alert, Switch } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { type AdminQuest, fetchQuests, setQuestActive, upsertQuest } from '@/api/admin';
+import { type AdminQuest, fetchQuests, publishOuting, setQuestActive, upsertQuest } from '@/api/admin';
 import { AppText } from '@/components/AppText';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { ErrorView, LoadingView } from '@/components/StateViews';
@@ -47,12 +47,23 @@ export default function AdminQuestsScreen() {
     { key: 'weight', label: t('admin.quests.weight'), type: 'number', hint: t('admin.quests.weightHint') },
     { key: 'starts_on', label: t('admin.quests.startsOn'), type: 'date' },
     { key: 'ends_on', label: t('admin.quests.endsOn'), type: 'date', hint: t('admin.quests.seasonHint') },
+    { key: 'kind', label: t('outings.category'), type: 'select', allowEmpty: true, hint: t('outings.adminNote'), options: [
+      { value: 'campus', label: t('outings.campus') },
+      { value: 'city_events', label: t('outings.city_events') },
+      { value: 'weekend', label: t('outings.weekend') },
+    ] },
+    { key: 'place', label: t('outings.place'), type: 'text' },
+    { key: 'partner', label: t('outings.partner'), type: 'text' },
+    { key: 'source_url', label: t('outings.source'), type: 'url' },
+    { key: 'starts_at', label: t('admin.startsAt'), type: 'datetime' },
+    { key: 'ends_at', label: t('admin.endsAt'), type: 'datetime' },
     { key: 'active', label: t('admin.active'), type: 'switch' },
   ];
 
   async function toggle(q: AdminQuest, active: boolean) {
     try {
-      await setQuestActive(q.id, active);
+      if (q.kind) await publishOuting(q.id, active);
+      else await setQuestActive(q.id, active);
       await refresh();
     } catch (e) {
       Alert.alert(errorMessage(e));
@@ -75,7 +86,7 @@ export default function AdminQuestsScreen() {
         title: Object.fromEntries(Object.entries(current.translations).map(([l, v]) => [l, v.title])),
         description: Object.fromEntries(Object.entries(current.translations).map(([l, v]) => [l, v.description])),
       }
-    : { tier: 'explore', active: true, weight: 10, radius_m: 150 };
+    : { tier: 'explore', active: true, weight: 10 };
 
   return (
     <AdminScreen title={t('admin.menu.quests')} onAdd={() => setEditing('new')} refreshing={quests.isRefetching} onRefresh={() => quests.refetch()}>
@@ -102,6 +113,7 @@ export default function AdminQuestsScreen() {
             key={x.id}
             title={x.title ?? x.slug}
             subtitle={[
+              x.kind ? t(`outings.${x.kind}`) : null,
               t(`tiers.${x.tier}`),
               `${x.xp} XP`,
               x.city_id ? t(`cities.${x.city_id}`) : t('challenges.everyone'),
@@ -133,6 +145,7 @@ export default function AdminQuestsScreen() {
         visible={!!editing}
         title={current ? (current.title ?? current.slug) : t('admin.quests.new')}
         fields={fields}
+        readOnlyKeys={current?.kind ? ['kind'] : []}
         initial={initial}
         note={t('admin.quests.note')}
         onSave={(p) => {

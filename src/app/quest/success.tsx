@@ -15,6 +15,7 @@ import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { CountUp } from '@/components/CountUp';
 import { FlameIcon, FrozenDayIcon } from '@/components/marks';
+import { ParticipationInbox } from '@/components/ParticipationInbox';
 import { RevealGrid } from '@/components/RevealGrid';
 import { ShareCard } from '@/components/ShareCard';
 import { useMyProfile } from '@/hooks/queries';
@@ -170,6 +171,7 @@ export default function SuccessScreen() {
           <AppText variant="secondary">{t('success.dry')}</AppText>
         </Animated.View>
 
+        {result.together ? <ParticipationInbox proof={result.completion_id} /> : null}
         {reveal ? (
           <View style={styles.reveal}>
             <RevealGrid cells={reveal.cells} cols={reveal.cols} rows={reveal.rows} />

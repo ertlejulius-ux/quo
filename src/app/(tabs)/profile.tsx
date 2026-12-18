@@ -11,6 +11,7 @@ import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
 import { InviteCard } from '@/components/InviteCard';
+import { MemoryJournal } from '@/components/MemoryJournal';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { FlameIcon, FrozenDayIcon, RevealIcon } from '@/components/marks';
@@ -169,6 +170,7 @@ export default function ProfileScreen() {
         </View>
       </Section>
 
+      <MemoryJournal current={p.month.start} joined={me.created_at} />
       <InviteCard index={4} />
     </Screen>
   );

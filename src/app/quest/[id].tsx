@@ -7,6 +7,7 @@ import { Linking, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { useOutings } from '@/api/discovery';
 import { completeQuest, fetchMyMap, fetchToday } from '@/api/quests';
 import { deleteFiles, resizeImage, uploadJpeg } from '@/api/storage';
 import type { Quest, Today } from '@/api/types';
@@ -49,18 +50,28 @@ function isDoneToday(today: Today, quest: Quest): boolean {
 export default function ProofScreen() {
   const styles = useStyles();
   const { t } = useTranslation();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, outing } = useLocalSearchParams<{ id: string; outing?: string }>();
   const today = useToday();
-  const quest: Quest | undefined = [today.data?.main, today.data?.easy, today.data?.boss].find(
+  const outings = useOutings(today.data?.date, outing === '1');
+  const extra = outings.items.find((item) => item.quest.id === id && item.open && !item.done);
+  const quest = outing === '1' ? extra?.quest : [today.data?.main, today.data?.easy, today.data?.boss].find(
     (q) => q?.id === id,
-  ) ?? undefined;
-  const [started, setStarted] = useState(false);
+  );
+  const [startMode, setStartMode] = useState<'solo' | 'group' | null>(null);
   const [permission, requestPermission] = useCameraPermissions();
 
-  if (!quest) return <LoadingView />;
+  if (!quest) {
+    if (today.isPending || (outing === '1' && outings.isFetching)) return <LoadingView />;
+    return (
+      <SafeAreaView style={[styles.page, styles.permission]}>
+        <AppText variant="body">{t('errors.QUEST_NOT_ASSIGNED')}</AppText>
+        <Button title={t('proof.backToToday')} onPress={() => router.dismissAll()} />
+      </SafeAreaView>
+    );
+  }
 
   // First explain what is asked of the person. Permissions come after that.
-  if (!started) return <Intro quest={quest} onStart={() => setStarted(true)} />;
+  if (!startMode) return <Intro quest={quest} onStart={setStartMode} />;
 
   if (!permission) return <LoadingView />;
   if (!permission.granted) {
@@ -82,13 +93,17 @@ export default function ProofScreen() {
     );
   }
 
-  return <ProofFlow quest={quest} />;
+  return <ProofFlow quest={quest} outing={outing === '1'} startTogether={startMode === 'group'} />;
 }
 
-function Intro({ quest, onStart }: { quest: Quest; onStart: () => void }) {
+function Intro({ quest, onStart }: { quest: Quest; onStart: (mode: 'solo' | 'group') => void }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
+  const friends = useFriends();
+  const canGroup = useFlag('together') && quest.tier !== 'boss';
+  const limit = useConfig<number>('coop.max_tags', 3);
+  const hasFriends = friends.data?.some((friend) => friend.status === 'friends');
   const needsLocation = quest.latitude !== null && quest.longitude !== null;
   return (
     <SafeAreaView style={styles.page}>
@@ -108,13 +123,16 @@ function Intro({ quest, onStart }: { quest: Quest; onStart: () => void }) {
         </View>
       </ScrollView>
       <View style={styles.footer}>
-        <Button title={t('proof.introCta')} onPress={onStart} />
+        <Button title={t('proof.introCta')} onPress={() => onStart('solo')} />
+        {canGroup && limit > 0 && hasFriends ? (
+          <Button title={t('together.begin')} variant="secondary" onPress={() => onStart('group')} />
+        ) : null}
       </View>
     </SafeAreaView>
   );
 }
 
-function ProofFlow({ quest }: { quest: Quest }) {
+function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boolean; startTogether: boolean }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -125,6 +143,8 @@ function ProofFlow({ quest }: { quest: Quest }) {
   const camera = useRef<CameraView>(null);
   const friends = useFriends();
   const tagsEnabled = useFlag('coop_tags');
+  const canGroup = useFlag('together') && quest.tier !== 'boss';
+  const [group, setGroup] = useState(startTogether);
   const maxTags = useConfig<number>('coop.max_tags', 3);
   const maxDistanceBonus = useConfig<number>('location.max_accuracy_bonus_m', 50);
   const minAccuracy = useConfig<number>('location.min_accuracy_m', 100);
@@ -187,7 +207,7 @@ function ProofFlow({ quest }: { quest: Quest }) {
   }
 
   function refreshAfterCompletion() {
-    for (const key of ['challenges', 'achievements', 'invite', 'leaderboard', 'notifications', 'profile', 'today', 'progress', 'feed', 'map', 'duels']) {
+    for (const key of ['outings', 'memories', 'together', 'challenges', 'achievements', 'invite', 'leaderboard', 'notifications', 'profile', 'today', 'progress', 'feed', 'map', 'duels']) {
       queryClient.invalidateQueries({ queryKey: [key] });
     }
   }
@@ -266,7 +286,9 @@ function ProofFlow({ quest }: { quest: Quest }) {
         longitude: location?.longitude ?? null,
         accuracy: location?.accuracy ?? null,
         districtId,
-        taggedUserIds: tagsEnabled ? tagged : [],
+        outing,
+        guests: group ? tagged : [],
+        taggedUserIds: !group && tagsEnabled ? tagged : [],
         lang,
       });
       uploaded.current = null;
@@ -340,10 +362,22 @@ function ProofFlow({ quest }: { quest: Quest }) {
             <Button title={t('proof.retakeSelfie')} variant="ghost" onPress={() => retake('front')} disabled={submitting} style={styles.flex} />
           </View>
 
-          {tagsEnabled && maxTags > 0 && friendList.length > 0 ? (
+          {group || ((tagsEnabled || canGroup) && maxTags > 0 && friendList.length > 0) ? (
             <View style={styles.tagBlock}>
-              <FriendTagPicker friends={friendList} selected={tagged} max={maxTags} onChange={setTagged} />
-              <AppText variant="secondary">{t('proof.coopExplain')}</AppText>
+              {group || canGroup ? (
+                <Button
+                  title={group ? t('together.solo') : t('together.start')}
+                  variant="secondary"
+                  disabled={submitting}
+                  onPress={() => { setGroup(!group); setTagged([]); }}
+                />
+              ) : null}
+              {group || tagsEnabled ? (
+                <>
+                  <FriendTagPicker friends={friendList} selected={tagged} max={group ? Math.min(3, maxTags) : maxTags} onChange={setTagged} />
+                  <AppText variant="secondary">{group ? t('together.explain') : t('proof.coopExplain')}</AppText>
+                </>
+              ) : null}
             </View>
           ) : null}
 
@@ -374,7 +408,7 @@ function ProofFlow({ quest }: { quest: Quest }) {
             title={problem?.kind === 'unknown' ? t('proof.checkAgain') : t('proof.send')}
             onPress={onSubmit}
             loading={submitting}
-            disabled={problem?.kind === 'stale'}
+            disabled={problem?.kind === 'stale' || (group && (!canGroup || !tagged.length))}
           />
         </View>
       </SafeAreaView>
@@ -417,7 +451,7 @@ function ProofFlow({ quest }: { quest: Quest }) {
 
       <View style={styles.instruction}>
         <AppText variant="heading" style={styles.light} accessibilityLiveRegion="polite">
-          {isFront ? t('proof.hintSelfie') : t('proof.hintPlace')}
+          {isFront ? t(group ? 'together.selfie' : 'proof.hintSelfie') : t('proof.hintPlace')}
         </AppText>
         <AppText variant="secondary" style={styles.lightSoft} numberOfLines={1}>
           {quest.title}

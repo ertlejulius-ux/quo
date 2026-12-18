@@ -18,6 +18,7 @@ export function useAdminRefresh() {
   return async () => {
     await queryClient.invalidateQueries({ queryKey: ['admin'] });
     await refreshRemote(true);
+    queryClient.invalidateQueries({ queryKey: ['outings'] });
     queryClient.invalidateQueries({ queryKey: ['today'] });
     queryClient.invalidateQueries({ queryKey: ['challenges'] });
     queryClient.invalidateQueries({ queryKey: ['achievements'] });

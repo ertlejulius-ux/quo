@@ -12,6 +12,7 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { ChallengeCard } from '@/components/ChallengeCard';
 import { NotificationBell } from '@/components/NotificationBell';
+import { Outings } from '@/components/Outings';
 import { QuestCard } from '@/components/QuestCard';
 import { Screen } from '@/components/Screen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
@@ -44,6 +45,7 @@ export default function TodayScreen() {
 
   const refreshing = today.isRefetching || progress.isRefetching;
   const onRefresh = () => {
+    void queryClient.invalidateQueries({ queryKey: ['outings'] });
     today.refetch();
     progress.refetch();
     challenges.refetch();
@@ -179,6 +181,8 @@ export default function TodayScreen() {
           onStart={() => open(d.easy.id)}
         />
       ) : null}
+
+      <Outings day={d.date} dailyDone={dailyDone} />
 
       {d.boss ? (
         <QuestCard index={2} quest={d.boss} variant="boss" done={d.boss_completed} onStart={() => open(d.boss!.id)} />

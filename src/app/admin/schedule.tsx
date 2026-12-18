@@ -36,7 +36,7 @@ export default function AdminScheduleScreen() {
       key: 'quest_id',
       label: t('admin.schedule.quest'),
       type: 'select',
-      options: (quests.data ?? []).filter((q) => q.active).map((q) => ({ value: q.id, label: `${q.title} (${t(`tiers.${q.tier}`)})` })),
+      options: (quests.data ?? []).filter((q) => q.active && !q.kind).map((q) => ({ value: q.id, label: `${q.title} (${t(`tiers.${q.tier}`)})` })),
     },
     { key: 'city_id', label: t('admin.city'), type: 'select', options: cityOptions, allowEmpty: true },
     { key: 'note', label: t('admin.schedule.note'), type: 'text' },

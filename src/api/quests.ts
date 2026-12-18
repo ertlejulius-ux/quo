@@ -29,9 +29,13 @@ export async function completeQuest(input: {
   accuracy: number | null;
   districtId: string | null;
   taggedUserIds?: string[];
+  guests?: string[];
+  outing?: boolean;
   lang: string;
 }): Promise<CompletionResult> {
-  const { data, error } = await supabase.rpc('complete_quest', {
+  const extended = input.outing || input.guests?.length;
+  const { data, error } = await supabase.rpc(extended ? 'complete_outing' : 'complete_quest', {
+    ...(extended ? { p_guests: input.guests ?? [], p_outing: !!input.outing } : {}),
     p_quest_id: input.questId,
     p_photo_back_path: input.photoBackPath,
     p_photo_front_path: input.photoFrontPath,
