@@ -347,9 +347,13 @@
   },
   "map": {
     "title": "Karte",
-    "summary": "{{places}} Orte · {{districts}} von {{total}} Bezirken entdeckt",
+    "stats": "{{cells}} Felder · {{km}} km² aufgedeckt",
+    "districts": "{{count}} von {{total}} Bezirken",
+    "showDistricts": "Bezirke anzeigen",
+    "hideDistricts": "Bezirke ausblenden",
+    "fogHint": "Noch alles im Nebel. Deine erste Quest macht das Licht an.",
     "privateHint": "Nur du siehst diese Karte.",
-    "a11y": "Karte deiner Stadt mit {{places}} erledigten Orten"
+    "a11y": "Karte deiner Stadt, verdeckt durch Nebel. {{cells}} Felder sind aufgedeckt."
   },
   "profile": {
     "title": "Profil",

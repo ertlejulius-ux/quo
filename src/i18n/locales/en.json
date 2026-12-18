@@ -347,9 +347,13 @@
   },
   "map": {
     "title": "Map",
-    "summary": "{{places}} places · {{districts}} of {{total}} districts discovered",
+    "stats": "{{cells}} cells · {{km}} km² uncovered",
+    "districts": "{{count}} of {{total}} districts",
+    "showDistricts": "Show districts",
+    "hideDistricts": "Hide districts",
+    "fogHint": "Still all fog. Your first quest turns the lights on.",
     "privateHint": "Only you can see this map.",
-    "a11y": "Map of your city with {{places}} completed places"
+    "a11y": "Map of your city, hidden by fog. {{cells}} cells are uncovered."
   },
   "profile": {
     "title": "Profile",
