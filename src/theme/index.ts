@@ -3,4 +3,3 @@ export * from './colors';
 export * from './useTheme';
 export * from './spacing';
 export * from './typography';
-export * from './motion';

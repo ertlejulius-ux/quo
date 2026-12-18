@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -13,24 +13,29 @@ type Props = {
   brand?: boolean; // show the quo wordmark instead of the title (Today only)
   headerRight?: ReactNode; // e.g. the streak pill
   children?: ReactNode;
-  refreshing?: boolean;
-  onRefresh?: () => void; // pull down to reload
+  onRefresh?: () => Promise<unknown>; // pull down to reload
 };
 
 // Base layout for every tab screen: sand background, safe area, side margin 20, big title.
-export function Screen({ title, subtitle, brand, headerRight, children, refreshing, onRefresh }: Props) {
+export function Screen({ title, subtitle, brand, headerRight, children, onRefresh }: Props) {
   const styles = useStyles();
+  const [pulling, setPulling] = useState(false);
   const colors = useColors();
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView
+        overScrollMode="never"
+        alwaysBounceHorizontal={false}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         refreshControl={
           onRefresh ? (
             <RefreshControl
-              refreshing={!!refreshing}
-              onRefresh={onRefresh}
+              refreshing={pulling}
+              onRefresh={() => {
+                setPulling(true);
+                void onRefresh().finally(() => setPulling(false));
+              }}
               tintColor={colors.text}
               colors={[colors.text]}
             />

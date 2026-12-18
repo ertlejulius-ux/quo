@@ -1,26 +1,24 @@
 import type { ReactNode } from 'react';
-import { type ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
+import { View, type ViewStyle } from 'react-native';
 
-import { makeStyles, motion, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing } from '@/theme';
 
 type Props = {
   children: ReactNode;
-  index?: number; // position in a list, for a slightly delayed entrance
+  index?: number;
   dashed?: boolean; // e.g. the Easy quest
   dark?: boolean; // dark olive, e.g. the duel card
   style?: ViewStyle;
 };
 
-export function Card({ children, index = 0, dashed = false, dark = false, style }: Props) {
+export function Card({ children, dashed = false, dark = false, style }: Props) {
   const styles = useStyles();
   return (
-    <Animated.View
-      entering={motion.cardIn(index)}
+    <View
       style={[styles.card, dashed && styles.dashed, dark && styles.dark, style]}
     >
       {children}
-    </Animated.View>
+    </View>
   );
 }
 

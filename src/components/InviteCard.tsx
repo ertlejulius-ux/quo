@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { Copy, Gift, Share2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -28,7 +27,6 @@ export function InviteCard({ index = 0, compact = false }: { index?: number; com
 
   async function onCopy() {
     await copyToClipboard(i.code);
-    Haptics.selectionAsync().catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

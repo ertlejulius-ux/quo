@@ -1,4 +1,10 @@
 {
+  "directions": {
+    "start": "Start quest & get walking directions",
+    "again": "Open route again",
+    "arrived": "I’m here · Open camera",
+    "failed": "Couldn’t open directions. Search Maps for this destination"
+  },
   "together": {
     "begin": "Start together",
     "selfie": "Your turn. Ask everyone before taking the group photo.",

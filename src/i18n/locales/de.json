@@ -1,4 +1,10 @@
 {
+  "directions": {
+    "start": "Quest starten & Fußweg öffnen",
+    "again": "Route erneut öffnen",
+    "arrived": "Bin vor Ort · Kamera öffnen",
+    "failed": "Route konnte nicht geöffnet werden. Ziel für die Kartensuche"
+  },
   "together": {
     "begin": "Gemeinsam starten",
     "selfie": "Jetzt ihr. Fragt alle, ob sie aufs Foto möchten.",

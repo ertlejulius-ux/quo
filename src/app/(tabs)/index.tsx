@@ -43,12 +43,9 @@ export default function TodayScreen() {
   const [claiming, setClaiming] = useState<string | null>(null);
   useReminderSync(progress.data);
 
-  const refreshing = today.isRefetching || progress.isRefetching;
   const onRefresh = () => {
     void queryClient.invalidateQueries({ queryKey: ['outings'] });
-    today.refetch();
-    progress.refetch();
-    challenges.refetch();
+    return Promise.all([today.refetch(), progress.refetch(), challenges.refetch()]);
   };
 
   const p = progress.data;
@@ -59,7 +56,7 @@ export default function TodayScreen() {
     </View>
   );
 
-  if (today.isPending) {
+  if (today.isPending || progress.isPending) {
     return (
       <Screen brand title={t('today.title')} headerRight={header}>
         <LoadingView />
@@ -117,7 +114,7 @@ export default function TodayScreen() {
   const openChallenges = (challenges.data ?? []).filter((c) => !c.ended || (c.progress >= c.target && !c.claimed));
 
   return (
-    <Screen brand title={t('today.title')} headerRight={header} refreshing={refreshing} onRefresh={onRefresh}>
+    <Screen brand title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
       {updateAvailable && storeUrl ? (
         <Card>
           <AppText variant="bodyStrong">{t('gate.softUpdateTitle')}</AppText>
@@ -146,6 +143,7 @@ export default function TodayScreen() {
       <QuestCard
         index={0}
         quest={d.main}
+        day={d.date}
         variant="main"
         done={d.completed_slot === 'main'}
         disabled={dailyDone}

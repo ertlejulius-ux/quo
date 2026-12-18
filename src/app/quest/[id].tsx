@@ -3,7 +3,7 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router, useLocalSearchParams } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { useRef, useState } from 'react';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +19,7 @@ import { RevealMark } from '@/components/marks';
 import { PhotoPair } from '@/components/PhotoPair';
 import { LoadingView } from '@/components/StateViews';
 import { useFriends, useLanguage, useMyProfile, useToday } from '@/hooks/queries';
+import { walkingRoute } from '@/lib/directions';
 import { AppError, errorMessage, getErrorCode } from '@/lib/errors';
 import { cityCenters, distanceMeters, findDistrict } from '@/lib/geo';
 import { getCheckInLocation } from '@/lib/location';
@@ -71,7 +72,7 @@ export default function ProofScreen() {
   }
 
   // First explain what is asked of the person. Permissions come after that.
-  if (!startMode) return <Intro quest={quest} onStart={setStartMode} />;
+  if (!startMode) return <Intro quest={quest} venue={extra?.kind === 'city_events' ? extra.place : undefined} onStart={setStartMode} />;
 
   if (!permission) return <LoadingView />;
   if (!permission.granted) {
@@ -96,7 +97,7 @@ export default function ProofScreen() {
   return <ProofFlow quest={quest} outing={outing === '1'} startTogether={startMode === 'group'} />;
 }
 
-function Intro({ quest, onStart }: { quest: Quest; onStart: (mode: 'solo' | 'group') => void }) {
+function Intro({ quest, venue, onStart }: { quest: Quest; venue?: string; onStart: (mode: 'solo' | 'group') => void }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -104,7 +105,23 @@ function Intro({ quest, onStart }: { quest: Quest; onStart: (mode: 'solo' | 'gro
   const canGroup = useFlag('together') && quest.tier !== 'boss';
   const limit = useConfig<number>('coop.max_tags', 3);
   const hasFriends = friends.data?.some((friend) => friend.status === 'friends');
-  const needsLocation = quest.latitude !== null && quest.longitude !== null;
+  const needsLocation = quest.latitude != null && quest.longitude != null;
+  const city = useMyProfile().data?.city_id;
+  const destination = needsLocation
+    ? `${quest.latitude},${quest.longitude}`
+    : venue && city ? `${venue.split(' · ')[0]}, ${t(`cities.${city}`)}, Austria` : null;
+  const [routeMode, setRouteMode] = useState<'solo' | 'group' | null>(null);
+
+  async function navigate(mode: 'solo' | 'group') {
+    if (!destination) return onStart(mode);
+    setRouteMode(mode);
+    try {
+      await Linking.openURL(walkingRoute(destination, Platform.OS === 'ios'));
+    } catch {
+      Alert.alert(t('directions.failed'), destination);
+    }
+  }
+
   return (
     <SafeAreaView style={styles.page}>
       <View style={styles.topBar}>
@@ -123,9 +140,17 @@ function Intro({ quest, onStart }: { quest: Quest; onStart: (mode: 'solo' | 'gro
         </View>
       </ScrollView>
       <View style={styles.footer}>
-        <Button title={t('proof.introCta')} onPress={() => onStart('solo')} />
-        {canGroup && limit > 0 && hasFriends ? (
-          <Button title={t('together.begin')} variant="secondary" onPress={() => onStart('group')} />
+        {destination && !routeMode ? (
+          <Button title={t('directions.start')} onPress={() => navigate('solo')} />
+        ) : null}
+        <Button
+          title={destination ? t('directions.arrived') : t('proof.introCta')}
+          variant={destination && !routeMode ? 'ghost' : 'primary'}
+          onPress={() => onStart(routeMode ?? 'solo')}
+        />
+        {routeMode ? <Button title={t('directions.again')} variant="secondary" onPress={() => navigate(routeMode)} /> : null}
+        {!routeMode && canGroup && limit > 0 && hasFriends ? (
+          <Button title={t('together.begin')} variant="secondary" onPress={() => navigate('group')} />
         ) : null}
       </View>
     </SafeAreaView>

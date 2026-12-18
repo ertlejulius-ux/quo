@@ -5,7 +5,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
+import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { IconButton } from './IconButton';
 
@@ -42,7 +42,7 @@ export function PhotoPair({ backUri, frontUri, label }: Props) {
           accessibilityLabel={`${label}. ${mainName}. ${t('photo.open')}`}
           accessibilityState={{ disabled: !main }}
         >
-          {main ? <Image source={{ uri: main }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} /> : null}
+          {main ? <Image source={{ uri: main }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
         </Pressable>
         <Pressable
           style={styles.inset}
@@ -50,7 +50,7 @@ export function PhotoPair({ backUri, frontUri, label }: Props) {
           accessibilityRole="button"
           accessibilityLabel={t('photo.swap', { name: insetName })}
         >
-          {inset ? <Image source={{ uri: inset }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} /> : null}
+          {inset ? <Image source={{ uri: inset }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
         </Pressable>
       </View>
       <Modal visible={viewer} transparent animationType="fade" onRequestClose={() => setViewer(false)} statusBarTranslucent>
@@ -75,7 +75,7 @@ const useStyles = makeStyles((colors) => ({
   frame: {
     width: '100%',
     aspectRatio: 4 / 5,
-    borderRadius: radius.button,
+    borderRadius: spacing.sm,
     overflow: 'hidden',
     backgroundColor: colors.tint,
   },
@@ -83,11 +83,11 @@ const useStyles = makeStyles((colors) => ({
     position: 'absolute',
     right: spacing.md,
     bottom: spacing.md,
-    width: '26%',
+    width: '30%',
     aspectRatio: 4 / 5,
     borderRadius: spacing.md,
     overflow: 'hidden',
-    borderWidth: 2,
+    borderWidth: 3,
     borderColor: colors.surface,
     backgroundColor: colors.tint,
   },

@@ -9,6 +9,7 @@ import { AchievementGrid } from '@/components/AchievementGrid';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
+import { CityPrint } from '@/components/CityPrint';
 import { IconButton } from '@/components/IconButton';
 import { InviteCard } from '@/components/InviteCard';
 import { MemoryJournal } from '@/components/MemoryJournal';
@@ -73,10 +74,11 @@ export default function ProfileScreen() {
     <Screen
       title={t('profile.title')}
       headerRight={settingsButton}
-      refreshing={progress.isRefetching}
       onRefresh={() => progress.refetch()}
     >
-      <View style={styles.identity}>
+      <View style={styles.print}>
+        <CityPrint city={me.city_id ?? 'vienna'} />
+        <View style={styles.identity}>
         <Avatar name={me.display_name ?? '?'} path={me.avatar_path} size={64} />
         <View style={styles.flex}>
           <AppText variant="heading">{me.display_name}</AppText>
@@ -84,6 +86,7 @@ export default function ProfileScreen() {
           <AppText variant="label">
             {t(`cities.${me.city_id ?? 'vienna'}`)} · {t('profile.memberSince', { date: formatDate(new Date(me.created_at), { month: 'long', year: 'numeric' }) })}
           </AppText>
+        </View>
         </View>
       </View>
 
@@ -203,7 +206,9 @@ function MonthStat({ label, value }: { label: string; value: number }) {
 }
 
 const useStyles = makeStyles((colors) => ({
+  print: { overflow: 'hidden', borderRadius: 20, backgroundColor: colors.surface },
   identity: {
+    padding: spacing.lg,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.lg,

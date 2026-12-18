@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View, useWindowDimensions } from 'react-native';
-import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -9,7 +8,7 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Logo } from '@/components/Logo';
 import { SunHills } from '@/components/SunHills';
-import { layout, makeStyles, motion, spacing, useColors } from '@/theme';
+import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 // Welcome screen: dark olive, big type, sun and hills.
 export default function WelcomeScreen() {
@@ -24,9 +23,9 @@ export default function WelcomeScreen() {
       <View style={styles.top}>
         <Logo color={colors.onDeep} />
       </View>
-      <Animated.View entering={motion.fadeIn} style={styles.illustration}>
+      <View style={styles.illustration}>
         <SunHills width={Math.min(width - layout.screenPadding * 2, 380)} />
-      </Animated.View>
+      </View>
       <View style={styles.bottom}>
         <AppText variant="display" accessibilityRole="header" style={styles.headline}>
           {t('welcome.headline')}

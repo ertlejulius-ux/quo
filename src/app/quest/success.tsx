@@ -1,10 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
-import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Share2 } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, ScrollView, Switch, View, type ViewInstance } from 'react-native';
-import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +11,6 @@ import type { CompletionResult, StatName } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
-import { CountUp } from '@/components/CountUp';
 import { FlameIcon, FrozenDayIcon } from '@/components/marks';
 import { ParticipationInbox } from '@/components/ParticipationInbox';
 import { RevealGrid } from '@/components/RevealGrid';
@@ -29,7 +26,7 @@ import { cellKeys, newCellsLayout } from '@/lib/reveal';
 import { shareViewAsImage } from '@/lib/share';
 import { useConfig, useFlag } from '@/store/remote';
 import { useRevealStore } from '@/store/reveal';
-import { fonts, layout, makeStyles, motion, spacing, useColors } from '@/theme';
+import { fonts, layout, makeStyles, spacing, useColors } from '@/theme';
 
 const STATS: StatName[] = ['courage', 'curiosity', 'social', 'explorer'];
 
@@ -75,7 +72,6 @@ export default function SuccessScreen() {
 
   // The result is read out once, when it is confirmed.
   useEffect(() => {
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     AccessibilityInfo.announceForAccessibility(
       `${t('success.title')}. +${result.xp_awarded ?? 0} XP.`,
     );
@@ -158,18 +154,18 @@ export default function SuccessScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={motion.pop} style={styles.lead}>
+        <View style={styles.lead}>
           <AppText variant="label" accessibilityRole="header">
             {t('success.title')}
           </AppText>
-          <CountUp value={result.xp_awarded ?? 0} prefix="+" suffix=" XP" variant="display" style={styles.xp} />
+          <AppText variant="display" style={styles.xp}>+{formatNumber(result.xp_awarded ?? 0)} XP</AppText>
           {lead ? (
             <AppText variant="heading" accessibilityLiveRegion="polite">
               {lead}
             </AppText>
           ) : null}
           <AppText variant="secondary">{t('success.dry')}</AppText>
-        </Animated.View>
+        </View>
 
         {result.together ? <ParticipationInbox proof={result.completion_id} /> : null}
         {reveal ? (

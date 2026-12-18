@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { MessageCircle, MoreHorizontal } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
@@ -54,7 +53,9 @@ export function FeedCard({ item, onToggleFlame, onOpenComments, onOpenMenu }: Pr
         />
       </View>
 
-      <ProofPhoto backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+      <View style={styles.print}>
+        <ProofPhoto backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+      </View>
 
       <View style={styles.footer}>
         <View style={styles.titleBlock}>
@@ -67,10 +68,7 @@ export function FeedCard({ item, onToggleFlame, onOpenComments, onOpenMenu }: Pr
         </View>
         <View style={styles.actions}>
           <Pressable
-            onPress={() => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-              onToggleFlame();
-            }}
+            onPress={onToggleFlame}
             accessibilityRole="button"
             accessibilityState={{ selected: item.i_reacted }}
             accessibilityLabel={t('feed.flameA11y', { count: item.flame_count })}
@@ -100,6 +98,7 @@ export function FeedCard({ item, onToggleFlame, onOpenComments, onOpenMenu }: Pr
 
 const useStyles = makeStyles((colors) => ({
   // One post: no card around it. The space and a hairline under it do the separating.
+  print: { marginHorizontal: -spacing.md },
   post: {
     gap: spacing.md,
     paddingBottom: spacing.xl,

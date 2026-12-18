@@ -1,5 +1,4 @@
 import { useQueryClient } from '@tanstack/react-query';
-import * as Haptics from 'expo-haptics';
 import { router, useFocusEffect } from 'expo-router';
 import { ChevronRight, Hand, Trophy, UserPlus } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
@@ -47,7 +46,7 @@ export default function FriendsScreen() {
   const received = (friends.data ?? []).filter((f) => f.status === 'request_received');
   const friendList = (friends.data ?? []).filter((f) => f.status === 'friends');
   const friendCount = friendList.length;
-    const doneToday = friendList.filter((f) => f.completed_today).length;
+  const doneToday = friendList.filter((f) => f.completed_today).length;
   // Nudge only people whose streak is still open today. The server enforces the daily limit too.
   const nudgeable = nudgesEnabled
     ? friendList.filter((f) => !f.completed_today && f.current_streak > 0).slice(0, 3)
@@ -56,24 +55,19 @@ export default function FriendsScreen() {
   const duel = (duels.data ?? []).find((d) => !d.finished) ?? (duels.data ?? [])[0] ?? null;
   const items = feed.data?.pages.flat() ?? [];
 
-  const refreshing = feed.isRefetching || friends.isRefetching || duels.isRefetching;
   useFocusEffect(useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: ['together'] });
   }, [queryClient]));
 
   const onRefresh = () => {
     void queryClient.invalidateQueries({ queryKey: ['together'] });
-    feed.refetch();
-    friends.refetch();
-    duels.refetch();
-    leaderboard.refetch();
+    return Promise.all([feed.refetch(), friends.refetch(), duels.refetch(), leaderboard.refetch()]);
   };
 
   async function onNudge(friend: Friend) {
     setNudging(friend.user_id);
     try {
       await nudgeFriend(friend.user_id);
-      Haptics.selectionAsync().catch(() => {});
       await queryClient.invalidateQueries({ queryKey: ['friends'] });
     } catch (e) {
       Alert.alert(errorMessage(e));
@@ -137,7 +131,6 @@ export default function FriendsScreen() {
   return (
     <Screen
       title={t('friends.title')}
-      refreshing={refreshing}
       onRefresh={onRefresh}
       headerRight={
         <IconButton

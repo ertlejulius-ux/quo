@@ -3,12 +3,14 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Quest } from '@/api/types';
+import { useMyProfile } from '@/hooks/queries';
+import { formatDate } from '@/i18n/format';
 import { makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
 import { Card } from './Card';
-import { RevealMark } from './marks';
+import { CityPrint } from './CityPrint';
 
 type Props = {
   quest: Quest;
@@ -17,6 +19,7 @@ type Props = {
   disabled?: boolean;
   onStart: () => void;
   index?: number;
+  day?: string;
 };
 
 // "5 Minuten · 120 XP" with the boost next to the reward it changes.
@@ -59,26 +62,36 @@ function Where({ quest }: { quest: Quest }) {
   );
 }
 
-export function QuestCard({ quest, variant, done = false, disabled = false, onStart, index = 0 }: Props) {
+export function QuestCard({ quest, variant, done = false, disabled = false, onStart, index = 0, day }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
 
+  const city = useMyProfile().data?.city_id ?? 'vienna';
   if (variant === 'main') {
     return (
       <Card index={index} style={styles.main}>
+        <View style={styles.print}>
+          <CityPrint city={city} />
+          <View style={styles.imprint}>
+            <AppText variant="bodyStrong" style={styles.ink}>{t(`cities.${city}`)}</AppText>
+            {day ? <AppText variant="secondary" style={styles.ink}>{formatDate(new Date(day), { weekday: 'short', day: 'numeric', month: 'long' })}</AppText> : null}
+          </View>
+        </View>
         <View style={styles.mainTop}>
           <AppText variant="label" style={styles.eyebrow}>
             {quest.featured ? t('quest.featured') : t('today.questOfTheDay')}
           </AppText>
-          <RevealMark size={32} />
+          <AppText variant="bodyStrong" style={styles.eyebrow}>+{quest.boosted_xp ?? quest.xp} XP</AppText>
         </View>
-        <AppText variant="title" accessibilityRole="header">
+        <AppText variant="title" style={styles.headline} accessibilityRole="header">
           {quest.title}
         </AppText>
         <AppText variant="body">{quest.description}</AppText>
-        <QuestFacts quest={quest} />
-        <Where quest={quest} />
+        <View style={styles.facts}>
+          <Where quest={quest} />
+          {quest.duration_minutes ? <AppText variant="secondary">{t('quest.minutes', { count: quest.duration_minutes })}</AppText> : null}
+        </View>
         {done ? (
           <View style={styles.doneRow}>
             <Check size={18} color={colors.accent} strokeWidth={2.5} />
@@ -117,7 +130,13 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
 }
 
 const useStyles = makeStyles((colors) => ({
+  print: { marginHorizontal: -spacing.xl, marginTop: -spacing.xl, backgroundColor: colors.accentDeep },
+  imprint: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: spacing.xl, paddingVertical: spacing.md },
+  ink: { color: colors.onDeep },
+  headline: { fontSize: 32, lineHeight: 36, letterSpacing: -0.8 },
   main: {
+    overflow: 'hidden',
+    borderWidth: 0,
     gap: spacing.md,
     padding: spacing.xl,
   },
@@ -146,6 +165,7 @@ const useStyles = makeStyles((colors) => ({
     fontVariant: ['tabular-nums'],
   },
   where: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,

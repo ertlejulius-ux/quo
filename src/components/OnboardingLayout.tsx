@@ -2,12 +2,11 @@ import { router } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
-import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { type OnboardingStep, useOnboardingSteps } from '@/lib/onboardingSteps';
-import { layout, makeStyles, motion, spacing, useColors } from '@/theme';
+import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
@@ -47,23 +46,21 @@ export function OnboardingLayout({ step, title, subtitle, children, footer }: Pr
           <View style={styles.progress}>
             <ProgressBar
               value={(position + 1) / total}
-              from={position / total}
-              duration={450}
               height={4}
               accessibilityLabel={t('onboarding.stepOf', { step: position + 1, total })}
             />
           </View>
         </View>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Animated.View entering={motion.cardIn(0)} style={styles.titleBlock}>
+          <View style={styles.titleBlock}>
             <AppText variant="title" accessibilityRole="header">
               {title}
             </AppText>
             {subtitle ? <AppText variant="secondary">{subtitle}</AppText> : null}
-          </Animated.View>
-          <Animated.View entering={motion.cardIn(1)} style={styles.body}>
+          </View>
+          <View style={styles.body}>
             {children}
-          </Animated.View>
+          </View>
         </ScrollView>
         <View style={styles.footer}>{footer}</View>
       </KeyboardAvoidingView>

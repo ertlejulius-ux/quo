@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { fonts, makeStyles, spacing, useColors } from '@/theme';
 
-import { CountUp } from './CountUp';
+import { AppText } from './AppText';
 import { FlameIcon } from './marks';
 
 type Props = { streak: number; atRisk?: boolean };
@@ -17,7 +17,7 @@ export function StreakPill({ streak, atRisk = false }: Props) {
   return (
     <View accessible accessibilityLabel={t('today.streakA11y', { count: streak })} style={styles.pill}>
       <FlameIcon size={22} color={colors.warm} filled={!atRisk && streak > 0} />
-      <CountUp value={streak} variant="bodyStrong" style={styles.number} />
+      <AppText variant="bodyStrong" style={styles.number}>{streak}</AppText>
     </View>
   );
 }
