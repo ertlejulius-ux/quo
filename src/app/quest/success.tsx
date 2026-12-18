@@ -48,7 +48,7 @@ export default function SuccessScreen() {
   }, [pushEnabled]);
 
   const gains = STATS.filter((s) => (result.stat_gains?.[s] ?? 0) > 0);
-  const close = () => router.dismissTo('/');
+  const close = () => router.dismissAll();
   const badges = result.achievements ?? [];
   const milestone = result.milestone ?? null;
   const boosted = (result.boost_multiplier ?? 1) > 1;
@@ -213,7 +213,7 @@ export default function SuccessScreen() {
             title={t('success.duelButton')}
             variant="light"
             onPress={() => {
-              router.dismissTo('/');
+              router.dismissAll();
               router.navigate('/friends');
             }}
           />
