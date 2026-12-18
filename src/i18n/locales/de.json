@@ -47,7 +47,37 @@
     "resendIn": "Neuer Code in {{seconds}} s"
   },
   "onboarding": {
-    "stepOf": "Schritt {{step}} von {{total}}"
+    "stepOf": "Schritt {{step}} von {{total}}",
+    "skip": "Überspringen",
+    "name": {
+      "title": "Wie sollen wir dich nennen?",
+      "subtitle": "So sehen dich deine Freunde. Ein Spitzname geht auch."
+    },
+    "username": {
+      "title": "Such dir einen Benutzernamen aus",
+      "subtitle": "Damit dich Freunde finden. Ändern geht später nicht mehr, also lieber keinen, den du nächsten Monat peinlich findest."
+    },
+    "photo": {
+      "title": "Ein Foto von dir?",
+      "subtitle": "Dann erkennen dich deine Freunde schneller. Muss aber nicht sein.",
+      "choose": "Foto auswählen",
+      "change": "Anderes Foto"
+    },
+    "invite": {
+      "title": "Hat dich jemand eingeladen?",
+      "subtitle": "Dann trag den Code ein. Ihr bekommt beide Bonus-XP.",
+      "label": "Einladungscode",
+      "none": "Hat mich keiner eingeladen"
+    },
+    "reminders": {
+      "title": "Sollen wir dich erinnern?",
+      "subtitle": "Einmal am Tag um 10 Uhr und abends, wenn dein Streak wackelt. Mehr nicht.",
+      "allow": "Erinnerungen erlauben"
+    },
+    "terms": {
+      "title": "Fast geschafft",
+      "subtitle": "Einmal noch zustimmen, dann geht's los."
+    }
   },
   "age": {
     "title": "Wann hast du Geburtstag?",

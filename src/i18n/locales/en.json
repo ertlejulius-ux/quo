@@ -47,7 +47,37 @@
     "resendIn": "New code in {{seconds}} s"
   },
   "onboarding": {
-    "stepOf": "Step {{step}} of {{total}}"
+    "stepOf": "Step {{step}} of {{total}}",
+    "skip": "Skip",
+    "name": {
+      "title": "What should we call you?",
+      "subtitle": "This is how your friends see you. A nickname works too."
+    },
+    "username": {
+      "title": "Pick a username",
+      "subtitle": "So friends can find you. You can't change it later, so skip anything you'll find embarrassing next month."
+    },
+    "photo": {
+      "title": "A photo of you?",
+      "subtitle": "Your friends will spot you faster. Totally optional.",
+      "choose": "Choose photo",
+      "change": "Different photo"
+    },
+    "invite": {
+      "title": "Did someone invite you?",
+      "subtitle": "Then enter their code. You both get bonus XP.",
+      "label": "Invite code",
+      "none": "Nobody invited me"
+    },
+    "reminders": {
+      "title": "Want a reminder?",
+      "subtitle": "Once a day at 10 am, and in the evening if your streak is wobbling. That's it.",
+      "allow": "Allow reminders"
+    },
+    "terms": {
+      "title": "Almost there",
+      "subtitle": "One last thing to agree to, then you're in."
+    }
   },
   "age": {
     "title": "When is your birthday?",

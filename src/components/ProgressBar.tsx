@@ -13,20 +13,22 @@ type Props = {
   value: number; // 0..1
   color?: string;
   height?: number;
+  from?: number; // where the bar starts when it first appears (default 0)
+  duration?: number;
   accessibilityLabel: string;
 };
 
-export function ProgressBar({ value, color, height = 8, accessibilityLabel }: Props) {
+export function ProgressBar({ value, color, height = 8, from = 0, duration = 700, accessibilityLabel }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const fill = color ?? colors.accent;
   const clamped = Math.max(0, Math.min(1, value));
   const reduceMotion = useReducedMotion();
-  const progress = useSharedValue(reduceMotion ? clamped : 0);
+  const progress = useSharedValue(reduceMotion ? clamped : Math.max(0, Math.min(1, from)));
 
   useEffect(() => {
-    progress.value = reduceMotion ? clamped : withTiming(clamped, { duration: 700 });
-  }, [clamped, reduceMotion, progress]);
+    progress.value = reduceMotion ? clamped : withTiming(clamped, { duration });
+  }, [clamped, reduceMotion, progress, duration]);
 
   const fillStyle = useAnimatedStyle(() => ({ width: `${progress.value * 100}%` }));
 
