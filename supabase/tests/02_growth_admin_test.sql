@@ -259,6 +259,24 @@ begin
   assert (r ->> 'streak_freezes')::int = 1, 'milestone gives a new freeze';
 end $$;
 
+-- The two days the freezes covered are remembered and shown in the week line.
+do $$
+declare w jsonb; d date := (now() at time zone 'Europe/Vienna')::date;
+begin
+  assert (select count(*) from public.streak_frozen_days
+          where user_id = '00000000-0000-0000-0000-0000000000e1') = 2, 'two frozen days recorded';
+  assert exists (select 1 from public.streak_frozen_days
+                 where user_id = '00000000-0000-0000-0000-0000000000e1' and day = d - 1), 'yesterday frozen';
+  assert not exists (select 1 from public.streak_frozen_days
+                     where user_id = '00000000-0000-0000-0000-0000000000e1' and day = d), 'today is not frozen';
+  w := public.get_my_progress() -> 'week';
+  assert jsonb_array_length(w) = 7;
+  assert (select bool_and(w_day ? 'frozen' and w_day ? 'joined') from jsonb_array_elements(w) as w_day),
+    'week days carry frozen and joined';
+  assert (select count(*) from jsonb_array_elements(w) as w_day where (w_day ->> 'done')::boolean and (w_day ->> 'frozen')::boolean) = 0,
+    'a day is never done and frozen at the same time';
+end $$;
+
 -- ---------- Reroll, quest of the day, XP boost (frank) ----------
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000f1', false);
 do $$
