@@ -1,8 +1,8 @@
 import { Image } from 'expo-image';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useSignedUrl } from '@/hooks/queries';
-import { colors, fonts } from '@/theme';
+import { fonts, makeStyles } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -14,6 +14,7 @@ type Props = {
 
 // Round profile picture. Without a picture we show the first letter.
 export function Avatar({ name, path, size = 40 }: Props) {
+  const styles = useStyles();
   const { data: url } = useSignedUrl('avatars', path);
   const initial = name.trim().charAt(0).toUpperCase() || '?';
   const dimension = { width: size, height: size, borderRadius: size / 2 };
@@ -33,15 +34,15 @@ export function Avatar({ name, path, size = 40 }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   circle: {
-    backgroundColor: colors.clayLight,
+    backgroundColor: colors.tint,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
   },
   initial: {
     fontFamily: fonts.headingBold,
-    color: colors.ink,
+    color: colors.text,
   },
-});
+}));

@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
@@ -10,9 +10,11 @@ import { SubScreen } from '@/components/SubScreen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { useAchievements } from '@/hooks/queries';
 import { formatDate } from '@/i18n/format';
-import { colors, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 
 export default function AchievementsScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const list = useAchievements();
 
@@ -47,7 +49,7 @@ export default function AchievementsScreen() {
           <Card key={a.id} index={Math.min(i, 6)}>
             <View style={styles.row}>
               <View style={[styles.circle, done ? styles.done : styles.open]}>
-                <BadgeIcon name={a.icon} size={26} color={done ? colors.paper : colors.stone} />
+                <BadgeIcon name={a.icon} size={26} color={done ? colors.onAccent : colors.muted} />
               </View>
               <View style={styles.flex}>
                 <AppText variant="bodyStrong">{a.title}</AppText>
@@ -79,7 +81,7 @@ export default function AchievementsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1, gap: 2 },
   circle: {
@@ -90,7 +92,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
   },
-  done: { backgroundColor: colors.olive, borderColor: colors.olive },
-  open: { backgroundColor: colors.sand, borderColor: colors.line, borderStyle: 'dashed' },
+  done: { backgroundColor: colors.accent, borderColor: colors.accent },
+  open: { backgroundColor: colors.bg, borderColor: colors.line, borderStyle: 'dashed' },
   progress: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-});
+}));

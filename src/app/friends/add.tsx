@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { Gift, MoreHorizontal } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -21,9 +21,11 @@ import { useFriendSuggestions, useFriends, useUserSearch } from '@/hooks/queries
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { errorMessage } from '@/lib/errors';
 import { useFlag } from '@/store/remote';
-import { colors, layout, spacing } from '@/theme';
+import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 export default function AddFriendScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [query, setQuery] = useState('');
@@ -92,7 +94,7 @@ export default function AddFriendScreen() {
           <Button
             title={t('invite.openButton')}
             variant="secondary"
-            icon={<Gift size={18} color={colors.ink} />}
+            icon={<Gift size={18} color={colors.text} />}
             onPress={() => router.push('/invite-friends')}
           />
         ) : null}
@@ -185,7 +187,7 @@ export default function AddFriendScreen() {
                   </AppText>
                 </View>
                 <IconButton
-                  icon={<MoreHorizontal size={22} color={colors.stone} />}
+                  icon={<MoreHorizontal size={22} color={colors.muted} />}
                   onPress={() => onFriendMenu(f)}
                   accessibilityLabel={t('friends.optionsA11y', { name: f.display_name })}
                 />
@@ -204,8 +206,8 @@ export default function AddFriendScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.sand },
+const useStyles = makeStyles((colors) => ({
+  safe: { flex: 1, backgroundColor: colors.bg },
   content: {
     paddingHorizontal: layout.screenPadding,
     paddingBottom: spacing.xxxl,
@@ -225,4 +227,4 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: spacing.lg,
   },
-});
+}));

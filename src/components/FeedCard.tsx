@@ -1,12 +1,12 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { Flame, MapPinCheck, MessageCircle, MoreHorizontal } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { FeedItem } from '@/api/types';
 import { formatPostTime } from '@/i18n/format';
-import { colors, layout, radius, spacing } from '@/theme';
+import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Avatar } from './Avatar';
@@ -24,6 +24,8 @@ type Props = {
 };
 
 export function FeedCard({ item, index, onToggleFlame, onOpenComments, onOpenMenu }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
 
   return (
@@ -41,7 +43,7 @@ export function FeedCard({ item, index, onToggleFlame, onOpenComments, onOpenMen
               <AppText variant="bodyStrong">{item.is_own ? t('feed.you') : item.display_name}</AppText>
               {item.streak && item.streak > 1 ? (
                 <View style={styles.streak}>
-                  <Flame size={12} color={colors.terracotta} />
+                  <Flame size={12} color={colors.warm} />
                   <AppText variant="label">{item.streak}</AppText>
                 </View>
               ) : null}
@@ -50,7 +52,7 @@ export function FeedCard({ item, index, onToggleFlame, onOpenComments, onOpenMen
           </View>
         </Pressable>
         <IconButton
-          icon={<MoreHorizontal size={22} color={colors.stone} />}
+          icon={<MoreHorizontal size={22} color={colors.muted} />}
           onPress={onOpenMenu}
           accessibilityLabel={t('feed.moreA11y')}
         />
@@ -68,7 +70,7 @@ export function FeedCard({ item, index, onToggleFlame, onOpenComments, onOpenMen
         <Chip label={t('quest.xp', { xp: item.xp_awarded })} tone="olive" />
         <Chip label={t(`tiers.${item.tier}`)} tone="clay" />
         {item.location_verified ? (
-          <Chip label={t('feed.placeReached')} tone="outline" icon={<MapPinCheck size={14} color={colors.ink} />} />
+          <Chip label={t('feed.placeReached')} tone="outline" icon={<MapPinCheck size={14} color={colors.text} />} />
         ) : null}
       </View>
 
@@ -85,8 +87,8 @@ export function FeedCard({ item, index, onToggleFlame, onOpenComments, onOpenMen
         >
           <Flame
             size={20}
-            color={item.i_reacted ? colors.terracotta : colors.ink}
-            fill={item.i_reacted ? colors.terracotta : 'transparent'}
+            color={item.i_reacted ? colors.warm : colors.text}
+            fill={item.i_reacted ? colors.warm : 'transparent'}
           />
           <AppText variant="bodyStrong">{item.flame_count}</AppText>
         </Pressable>
@@ -96,7 +98,7 @@ export function FeedCard({ item, index, onToggleFlame, onOpenComments, onOpenMen
           accessibilityLabel={t('feed.commentsA11y', { count: item.comment_count })}
           style={({ pressed }) => [styles.action, pressed && styles.pressed]}
         >
-          <MessageCircle size={20} color={colors.ink} />
+          <MessageCircle size={20} color={colors.text} />
           <AppText variant="bodyStrong">{item.comment_count}</AppText>
         </Pressable>
       </View>
@@ -104,7 +106,7 @@ export function FeedCard({ item, index, onToggleFlame, onOpenComments, onOpenMen
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -149,10 +151,10 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   actionActive: {
-    borderColor: colors.terracotta,
-    backgroundColor: colors.clayLight,
+    borderColor: colors.warm,
+    backgroundColor: colors.tint,
   },
   pressed: {
     opacity: 0.6,
   },
-});
+}));

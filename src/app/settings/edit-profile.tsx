@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { updateMyProfile } from '@/api/profile';
@@ -17,7 +17,7 @@ import { useMyProfile } from '@/hooks/queries';
 import { pickAvatar, saveAvatar } from '@/lib/avatar';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
-import { colors, spacing } from '@/theme';
+import { makeStyles, spacing } from '@/theme';
 
 export default function EditProfileScreen() {
   const profile = useMyProfile();
@@ -27,6 +27,7 @@ export default function EditProfileScreen() {
 
 // The form starts with the current profile values.
 function EditProfileForm({ me }: { me: MyProfile }) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
 
@@ -121,7 +122,7 @@ function EditProfileForm({ me }: { me: MyProfile }) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   avatar: {
     alignSelf: 'center',
     alignItems: 'center',
@@ -131,6 +132,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   error: {
-    color: colors.terracotta,
+    color: colors.warm,
   },
-});
+}));

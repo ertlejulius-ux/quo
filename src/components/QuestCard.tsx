@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Quest } from '@/api/types';
-import { colors, spacing } from '@/theme';
+import { spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
@@ -20,6 +20,7 @@ type Props = {
 };
 
 export function QuestCard({ quest, variant, done = false, disabled = false, onStart, index = 0 }: Props) {
+  const colors = useColors();
   const { t } = useTranslation();
   const isMain = variant === 'main';
   const boosted = (quest.boost_multiplier ?? 1) > 1 && !!quest.boosted_xp;
@@ -32,14 +33,14 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
           <Chip
             label={t('quest.xpBoosted', { xp: quest.boosted_xp })}
             tone="olive"
-            icon={<Zap size={12} color={colors.paper} />}
+            icon={<Zap size={12} color={colors.onAccent} />}
           />
         ) : (
           <Chip label={t('quest.xp', { xp: quest.xp })} tone="outline" />
         )}
         {variant === 'easy' ? <Chip label={t('today.easyAlternative')} tone="outline" /> : null}
         {quest.featured ? (
-          <Chip label={t('quest.featured')} tone="outline" icon={<Sparkles size={12} color={colors.ink} />} />
+          <Chip label={t('quest.featured')} tone="outline" icon={<Sparkles size={12} color={colors.text} />} />
         ) : null}
       </View>
 
@@ -51,18 +52,18 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
       <View style={styles.meta}>
         {quest.duration_minutes ? (
           <View style={styles.metaItem}>
-            <Clock size={16} color={colors.stone} />
+            <Clock size={16} color={colors.muted} />
             <AppText variant="secondary">{t('quest.minutes', { count: quest.duration_minutes })}</AppText>
           </View>
         ) : null}
         {quest.done_count ? (
           <View style={styles.metaItem}>
-            <Users size={16} color={colors.stone} />
+            <Users size={16} color={colors.muted} />
             <AppText variant="secondary">{t('quest.doneCount', { count: quest.done_count })}</AppText>
           </View>
         ) : null}
         <View style={styles.metaItem}>
-          <MapPin size={16} color={colors.stone} />
+          <MapPin size={16} color={colors.muted} />
           <AppText variant="secondary">
             {quest.district_name ?? (quest.latitude ? t('quest.fixedPlace') : t('quest.anywhere'))}
           </AppText>

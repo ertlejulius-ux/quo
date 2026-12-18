@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { colors, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -11,6 +11,7 @@ type Props<T extends string> = {
 };
 
 export function SegmentedControl<T extends string>({ options, value, onChange }: Props<T>) {
+  const styles = useStyles();
   return (
     <View style={styles.row} accessibilityRole="tablist">
       {options.map((o) => {
@@ -33,10 +34,10 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   row: {
     flexDirection: 'row',
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.line,
@@ -51,9 +52,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
   },
   selected: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.text,
   },
   selectedText: {
-    color: colors.sand,
+    color: colors.bg,
   },
-});
+}));

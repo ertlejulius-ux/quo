@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -13,10 +13,11 @@ import { ModalHeader } from '@/components/ModalHeader';
 import { TextField } from '@/components/TextField';
 import { useInviteInfo } from '@/hooks/queries';
 import { errorMessage } from '@/lib/errors';
-import { colors, layout, spacing } from '@/theme';
+import { layout, makeStyles, spacing } from '@/theme';
 
 // Invite friends + enter a friend's code (only once, in the first days).
 export default function InviteFriendsScreen() {
+  const styles = useStyles();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const invite = useInviteInfo();
@@ -87,6 +88,7 @@ export default function InviteFriendsScreen() {
 }
 
 function Step({ n, text }: { n: number; text: string }) {
+  const styles = useStyles();
   return (
     <View style={styles.step}>
       <View style={styles.stepDot}>
@@ -101,18 +103,18 @@ function Step({ n, text }: { n: number; text: string }) {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.sand },
+const useStyles = makeStyles((colors) => ({
+  safe: { flex: 1, backgroundColor: colors.bg },
   content: { padding: layout.screenPadding, gap: spacing.lg },
   step: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
   stepDot: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: colors.ink,
+    backgroundColor: colors.text,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepNumber: { color: colors.sand },
+  stepNumber: { color: colors.bg },
   flex: { flex: 1 },
-});
+}));

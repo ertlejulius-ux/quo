@@ -1,23 +1,25 @@
 import { router } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { colors, layout, spacing } from '@/theme';
+import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
 
 // Layout for screens you open from somewhere (settings etc.): back arrow + title.
 export function SubScreen({ title, children }: { title: string; children: ReactNode }) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <View style={styles.header}>
         <IconButton
-          icon={<ArrowLeft size={24} color={colors.ink} />}
+          icon={<ArrowLeft size={24} color={colors.text} />}
           onPress={() => router.back()}
           accessibilityLabel={t('common.back')}
         />
@@ -32,8 +34,8 @@ export function SubScreen({ title, children }: { title: string; children: ReactN
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.sand },
+const useStyles = makeStyles((colors) => ({
+  safe: { flex: 1, backgroundColor: colors.bg },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -47,4 +49,4 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxxl,
     gap: spacing.lg,
   },
-});
+}));

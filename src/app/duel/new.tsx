@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -13,9 +13,10 @@ import { ModalHeader } from '@/components/ModalHeader';
 import { LoadingView } from '@/components/StateViews';
 import { useFriends } from '@/hooks/queries';
 import { errorMessage } from '@/lib/errors';
-import { colors, layout, spacing } from '@/theme';
+import { layout, makeStyles, spacing } from '@/theme';
 
 export default function NewDuelScreen() {
+  const styles = useStyles();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const friends = useFriends();
@@ -69,16 +70,16 @@ export default function NewDuelScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.sand },
+const useStyles = makeStyles((colors) => ({
+  safe: { flex: 1, backgroundColor: colors.bg },
   content: {
     paddingHorizontal: layout.screenPadding,
     gap: spacing.md,
     paddingBottom: spacing.xl,
   },
-  error: { color: colors.terracotta },
+  error: { color: colors.warm },
   button: {
     marginHorizontal: layout.screenPadding,
     marginBottom: spacing.lg,
   },
-});
+}));

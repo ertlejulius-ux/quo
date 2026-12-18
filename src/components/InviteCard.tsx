@@ -1,13 +1,13 @@
 import * as Haptics from 'expo-haptics';
 import { Copy, Gift, Share2 } from 'lucide-react-native';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useInviteInfo } from '@/hooks/queries';
 import { copyToClipboard, shareInvite } from '@/lib/share';
 import { useFlag } from '@/store/remote';
-import { colors, fonts, radius, spacing } from '@/theme';
+import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
@@ -16,6 +16,8 @@ import { IconButton } from './IconButton';
 
 // "Invite friends, both get XP". Shows the personal code and a share button.
 export function InviteCard({ index = 0, compact = false }: { index?: number; compact?: boolean }) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const enabled = useFlag('invites');
   const invite = useInviteInfo();
@@ -34,7 +36,7 @@ export function InviteCard({ index = 0, compact = false }: { index?: number; com
   return (
     <Card index={index} dark>
       <View style={styles.row}>
-        <Gift size={22} color={colors.sand} />
+        <Gift size={22} color={colors.onDeep} />
         <AppText variant="bodyStrong" style={styles.light}>
           {t('invite.cardTitle')}
         </AppText>
@@ -49,7 +51,7 @@ export function InviteCard({ index = 0, compact = false }: { index?: number; com
           <AppText style={styles.code}>{i.code}</AppText>
         </View>
         <IconButton
-          icon={<Copy size={22} color={colors.sand} />}
+          icon={<Copy size={22} color={colors.onDeep} />}
           onPress={onCopy}
           accessibilityLabel={copied ? t('invite.copied') : t('invite.copy')}
         />
@@ -62,7 +64,7 @@ export function InviteCard({ index = 0, compact = false }: { index?: number; com
       <Button
         title={t('invite.share')}
         variant="light"
-        icon={<Share2 size={18} color={colors.ink} />}
+        icon={<Share2 size={18} color={colors.text} />}
         onPress={() => shareInvite(i).catch(() => {})}
       />
       {i.invited > 0 ? (
@@ -74,17 +76,17 @@ export function InviteCard({ index = 0, compact = false }: { index?: number; com
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  light: { color: colors.sand },
-  soft: { color: colors.clayLight },
+  light: { color: colors.onDeep },
+  soft: { color: colors.onDeepMuted },
   codeRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   codeBox: {
     flex: 1,
     borderRadius: radius.button,
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: colors.clayLight,
+    borderColor: colors.onDeepMuted,
     paddingVertical: spacing.md,
     alignItems: 'center',
   },
@@ -93,6 +95,6 @@ const styles = StyleSheet.create({
     fontSize: 26,
     lineHeight: 32,
     letterSpacing: 4,
-    color: colors.sand,
+    color: colors.onDeep,
   },
-});
+}));

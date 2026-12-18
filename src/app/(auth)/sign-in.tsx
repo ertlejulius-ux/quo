@@ -2,7 +2,7 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import { router } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -22,12 +22,14 @@ import {
   signInWithGoogle,
 } from '@/lib/auth';
 import { errorMessage } from '@/lib/errors';
-import { colors, layout, radius, spacing } from '@/theme';
+import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 type Channel = 'email' | 'phone';
 type Busy = null | 'apple' | 'google' | 'code';
 
 export default function SignInScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const phoneLoginRemote = useFlag('phone_login');
   const [appleAvailable, setAppleAvailable] = useState(false);
@@ -74,7 +76,7 @@ export default function SignInScreen() {
       >
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <IconButton
-            icon={<ArrowLeft size={24} color={colors.ink} />}
+            icon={<ArrowLeft size={24} color={colors.text} />}
             onPress={() => router.back()}
             accessibilityLabel={t('common.back')}
           />
@@ -167,8 +169,8 @@ export default function SignInScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.sand },
+const useStyles = makeStyles((colors) => ({
+  safe: { flex: 1, backgroundColor: colors.bg },
   flex: { flex: 1 },
   content: {
     padding: layout.screenPadding,
@@ -205,4 +207,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: layout.screenPadding,
     paddingBottom: spacing.lg,
   },
-});
+}));

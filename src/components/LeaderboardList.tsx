@@ -1,16 +1,18 @@
 import { router } from 'expo-router';
 import { Flame } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { LeaderboardEntry } from '@/api/types';
 import { formatNumber } from '@/i18n/format';
-import { colors, fonts, radius, spacing } from '@/theme';
+import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Avatar } from './Avatar';
 
 export function LeaderboardList({ entries, limit }: { entries: LeaderboardEntry[]; limit?: number }) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const shown = limit ? entries.slice(0, limit) : entries;
   return (
@@ -35,7 +37,7 @@ export function LeaderboardList({ entries, limit }: { entries: LeaderboardEntry[
             </AppText>
             {e.current_streak > 0 ? (
               <View style={styles.streak}>
-                <Flame size={12} color={colors.terracotta} />
+                <Flame size={12} color={colors.warm} />
                 <AppText variant="label">{e.current_streak}</AppText>
               </View>
             ) : null}
@@ -47,7 +49,7 @@ export function LeaderboardList({ entries, limit }: { entries: LeaderboardEntry[
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   list: { gap: spacing.xs },
   row: {
     flexDirection: 'row',
@@ -57,16 +59,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     borderRadius: radius.button,
   },
-  me: { backgroundColor: colors.clayLight },
+  me: { backgroundColor: colors.tint },
   pressed: { opacity: 0.6 },
   rank: {
     width: 24,
     textAlign: 'center',
     fontFamily: fonts.headingBold,
     fontSize: 16,
-    color: colors.stone,
+    color: colors.muted,
   },
-  top: { color: colors.ink },
+  top: { color: colors.text },
   flex: { flex: 1, gap: 2 },
   streak: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-});
+}));

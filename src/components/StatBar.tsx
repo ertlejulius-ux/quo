@@ -1,14 +1,14 @@
 import { StyleSheet, View } from 'react-native';
 
 import { formatNumber } from '@/i18n/format';
-import { colors, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 import { AppText } from './AppText';
 import { ProgressBar } from './ProgressBar';
 
 type Props = { label: string; value: number; max: number; color?: string };
 
-export function StatBar({ label, value, max, color = colors.olive }: Props) {
+export function StatBar({ label, value, max, color }: Props) {
   return (
     <View style={styles.wrapper}>
       <View style={styles.row}>

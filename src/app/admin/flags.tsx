@@ -11,11 +11,12 @@ import { EditorModal } from '@/components/admin/EditorModal';
 import type { Field } from '@/components/admin/form';
 import { useAdminQuery, useAdminRefresh } from '@/components/admin/useAdmin';
 import { errorMessage } from '@/lib/errors';
-import { colors } from '@/theme';
+import { useColors } from '@/theme';
 
 // Switch features on and off without a release. Also: roll out to X % of
 // users, only one city, only iOS/Android, only from app version Y.
 export default function AdminFlagsScreen() {
+  const colors = useColors();
   const { t } = useTranslation();
   const flags = useAdminQuery(['flags'], fetchFlags);
   const refresh = useAdminRefresh();
@@ -70,8 +71,8 @@ export default function AdminFlagsScreen() {
                   <Switch
                     value={f.enabled}
                     onValueChange={(v) => toggle(f, v)}
-                    trackColor={{ true: colors.olive, false: colors.line }}
-                    thumbColor={colors.paper}
+                    trackColor={{ true: colors.accent, false: colors.line }}
+                    thumbColor={colors.surface}
                     accessibilityLabel={f.key}
                   />
                 </View>

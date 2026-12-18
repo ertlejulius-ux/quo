@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { Settings, Snowflake } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { StatName } from '@/api/types';
@@ -19,16 +19,18 @@ import { ErrorView, LoadingView } from '@/components/StateViews';
 import { useAchievements, useMyProfile, useProgress } from '@/hooks/queries';
 import { formatDate, formatNumber } from '@/i18n/format';
 import { useFlag } from '@/store/remote';
-import { colors, fonts, spacing } from '@/theme';
+import { type Colors, fonts, makeStyles, spacing, useColors } from '@/theme';
 
-const STATS: { key: StatName; color: string }[] = [
-  { key: 'courage', color: colors.terracotta },
-  { key: 'curiosity', color: colors.olive },
-  { key: 'social', color: colors.oliveDark },
-  { key: 'explorer', color: colors.stone },
+const statList = (colors: Colors): { key: StatName; color: string }[] => [
+  { key: 'courage', color: colors.warm },
+  { key: 'curiosity', color: colors.accent },
+  { key: 'social', color: colors.text },
+  { key: 'explorer', color: colors.muted },
 ];
 
 export default function ProfileScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const profile = useMyProfile();
   const progress = useProgress();
@@ -37,7 +39,7 @@ export default function ProfileScreen() {
 
   const settingsButton = (
     <IconButton
-      icon={<Settings size={24} color={colors.ink} />}
+      icon={<Settings size={24} color={colors.text} />}
       onPress={() => router.push('/settings')}
       accessibilityLabel={t('settings.title')}
     />
@@ -100,7 +102,7 @@ export default function ProfileScreen() {
         <AppText variant="label">{t('profile.longestStreak', { count: p.longest_streak })}</AppText>
         {p.max_freezes ? (
           <View style={styles.freezeRow}>
-            <Snowflake size={16} color={colors.olive} />
+            <Snowflake size={16} color={colors.accent} />
             <AppText variant="secondary">
               {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
             </AppText>
@@ -131,7 +133,7 @@ export default function ProfileScreen() {
         <AppText variant="heading" accessibilityRole="header">
           {t('profile.statsTitle')}
         </AppText>
-        {STATS.map((s) => (
+        {statList(colors).map((s) => (
           <StatBar key={s.key} label={t(`stats.${s.key}`)} value={p.stats[s.key]} max={maxStat} color={s.color} />
         ))}
       </Card>
@@ -152,7 +154,7 @@ export default function ProfileScreen() {
         </View>
         <ProgressBar
           value={p.districts_total ? p.districts_discovered / p.districts_total : 0}
-          color={colors.olive}
+          color={colors.accent}
           accessibilityLabel={t('profile.districtsA11y', { count: p.districts_discovered, total: p.districts_total })}
         />
       </Card>
@@ -175,6 +177,7 @@ export default function ProfileScreen() {
 }
 
 function Metric({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
+  const styles = useStyles();
   return (
     <View style={styles.metric} accessible accessibilityLabel={`${label}: ${formatNumber(value)}`}>
       <CountUp value={value} variant="title" style={accent ? styles.accent : styles.metricValue} />
@@ -184,6 +187,7 @@ function Metric({ label, value, accent = false }: { label: string; value: number
 }
 
 function MonthStat({ label, value }: { label: string; value: number }) {
+  const styles = useStyles();
   return (
     <View style={styles.monthStat}>
       <AppText style={styles.monthValue}>{formatNumber(value)}</AppText>
@@ -192,7 +196,7 @@ function MonthStat({ label, value }: { label: string; value: number }) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   identity: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -205,7 +209,7 @@ const styles = StyleSheet.create({
   },
   metric: {
     flex: 1,
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: colors.line,
@@ -218,7 +222,7 @@ const styles = StyleSheet.create({
   },
   accent: {
     fontFamily: fonts.headingBold,
-    color: colors.terracotta,
+    color: colors.warm,
   },
   between: {
     flexDirection: 'row',
@@ -244,6 +248,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.headingBold,
     fontSize: 24,
     lineHeight: 30,
-    color: colors.ink,
+    color: colors.text,
   },
-});
+}));

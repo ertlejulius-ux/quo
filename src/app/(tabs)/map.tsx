@@ -9,10 +9,12 @@ import { AppText } from '@/components/AppText';
 import { ErrorView } from '@/components/StateViews';
 import { useMyMap, useMyProfile } from '@/hooks/queries';
 import { cityCenters, districtsByCity } from '@/lib/geo';
-import { colors, layout, radius, spacing } from '@/theme';
+import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 // Only YOU see this map. Nobody else gets your places.
 export default function MapScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const profile = useMyProfile();
   const map = useMyMap();
@@ -47,7 +49,7 @@ export default function MapScreen() {
         {districts.map((d) => {
           const isDiscovered = discovered.has(d.properties.id);
           const fill = isDiscovered ? 'rgba(86,99,47,0.28)' : 'rgba(107,99,88,0.06)';
-          const stroke = isDiscovered ? colors.olive : 'rgba(107,99,88,0.35)';
+          const stroke = isDiscovered ? colors.accent : 'rgba(107,99,88,0.35)';
           const g = d.geometry;
           if (g.type === 'Polygon') {
             return (
@@ -88,7 +90,7 @@ export default function MapScreen() {
           <Marker
             key={p.completion_id}
             coordinate={{ latitude: p.latitude, longitude: p.longitude }}
-            pinColor={colors.terracotta}
+            pinColor={colors.warm}
             title={t(`tiers.${p.tier}`)}
           />
         ))}
@@ -118,10 +120,10 @@ export default function MapScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   container: {
     flex: 1,
-    backgroundColor: colors.sand,
+    backgroundColor: colors.bg,
   },
   overlay: {
     paddingHorizontal: layout.screenPadding,
@@ -129,11 +131,11 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   panel: {
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.line,
     padding: spacing.lg,
     gap: spacing.xs,
   },
-});
+}));

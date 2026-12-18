@@ -26,9 +26,10 @@ import { formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
 import { useAnnouncements, useFlag, useRemoteStore } from '@/store/remote';
-import { colors, spacing } from '@/theme';
+import { spacing, useColors } from '@/theme';
 
 export default function TodayScreen() {
+  const colors = useColors();
   const { t } = useTranslation();
   const lang = useLanguage();
   const queryClient = useQueryClient();
@@ -152,7 +153,7 @@ export default function TodayScreen() {
         <Button
           title={t('today.reroll')}
           variant="ghost"
-          icon={<Shuffle size={18} color={colors.ink} />}
+          icon={<Shuffle size={18} color={colors.text} />}
           onPress={onReroll}
           loading={rerolling}
         />
@@ -203,7 +204,7 @@ export default function TodayScreen() {
           <WeekStreak week={p.week} today={d.date} />
           {p.max_freezes ? (
             <View style={styles.freezeRow}>
-              <Snowflake size={16} color={colors.olive} />
+              <Snowflake size={16} color={colors.accent} />
               <AppText variant="secondary" style={styles.flex}>
                 {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
               </AppText>

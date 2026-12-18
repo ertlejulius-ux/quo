@@ -1,10 +1,10 @@
 import { Swords } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Duel } from '@/api/types';
 import { formatDate, formatNumber } from '@/i18n/format';
-import { colors, fonts, radius, spacing } from '@/theme';
+import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Avatar } from './Avatar';
@@ -26,13 +26,15 @@ function weekEnd(weekStart: string) {
 
 // Dark olive card: this week's 1-on-1 XP duel.
 export function DuelCard({ duel, myName, myAvatarPath, onChallenge, onRespond, busy }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
 
   if (!duel) {
     return (
       <Card dark>
         <View style={styles.titleRow}>
-          <Swords size={20} color={colors.sand} />
+          <Swords size={20} color={colors.onDeep} />
           <AppText variant="heading" style={styles.light}>
             {t('duel.title')}
           </AppText>
@@ -64,7 +66,7 @@ export function DuelCard({ duel, myName, myAvatarPath, onChallenge, onRespond, b
   return (
     <Card dark>
       <View style={styles.titleRow}>
-        <Swords size={20} color={colors.sand} />
+        <Swords size={20} color={colors.onDeep} />
         <AppText variant="heading" style={styles.light}>
           {t('duel.title')}
         </AppText>
@@ -117,14 +119,14 @@ export function DuelCard({ duel, myName, myAvatarPath, onChallenge, onRespond, b
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
   },
-  light: { color: colors.sand },
-  soft: { color: colors.clayLight },
+  light: { color: colors.onDeep },
+  soft: { color: colors.onDeepMuted },
   players: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -139,7 +141,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.headingBold,
     fontSize: 28,
     lineHeight: 34,
-    color: colors.sand,
+    color: colors.onDeep,
   },
   track: {
     flexDirection: 'row',
@@ -148,11 +150,11 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: 'rgba(244,238,228,0.2)',
   },
-  fillMe: { backgroundColor: colors.sand },
-  fillThem: { backgroundColor: colors.terracotta },
+  fillMe: { backgroundColor: colors.onDeep },
+  fillThem: { backgroundColor: colors.warm },
   buttons: {
     flexDirection: 'row',
     gap: spacing.sm,
   },
   flex: { flex: 1 },
-});
+}));

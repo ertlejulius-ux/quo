@@ -6,7 +6,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppEffects } from '@/components/AppEffects';
@@ -19,7 +19,7 @@ import { queryClient } from '@/lib/queryClient';
 import { useStaffRole } from '@/store/remote';
 import { startSessionListener, useSessionStore } from '@/store/session';
 import '@/store/settings'; // loads the saved language setting
-import { colors, fontAssets, layout } from '@/theme';
+import { fontAssets, layout, makeStyles, useColors } from '@/theme';
 
 // Keep the splash screen visible until fonts, login and profile are loaded.
 SplashScreen.preventAutoHideAsync();
@@ -31,7 +31,7 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <StatusBar style="dark" />
+      <StatusBar style="auto" />
       <RemoteGate>
         <RootNavigator fontsReady={fontsLoaded || !!fontError} />
       </RemoteGate>
@@ -40,6 +40,8 @@ export default function RootLayout() {
 }
 
 function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const session = useSessionStore((s) => s.session);
   const sessionReady = useSessionStore((s) => s.initialized);
@@ -85,7 +87,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: colors.sand },
+          contentStyle: { backgroundColor: colors.bg },
         }}
       >
         {/* Not logged in: welcome + login */}
@@ -134,15 +136,15 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   loading: {
     flex: 1,
-    backgroundColor: colors.sand,
+    backgroundColor: colors.bg,
   },
   errorScreen: {
     flex: 1,
-    backgroundColor: colors.sand,
+    backgroundColor: colors.bg,
     justifyContent: 'center',
     padding: layout.screenPadding,
   },
-});
+}));

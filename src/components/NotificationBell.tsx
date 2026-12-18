@@ -1,19 +1,21 @@
 import { router } from 'expo-router';
 import { Bell } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { colors, fonts, radius } from '@/theme';
+import { fonts, makeStyles, radius, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
 
 export function NotificationBell({ unread }: { unread: number }) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   return (
     <View>
       <IconButton
-        icon={<Bell size={24} color={colors.ink} />}
+        icon={<Bell size={24} color={colors.text} />}
         onPress={() => router.push('/notifications')}
         accessibilityLabel={unread > 0 ? t('inbox.bellUnread', { count: unread }) : t('inbox.title')}
       />
@@ -28,7 +30,7 @@ export function NotificationBell({ unread }: { unread: number }) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   badge: {
     position: 'absolute',
     top: 4,
@@ -37,7 +39,7 @@ const styles = StyleSheet.create({
     height: 18,
     paddingHorizontal: 4,
     borderRadius: radius.pill,
-    backgroundColor: colors.terracotta,
+    backgroundColor: colors.warm,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -45,6 +47,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.headingBold,
     fontSize: 11,
     lineHeight: 14,
-    color: colors.paper,
+    color: colors.onAccent,
   },
-});
+}));

@@ -22,18 +22,20 @@ import { useProfile, useSignedUrl } from '@/hooks/queries';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { formatDate, formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
-import { colors, fonts, radius, spacing } from '@/theme';
+import { type Colors, fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
-const STATS: { key: StatName; color: string }[] = [
-  { key: 'courage', color: colors.terracotta },
-  { key: 'curiosity', color: colors.olive },
-  { key: 'social', color: colors.oliveDark },
-  { key: 'explorer', color: colors.stone },
+const statList = (colors: Colors): { key: StatName; color: string }[] => [
+  { key: 'courage', color: colors.warm },
+  { key: 'curiosity', color: colors.accent },
+  { key: 'social', color: colors.text },
+  { key: 'explorer', color: colors.muted },
 ];
 
 // Someone else's profile. Strangers only see name and mutual friends;
 // friends see level, streak, badges and recent quests.
 export default function UserProfileScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const queryClient = useQueryClient();
@@ -105,7 +107,7 @@ export default function UserProfileScreen() {
         </View>
         {p.relationship !== 'self' ? (
           <IconButton
-            icon={<MoreHorizontal size={22} color={colors.stone} />}
+            icon={<MoreHorizontal size={22} color={colors.muted} />}
             onPress={onMenu}
             accessibilityLabel={t('feed.moreA11y')}
           />
@@ -139,7 +141,7 @@ export default function UserProfileScreen() {
       {!isFriendOrSelf ? (
         <Card>
           <View style={styles.row}>
-            <Lock size={18} color={colors.stone} />
+            <Lock size={18} color={colors.muted} />
             <AppText variant="secondary" style={styles.flex}>
               {t('userProfile.private')}
             </AppText>
@@ -164,7 +166,7 @@ export default function UserProfileScreen() {
             </View>
             <View style={styles.between}>
               <AppText variant="body">{t('profile.longestStreak', { count: p.longest_streak ?? 0 })}</AppText>
-              <Flame size={18} color={colors.terracotta} />
+              <Flame size={18} color={colors.warm} />
             </View>
           </Card>
 
@@ -173,7 +175,7 @@ export default function UserProfileScreen() {
               <AppText variant="heading" accessibilityRole="header">
                 {t('profile.statsTitle')}
               </AppText>
-              {STATS.map((s) => (
+              {statList(colors).map((s) => (
                 <StatBar key={s.key} label={t(`stats.${s.key}`)} value={p.stats![s.key]} max={maxStat} color={s.color} />
               ))}
             </Card>
@@ -188,7 +190,7 @@ export default function UserProfileScreen() {
                 {p.achievements.map((a) => (
                   <View key={a.id} style={styles.badge} accessible accessibilityLabel={a.title}>
                     <View style={styles.badgeCircle}>
-                      <BadgeIcon name={a.icon} size={20} color={colors.paper} />
+                      <BadgeIcon name={a.icon} size={20} color={colors.onAccent} />
                     </View>
                     <AppText variant="label" numberOfLines={2} style={styles.center}>
                       {a.title}
@@ -230,6 +232,7 @@ export default function UserProfileScreen() {
 }
 
 function Metric({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
+  const styles = useStyles();
   return (
     <View style={styles.metric} accessible accessibilityLabel={`${label}: ${formatNumber(value)}`}>
       <AppText variant="title" style={accent ? styles.accent : styles.metricValue}>
@@ -241,6 +244,7 @@ function Metric({ label, value, accent = false }: { label: string; value: number
 }
 
 function PhotoTile({ path, label, onPress }: { path: string; label: string; onPress: () => void }) {
+  const styles = useStyles();
   const { data: url } = useSignedUrl('proofs', path);
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={styles.tile}>
@@ -249,7 +253,7 @@ function PhotoTile({ path, label, onPress }: { path: string; label: string; onPr
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   identity: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   flex: { flex: 1, gap: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
@@ -257,7 +261,7 @@ const styles = StyleSheet.create({
   metrics: { flexDirection: 'row', gap: spacing.sm },
   metric: {
     flex: 1,
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.line,
@@ -266,7 +270,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   metricValue: { fontFamily: fonts.headingBold },
-  accent: { fontFamily: fonts.headingBold, color: colors.terracotta },
+  accent: { fontFamily: fonts.headingBold, color: colors.warm },
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   badges: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md },
   badge: { width: '25%', alignItems: 'center', gap: 4 },
@@ -274,7 +278,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: radius.pill,
-    backgroundColor: colors.olive,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -288,4 +292,4 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: colors.line,
   },
-});
+}));

@@ -22,13 +22,14 @@ import { distanceMeters, findDistrict } from '@/lib/geo';
 import { getCheckInLocation } from '@/lib/location';
 import { useConfig, useFlag } from '@/store/remote';
 import { useUserId } from '@/store/session';
-import { colors, layout, radius, spacing } from '@/theme';
+import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 type Step = 'back' | 'front' | 'review';
 
 const PHOTO_MAX_WIDTH = 1080;
 
 export default function ProofScreen() {
+  const styles = useStyles();
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const today = useToday();
@@ -63,6 +64,8 @@ export default function ProofScreen() {
 }
 
 function ProofCamera({ quest }: { quest: Quest }) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const userId = useUserId();
@@ -212,7 +215,7 @@ function ProofCamera({ quest }: { quest: Quest }) {
         <View style={styles.topBar}>
           <View style={styles.closeButton}>
             <IconButton
-              icon={<X size={24} color={colors.sand} />}
+              icon={<X size={24} color={colors.onDeep} />}
               onPress={() => router.back()}
               accessibilityLabel={t('common.close')}
             />
@@ -244,9 +247,9 @@ function ProofCamera({ quest }: { quest: Quest }) {
               <View key={s.key} style={styles.stepRow}>
                 <View style={[styles.stepDot, s.done && styles.stepDotDone]}>
                   {s.done ? (
-                    <Check size={14} color={colors.ink} strokeWidth={3} />
+                    <Check size={14} color={colors.text} strokeWidth={3} />
                   ) : s.key === 'location' && needsLocation ? (
-                    <MapPin size={14} color={colors.sand} />
+                    <MapPin size={14} color={colors.onDeep} />
                   ) : (
                     <AppText variant="label" style={styles.light}>
                       {i + 1}
@@ -307,10 +310,10 @@ function ProofCamera({ quest }: { quest: Quest }) {
 
 const SHUTTER = 78;
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   safe: {
     flex: 1,
-    backgroundColor: colors.ink,
+    backgroundColor: colors.canvas,
   },
   permission: {
     padding: layout.screenPadding,
@@ -338,8 +341,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.button,
     overflow: 'hidden',
     borderWidth: 2,
-    borderColor: colors.sand,
-    backgroundColor: colors.ink,
+    borderColor: colors.onDeep,
+    backgroundColor: colors.canvas,
   },
   hint: {
     alignSelf: 'center',
@@ -374,19 +377,19 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: radius.pill,
     borderWidth: 1.5,
-    borderColor: colors.sand,
+    borderColor: colors.onDeep,
     alignItems: 'center',
     justifyContent: 'center',
   },
   stepDotDone: {
-    backgroundColor: colors.sand,
+    backgroundColor: colors.onDeep,
   },
   shutter: {
     width: SHUTTER,
     height: SHUTTER,
     borderRadius: SHUTTER / 2,
     borderWidth: 4,
-    borderColor: colors.sand,
+    borderColor: colors.onDeep,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -397,21 +400,21 @@ const styles = StyleSheet.create({
     width: SHUTTER - 16,
     height: SHUTTER - 16,
     borderRadius: (SHUTTER - 16) / 2,
-    backgroundColor: colors.sand,
+    backgroundColor: colors.onDeep,
   },
   reviewButtons: {
     alignSelf: 'stretch',
     gap: spacing.sm,
   },
   light: {
-    color: colors.sand,
+    color: colors.onDeep,
   },
   lightSoft: {
-    color: colors.clayLight,
+    color: colors.onDeepMuted,
     textAlign: 'center',
   },
   error: {
-    color: colors.clayLight,
+    color: colors.onDeepMuted,
     textAlign: 'center',
   },
-});
+}));

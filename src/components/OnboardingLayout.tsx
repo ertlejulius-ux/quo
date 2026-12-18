@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { colors, layout, spacing } from '@/theme';
+import { layout, makeStyles, spacing } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -18,6 +18,7 @@ type Props = {
 
 // Same layout for every onboarding step: progress dots, title, content, button.
 export function OnboardingLayout({ step, totalSteps, title, subtitle, children, footer }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
@@ -47,10 +48,10 @@ export function OnboardingLayout({ step, totalSteps, title, subtitle, children, 
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   safe: {
     flex: 1,
-    backgroundColor: colors.sand,
+    backgroundColor: colors.bg,
   },
   flex: {
     flex: 1,
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.line,
   },
   dotActive: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.text,
   },
   body: {
     marginTop: spacing.lg,
@@ -83,4 +84,4 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
     gap: spacing.sm,
   },
-});
+}));

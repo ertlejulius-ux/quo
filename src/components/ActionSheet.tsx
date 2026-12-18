@@ -1,8 +1,8 @@
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { colors, layout, radius, spacing } from '@/theme';
+import { layout, makeStyles, radius, spacing } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -21,6 +21,7 @@ type Props = {
 
 // A simple menu that slides up from the bottom (works the same on iOS and Android).
 export function ActionSheet({ visible, title, options, onClose }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
@@ -69,13 +70,13 @@ export function ActionSheet({ visible, title, options, onClose }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(33,30,25,0.4)',
   },
   sheet: {
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: radius.cardLarge,
     borderTopRightRadius: radius.cardLarge,
     paddingHorizontal: layout.screenPadding,
@@ -93,10 +94,10 @@ const styles = StyleSheet.create({
     borderRadius: radius.button,
   },
   pressed: {
-    backgroundColor: colors.sand,
+    backgroundColor: colors.bg,
   },
   destructive: {
-    color: colors.terracotta,
+    color: colors.warm,
   },
   cancel: {
     marginTop: spacing.sm,
@@ -104,4 +105,4 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     alignItems: 'center',
   },
-});
+}));

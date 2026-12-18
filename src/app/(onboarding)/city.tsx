@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Bell, BellRing } from 'lucide-react-native';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { CityId } from '@/api/types';
@@ -13,11 +13,13 @@ import { OnboardingLayout } from '@/components/OnboardingLayout';
 import { requestNotificationPermission } from '@/lib/notifications';
 import { useOnboardingStore } from '@/store/onboarding';
 import { useSettingsStore } from '@/store/settings';
-import { colors, spacing } from '@/theme';
+import { makeStyles, spacing, useColors } from '@/theme';
 
 const CITIES: CityId[] = ['vienna', 'graz'];
 
 export default function CityScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const cityId = useOnboardingStore((s) => s.cityId);
   const setCityId = useOnboardingStore((s) => s.setCityId);
@@ -56,9 +58,9 @@ export default function CityScreen() {
       <Card style={styles.notifications}>
         <View style={styles.row}>
           {permission === 'granted' ? (
-            <BellRing size={22} color={colors.olive} />
+            <BellRing size={22} color={colors.accent} />
           ) : (
-            <Bell size={22} color={colors.ink} />
+            <Bell size={22} color={colors.text} />
           )}
           <AppText variant="bodyStrong" style={styles.flex}>
             {t('city.notificationsTitle')}
@@ -79,7 +81,7 @@ export default function CityScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   notifications: {
     marginTop: spacing.md,
   },
@@ -89,5 +91,5 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   flex: { flex: 1 },
-  granted: { color: colors.olive },
-});
+  granted: { color: colors.accent },
+}));

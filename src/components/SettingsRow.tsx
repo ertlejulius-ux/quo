@@ -1,8 +1,8 @@
 import { ChevronRight } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 
-import { colors, spacing } from '@/theme';
+import { makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -17,6 +17,8 @@ type Props = {
 };
 
 export function SettingsRow({ label, description, onPress, value, onValueChange, right, destructive }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const isSwitch = value !== undefined && onValueChange;
   const content = (
     <>
@@ -30,12 +32,12 @@ export function SettingsRow({ label, description, onPress, value, onValueChange,
         <Switch
           value={value}
           onValueChange={onValueChange}
-          trackColor={{ true: colors.olive, false: colors.line }}
-          thumbColor={colors.paper}
+          trackColor={{ true: colors.accent, false: colors.line }}
+          thumbColor={colors.surface}
           accessibilityLabel={label}
         />
       ) : (
-        (right ?? (onPress ? <ChevronRight size={20} color={colors.stone} /> : null))
+        (right ?? (onPress ? <ChevronRight size={20} color={colors.muted} /> : null))
       )}
     </>
   );
@@ -53,7 +55,7 @@ export function SettingsRow({ label, description, onPress, value, onValueChange,
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -69,6 +71,6 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   destructive: {
-    color: colors.terracotta,
+    color: colors.warm,
   },
-});
+}));

@@ -1,8 +1,8 @@
 import { Check } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { colors, layout, spacing } from '@/theme';
+import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 type Props = {
   checked: boolean;
@@ -12,6 +12,8 @@ type Props = {
 };
 
 export function Checkbox({ checked, onChange, accessibilityLabel, children }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   return (
     <View style={styles.row}>
       <Pressable
@@ -23,7 +25,7 @@ export function Checkbox({ checked, onChange, accessibilityLabel, children }: Pr
         style={styles.touch}
       >
         <View style={[styles.box, checked && styles.boxChecked]}>
-          {checked ? <Check size={16} color={colors.sand} strokeWidth={2.5} /> : null}
+          {checked ? <Check size={16} color={colors.bg} strokeWidth={2.5} /> : null}
         </View>
       </Pressable>
       <View style={styles.label}>{children}</View>
@@ -31,7 +33,7 @@ export function Checkbox({ checked, onChange, accessibilityLabel, children }: Pr
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -48,14 +50,14 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: colors.ink,
+    borderColor: colors.text,
     alignItems: 'center',
     justifyContent: 'center',
   },
   boxChecked: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.text,
   },
   label: {
     flex: 1,
   },
-});
+}));

@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { Alert, Linking, StyleSheet, View } from 'react-native';
+import { Alert, Linking, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { deleteMyAccount, updateMyProfile } from '@/api/profile';
@@ -18,16 +18,20 @@ import { errorMessage } from '@/lib/errors';
 import { cancelAllReminders, requestNotificationPermission } from '@/lib/notifications';
 import { useFlag, useLinks, useStaffRole } from '@/store/remote';
 import { useUserId } from '@/store/session';
-import { type LanguageSetting, useSettingsStore } from '@/store/settings';
-import { colors, spacing } from '@/theme';
+import { type LanguageSetting, type ThemeMode, useSettingsStore } from '@/store/settings';
+import { makeStyles, spacing } from '@/theme';
 
 const LANGUAGES: LanguageSetting[] = ['system', 'de', 'en'];
+const THEMES: ThemeMode[] = ['system', 'light', 'dark'];
 
 export default function SettingsScreen() {
+  const styles = useStyles();
   const { t } = useTranslation();
   const userId = useUserId();
   const language = useSettingsStore((s) => s.language);
   const setLanguage = useSettingsStore((s) => s.setLanguage);
+  const themeMode = useSettingsStore((s) => s.themeMode);
+  const setThemeMode = useSettingsStore((s) => s.setThemeMode);
   const remindersEnabled = useSettingsStore((s) => s.remindersEnabled);
   const setRemindersEnabled = useSettingsStore((s) => s.setRemindersEnabled);
   const [deleting, setDeleting] = useState(false);
@@ -95,6 +99,22 @@ export default function SettingsScreen() {
 
       <Card>
         <AppText variant="heading" accessibilityRole="header">
+          {t('settings.appearance')}
+        </AppText>
+        <View style={styles.choices} accessibilityRole="radiogroup">
+          {THEMES.map((m) => (
+            <ChoiceCard
+              key={m}
+              title={t(`settings.themes.${m}`)}
+              selected={themeMode === m}
+              onPress={() => setThemeMode(m)}
+            />
+          ))}
+        </View>
+      </Card>
+
+      <Card>
+        <AppText variant="heading" accessibilityRole="header">
           {t('settings.language')}
         </AppText>
         <View style={styles.choices} accessibilityRole="radiogroup">
@@ -158,12 +178,12 @@ export default function SettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   choices: {
     gap: spacing.sm,
   },
   version: {
     textAlign: 'center',
-    color: colors.stone,
+    color: colors.muted,
   },
-});
+}));

@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
-import { StyleSheet, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
+import { TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
-import { colors, fonts, radius, spacing } from '@/theme';
+import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -15,6 +15,8 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
   { label, hint, error, style, ...rest },
   ref,
 ) {
+  const styles = useStyles();
+  const colors = useColors();
   return (
     <View style={styles.wrapper}>
       <AppText variant="label">{label}</AppText>
@@ -22,7 +24,7 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
         ref={ref}
         accessibilityLabel={label}
         accessibilityHint={hint}
-        placeholderTextColor={colors.stone}
+        placeholderTextColor={colors.muted}
         maxFontSizeMultiplier={1.8}
         {...rest}
         style={[styles.input, error ? styles.inputError : null, style]}
@@ -38,7 +40,7 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
   );
 });
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   wrapper: {
     gap: spacing.xs,
   },
@@ -47,17 +49,17 @@ const styles = StyleSheet.create({
     borderRadius: radius.button,
     borderWidth: 1,
     borderColor: colors.line,
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
     fontFamily: fonts.body,
     fontSize: 16,
-    color: colors.ink,
+    color: colors.text,
   },
   inputError: {
-    borderColor: colors.terracotta,
+    borderColor: colors.warm,
   },
   error: {
-    color: colors.terracotta,
+    color: colors.warm,
   },
-});
+}));

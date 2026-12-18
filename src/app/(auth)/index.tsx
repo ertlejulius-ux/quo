@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -9,10 +9,12 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Logo } from '@/components/Logo';
 import { SunHills } from '@/components/SunHills';
-import { colors, layout, motion, spacing } from '@/theme';
+import { layout, makeStyles, motion, spacing, useColors } from '@/theme';
 
 // Welcome screen: dark olive, big type, sun and hills.
 export default function WelcomeScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
@@ -20,7 +22,7 @@ export default function WelcomeScreen() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <StatusBar style="light" />
       <View style={styles.top}>
-        <Logo color={colors.sand} />
+        <Logo color={colors.onDeep} />
       </View>
       <Animated.View entering={motion.fadeIn} style={styles.illustration}>
         <SunHills width={Math.min(width - layout.screenPadding * 2, 380)} />
@@ -43,10 +45,10 @@ export default function WelcomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   safe: {
     flex: 1,
-    backgroundColor: colors.oliveDark,
+    backgroundColor: colors.accentDeep,
     paddingHorizontal: layout.screenPadding,
   },
   top: {
@@ -62,12 +64,12 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.lg,
   },
   headline: {
-    color: colors.sand,
+    color: colors.onDeep,
   },
   text: {
-    color: colors.clayLight,
+    color: colors.onDeepMuted,
   },
   button: {
     marginTop: spacing.md,
   },
-});
+}));

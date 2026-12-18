@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { type AchievementRow, fetchAchievementsAdmin, upsertAchievement } from '@/api/admin';
@@ -11,12 +11,14 @@ import { AdminScreen } from '@/components/admin/AdminScreen';
 import { EditorModal } from '@/components/admin/EditorModal';
 import { type Field, pickLang } from '@/components/admin/form';
 import { useAdminQuery, useAdminRefresh, useOptions } from '@/components/admin/useAdmin';
-import { colors, radius } from '@/theme';
+import { makeStyles, radius, useColors } from '@/theme';
 
 const KINDS = ['quests', 'streak', 'districts', 'level', 'invites', 'tier', 'friends', 'coop', 'xp'] as const;
 
 // Badges: what you need for them and how much XP they give.
 export default function AdminAchievementsScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const list = useAdminQuery(['achievements'], fetchAchievementsAdmin);
   const refresh = useAdminRefresh();
@@ -54,7 +56,7 @@ export default function AdminAchievementsScreen() {
             muted={!a.active}
             left={
               <View style={[styles.icon, !a.active && styles.iconOff]}>
-                <BadgeIcon name={a.icon} size={20} color={colors.paper} />
+                <BadgeIcon name={a.icon} size={20} color={colors.onAccent} />
               </View>
             }
             onPress={() => setEditing(a)}
@@ -74,14 +76,14 @@ export default function AdminAchievementsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   icon: {
     width: 36,
     height: 36,
     borderRadius: radius.pill,
-    backgroundColor: colors.olive,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconOff: { backgroundColor: colors.stone },
-});
+  iconOff: { backgroundColor: colors.muted },
+}));

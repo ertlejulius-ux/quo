@@ -15,13 +15,14 @@ import { useAdminQuery, useAdminRefresh, useOptions } from '@/components/admin/u
 import { useLanguage } from '@/hooks/queries';
 import { formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
-import { colors } from '@/theme';
+import { useColors } from '@/theme';
 
 type TierFilter = 'all' | 'main' | 'easy' | 'boss' | 'off';
 
 // The quest catalogue: write new quests, change texts and XP, switch off,
 // limit to a season (e.g. Christmas markets in December).
 export default function AdminQuestsScreen() {
+  const colors = useColors();
   const { t } = useTranslation();
   const lang = useLanguage();
   const quests = useAdminQuery(['quests', lang], () => fetchQuests(lang));
@@ -120,8 +121,8 @@ export default function AdminQuestsScreen() {
               <Switch
                 value={x.active}
                 onValueChange={(v) => toggle(x, v)}
-                trackColor={{ true: colors.olive, false: colors.line }}
-                thumbColor={colors.paper}
+                trackColor={{ true: colors.accent, false: colors.line }}
+                thumbColor={colors.surface}
                 accessibilityLabel={x.slug}
               />
             }

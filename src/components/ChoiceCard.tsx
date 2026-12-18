@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { colors, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -15,6 +15,8 @@ type Props = {
 
 // A big selectable card (e.g. courage level, city).
 export function ChoiceCard({ title, description, badge, selected, onPress }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   return (
     <Pressable
       onPress={onPress}
@@ -33,13 +35,13 @@ export function ChoiceCard({ title, description, badge, selected, onPress }: Pro
         {description ? <AppText variant="secondary">{description}</AppText> : null}
       </View>
       <View style={[styles.check, selected && styles.checkSelected]}>
-        {selected ? <Check size={16} color={colors.sand} strokeWidth={2.5} /> : null}
+        {selected ? <Check size={16} color={colors.bg} strokeWidth={2.5} /> : null}
       </View>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -48,11 +50,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     borderWidth: 1.5,
     borderColor: colors.line,
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     minHeight: 88,
   },
   selected: {
-    borderColor: colors.ink,
+    borderColor: colors.text,
   },
   pressed: {
     opacity: 0.8,
@@ -71,7 +73,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   checkSelected: {
-    backgroundColor: colors.ink,
-    borderColor: colors.ink,
+    backgroundColor: colors.text,
+    borderColor: colors.text,
   },
-});
+}));

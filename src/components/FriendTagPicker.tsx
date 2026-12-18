@@ -1,9 +1,9 @@
 import { Check } from 'lucide-react-native';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Friend } from '@/api/types';
-import { colors, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Avatar } from './Avatar';
@@ -19,9 +19,11 @@ type Props = {
 // "Who was with you?" Tag up to `max` friends. If they tag you back on the
 // same day, both get the co-op bonus.
 export function FriendTagPicker({ friends, selected, max, onChange, light }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   if (friends.length === 0) return null;
-  const fg = light ? colors.sand : colors.ink;
+  const fg = light ? colors.bg : colors.text;
 
   function toggle(id: string) {
     if (selected.includes(id)) onChange(selected.filter((x) => x !== id));
@@ -51,7 +53,7 @@ export function FriendTagPicker({ friends, selected, max, onChange, light }: Pro
                 <Avatar name={f.display_name} path={f.avatar_path} size={44} />
                 {on ? (
                   <View style={styles.check}>
-                    <Check size={12} color={colors.paper} strokeWidth={3} />
+                    <Check size={12} color={colors.onAccent} strokeWidth={3} />
                   </View>
                 ) : null}
               </View>
@@ -66,13 +68,13 @@ export function FriendTagPicker({ friends, selected, max, onChange, light }: Pro
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   wrap: { gap: spacing.sm, alignSelf: 'stretch' },
   row: { gap: spacing.md },
   item: { width: 60, alignItems: 'center', gap: 4 },
   disabled: { opacity: 0.4 },
   ring: { borderRadius: radius.pill, borderWidth: 2, borderColor: 'transparent', padding: 2 },
-  ringOn: { borderColor: colors.olive },
+  ringOn: { borderColor: colors.accent },
   check: {
     position: 'absolute',
     right: -2,
@@ -80,9 +82,9 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: radius.pill,
-    backgroundColor: colors.olive,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   name: { textAlign: 'center' },
-});
+}));

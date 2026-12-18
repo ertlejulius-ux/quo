@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useSignedUrl } from '@/hooks/queries';
-import { colors, radius } from '@/theme';
+import { makeStyles, radius } from '@/theme';
 
 type Props = {
   backPath: string;
@@ -13,6 +13,7 @@ type Props = {
 
 // The proof: big photo of the place, small selfie in the corner.
 export function ProofPhoto({ backPath, frontPath, questTitle }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const back = useSignedUrl('proofs', backPath);
   const front = useSignedUrl('proofs', frontPath);
@@ -36,7 +37,7 @@ export function ProofPhoto({ backPath, frontPath, questTitle }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   frame: {
     width: '100%',
     aspectRatio: 3 / 4,
@@ -53,7 +54,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.button,
     overflow: 'hidden',
     borderWidth: 2,
-    borderColor: colors.paper,
+    borderColor: colors.surface,
     backgroundColor: colors.line,
   },
-});
+}));

@@ -1,12 +1,12 @@
 import { router, type Href } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { BadgeExclamationPoint, Info, Megaphone, PartyPopper, X } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Announcement } from '@/api/types';
 import { useRemoteStore } from '@/store/remote';
-import { colors, spacing } from '@/theme';
+import { makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
@@ -15,11 +15,13 @@ import { IconButton } from './IconButton';
 
 // A message from the team (admin -> Banners), e.g. "Graz Night Walk this Friday".
 export function AnnouncementBanner({ announcement, index = 0 }: { announcement: Announcement; index?: number }) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const dismiss = useRemoteStore((s) => s.dismiss);
   const a = announcement;
   const dark = a.style === 'event' || a.style === 'celebration';
-  const fg = dark ? colors.sand : colors.ink;
+  const fg = dark ? colors.bg : colors.text;
   const Icon =
     a.style === 'warning' ? BadgeExclamationPoint : a.style === 'celebration' ? PartyPopper : a.style === 'event' ? Megaphone : Info;
 
@@ -32,7 +34,7 @@ export function AnnouncementBanner({ announcement, index = 0 }: { announcement: 
   return (
     <Card index={index} dark={dark} style={a.style === 'warning' ? styles.warning : undefined}>
       <View style={styles.row}>
-        <Icon size={22} color={a.style === 'warning' ? colors.terracotta : fg} />
+        <Icon size={22} color={a.style === 'warning' ? colors.warm : fg} />
         <View style={styles.flex}>
           {a.title ? (
             <AppText variant="bodyStrong" style={{ color: fg }}>
@@ -40,7 +42,7 @@ export function AnnouncementBanner({ announcement, index = 0 }: { announcement: 
             </AppText>
           ) : null}
           {a.body ? (
-            <AppText variant="body" style={{ color: dark ? colors.clayLight : colors.stone }}>
+            <AppText variant="body" style={{ color: dark ? colors.tint : colors.muted }}>
               {a.body}
             </AppText>
           ) : null}
@@ -60,8 +62,8 @@ export function AnnouncementBanner({ announcement, index = 0 }: { announcement: 
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   flex: { flex: 1, gap: spacing.xs },
-  warning: { borderColor: colors.terracotta },
-});
+  warning: { borderColor: colors.warm },
+}));

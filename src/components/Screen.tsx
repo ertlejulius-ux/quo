@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, layout, spacing } from '@/theme';
+import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -17,6 +17,8 @@ type Props = {
 
 // Base layout for every tab screen: sand background, safe area, side margin 20, big title.
 export function Screen({ title, subtitle, headerRight, children, refreshing, onRefresh }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView
@@ -27,8 +29,8 @@ export function Screen({ title, subtitle, headerRight, children, refreshing, onR
             <RefreshControl
               refreshing={!!refreshing}
               onRefresh={onRefresh}
-              tintColor={colors.ink}
-              colors={[colors.ink]}
+              tintColor={colors.text}
+              colors={[colors.text]}
             />
           ) : undefined
         }
@@ -46,10 +48,10 @@ export function Screen({ title, subtitle, headerRight, children, refreshing, onR
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   safeArea: {
     flex: 1,
-    backgroundColor: colors.sand,
+    backgroundColor: colors.bg,
   },
   content: {
     paddingHorizontal: layout.screenPadding,
@@ -67,4 +69,4 @@ const styles = StyleSheet.create({
   title: {
     flexShrink: 1,
   },
-});
+}));

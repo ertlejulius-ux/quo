@@ -2,16 +2,17 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { errorMessage } from '@/lib/errors';
-import { colors, spacing } from '@/theme';
+import { spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
 
 export function LoadingView({ label }: { label?: string }) {
+  const colors = useColors();
   const { t } = useTranslation();
   return (
     <View style={styles.center} accessible accessibilityLabel={label ?? t('common.loading')}>
-      <ActivityIndicator color={colors.ink} />
+      <ActivityIndicator color={colors.text} />
     </View>
   );
 }

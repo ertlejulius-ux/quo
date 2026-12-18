@@ -383,6 +383,12 @@
       "nudgesText": "Wenn Freunde dich an deine Quest erinnern.",
       "news": "News und Events",
       "newsText": "Neue Challenges, Boosts und Events in deiner Stadt."
+    },
+    "appearance": "Darstellung",
+    "themes": {
+      "system": "Wie am Gerät",
+      "light": "Hell",
+      "dark": "Dunkel"
     }
   },
   "notifications": {

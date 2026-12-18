@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import { MoreHorizontal, Send } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -20,12 +20,14 @@ import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { formatPostTime } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
 import { useUserId } from '@/store/session';
-import { colors, layout, radius, spacing } from '@/theme';
+import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 const MAX_LENGTH = 300;
 
 // One proof with its comments.
 export default function CompletionScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const userId = useUserId();
@@ -113,7 +115,7 @@ export default function CompletionScreen() {
                     <AppText variant="label">{formatPostTime(c.created_at)}</AppText>
                   </View>
                   <IconButton
-                    icon={<MoreHorizontal size={20} color={colors.stone} />}
+                    icon={<MoreHorizontal size={20} color={colors.muted} />}
                     onPress={() => onCommentMenu(c)}
                     accessibilityLabel={t('comments.optionsA11y')}
                   />
@@ -137,7 +139,7 @@ export default function CompletionScreen() {
           </View>
           <View style={styles.send}>
             <IconButton
-              icon={<Send size={22} color={text.trim() ? colors.ink : colors.stone} />}
+              icon={<Send size={22} color={text.trim() ? colors.text : colors.muted} />}
               onPress={onSend}
               disabled={!text.trim() || sending}
               accessibilityLabel={t('comments.send')}
@@ -155,8 +157,8 @@ export default function CompletionScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.sand },
+const useStyles = makeStyles((colors) => ({
+  safe: { flex: 1, backgroundColor: colors.bg },
   flex: { flex: 1 },
   content: {
     paddingHorizontal: layout.screenPadding,
@@ -164,7 +166,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   comment: {
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     borderRadius: radius.button,
     padding: spacing.md,
     gap: spacing.xs,
@@ -181,9 +183,9 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderTopWidth: 1,
     borderTopColor: colors.line,
-    backgroundColor: colors.sand,
+    backgroundColor: colors.bg,
   },
   send: {
     paddingBottom: 4,
   },
-});
+}));

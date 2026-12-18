@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Award, Bell, Flame, Gift, Handshake, Megaphone, MessageCircle, Swords, Tag, UserPlus, Users } from 'lucide-react-native';
 import type { TFunction } from 'i18next';
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { markNotificationsRead } from '@/api/growth';
@@ -15,10 +15,11 @@ import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
 import { useNotifications } from '@/hooks/queries';
 import { formatPostTime } from '@/i18n/format';
 import { openNotificationTarget } from '@/lib/push';
-import { colors, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 
 // The bell: everything that happened (flames, comments, nudges, news ...).
 export default function NotificationsScreen() {
+  const styles = useStyles();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const list = useNotifications();
@@ -95,6 +96,8 @@ function notificationText(n: AppNotification, t: TFunction) {
 }
 
 function NotificationRow({ item }: { item: AppNotification }) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const Icon = ICONS[item.type] ?? Bell;
   const text = notificationText(item, t);
@@ -109,12 +112,12 @@ function NotificationRow({ item }: { item: AppNotification }) {
         <View>
           <Avatar name={item.actor.display_name} path={item.actor.avatar_path} size={40} />
           <View style={styles.iconBadge}>
-            <Icon size={12} color={colors.paper} />
+            <Icon size={12} color={colors.onAccent} />
           </View>
         </View>
       ) : (
         <View style={styles.iconCircle}>
-          <Icon size={20} color={colors.paper} />
+          <Icon size={20} color={colors.onAccent} />
         </View>
       )}
       <View style={styles.flex}>
@@ -126,7 +129,7 @@ function NotificationRow({ item }: { item: AppNotification }) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   list: { gap: spacing.xs },
   row: {
     flexDirection: 'row',
@@ -135,14 +138,14 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     borderRadius: radius.button,
   },
-  unread: { backgroundColor: colors.paper, borderWidth: 1, borderColor: colors.line },
+  unread: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
   pressed: { opacity: 0.6 },
   flex: { flex: 1, gap: 2 },
   iconCircle: {
     width: 40,
     height: 40,
     borderRadius: radius.pill,
-    backgroundColor: colors.olive,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -153,10 +156,10 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: radius.pill,
-    backgroundColor: colors.olive,
+    backgroundColor: colors.accent,
     borderWidth: 2,
-    borderColor: colors.sand,
+    borderColor: colors.bg,
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

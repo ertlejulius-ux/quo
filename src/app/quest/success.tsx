@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Check, Flame, Gift, Handshake, Share2, Snowflake, Swords, Zap } from 'lucide-react-native';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, type ViewInstance } from 'react-native';
+import { ScrollView, View, type ViewInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -20,11 +20,13 @@ import { requestNotificationPermission } from '@/lib/notifications';
 import { registerForPush } from '@/lib/push';
 import { shareViewAsImage } from '@/lib/share';
 import { useFlag } from '@/store/remote';
-import { colors, fonts, layout, motion, radius, spacing } from '@/theme';
+import { fonts, layout, makeStyles, motion, radius, spacing, useColors } from '@/theme';
 
 const STATS: StatName[] = ['courage', 'curiosity', 'social', 'explorer'];
 
 export default function SuccessScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ result: string; photo?: string }>();
   const result = JSON.parse(params.result ?? '{}') as CompletionResult;
@@ -57,14 +59,14 @@ export default function SuccessScreen() {
   if (boosted) {
     bonusLines.push({
       key: 'boost',
-      icon: <Zap size={18} color={colors.olive} />,
+      icon: <Zap size={18} color={colors.accent} />,
       text: t('success.boost', { multiplier: formatNumber(result.boost_multiplier ?? 1, { maximumFractionDigits: 1 }) }),
     });
   }
   if (result.coop_xp) {
     bonusLines.push({
       key: 'coop',
-      icon: <Handshake size={18} color={colors.olive} />,
+      icon: <Handshake size={18} color={colors.accent} />,
       text: t('success.coop', {
         xp: result.coop_xp,
         names: (result.coop_partners ?? []).map((p) => p.display_name).join(', '),
@@ -72,10 +74,10 @@ export default function SuccessScreen() {
     });
   }
   if (result.referral_xp) {
-    bonusLines.push({ key: 'referral', icon: <Gift size={18} color={colors.olive} />, text: t('success.referral', { xp: result.referral_xp }) });
+    bonusLines.push({ key: 'referral', icon: <Gift size={18} color={colors.accent} />, text: t('success.referral', { xp: result.referral_xp }) });
   }
   if (result.freeze_used) {
-    bonusLines.push({ key: 'freeze', icon: <Snowflake size={18} color={colors.olive} />, text: t('success.freezeUsed') });
+    bonusLines.push({ key: 'freeze', icon: <Snowflake size={18} color={colors.accent} />, text: t('success.freezeUsed') });
   }
 
   const shareHeadline = milestone
@@ -100,7 +102,7 @@ export default function SuccessScreen() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
         <Animated.View entering={motion.pop} style={styles.checkCircle}>
-          <Check size={56} color={colors.paper} strokeWidth={2.5} />
+          <Check size={56} color={colors.onAccent} strokeWidth={2.5} />
         </Animated.View>
 
         <AppText variant="title" accessibilityRole="header" style={styles.center}>
@@ -126,7 +128,7 @@ export default function SuccessScreen() {
 
         <Card index={2} style={styles.card}>
           <View style={styles.row}>
-            <Flame size={24} color={colors.terracotta} />
+            <Flame size={24} color={colors.warm} />
             <CountUp
               value={result.streak ?? 0}
               from={Math.max(0, (result.streak ?? 0) - 1)}
@@ -151,7 +153,7 @@ export default function SuccessScreen() {
             {badges.map((b) => (
               <View key={b.id} style={styles.row}>
                 <View style={styles.badgeCircle}>
-                  <BadgeIcon name={b.icon} size={22} color={colors.paper} />
+                  <BadgeIcon name={b.icon} size={22} color={colors.onAccent} />
                 </View>
                 <View style={styles.flex}>
                   <AppText variant="bodyStrong">{b.title}</AppText>
@@ -191,7 +193,7 @@ export default function SuccessScreen() {
             <Button
               title={t('share.button')}
               variant="secondary"
-              icon={<Share2 size={18} color={colors.ink} />}
+              icon={<Share2 size={18} color={colors.text} />}
               onPress={onShare}
               loading={sharing}
               style={styles.card}
@@ -201,7 +203,7 @@ export default function SuccessScreen() {
 
         <Card index={5} dark style={styles.card}>
           <View style={styles.row}>
-            <Swords size={22} color={colors.sand} />
+            <Swords size={22} color={colors.onDeep} />
             <AppText variant="bodyStrong" style={styles.light}>
               {t('success.duelTitle')}
             </AppText>
@@ -226,8 +228,8 @@ export default function SuccessScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.sand },
+const useStyles = makeStyles((colors) => ({
+  safe: { flex: 1, backgroundColor: colors.bg },
   content: {
     padding: layout.screenPadding,
     alignItems: 'center',
@@ -238,13 +240,13 @@ const styles = StyleSheet.create({
     width: 112,
     height: 112,
     borderRadius: radius.pill,
-    backgroundColor: colors.olive,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   center: { textAlign: 'center' },
-  xp: { color: colors.olive },
-  olive: { color: colors.olive },
+  xp: { color: colors.accent },
+  olive: { color: colors.accent },
   card: { alignSelf: 'stretch' },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
@@ -254,12 +256,12 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: radius.pill,
-    backgroundColor: colors.olive,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   shareSection: { alignSelf: 'stretch', gap: spacing.md },
-  light: { color: colors.sand },
-  lightSoft: { color: colors.clayLight },
+  light: { color: colors.onDeep },
+  lightSoft: { color: colors.tint },
   footer: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.lg },
-});
+}));

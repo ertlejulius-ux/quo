@@ -3,13 +3,14 @@ import { X } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { colors, spacing } from '@/theme';
+import { spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
 
 // Title + close button for screens that open as a modal.
 export function ModalHeader({ title }: { title: string }) {
+  const colors = useColors();
   const { t } = useTranslation();
   return (
     <View style={styles.header}>
@@ -17,7 +18,7 @@ export function ModalHeader({ title }: { title: string }) {
         {title}
       </AppText>
       <IconButton
-        icon={<X size={24} color={colors.ink} />}
+        icon={<X size={24} color={colors.text} />}
         onPress={() => router.back()}
         accessibilityLabel={t('common.close')}
       />

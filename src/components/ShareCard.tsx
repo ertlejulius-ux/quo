@@ -1,10 +1,10 @@
 import { Image } from 'expo-image';
 import { Flame } from 'lucide-react-native';
 import { forwardRef } from 'react';
-import { StyleSheet, View, type ViewInstance } from 'react-native';
+import { View, type ViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { colors, fonts, radius, spacing } from '@/theme';
+import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -23,6 +23,8 @@ export const ShareCard = forwardRef<ViewInstance, Props>(function ShareCard(
   { photoUri, questTitle, streak, xp, inviteCode, headline },
   ref,
 ) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   return (
     <View ref={ref} collapsable={false} style={styles.card}>
@@ -39,7 +41,7 @@ export const ShareCard = forwardRef<ViewInstance, Props>(function ShareCard(
         </AppText>
         <View style={styles.row}>
           <View style={styles.pill}>
-            <Flame size={16} color={colors.terracotta} />
+            <Flame size={16} color={colors.warm} />
             <AppText style={styles.pillText}>{t('share.cardStreak', { count: streak })}</AppText>
           </View>
           <View style={styles.pill}>
@@ -54,17 +56,17 @@ export const ShareCard = forwardRef<ViewInstance, Props>(function ShareCard(
   );
 });
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   card: {
     width: 300,
     aspectRatio: 4 / 5,
     alignSelf: 'center',
     borderRadius: radius.cardLarge,
     overflow: 'hidden',
-    backgroundColor: colors.oliveDark,
+    backgroundColor: colors.accentDeep,
   },
   photo: { width: '100%', height: '55%' },
-  photoEmpty: { backgroundColor: colors.olive },
+  photoEmpty: { backgroundColor: colors.accent },
   body: {
     flex: 1,
     padding: spacing.lg,
@@ -75,13 +77,13 @@ const styles = StyleSheet.create({
     fontFamily: fonts.headingBold,
     fontSize: 18,
     lineHeight: 22,
-    color: colors.clayLight,
+    color: colors.onDeepMuted,
   },
   headline: {
     fontFamily: fonts.bodySemiBold,
     fontSize: 12,
     lineHeight: 16,
-    color: colors.clayLight,
+    color: colors.onDeepMuted,
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
@@ -89,18 +91,18 @@ const styles = StyleSheet.create({
     fontFamily: fonts.headingBold,
     fontSize: 20,
     lineHeight: 24,
-    color: colors.sand,
+    color: colors.onDeep,
   },
   row: { flexDirection: 'row', gap: spacing.sm },
   pill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: colors.sand,
+    backgroundColor: colors.onDeep,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.md,
     paddingVertical: 4,
   },
-  pillText: { fontFamily: fonts.bodySemiBold, fontSize: 13, lineHeight: 18, color: colors.ink },
-  invite: { fontFamily: fonts.body, fontSize: 11, lineHeight: 14, color: colors.clayLight },
-});
+  pillText: { fontFamily: fonts.bodySemiBold, fontSize: 13, lineHeight: 18, color: colors.accentDeep },
+  invite: { fontFamily: fonts.body, fontSize: 11, lineHeight: 14, color: colors.onDeepMuted },
+}));

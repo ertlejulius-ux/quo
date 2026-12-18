@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -7,7 +7,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { colors, radius } from '@/theme';
+import { makeStyles, radius, useColors } from '@/theme';
 
 type Props = {
   value: number; // 0..1
@@ -16,7 +16,10 @@ type Props = {
   accessibilityLabel: string;
 };
 
-export function ProgressBar({ value, color = colors.olive, height = 8, accessibilityLabel }: Props) {
+export function ProgressBar({ value, color, height = 8, accessibilityLabel }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
+  const fill = color ?? colors.accent;
   const clamped = Math.max(0, Math.min(1, value));
   const reduceMotion = useReducedMotion();
   const progress = useSharedValue(reduceMotion ? clamped : 0);
@@ -35,12 +38,12 @@ export function ProgressBar({ value, color = colors.olive, height = 8, accessibi
       accessibilityValue={{ min: 0, max: 100, now: Math.round(clamped * 100) }}
       style={[styles.track, { height }]}
     >
-      <Animated.View style={[styles.fill, { backgroundColor: color }, fillStyle]} />
+      <Animated.View style={[styles.fill, { backgroundColor: fill }, fillStyle]} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   track: {
     width: '100%',
     backgroundColor: colors.line,
@@ -51,4 +54,4 @@ const styles = StyleSheet.create({
     height: '100%',
     borderRadius: radius.pill,
   },
-});
+}));

@@ -1,15 +1,19 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Appearance } from 'react-native';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { changeLanguage, getDeviceLanguage, type LanguageCode } from '@/i18n';
 
 export type LanguageSetting = 'system' | LanguageCode;
+export type ThemeMode = 'system' | 'light' | 'dark';
 
 type SettingsState = {
   language: LanguageSetting;
+  themeMode: ThemeMode;
   remindersEnabled: boolean;
   setLanguage: (language: LanguageSetting) => void;
+  setThemeMode: (mode: ThemeMode) => void;
   setRemindersEnabled: (enabled: boolean) => void;
 };
 
@@ -18,19 +22,27 @@ export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
       language: 'system',
+      themeMode: 'system',
       remindersEnabled: true,
       setLanguage: (language) => {
         set({ language });
         applyLanguage(language);
+      },
+      setThemeMode: (themeMode) => {
+        set({ themeMode });
+        applyThemeMode(themeMode);
       },
       setRemindersEnabled: (remindersEnabled) => set({ remindersEnabled }),
     }),
     {
       name: 'quo-settings',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ language: s.language, remindersEnabled: s.remindersEnabled }),
+      partialize: (s) => ({ language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled }),
       onRehydrateStorage: () => (state) => {
-        if (state) applyLanguage(state.language);
+        if (state) {
+          applyLanguage(state.language);
+          applyThemeMode(state.themeMode);
+        }
       },
     },
   ),
@@ -38,4 +50,10 @@ export const useSettingsStore = create<SettingsState>()(
 
 export function applyLanguage(language: LanguageSetting) {
   changeLanguage(language === 'system' ? getDeviceLanguage() : language);
+}
+
+// Tells React Native which scheme to use; `useColorScheme()` (and with it every
+// themed component) follows. `null` hands control back to the phone.
+export function applyThemeMode(mode: ThemeMode) {
+  Appearance.setColorScheme(mode === 'system' ? 'unspecified' : mode);
 }

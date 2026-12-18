@@ -26,9 +26,10 @@ import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { errorMessage } from '@/lib/errors';
 import { useFlag } from '@/store/remote';
 import { useUserId } from '@/store/session';
-import { colors, spacing } from '@/theme';
+import { spacing, useColors } from '@/theme';
 
 export default function FriendsScreen() {
+  const colors = useColors();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const userId = useUserId();
@@ -132,7 +133,7 @@ export default function FriendsScreen() {
       onRefresh={onRefresh}
       headerRight={
         <IconButton
-          icon={<UserPlus size={24} color={colors.ink} />}
+          icon={<UserPlus size={24} color={colors.text} />}
           onPress={() => router.push('/friends/add')}
           accessibilityLabel={t('friends.addA11y')}
         />
@@ -175,12 +176,12 @@ export default function FriendsScreen() {
                 </View>
               </Pressable>
               {f.completed_today ? (
-                <Check size={20} color={colors.olive} />
+                <Check size={20} color={colors.accent} />
               ) : nudgesEnabled ? (
                 <Button
                   title={f.nudged_today ? t('friends.nudged') : t('friends.nudge')}
                   variant="secondary"
-                  icon={<Hand size={16} color={colors.ink} />}
+                  icon={<Hand size={16} color={colors.text} />}
                   disabled={!!f.nudged_today}
                   loading={nudging === f.user_id}
                   onPress={() => onNudge(f)}

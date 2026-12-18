@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
-import { colors, layout, radius, spacing } from '@/theme';
+import { type Colors, layout, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -18,14 +18,14 @@ type Props = {
   accessibilityHint?: string;
 };
 
-const variantStyles: Record<Variant, { bg: string; fg: string; border: string }> = {
-  primary: { bg: colors.ink, fg: colors.sand, border: colors.ink },
-  secondary: { bg: colors.paper, fg: colors.ink, border: colors.line },
-  ghost: { bg: 'transparent', fg: colors.ink, border: 'transparent' },
-  ghostLight: { bg: 'transparent', fg: colors.sand, border: 'transparent' }, // on dark backgrounds
-  light: { bg: colors.sand, fg: colors.ink, border: colors.sand },
-  danger: { bg: colors.paper, fg: colors.terracotta, border: colors.terracotta },
-};
+const getVariantStyles = (colors: Colors): Record<Variant, { bg: string; fg: string; border: string }> => ({
+  primary: { bg: colors.accent, fg: colors.onAccent, border: colors.accent },
+  secondary: { bg: colors.surface, fg: colors.text, border: colors.line },
+  ghost: { bg: 'transparent', fg: colors.text, border: 'transparent' },
+  ghostLight: { bg: 'transparent', fg: colors.onDeep, border: 'transparent' }, // on dark cards
+  light: { bg: colors.onDeep, fg: colors.accentDeep, border: colors.onDeep }, // on dark cards
+  danger: { bg: colors.surface, fg: colors.warm, border: colors.warm },
+});
 
 export function Button({
   title,
@@ -37,7 +37,8 @@ export function Button({
   style,
   accessibilityHint,
 }: Props) {
-  const v = variantStyles[variant];
+  const colors = useColors();
+  const v = getVariantStyles(colors)[variant];
   const inactive = disabled || loading;
 
   return (

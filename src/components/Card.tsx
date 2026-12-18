@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, type ViewStyle } from 'react-native';
+import { type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { colors, motion, radius, spacing } from '@/theme';
+import { makeStyles, motion, radius, spacing } from '@/theme';
 
 type Props = {
   children: ReactNode;
@@ -13,6 +13,7 @@ type Props = {
 };
 
 export function Card({ children, index = 0, dashed = false, dark = false, style }: Props) {
+  const styles = useStyles();
   return (
     <Animated.View
       entering={motion.cardIn(index)}
@@ -23,9 +24,9 @@ export function Card({ children, index = 0, dashed = false, dark = false, style 
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   card: {
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.line,
@@ -34,11 +35,11 @@ const styles = StyleSheet.create({
   },
   dashed: {
     borderStyle: 'dashed',
-    borderColor: colors.stone,
+    borderColor: colors.muted,
     backgroundColor: 'transparent',
   },
   dark: {
-    backgroundColor: colors.oliveDark,
-    borderColor: colors.oliveDark,
+    backgroundColor: colors.accentDeep,
+    borderColor: colors.accentDeep,
   },
-});
+}));

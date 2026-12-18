@@ -15,7 +15,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { fetchDashboard } from '@/api/admin';
@@ -27,12 +27,14 @@ import { useAdminQuery } from '@/components/admin/useAdmin';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { formatDate, formatNumber } from '@/i18n/format';
 import { useStaffRole } from '@/store/remote';
-import { colors, fonts, radius, spacing } from '@/theme';
+import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 type MenuItem = { href: Href; icon: LucideIcon; label: string; text: string; adminOnly?: boolean };
 
 // Start page of the admin area: numbers of the day and all tools.
 export default function AdminHome() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const role = useStaffRole();
   const dash = useAdminQuery(['dashboard'], fetchDashboard);
@@ -147,7 +149,7 @@ export default function AdminHome() {
             subtitle={m.text}
             left={
               <View style={styles.icon}>
-                <m.icon size={20} color={colors.paper} />
+                <m.icon size={20} color={colors.onAccent} />
               </View>
             }
             onPress={() => router.push(m.href)}
@@ -161,6 +163,7 @@ export default function AdminHome() {
 }
 
 function Kpi({ label, value, text, alert }: { label: string; value?: number; text?: string; alert?: boolean }) {
+  const styles = useStyles();
   const shown = text ?? formatNumber(value ?? 0);
   return (
     <View style={[styles.kpi, alert && styles.kpiAlert]} accessible accessibilityLabel={`${label}: ${shown}`}>
@@ -172,20 +175,20 @@ function Kpi({ label, value, text, alert }: { label: string; value?: number; tex
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   kpi: {
     width: '31.8%',
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     borderRadius: radius.button,
     borderWidth: 1,
     borderColor: colors.line,
     padding: spacing.md,
     gap: 2,
   },
-  kpiAlert: { borderColor: colors.terracotta },
-  kpiValue: { fontFamily: fonts.headingBold, fontSize: 22, lineHeight: 28, color: colors.ink },
-  kpiValueAlert: { color: colors.terracotta },
+  kpiAlert: { borderColor: colors.warm },
+  kpiValue: { fontFamily: fonts.headingBold, fontSize: 22, lineHeight: 28, color: colors.text },
+  kpiValueAlert: { color: colors.warm },
   tableRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   colDate: { flex: 1.4 },
   col: { flex: 1, textAlign: 'right' },
@@ -196,9 +199,9 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: radius.pill,
-    backgroundColor: colors.oliveDark,
+    backgroundColor: colors.accentDeep,
     alignItems: 'center',
     justifyContent: 'center',
   },
   footer: { textAlign: 'center', marginTop: spacing.lg },
-});
+}));

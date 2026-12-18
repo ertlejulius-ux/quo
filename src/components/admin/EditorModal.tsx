@@ -5,14 +5,13 @@ import {
   Modal,
   Platform,
   ScrollView,
-  StyleSheet,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
 import { errorMessage } from "@/lib/errors";
-import { colors, layout, spacing } from "@/theme";
+import { layout, makeStyles, spacing } from '@/theme';
 
 import { AppText } from "../AppText";
 import { Button } from "../Button";
@@ -57,6 +56,7 @@ function EditorBody({
   onDelete,
   onClose,
 }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const [draft, setDraft] = useState<Draft>(() => toDraft(fields, initial));
   const [busy, setBusy] = useState<null | "save" | "delete">(null);
@@ -143,8 +143,8 @@ function EditorBody({
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.sand },
+const useStyles = makeStyles((colors) => ({
+  safe: { flex: 1, backgroundColor: colors.bg },
   flex: { flex: 1 },
   header: { paddingHorizontal: layout.screenPadding },
   content: {
@@ -152,4 +152,4 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
     paddingBottom: spacing.xxxl,
   },
-});
+}));

@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Achievement } from '@/api/types';
-import { colors, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { BadgeIcon } from './BadgeIcon';
@@ -16,6 +16,8 @@ type Props = {
 
 // Grid of badges: unlocked ones in olive, locked ones grey with progress.
 export function AchievementGrid({ achievements, showProgress = true, limit }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const list = limit ? achievements.slice(0, limit) : achievements;
   return (
@@ -32,7 +34,7 @@ export function AchievementGrid({ achievements, showProgress = true, limit }: Pr
             }`}
           >
             <View style={[styles.circle, unlocked ? styles.unlocked : styles.locked]}>
-              <BadgeIcon name={a.icon} size={26} color={unlocked ? colors.paper : colors.stone} />
+              <BadgeIcon name={a.icon} size={26} color={unlocked ? colors.onAccent : colors.muted} />
             </View>
             <AppText variant="label" numberOfLines={2} style={styles.title}>
               {a.title}
@@ -49,7 +51,7 @@ export function AchievementGrid({ achievements, showProgress = true, limit }: Pr
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -70,11 +72,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   unlocked: {
-    backgroundColor: colors.olive,
-    borderColor: colors.olive,
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   locked: {
-    backgroundColor: colors.sand,
+    backgroundColor: colors.bg,
     borderColor: colors.line,
     borderStyle: 'dashed',
   },
@@ -85,4 +87,4 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     paddingHorizontal: spacing.sm,
   },
-});
+}));

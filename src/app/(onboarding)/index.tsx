@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Redirect, router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { StyleSheet, View, type TextInputInstance } from 'react-native';
+import { View, type TextInputInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { setBirthdate } from '@/api/profile';
@@ -13,10 +13,11 @@ import { useMyProfile } from '@/hooks/queries';
 import { toIsoDate } from '@/lib/date';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
-import { colors, spacing } from '@/theme';
+import { makeStyles, spacing } from '@/theme';
 
 // Age check (minimum age 18). The database decides and remembers the result.
 export default function AgeScreen() {
+  const styles = useStyles();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const profile = useMyProfile();
@@ -122,12 +123,12 @@ export default function AgeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   row: {
     flexDirection: 'row',
     gap: spacing.sm,
   },
   small: { flex: 1 },
   large: { flex: 1.6 },
-  error: { color: colors.terracotta },
-});
+  error: { color: colors.warm },
+}));

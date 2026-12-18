@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -11,11 +11,13 @@ import { IconButton } from '@/components/IconButton';
 import { TextField } from '@/components/TextField';
 import { sendEmailCode, sendSmsCode, verifyEmailCode, verifySmsCode } from '@/lib/auth';
 import { errorMessage } from '@/lib/errors';
-import { colors, layout, spacing } from '@/theme';
+import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 const RESEND_SECONDS = 30;
 
 export default function VerifyScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const { channel, target } = useLocalSearchParams<{ channel: 'email' | 'phone'; target: string }>();
   const [code, setCode] = useState('');
@@ -65,7 +67,7 @@ export default function VerifyScreen() {
       >
         <View style={styles.content}>
           <IconButton
-            icon={<ArrowLeft size={24} color={colors.ink} />}
+            icon={<ArrowLeft size={24} color={colors.text} />}
             onPress={() => router.back()}
             accessibilityLabel={t('common.back')}
           />
@@ -112,8 +114,8 @@ export default function VerifyScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.sand },
+const useStyles = makeStyles((colors) => ({
+  safe: { flex: 1, backgroundColor: colors.bg },
   flex: { flex: 1 },
   content: {
     flex: 1,
@@ -129,4 +131,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: layout.screenPadding,
     paddingBottom: spacing.lg,
   },
-});
+}));

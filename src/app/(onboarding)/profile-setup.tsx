@@ -4,7 +4,7 @@ import { Redirect } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { Camera } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { completeOnboarding, isUsernameAvailable } from '@/api/profile';
@@ -20,12 +20,14 @@ import { useInviteStore } from '@/store/invite';
 import { useOnboardingStore } from '@/store/onboarding';
 import { useFlag, useLinks } from '@/store/remote';
 import { useUserId } from '@/store/session';
-import { colors, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 import i18n from '@/i18n';
 
 const USERNAME_PATTERN = /^[a-z0-9_.]{3,20}$/;
 
 export default function ProfileStepScreen() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const userId = useUserId();
   const queryClient = useQueryClient();
@@ -150,7 +152,7 @@ export default function ProfileStepScreen() {
         {avatarUri ? (
           <Image source={{ uri: avatarUri }} style={styles.avatarImage} />
         ) : (
-          <Camera size={28} color={colors.stone} />
+          <Camera size={28} color={colors.muted} />
         )}
       </Pressable>
       <AppText variant="label" style={styles.center}>
@@ -219,13 +221,13 @@ export default function ProfileStepScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   avatar: {
     alignSelf: 'center',
     width: 96,
     height: 96,
     borderRadius: radius.pill,
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.line,
     alignItems: 'center',
@@ -241,11 +243,11 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   link: {
-    color: colors.ink,
+    color: colors.text,
     textDecorationLine: 'underline',
   },
   error: {
-    color: colors.terracotta,
+    color: colors.warm,
     textAlign: 'center',
   },
-});
+}));

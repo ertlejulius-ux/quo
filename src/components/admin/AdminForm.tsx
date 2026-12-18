@@ -1,7 +1,7 @@
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { colors, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from '../AppText';
 import { TextField } from '../TextField';
@@ -15,6 +15,8 @@ type Props = {
 };
 
 export function AdminForm({ fields, draft, onChange, readOnlyKeys = [] }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const set = (key: string, value: unknown) => onChange({ ...draft, [key]: value });
 
@@ -33,8 +35,8 @@ export function AdminForm({ fields, draft, onChange, readOnlyKeys = [] }: Props)
                 <Switch
                   value={!!draft[f.key]}
                   onValueChange={(v) => set(f.key, v)}
-                  trackColor={{ true: colors.olive, false: colors.line }}
-                  thumbColor={colors.paper}
+                  trackColor={{ true: colors.accent, false: colors.line }}
+                  thumbColor={colors.surface}
                   accessibilityLabel={f.label}
                 />
               </View>
@@ -120,7 +122,7 @@ export function AdminForm({ fields, draft, onChange, readOnlyKeys = [] }: Props)
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   form: { gap: spacing.lg },
   group: { gap: spacing.sm },
   flex: { flex: 1, gap: 2 },
@@ -135,8 +137,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.line,
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
   },
-  chipOn: { backgroundColor: colors.ink, borderColor: colors.ink },
-  chipTextOn: { color: colors.sand },
-});
+  chipOn: { backgroundColor: colors.text, borderColor: colors.text },
+  chipTextOn: { color: colors.bg },
+}));

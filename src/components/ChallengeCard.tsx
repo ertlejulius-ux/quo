@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { Challenge } from '@/api/types';
 import { formatDate, formatNumber } from '@/i18n/format';
-import { colors, spacing } from '@/theme';
+import { spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
@@ -21,13 +21,14 @@ type Props = {
 
 // A goal for the whole city, e.g. "Vienna: 1,000 quests this week".
 export function ChallengeCard({ challenge: c, index = 0, busy, onClaim }: Props) {
+  const colors = useColors();
   const { t } = useTranslation();
   const reached = c.progress >= c.target;
   const canClaim = reached && c.my_count > 0 && !c.claimed && c.reward_xp > 0;
   return (
     <Card index={index}>
       <View style={styles.row}>
-        <Users size={20} color={colors.olive} />
+        <Users size={20} color={colors.accent} />
         <AppText variant="label" style={styles.flex}>
           {c.city_id ? t(`cities.${c.city_id}`) : t('challenges.everyone')}
           {' · '}
