@@ -9,7 +9,7 @@ export type CheckInLocation = { latitude: number; longitude: number; accuracy: n
 export async function getCheckInLocation(required: boolean): Promise<CheckInLocation | null> {
   const permission = await Location.requestForegroundPermissionsAsync();
   if (!permission.granted) {
-    if (required) throw new AppError('LOCATION_REQUIRED');
+    if (required) throw new AppError('LOCATION_DENIED');
     return null;
   }
 
@@ -26,7 +26,8 @@ export async function getCheckInLocation(required: boolean): Promise<CheckInLoca
     };
   } catch (e) {
     if (e instanceof AppError) throw e;
-    if (required) throw new AppError('LOCATION_REQUIRED');
+    // Location services off, no signal, timeout: the permission itself is fine.
+    if (required) throw new AppError('LOCATION_UNAVAILABLE');
     return null;
   }
 }

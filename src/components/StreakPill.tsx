@@ -1,24 +1,22 @@
-import { Flame } from 'lucide-react-native';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
+import { fonts, makeStyles, spacing, useColors } from '@/theme';
 
 import { CountUp } from './CountUp';
+import { FlameIcon } from './marks';
 
 type Props = { streak: number; atRisk?: boolean };
 
+// Streak in the header: the drawn flame, filled once the day is done, and the number.
+// No warning colours and no pulsing: an open day is just an open day.
 export function StreakPill({ streak, atRisk = false }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
   return (
-    <View
-      accessible
-      accessibilityLabel={t('today.streakA11y', { count: streak })}
-      style={[styles.pill, atRisk && styles.atRisk]}
-    >
-      <Flame size={18} color={colors.warm} strokeWidth={2} />
+    <View accessible accessibilityLabel={t('today.streakA11y', { count: streak })} style={styles.pill}>
+      <FlameIcon size={22} color={colors.warm} filled={!atRisk && streak > 0} />
       <CountUp value={streak} variant="bodyStrong" style={styles.number} />
     </View>
   );
@@ -29,18 +27,12 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    paddingHorizontal: spacing.md,
-    minHeight: 36,
-    borderRadius: radius.pill,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.line,
-  },
-  atRisk: {
-    borderColor: colors.warm,
+    paddingHorizontal: spacing.sm,
+    minHeight: 44,
   },
   number: {
     fontFamily: fonts.headingBold,
-    color: colors.text,
+    color: colors.warm,
+    fontVariant: ['tabular-nums'],
   },
 }));

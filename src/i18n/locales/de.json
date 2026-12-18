@@ -168,7 +168,8 @@
     "xpBoosted": "{{xp}} XP",
     "featured": "Quest des Tages",
     "doneCount_one": "{{count}} Person heute",
-    "doneCount_other": "{{count}} Personen heute"
+    "doneCount_other": "{{count}} Personen heute",
+    "xpBoostedA11y": "{{xp}} XP statt {{base}} XP, wegen eines Boosts"
   },
   "today": {
     "title": "Heute",
@@ -176,23 +177,28 @@
     "startThisQuest": "Diese Quest machen",
     "easyAlternative": "Alternative",
     "done": "Erledigt",
-    "allDone": "Für heute geschafft. Morgen wartet die nächste Quest.",
-    "streakAtRisk_one": "Dein Streak von {{count}} Tag ist in Gefahr. Mach heute eine Quest.",
-    "streakAtRisk_other": "Dein Streak von {{count}} Tagen ist in Gefahr. Mach heute eine Quest.",
+    "allDone": "Für heute geschafft. Die Stadt bleibt bis morgen, wo sie ist.",
+    "streakAtRisk_one": "Dein Streak steht bei {{count}} Tag. Heute ist noch Platz für eine Quest.",
+    "streakAtRisk_other": "Dein Streak steht bei {{count}} Tagen. Heute ist noch Platz für eine Quest.",
     "bossTitle": "Boss der Woche",
     "thisWeek": "Diese Woche",
     "dayDone": "erledigt",
     "dayOpen": "offen",
     "streakA11y_one": "Streak: {{count}} Tag",
     "streakA11y_other": "Streak: {{count}} Tage",
-    "reroll": "Andere Quest",
+    "reroll": "Quest tauschen",
     "rerollTitle": "Quest tauschen?",
-    "rerollText": "Du bekommst eine andere Quest. Das geht einmal am Tag.",
     "rerollConfirm": "Tauschen",
     "freezes_one": "{{count}} von {{max}} Streak-Schutz: rettet deinen Streak, wenn du einen Tag verpasst.",
     "freezes_other": "{{count}} von {{max}} Streak-Schutz: rettet deinen Streak, wenn du einen Tag verpasst.",
     "nextMilestone_one": "Noch {{count}} Tag bis zum {{days}}-Tage-Meilenstein.",
-    "nextMilestone_other": "Noch {{count}} Tage bis zum {{days}}-Tage-Meilenstein."
+    "nextMilestone_other": "Noch {{count}} Tage bis zum {{days}}-Tage-Meilenstein.",
+    "questOfTheDay": "Heutige Quest",
+    "rerollText_one": "Du bekommst eine andere Quest. Danach hast du heute noch {{count}} Tausch übrig.",
+    "rerollText_other": "Du bekommst eine andere Quest. Danach hast du heute noch {{count}} Tausche übrig.",
+    "rerollsLeft_one": "Noch {{count}} Tausch heute",
+    "rerollsLeft_other": "Noch {{count}} Tausche heute",
+    "rerollNone": "Heute kannst du nicht mehr tauschen."
   },
   "progress": {
     "level": "Level {{level}}",
@@ -204,8 +210,8 @@
     "cameraText": "Für den Beweis brauchst du ein Live-Foto. Fotos aus der Galerie zählen nicht.",
     "cameraAllow": "Kamera erlauben",
     "openSettings": "Einstellungen öffnen",
-    "hintPlace": "Fotografiere den Ort, nicht fremde Personen.",
-    "hintSelfie": "Jetzt ein Selfie von dir.",
+    "hintPlace": "Zeig, was du gefunden hast.",
+    "hintSelfie": "Jetzt du.",
     "stepPlace": "Foto vom Ort",
     "stepSelfie": "Selfie",
     "stepCheckIn": "Standort-Check-in",
@@ -220,7 +226,19 @@
     "tooFar": "Du bist noch etwa {{meters}} m vom Quest-Ort entfernt. Geh näher hin und versuch es nochmal.",
     "a11yBackCamera": "Kamera-Vorschau, Rückkamera",
     "a11yFrontCamera": "Kamera-Vorschau, Selfie-Kamera",
-    "a11yPreview": "Vorschau deines ersten Fotos"
+    "a11yPreview": "Vorschau deines ersten Fotos",
+    "introCta": "Kamera öffnen",
+    "introPhotos": "Du machst ein Live-Foto vom Ort und ein Selfie. Fotos aus der Galerie zählen nicht. Fotografiere den Ort, nicht fremde Personen.",
+    "locationNote": "Für diese Quest prüfen wir kurz, ob du vor Ort bist.",
+    "audience": "Nur deine Freunde sehen den Beitrag.",
+    "progress": "{{step}} von 2",
+    "retakePlace": "Ortsfoto neu",
+    "retakeSelfie": "Selfie neu",
+    "coopExplain": "Team-Bonus: Ihr bekommt beide Bonus-XP, wenn ihr euch am selben Tag gegenseitig markiert.",
+    "checking": "Wir prüfen, ob deine Quest angekommen ist.",
+    "checkFailed": "Wir konnten nicht prüfen, ob deine Quest angekommen ist. Deine Fotos sind noch da. Versuch es gleich nochmal.",
+    "checkAgain": "Nochmal prüfen",
+    "backToToday": "Zurück zu Heute"
   },
   "success": {
     "title": "Quest geschafft",
@@ -240,7 +258,24 @@
     "milestoneFreezes_one": "{{days}}-Tage-Meilenstein: +{{xp}} XP und {{count}} Streak-Schutz",
     "milestoneFreezes_other": "{{days}}-Tage-Meilenstein: +{{xp}} XP und {{count}} Streak-Schutz",
     "badgesTitle_one": "Neues Badge",
-    "badgesTitle_other": "{{count}} neue Badges"
+    "badgesTitle_other": "{{count}} neue Badges",
+    "dry": "Das Sofa hat es überlebt.",
+    "firstReveal": "Ein Stück deiner Stadt ist jetzt sichtbar.",
+    "newCells_one": "{{count}} neues Feld aufgedeckt",
+    "newCells_other": "{{count}} neue Felder aufgedeckt",
+    "newCellsLong_one": "{{count}} neues Feld deiner Stadt ist jetzt sichtbar.",
+    "newCellsLong_other": "{{count}} neue Felder deiner Stadt sind jetzt sichtbar.",
+    "milestoneLead_one": "{{count}} Tag in Folge",
+    "milestoneLead_other": "{{count}} Tage in Folge",
+    "rowQuest": "Quest",
+    "rowBoost": "Boost ×{{multiplier}}",
+    "rowCoop": "Team-Bonus mit {{names}}",
+    "rowReferral": "Willkommensbonus",
+    "rowMilestone": "Meilenstein: {{days}} Tage",
+    "rowMilestoneFreezes_one": "Meilenstein: {{days}} Tage und {{count}} Streak-Schutz",
+    "rowMilestoneFreezes_other": "Meilenstein: {{days}} Tage und {{count}} Streak-Schutz",
+    "streakLine_one": "{{count}} Tag in Folge",
+    "streakLine_other": "{{count}} Tage in Folge"
   },
   "friends": {
     "title": "Freunde",
@@ -271,11 +306,13 @@
     "todayTitle": "Heute",
     "doneToday": "Quest geschafft",
     "notYet": "Noch keine Quest",
-    "streakOpen_one": "{{count}} Tag Streak in Gefahr",
-    "streakOpen_other": "{{count}} Tage Streak in Gefahr",
+    "streakOpen_one": "{{count}} Tag Streak, heute noch offen",
+    "streakOpen_other": "{{count}} Tage Streak, heute noch offen",
     "nudge": "Anstupsen",
     "nudged": "Angestupst",
-    "suggestions": "Vielleicht kennst du"
+    "suggestions": "Vielleicht kennst du",
+    "todaySummary_one": "{{done}} von {{count}} Freund war heute draußen.",
+    "todaySummary_other": "{{done}} von {{count}} Freunden waren heute draußen."
   },
   "feed": {
     "title": "Feed",
@@ -289,12 +326,14 @@
     "commentsA11y_other": "{{count}} Kommentare",
     "openComments": "Kommentare ansehen",
     "loadMore": "Mehr laden",
-    "emptyTitle": "Noch ruhig hier",
+    "emptyTitle": "Heute hat noch niemand etwas geteilt.",
     "emptyText": "Sobald du oder deine Freunde eine Quest erledigen, siehst du es hier.",
-    "emptyNoFriendsTitle": "Allein ist es langweilig",
-    "emptyNoFriendsText": "Füge Freunde hinzu, um ihre Quests zu sehen und sie zum Duell herauszufordern.",
+    "emptyNoFriendsTitle": "Noch niemand hier",
+    "emptyNoFriendsText": "Such nach einem Benutzernamen oder teile deinen Einladungslink.",
     "openProfileA11y": "Profil von {{name}} öffnen",
-    "with": "mit {{names}}"
+    "with": "mit {{names}}",
+    "streakShort_one": "{{count}} Tag Streak",
+    "streakShort_other": "{{count}} Tage Streak"
   },
   "comments": {
     "title": "Kommentare",
@@ -321,7 +360,9 @@
     "scoreA11y": "Du hast {{me}} XP, {{name}} hat {{them}} XP.",
     "newTitle": "Duell starten",
     "newText": "Wähle einen Freund. Das Duell läuft diese Woche von Montag bis Sonntag.",
-    "send": "Herausfordern"
+    "send": "Herausfordern",
+    "emptyShort": "Wer bis Sonntag mehr XP hat, gewinnt.",
+    "tied": "Gleichstand. Läuft bis {{date}}."
   },
   "report": {
     "title": "Warum meldest du das?",
@@ -373,7 +414,10 @@
     "monthQuests": "Quests",
     "monthXp": "XP",
     "monthDays": "aktive Tage",
-    "monthDistricts": "neue Bezirke"
+    "monthDistricts": "neue Bezirke",
+    "weekTitle": "Diese Woche",
+    "streakDays_one": "{{count}} Tag in Folge",
+    "streakDays_other": "{{count}} Tage in Folge"
   },
   "settings": {
     "title": "Einstellungen",
@@ -482,7 +526,10 @@
     "INVALID_TOKEN": "Push konnte nicht eingerichtet werden.",
     "CANNOT_BAN_SELF": "Du kannst dich nicht selbst sperren.",
     "CANNOT_CHANGE_OWN_ROLE": "Du kannst deine eigene Rolle nicht ändern.",
-    "QUEST_NOT_FOUND": "Diese Quest gibt es nicht."
+    "QUEST_NOT_FOUND": "Diese Quest gibt es nicht.",
+    "LOCATION_DENIED": "Der Standortzugriff ist aus. Erlaube ihn in den Einstellungen, dann prüfen wir kurz, ob du vor Ort bist.",
+    "LOCATION_UNAVAILABLE": "Wir kommen gerade nicht an deinen Standort. Prüf, ob die Ortungsdienste an sind, und versuch es nochmal.",
+    "LOCATION_INACCURATE": "Dein Standort ist noch zu ungenau. Versuch's unter freiem Himmel."
   },
   "boost": {
     "title": "{{multiplier}}× XP",
@@ -516,7 +563,10 @@
     "cardMilestone_other": "{{count}} Tage in Folge",
     "cardInvite": "Mach mit bei quo · Code {{code}}",
     "inviteMessage": "Jeden Tag eine kleine Quest in deiner Stadt. Mach mit bei quo: {{link}} (Code: {{code}}) {{hashtag}}",
-    "questMessage": "Heute geschafft: {{quest}}. Mach mit bei quo, Code {{code}}"
+    "questMessage": "Heute geschafft: {{quest}}. Mach mit bei quo, Code {{code}}",
+    "previewNote": "Das verlässt Quo: nur diese Karte, ohne Ort. Du entscheidest, ob sie geteilt wird.",
+    "withPhoto": "Mein Foto auf die Karte",
+    "resultMessage": "Heute geschafft: +{{xp}} XP. Mach mit bei quo, Code {{code}}"
   },
   "invite": {
     "title": "Freunde einladen",
@@ -560,7 +610,8 @@
     "unlockedOn": "Freigeschaltet am {{date}}",
     "progressA11y": "{{progress}} von {{target}}",
     "summary_one": "{{count}} von {{total}} Badges freigeschaltet",
-    "summary_other": "{{count}} von {{total}} Badges freigeschaltet"
+    "summary_other": "{{count}} von {{total}} Badges freigeschaltet",
+    "earnedShort": "Erreicht"
   },
   "userProfile": {
     "mutual_one": "{{count}} gemeinsamer Freund",
@@ -924,5 +975,23 @@
     "audit": {
       "intro": "Die letzten 200 Änderungen im Admin-Bereich."
     }
+  },
+  "week": {
+    "a11y": "Diese Woche",
+    "status": {
+      "complete": "erledigt",
+      "today": "heute, noch offen",
+      "missed": "verpasst",
+      "frozen": "mit einem Freeze gerettet",
+      "future": "kommt noch",
+      "before": "vor deinem Start"
+    }
+  },
+  "photo": {
+    "rear": "Foto vom Ort",
+    "selfie": "Selfie",
+    "open": "Vollbild öffnen",
+    "close": "Schließen",
+    "swap": "{{name}} groß anzeigen"
   }
 }

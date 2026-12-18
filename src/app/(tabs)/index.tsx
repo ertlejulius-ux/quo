@@ -1,7 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
-import { Shuffle, Snowflake } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -9,24 +8,22 @@ import { useTranslation } from 'react-i18next';
 import { claimChallengeReward, rerollQuest } from '@/api/growth';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { AppText } from '@/components/AppText';
-import { BoostBanner } from '@/components/BoostBanner';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { ChallengeCard } from '@/components/ChallengeCard';
 import { NotificationBell } from '@/components/NotificationBell';
-import { ProgressBar } from '@/components/ProgressBar';
 import { QuestCard } from '@/components/QuestCard';
 import { Screen } from '@/components/Screen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { StreakPill } from '@/components/StreakPill';
-import { WeekStreak } from '@/components/WeekStreak';
+import { WeekLine } from '@/components/WeekLine';
 import { useChallenges, useLanguage, useProgress, useToday } from '@/hooks/queries';
 import { useReminderSync } from '@/hooks/useReminderSync';
-import { formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
 import { useAnnouncements, useFlag, useRemoteStore } from '@/store/remote';
 import { spacing, useColors } from '@/theme';
+import { FrozenDayIcon } from '@/components/marks';
 
 export default function TodayScreen() {
   const colors = useColors();
@@ -62,14 +59,14 @@ export default function TodayScreen() {
 
   if (today.isPending) {
     return (
-      <Screen title={t('today.title')} headerRight={header}>
+      <Screen brand title={t('today.title')} headerRight={header}>
         <LoadingView />
       </Screen>
     );
   }
   if (today.isError) {
     return (
-      <Screen title={t('today.title')} headerRight={header}>
+      <Screen brand title={t('today.title')} headerRight={header}>
         <ErrorView error={today.error} onRetry={onRefresh} />
       </Screen>
     );
@@ -79,12 +76,10 @@ export default function TodayScreen() {
   const dailyDone = d.completed_slot !== null;
   const open = (questId: string) => router.push({ pathname: '/quest/[id]', params: { id: questId } });
 
-  const levelRange = p ? p.level_xp_next - p.level_xp_start : 1;
-  const levelValue = p ? (p.xp_total - p.level_xp_start) / levelRange : 0;
   const canReroll = rerollEnabled && !dailyDone && (d.rerolls_left ?? 0) > 0;
 
   function onReroll() {
-    Alert.alert(t('today.rerollTitle'), t('today.rerollText'), [
+    Alert.alert(t('today.rerollTitle'), t('today.rerollText', { count: d.rerolls_left ?? 0 }), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('today.rerollConfirm'),
@@ -120,7 +115,7 @@ export default function TodayScreen() {
   const openChallenges = (challenges.data ?? []).filter((c) => !c.ended || (c.progress >= c.target && !c.claimed));
 
   return (
-    <Screen title={t('today.title')} headerRight={header} refreshing={refreshing} onRefresh={onRefresh}>
+    <Screen brand title={t('today.title')} headerRight={header} refreshing={refreshing} onRefresh={onRefresh}>
       {updateAvailable && storeUrl ? (
         <Card>
           <AppText variant="bodyStrong">{t('gate.softUpdateTitle')}</AppText>
@@ -132,12 +127,18 @@ export default function TodayScreen() {
         <AnnouncementBanner key={a.id} announcement={a} index={i} />
       ))}
 
-      {d.boost ? <BoostBanner boost={d.boost} /> : null}
-
-      {dailyDone ? (
-        <AppText variant="bodyStrong">{t('today.allDone')}</AppText>
-      ) : p?.streak_at_risk ? (
-        <AppText variant="bodyStrong">{t('today.streakAtRisk', { count: p.current_streak })}</AppText>
+      {p ? (
+        <View style={styles.weekBlock}>
+          <WeekLine week={p.week} today={d.date} />
+          {p.max_freezes ? (
+            <View style={styles.freezeRow}>
+              <FrozenDayIcon size={18} color={colors.muted} />
+              <AppText variant="secondary" style={styles.flex}>
+                {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
+              </AppText>
+            </View>
+          ) : null}
+        </View>
       ) : null}
 
       <QuestCard
@@ -149,14 +150,23 @@ export default function TodayScreen() {
         onStart={() => open(d.main.id)}
       />
 
-      {canReroll ? (
-        <Button
-          title={t('today.reroll')}
-          variant="ghost"
-          icon={<Shuffle size={18} color={colors.text} />}
-          onPress={onReroll}
-          loading={rerolling}
-        />
+      {dailyDone ? (
+        <AppText variant="bodyStrong" accessibilityLiveRegion="polite">
+          {t('today.allDone')}
+        </AppText>
+      ) : p?.streak_at_risk ? (
+        <AppText variant="secondary">{t('today.streakAtRisk', { count: p.current_streak })}</AppText>
+      ) : null}
+
+      {!dailyDone && rerollEnabled ? (
+        canReroll ? (
+          <View style={styles.rerollRow}>
+            <Button title={t('today.reroll')} variant="ghost" onPress={onReroll} loading={rerolling} style={styles.rerollButton} />
+            <AppText variant="secondary">{t('today.rerollsLeft', { count: d.rerolls_left ?? 0 })}</AppText>
+          </View>
+        ) : (
+          <AppText variant="secondary">{t('today.rerollNone')}</AppText>
+        )
       ) : null}
 
       {d.completed_slot !== 'main' ? (
@@ -171,17 +181,12 @@ export default function TodayScreen() {
       ) : null}
 
       {d.boss ? (
-        <View style={styles.section}>
-          <AppText variant="heading" accessibilityRole="header">
-            {t('today.bossTitle')}
-          </AppText>
-          <QuestCard index={2} quest={d.boss} variant="boss" done={d.boss_completed} onStart={() => open(d.boss!.id)} />
-        </View>
+        <QuestCard index={2} quest={d.boss} variant="boss" done={d.boss_completed} onStart={() => open(d.boss!.id)} />
       ) : null}
 
       {openChallenges.length > 0 ? (
         <View style={styles.section}>
-          <AppText variant="heading" accessibilityRole="header">
+          <AppText variant="label" accessibilityRole="header">
             {t('challenges.title')}
           </AppText>
           {openChallenges.map((c, i) => (
@@ -195,38 +200,6 @@ export default function TodayScreen() {
           ))}
         </View>
       ) : null}
-
-      {p ? (
-        <Card index={4}>
-          <AppText variant="heading" accessibilityRole="header">
-            {t('today.thisWeek')}
-          </AppText>
-          <WeekStreak week={p.week} today={d.date} />
-          {p.max_freezes ? (
-            <View style={styles.freezeRow}>
-              <Snowflake size={16} color={colors.accent} />
-              <AppText variant="secondary" style={styles.flex}>
-                {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
-              </AppText>
-            </View>
-          ) : null}
-          {p.next_milestone ? (
-            <AppText variant="secondary">
-              {t('today.nextMilestone', { count: p.next_milestone - p.current_streak, days: p.next_milestone })}
-            </AppText>
-          ) : null}
-          <View style={styles.levelRow}>
-            <AppText variant="bodyStrong">{t('progress.level', { level: p.level })}</AppText>
-            <AppText variant="secondary">
-              {t('progress.xpToNext', {
-                xp: formatNumber(p.level_xp_next - p.xp_total),
-                level: p.level + 1,
-              })}
-            </AppText>
-          </View>
-          <ProgressBar value={levelValue} accessibilityLabel={t('progress.levelA11y', { level: p.level })} />
-        </Card>
-      ) : null}
     </Screen>
   );
 }
@@ -237,6 +210,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.xs,
   },
+  weekBlock: {
+    gap: spacing.md,
+  },
   section: {
     gap: spacing.md,
   },
@@ -246,12 +222,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.sm,
   },
-  levelRow: {
+  rerollRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
+    alignItems: 'center',
     flexWrap: 'wrap',
     gap: spacing.sm,
-    marginTop: spacing.sm,
+  },
+  rerollButton: {
+    alignSelf: 'flex-start',
   },
 });

@@ -1,5 +1,5 @@
-import { Swords } from 'lucide-react-native';
-import { View } from 'react-native';
+import { ChevronRight, Swords } from 'lucide-react-native';
+import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Duel } from '@/api/types';
@@ -7,9 +7,7 @@ import { formatDate, formatNumber } from '@/i18n/format';
 import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
-import { Avatar } from './Avatar';
 import { Button } from './Button';
-import { Card } from './Card';
 
 type Props = {
   duel: Duel | null;
@@ -24,26 +22,28 @@ function weekEnd(weekStart: string) {
   return new Date(new Date(`${weekStart}T12:00:00Z`).getTime() + 6 * 24 * 60 * 60 * 1000);
 }
 
-// Dark olive card: this week's 1-on-1 XP duel.
-export function DuelCard({ duel, myName, myAvatarPath, onChallenge, onRespond, busy }: Props) {
+// This week's 1-on-1 XP duel. With a duel: one deep surface, names and XP on one baseline.
+// Without one: just a quiet row, no panel.
+export function DuelCard({ duel, myName, onChallenge, onRespond, busy }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
 
   if (!duel) {
     return (
-      <Card dark>
-        <View style={styles.titleRow}>
-          <Swords size={20} color={colors.onDeep} />
-          <AppText variant="heading" style={styles.light}>
-            {t('duel.title')}
-          </AppText>
+      <Pressable
+        onPress={onChallenge}
+        accessibilityRole="button"
+        accessibilityLabel={t('duel.challenge')}
+        style={({ pressed }) => [styles.quietRow, pressed && styles.pressed]}
+      >
+        <Swords size={20} color={colors.text} strokeWidth={1.8} />
+        <View style={styles.flex}>
+          <AppText variant="bodyStrong">{t('duel.challenge')}</AppText>
+          <AppText variant="secondary">{t('duel.emptyShort')}</AppText>
         </View>
-        <AppText variant="body" style={styles.soft}>
-          {t('duel.empty')}
-        </AppText>
-        <Button title={t('duel.challenge')} variant="light" onPress={onChallenge} />
-      </Card>
+        <ChevronRight size={20} color={colors.muted} />
+      </Pressable>
     );
   }
 
@@ -59,32 +59,29 @@ export function DuelCard({ duel, myName, myAvatarPath, onChallenge, onRespond, b
   } else if (duel.finished) {
     statusText =
       leading === 'me' ? t('duel.won') : leading === 'them' ? t('duel.lost') : t('duel.draw');
+  } else if (leading === 'tie') {
+    statusText = t('duel.tied', { date: formatDate(weekEnd(duel.week_start), { weekday: 'long' }) });
   } else {
     statusText = t('duel.until', { date: formatDate(weekEnd(duel.week_start), { weekday: 'long' }) });
   }
 
   return (
-    <Card dark>
+    <View style={styles.deep}>
       <View style={styles.titleRow}>
-        <Swords size={20} color={colors.onDeep} />
-        <AppText variant="heading" style={styles.light}>
+        <Swords size={18} color={colors.onDeep} strokeWidth={1.8} />
+        <AppText variant="bodyStrong" style={styles.light}>
           {t('duel.title')}
         </AppText>
       </View>
 
-      <View style={styles.players}>
-        <View style={styles.player}>
-          <Avatar name={myName} path={myAvatarPath} size={44} />
-          <AppText variant="label" style={styles.soft}>
-            {t('feed.you')}
+      <View style={styles.scoreRow}>
+        <View style={styles.side}>
+          <AppText variant="label" style={styles.soft} numberOfLines={1}>
+            {myName || t('feed.you')}
           </AppText>
           <AppText style={styles.score}>{formatNumber(duel.my_xp)}</AppText>
         </View>
-        <AppText variant="bodyStrong" style={styles.soft}>
-          {t('duel.vs')}
-        </AppText>
-        <View style={styles.player}>
-          <Avatar name={duel.opponent_display_name} path={duel.opponent_avatar_path} size={44} />
+        <View style={[styles.side, styles.sideEnd]}>
           <AppText variant="label" style={styles.soft} numberOfLines={1}>
             {duel.opponent_display_name}
           </AppText>
@@ -115,11 +112,25 @@ export function DuelCard({ duel, myName, myAvatarPath, onChallenge, onRespond, b
           <Button title={t('duel.decline')} variant="ghostLight" onPress={() => onRespond(false)} disabled={busy} style={styles.flex} />
         </View>
       ) : null}
-    </Card>
+    </View>
   );
 }
 
 const useStyles = makeStyles((colors) => ({
+  quietRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: 56,
+    paddingVertical: spacing.sm,
+  },
+  pressed: { opacity: 0.6 },
+  deep: {
+    backgroundColor: colors.accentDeep,
+    borderRadius: radius.card,
+    padding: spacing.lg,
+    gap: spacing.md,
+  },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -127,28 +138,33 @@ const useStyles = makeStyles((colors) => ({
   },
   light: { color: colors.onDeep },
   soft: { color: colors.onDeepMuted },
-  players: {
+  scoreRow: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    gap: spacing.lg,
   },
-  player: {
-    alignItems: 'center',
-    gap: spacing.xs,
+  side: {
     flex: 1,
+  },
+  sideEnd: {
+    alignItems: 'flex-end',
   },
   score: {
     fontFamily: fonts.headingBold,
     fontSize: 28,
     lineHeight: 34,
     color: colors.onDeep,
+    fontVariant: ['tabular-nums'],
   },
   track: {
     flexDirection: 'row',
-    height: 8,
+    height: 6,
     borderRadius: radius.pill,
     overflow: 'hidden',
-    backgroundColor: 'rgba(244,238,228,0.2)',
+    backgroundColor: colors.accentDeep,
+    borderWidth: 1,
+    borderColor: colors.onDeepMuted,
   },
   fillMe: { backgroundColor: colors.onDeep },
   fillThem: { backgroundColor: colors.warm },

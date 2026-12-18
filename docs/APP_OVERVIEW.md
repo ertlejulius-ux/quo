@@ -308,3 +308,7 @@ Code und Namen auf Englisch.
 | Echte AGB und Datenschutzseite | Platzhalter |
 | Bundle-ID `at.quoapp.quo` | Platzhalter |
 | Test auf echten Geräten | noch nicht passiert |
+
+## Design update (field journal)
+
+The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for the three signature details (opening in the fog, paired photograph, week line), the new Today, Friends and Profile layouts, the capture flow with intro and per-photo retake, the result screen with the new map cells, and the location-free share card.

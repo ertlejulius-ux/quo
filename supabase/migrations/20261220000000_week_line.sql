@@ -85,6 +85,7 @@ begin
     'invite_code', prof.invite_code,
     'unread_notifications', (select count(*) from public.notifications n
                              where n.user_id = uid and n.read_at is null),
+    'today', private.today(),
     'week', (
       select jsonb_agg(jsonb_build_object(
         'date', wd.d,

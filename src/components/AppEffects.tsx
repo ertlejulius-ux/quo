@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import * as Notifications from 'expo-notifications';
 import { useEffect, useRef } from 'react';
-import { Alert } from 'react-native';
+import { Alert, AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { redeemInvite } from '@/api/growth';
@@ -25,6 +25,17 @@ export function AppEffects() {
   useEffect(() => {
     if (pushEnabled) registerForPush();
   }, [pushEnabled]);
+
+  // Back from the background (maybe after midnight): reload today's quests and progress,
+  // so the assignment and the week line are never a day old.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      queryClient.invalidateQueries({ queryKey: ['today'] });
+      queryClient.invalidateQueries({ queryKey: ['progress'] });
+    });
+    return () => sub.remove();
+  }, [queryClient]);
 
   // A push arrived while the app is open: refresh the bell and the feed.
   useEffect(() => {

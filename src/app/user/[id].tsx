@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Flame, Lock, MoreHorizontal } from 'lucide-react-native';
+import { Lock, MoreHorizontal } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -11,10 +11,10 @@ import type { StatName } from '@/api/types';
 import { ActionSheet } from '@/components/ActionSheet';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
-import { BadgeIcon } from '@/components/BadgeIcon';
+import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
 import { IconButton } from '@/components/IconButton';
+import { FlameIcon } from '@/components/marks';
 import { StatBar } from '@/components/StatBar';
 import { SubScreen } from '@/components/SubScreen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
@@ -25,10 +25,10 @@ import { errorMessage } from '@/lib/errors';
 import { type Colors, fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 const statList = (colors: Colors): { key: StatName; color: string }[] => [
-  { key: 'courage', color: colors.warm },
+  { key: 'courage', color: colors.accent },
   { key: 'curiosity', color: colors.accent },
-  { key: 'social', color: colors.text },
-  { key: 'explorer', color: colors.muted },
+  { key: 'social', color: colors.accent },
+  { key: 'explorer', color: colors.accent },
 ];
 
 // Someone else's profile. Strangers only see name and mutual friends;
@@ -139,66 +139,66 @@ export default function UserProfileScreen() {
       ) : null}
 
       {!isFriendOrSelf ? (
-        <Card>
-          <View style={styles.row}>
-            <Lock size={18} color={colors.muted} />
-            <AppText variant="secondary" style={styles.flex}>
-              {t('userProfile.private')}
-            </AppText>
-          </View>
-        </Card>
+        <View style={styles.row}>
+          <Lock size={18} color={colors.muted} />
+          <AppText variant="secondary" style={styles.flex}>
+            {t('userProfile.private')}
+          </AppText>
+        </View>
       ) : (
         <>
-          <View style={styles.metrics}>
-            <Metric label={t('profile.level')} value={p.level ?? 1} />
-            <Metric label={t('userProfile.weekXp')} value={p.week_xp ?? 0} />
-            <Metric label={t('profile.streak')} value={p.current_streak ?? 0} accent />
-          </View>
-
-          <Card>
+          <View style={styles.section}>
+            <View style={styles.between}>
+              <AppText style={styles.levelNumber}>{t('progress.level', { level: p.level ?? 1 })}</AppText>
+              <View style={styles.row}>
+                <FlameIcon size={20} color={colors.warm} filled={(p.current_streak ?? 0) > 0} />
+                <AppText variant="bodyStrong" style={styles.tabular}>
+                  {t('profile.streakDays', { count: p.current_streak ?? 0 })}
+                </AppText>
+              </View>
+            </View>
+            <View style={styles.between}>
+              <AppText variant="body">{t('userProfile.weekXp')}</AppText>
+              <AppText variant="bodyStrong" style={styles.tabular}>{formatNumber(p.week_xp ?? 0)}</AppText>
+            </View>
             <View style={styles.between}>
               <AppText variant="body">{t('userProfile.quests')}</AppText>
-              <AppText variant="bodyStrong">{formatNumber(p.quests_count ?? 0)}</AppText>
+              <AppText variant="bodyStrong" style={styles.tabular}>{formatNumber(p.quests_count ?? 0)}</AppText>
             </View>
             <View style={styles.between}>
               <AppText variant="body">{t('profile.districts')}</AppText>
-              <AppText variant="bodyStrong">{formatNumber(p.districts_count ?? 0)}</AppText>
+              <AppText variant="bodyStrong" style={styles.tabular}>{formatNumber(p.districts_count ?? 0)}</AppText>
             </View>
-            <View style={styles.between}>
-              <AppText variant="body">{t('profile.longestStreak', { count: p.longest_streak ?? 0 })}</AppText>
-              <Flame size={18} color={colors.warm} />
-            </View>
-          </Card>
+            <AppText variant="secondary">{t('profile.longestStreak', { count: p.longest_streak ?? 0 })}</AppText>
+          </View>
 
           {p.stats ? (
-            <Card>
+            <View style={styles.section}>
               <AppText variant="heading" accessibilityRole="header">
                 {t('profile.statsTitle')}
               </AppText>
               {statList(colors).map((s) => (
                 <StatBar key={s.key} label={t(`stats.${s.key}`)} value={p.stats![s.key]} max={maxStat} color={s.color} />
               ))}
-            </Card>
+            </View>
           ) : null}
 
           {p.achievements?.length ? (
-            <Card>
+            <View style={styles.section}>
               <AppText variant="heading" accessibilityRole="header">
                 {t('achievements.title')}
               </AppText>
               <View style={styles.badges}>
                 {p.achievements.map((a) => (
-                  <View key={a.id} style={styles.badge} accessible accessibilityLabel={a.title}>
-                    <View style={styles.badgeCircle}>
-                      <BadgeIcon name={a.icon} size={20} color={colors.onAccent} />
-                    </View>
+                  <View key={a.id} style={styles.badge} accessible accessibilityLabel={`${a.title}. ${t('achievements.unlocked')}`}>
+                    <Badge icon={a.icon} earned size={48} />
                     <AppText variant="label" numberOfLines={2} style={styles.center}>
                       {a.title}
                     </AppText>
                   </View>
                 ))}
               </View>
-            </Card>
+            </View>
           ) : null}
 
           {p.recent?.length ? (
@@ -231,18 +231,6 @@ export default function UserProfileScreen() {
   );
 }
 
-function Metric({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
-  const styles = useStyles();
-  return (
-    <View style={styles.metric} accessible accessibilityLabel={`${label}: ${formatNumber(value)}`}>
-      <AppText variant="title" style={accent ? styles.accent : styles.metricValue}>
-        {formatNumber(value)}
-      </AppText>
-      <AppText variant="label">{label}</AppText>
-    </View>
-  );
-}
-
 function PhotoTile({ path, label, onPress }: { path: string; label: string; onPress: () => void }) {
   const styles = useStyles();
   const { data: url } = useSignedUrl('proofs', path);
@@ -258,32 +246,13 @@ const useStyles = makeStyles((colors) => ({
   flex: { flex: 1, gap: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   buttons: { flexDirection: 'row', gap: spacing.sm },
-  metrics: { flexDirection: 'row', gap: spacing.sm },
-  metric: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderRadius: radius.card,
-    borderWidth: 1,
-    borderColor: colors.line,
-    paddingVertical: spacing.lg,
-    alignItems: 'center',
-    gap: spacing.xs,
-  },
-  metricValue: { fontFamily: fonts.headingBold },
-  accent: { fontFamily: fonts.headingBold, color: colors.warm },
+  levelNumber: { fontFamily: fonts.headingBold, fontSize: 28, lineHeight: 34, color: colors.text },
+  tabular: { fontVariant: ['tabular-nums'] },
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   badges: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md },
   badge: { width: '25%', alignItems: 'center', gap: 4 },
-  badgeCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.pill,
-    backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   center: { textAlign: 'center' },
-  section: { gap: spacing.md },
+  section: { gap: spacing.md, paddingTop: spacing.xl, borderTopWidth: 1, borderTopColor: colors.line },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   tile: {
     width: '31.5%',

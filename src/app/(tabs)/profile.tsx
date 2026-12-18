@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { Settings, Snowflake } from 'lucide-react-native';
+import { Settings } from 'lucide-react-native';
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -8,24 +9,24 @@ import { AchievementGrid } from '@/components/AchievementGrid';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
-import { CountUp } from '@/components/CountUp';
 import { IconButton } from '@/components/IconButton';
 import { InviteCard } from '@/components/InviteCard';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
+import { FlameIcon, FrozenDayIcon, RevealIcon } from '@/components/marks';
 import { StatBar } from '@/components/StatBar';
 import { ErrorView, LoadingView } from '@/components/StateViews';
+import { WeekLine } from '@/components/WeekLine';
 import { useAchievements, useMyProfile, useProgress } from '@/hooks/queries';
 import { formatDate, formatNumber } from '@/i18n/format';
 import { useFlag } from '@/store/remote';
 import { type Colors, fonts, makeStyles, spacing, useColors } from '@/theme';
 
 const statList = (colors: Colors): { key: StatName; color: string }[] => [
-  { key: 'courage', color: colors.warm },
+  { key: 'courage', color: colors.accent },
   { key: 'curiosity', color: colors.accent },
-  { key: 'social', color: colors.text },
-  { key: 'explorer', color: colors.muted },
+  { key: 'social', color: colors.accent },
+  { key: 'explorer', color: colors.accent },
 ];
 
 export default function ProfileScreen() {
@@ -64,6 +65,7 @@ export default function ProfileScreen() {
   const p = progress.data;
   const maxStat = Math.max(10, ...Object.values(p.stats));
   const levelValue = (p.xp_total - p.level_xp_start) / Math.max(1, p.level_xp_next - p.level_xp_start);
+  const todayKey = p.today ?? p.week.find((d) => !d.done && !d.frozen)?.date ?? '';
   const monthName = formatDate(new Date(`${p.month.start}T12:00:00Z`), { month: 'long' });
 
   return (
@@ -74,7 +76,7 @@ export default function ProfileScreen() {
       onRefresh={() => progress.refetch()}
     >
       <View style={styles.identity}>
-        <Avatar name={me.display_name ?? '?'} path={me.avatar_path} size={72} />
+        <Avatar name={me.display_name ?? '?'} path={me.avatar_path} size={64} />
         <View style={styles.flex}>
           <AppText variant="heading">{me.display_name}</AppText>
           <AppText variant="secondary">@{me.username}</AppText>
@@ -84,71 +86,70 @@ export default function ProfileScreen() {
         </View>
       </View>
 
-      {/* Three key numbers */}
-      <View style={styles.metrics}>
-        <Metric label={t('profile.level')} value={p.level} />
-        <Metric label={t('profile.xp')} value={p.xp_total} />
-        <Metric label={t('profile.streak')} value={p.current_streak} accent />
-      </View>
-
-      <Card index={0}>
+      <View style={styles.levelBlock}>
         <View style={styles.between}>
-          <AppText variant="bodyStrong">{t('progress.level', { level: p.level })}</AppText>
-          <AppText variant="secondary">
+          <AppText style={styles.levelNumber}>{t('progress.level', { level: p.level })}</AppText>
+          <AppText variant="secondary" style={styles.tabular}>
             {formatNumber(p.xp_total)} / {formatNumber(p.level_xp_next)} XP
           </AppText>
         </View>
         <ProgressBar value={levelValue} accessibilityLabel={t('progress.levelA11y', { level: p.level })} />
-        <AppText variant="label">{t('profile.longestStreak', { count: p.longest_streak })}</AppText>
+      </View>
+
+      <Section title={t('profile.weekTitle')}>
+        <WeekLine week={p.week} today={todayKey} />
+        <View style={styles.streakRow}>
+          <FlameIcon size={20} color={colors.warm} filled={p.current_streak > 0} />
+          <AppText variant="bodyStrong" style={styles.tabular}>
+            {t('profile.streakDays', { count: p.current_streak })}
+          </AppText>
+          <AppText variant="secondary" style={styles.flexEnd}>
+            {t('profile.longestStreak', { count: p.longest_streak })}
+          </AppText>
+        </View>
         {p.max_freezes ? (
-          <View style={styles.freezeRow}>
-            <Snowflake size={16} color={colors.accent} />
-            <AppText variant="secondary">
+          <View style={styles.streakRow}>
+            <FrozenDayIcon size={20} color={colors.muted} />
+            <AppText variant="secondary" style={styles.flex}>
               {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
             </AppText>
           </View>
         ) : null}
-      </Card>
+      </Section>
 
-      {achievementsEnabled && achievements.data?.length ? (
-        <Card index={1}>
-          <View style={styles.between}>
-            <AppText variant="heading" accessibilityRole="header">
-              {t('achievements.title')}
-            </AppText>
-            <AppText variant="secondary">
-              {achievements.data.filter((a) => a.unlocked_at).length} / {achievements.data.length}
-            </AppText>
-          </View>
-          <AchievementGrid
-            achievements={[...achievements.data].sort((a, b) => Number(!!b.unlocked_at) - Number(!!a.unlocked_at))}
-            showProgress={false}
-            limit={8}
-          />
-          <Button title={t('achievements.showAll')} variant="ghost" onPress={() => router.push('/achievements')} />
-        </Card>
-      ) : null}
-
-      <Card index={1}>
-        <AppText variant="heading" accessibilityRole="header">
-          {t('profile.statsTitle')}
-        </AppText>
+      <Section title={t('profile.statsTitle')}>
         {statList(colors).map((s) => (
           <StatBar key={s.key} label={t(`stats.${s.key}`)} value={p.stats[s.key]} max={maxStat} color={s.color} />
         ))}
-      </Card>
+      </Section>
 
-      <Card index={2}>
-        <AppText variant="heading" accessibilityRole="header">
-          {t('profile.explorerTitle')}
-        </AppText>
+      {achievementsEnabled && achievements.data?.length ? (
+        <Section
+          title={t('achievements.title')}
+          aside={`${achievements.data.filter((a) => a.unlocked_at).length} / ${achievements.data.length}`}
+        >
+          <AchievementGrid
+            achievements={[...achievements.data].sort((a, b) => Number(!!b.unlocked_at) - Number(!!a.unlocked_at))}
+            showProgress
+            limit={8}
+          />
+          <Button title={t('achievements.showAll')} variant="ghost" onPress={() => router.push('/achievements')} />
+        </Section>
+      ) : null}
+
+      <Section title={t('profile.explorerTitle')}>
         <View style={styles.between}>
-          <AppText variant="body">{t('profile.places')}</AppText>
-          <AppText variant="bodyStrong">{formatNumber(p.places_count)}</AppText>
+          <View style={styles.streakRow}>
+            <RevealIcon size={20} color={colors.accent} />
+            <AppText variant="body">{t('profile.places')}</AppText>
+          </View>
+          <AppText variant="bodyStrong" style={styles.tabular}>
+            {formatNumber(p.places_count)}
+          </AppText>
         </View>
         <View style={styles.between}>
           <AppText variant="body">{t('profile.districts')}</AppText>
-          <AppText variant="bodyStrong">
+          <AppText variant="bodyStrong" style={styles.tabular}>
             {p.districts_discovered} / {p.districts_total}
           </AppText>
         </View>
@@ -157,31 +158,34 @@ export default function ProfileScreen() {
           color={colors.accent}
           accessibilityLabel={t('profile.districtsA11y', { count: p.districts_discovered, total: p.districts_total })}
         />
-      </Card>
+      </Section>
 
-      <Card index={3}>
-        <AppText variant="heading" accessibilityRole="header">
-          {t('profile.monthTitle', { month: monthName })}
-        </AppText>
+      <Section title={t('profile.monthTitle', { month: monthName })}>
         <View style={styles.monthGrid}>
           <MonthStat label={t('profile.monthQuests')} value={p.month.quests} />
           <MonthStat label={t('profile.monthXp')} value={p.month.xp} />
           <MonthStat label={t('profile.monthDays')} value={p.month.active_days} />
           <MonthStat label={t('profile.monthDistricts')} value={p.month.new_districts} />
         </View>
-      </Card>
+      </Section>
 
       <InviteCard index={4} />
     </Screen>
   );
 }
 
-function Metric({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
+// A section is a heading, some space and a hairline above it. No card.
+function Section({ title, aside, children }: { title: string; aside?: string; children: ReactNode }) {
   const styles = useStyles();
   return (
-    <View style={styles.metric} accessible accessibilityLabel={`${label}: ${formatNumber(value)}`}>
-      <CountUp value={value} variant="title" style={accent ? styles.accent : styles.metricValue} />
-      <AppText variant="label">{label}</AppText>
+    <View style={styles.section}>
+      <View style={styles.between}>
+        <AppText variant="heading" accessibilityRole="header">
+          {title}
+        </AppText>
+        {aside ? <AppText variant="secondary">{aside}</AppText> : null}
+      </View>
+      {children}
     </View>
   );
 }
@@ -203,26 +207,22 @@ const useStyles = makeStyles((colors) => ({
     gap: spacing.lg,
   },
   flex: { flex: 1, gap: 2 },
-  metrics: {
-    flexDirection: 'row',
+  flexEnd: { flex: 1, textAlign: 'right' },
+  tabular: { fontVariant: ['tabular-nums'] },
+  levelBlock: {
     gap: spacing.sm,
   },
-  metric: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: colors.line,
-    paddingVertical: spacing.lg,
-    alignItems: 'center',
-    gap: spacing.xs,
-  },
-  metricValue: {
+  levelNumber: {
     fontFamily: fonts.headingBold,
+    fontSize: 28,
+    lineHeight: 34,
+    color: colors.text,
   },
-  accent: {
-    fontFamily: fonts.headingBold,
-    color: colors.warm,
+  section: {
+    gap: spacing.md,
+    paddingTop: spacing.xl,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
   },
   between: {
     flexDirection: 'row',
@@ -230,7 +230,7 @@ const useStyles = makeStyles((colors) => ({
     alignItems: 'baseline',
     gap: spacing.sm,
   },
-  freezeRow: {
+  streakRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,

@@ -32,7 +32,7 @@
     "android": {
       "package": "at.quoapp.quo",
       "adaptiveIcon": {
-        "backgroundColor": "#2F3818",
+        "backgroundColor": "#1F3A2B",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -56,7 +56,11 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
           "resizeMode": "contain",
-          "backgroundColor": "#F4F1EA"
+          "backgroundColor": "#F4F1EA",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#121A15"
+          }
         }
       ],
       "expo-localization",
@@ -89,7 +93,7 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#2F3818"
+          "color": "#3F6B4F"
         }
       ]
     ],

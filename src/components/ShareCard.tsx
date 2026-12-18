@@ -1,5 +1,4 @@
 import { Image } from 'expo-image';
-import { Flame } from 'lucide-react-native';
 import { forwardRef } from 'react';
 import { View, type ViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -7,20 +6,23 @@ import { useTranslation } from 'react-i18next';
 import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
+import { RevealMark } from './marks';
 
 type Props = {
-  photoUri?: string | null;
-  questTitle: string;
-  streak: number;
   xp: number;
-  inviteCode?: string | null;
+  streak: number;
   headline?: string; // e.g. "30 days in a row"
+  inviteCode?: string | null;
+  // Only set when the person picked their own photo on purpose.
+  photoUri?: string | null;
 };
 
-// The picture people post in their story. Never shows a location.
+// The picture people can post. By default it holds no photo and no place:
+// the wordmark, the reward, the streak and the opening mark. A photo appears only
+// when it was chosen. Never a map, coordinates, names of friends or signed links.
 // Size 4:5 so it works for Instagram feed and stories.
 export const ShareCard = forwardRef<ViewInstance, Props>(function ShareCard(
-  { photoUri, questTitle, streak, xp, inviteCode, headline },
+  { xp, streak, headline, inviteCode, photoUri },
   ref,
 ) {
   const styles = useStyles();
@@ -31,26 +33,20 @@ export const ShareCard = forwardRef<ViewInstance, Props>(function ShareCard(
       {photoUri ? (
         <Image source={{ uri: photoUri }} style={styles.photo} contentFit="cover" />
       ) : (
-        <View style={[styles.photo, styles.photoEmpty]} />
+        <View style={[styles.photo, styles.markArea]}>
+          <RevealMark size={96} color={colors.onDeep} />
+        </View>
       )}
       <View style={styles.body}>
-        <AppText style={styles.brand}>quo</AppText>
-        {headline ? <AppText style={styles.headline}>{headline}</AppText> : null}
-        <AppText style={styles.title} numberOfLines={3}>
-          {questTitle}
-        </AppText>
-        <View style={styles.row}>
-          <View style={styles.pill}>
-            <Flame size={16} color={colors.warm} />
-            <AppText style={styles.pillText}>{t('share.cardStreak', { count: streak })}</AppText>
-          </View>
-          <View style={styles.pill}>
-            <AppText style={styles.pillText}>+{xp} XP</AppText>
-          </View>
+        <View style={styles.top}>
+          <AppText style={styles.brand}>quo</AppText>
+          {headline ? <AppText style={styles.headline}>{headline}</AppText> : null}
         </View>
-        {inviteCode ? (
-          <AppText style={styles.invite}>{t('share.cardInvite', { code: inviteCode })}</AppText>
-        ) : null}
+        <View style={styles.row}>
+          <AppText style={styles.xp}>+{xp} XP</AppText>
+          <AppText style={styles.streak}>{t('share.cardStreak', { count: streak })}</AppText>
+        </View>
+        {inviteCode ? <AppText style={styles.invite}>{t('share.cardInvite', { code: inviteCode })}</AppText> : null}
       </View>
     </View>
   );
@@ -65,44 +61,33 @@ const useStyles = makeStyles((colors) => ({
     overflow: 'hidden',
     backgroundColor: colors.accentDeep,
   },
-  photo: { width: '100%', height: '55%' },
-  photoEmpty: { backgroundColor: colors.accent },
+  photo: { width: '100%', height: '58%' },
+  markArea: { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentDeep },
   body: {
     flex: 1,
     padding: spacing.lg,
-    gap: spacing.xs,
     justifyContent: 'space-between',
   },
+  top: { gap: spacing.xs },
   brand: {
-    fontFamily: fonts.headingBold,
-    fontSize: 18,
-    lineHeight: 22,
-    color: colors.onDeepMuted,
-  },
-  headline: {
-    fontFamily: fonts.bodySemiBold,
-    fontSize: 12,
-    lineHeight: 16,
-    color: colors.onDeepMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-  },
-  title: {
     fontFamily: fonts.headingBold,
     fontSize: 20,
     lineHeight: 24,
     color: colors.onDeep,
   },
-  row: { flexDirection: 'row', gap: spacing.sm },
-  pill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: colors.onDeep,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 4,
+  headline: {
+    fontFamily: fonts.bodyMedium,
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.onDeepMuted,
   },
-  pillText: { fontFamily: fonts.bodySemiBold, fontSize: 13, lineHeight: 18, color: colors.accentDeep },
+  row: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  xp: {
+    fontFamily: fonts.headingBold,
+    fontSize: 32,
+    lineHeight: 38,
+    color: colors.onDeep,
+  },
+  streak: { fontFamily: fonts.bodySemiBold, fontSize: 14, lineHeight: 20, color: colors.onDeepMuted },
   invite: { fontFamily: fonts.body, fontSize: 11, lineHeight: 14, color: colors.onDeepMuted },
 }));

@@ -168,7 +168,8 @@
     "xpBoosted": "{{xp}} XP",
     "featured": "Quest of the day",
     "doneCount_one": "{{count}} person today",
-    "doneCount_other": "{{count}} people today"
+    "doneCount_other": "{{count}} people today",
+    "xpBoostedA11y": "{{xp}} XP instead of {{base}} XP, because of a boost"
   },
   "today": {
     "title": "Today",
@@ -176,23 +177,28 @@
     "startThisQuest": "Do this quest",
     "easyAlternative": "Alternative",
     "done": "Done",
-    "allDone": "Done for today. Your next quest is waiting tomorrow.",
-    "streakAtRisk_one": "Your {{count}}-day streak is in danger. Do a quest today.",
-    "streakAtRisk_other": "Your {{count}}-day streak is in danger. Do a quest today.",
+    "allDone": "Done for today. The city will still be there tomorrow.",
+    "streakAtRisk_one": "Your streak is at {{count}} day. There's still room for a quest today.",
+    "streakAtRisk_other": "Your streak is at {{count}} days. There's still room for a quest today.",
     "bossTitle": "Boss of the week",
     "thisWeek": "This week",
     "dayDone": "done",
     "dayOpen": "open",
     "streakA11y_one": "Streak: {{count}} day",
     "streakA11y_other": "Streak: {{count}} days",
-    "reroll": "Different quest",
+    "reroll": "Swap quest",
     "rerollTitle": "Swap quest?",
-    "rerollText": "You'll get a different quest. You can do this once a day.",
     "rerollConfirm": "Swap",
     "freezes_one": "{{count}} of {{max}} streak shields: saves your streak if you miss a day.",
     "freezes_other": "{{count}} of {{max}} streak shields: saves your streak if you miss a day.",
     "nextMilestone_one": "{{count}} more day to the {{days}}-day milestone.",
-    "nextMilestone_other": "{{count}} more days to the {{days}}-day milestone."
+    "nextMilestone_other": "{{count}} more days to the {{days}}-day milestone.",
+    "questOfTheDay": "Today's quest",
+    "rerollText_one": "You'll get a different quest. After that you have {{count}} swap left today.",
+    "rerollText_other": "You'll get a different quest. After that you have {{count}} swaps left today.",
+    "rerollsLeft_one": "{{count}} swap left today",
+    "rerollsLeft_other": "{{count}} swaps left today",
+    "rerollNone": "No swaps left today."
   },
   "progress": {
     "level": "Level {{level}}",
@@ -204,8 +210,8 @@
     "cameraText": "Your proof needs a live photo. Photos from your gallery don't count.",
     "cameraAllow": "Allow camera",
     "openSettings": "Open settings",
-    "hintPlace": "Photograph the place, not strangers.",
-    "hintSelfie": "Now a selfie of you.",
+    "hintPlace": "Show what you found.",
+    "hintSelfie": "Your turn.",
     "stepPlace": "Photo of the place",
     "stepSelfie": "Selfie",
     "stepCheckIn": "Location check-in",
@@ -220,7 +226,19 @@
     "tooFar": "You are still about {{meters}} m away from the quest place. Get closer and try again.",
     "a11yBackCamera": "Camera preview, back camera",
     "a11yFrontCamera": "Camera preview, selfie camera",
-    "a11yPreview": "Preview of your first photo"
+    "a11yPreview": "Preview of your first photo",
+    "introCta": "Open camera",
+    "introPhotos": "You'll take a live photo of the place and a selfie. Photos from your gallery don't count. Photograph the place, not strangers.",
+    "locationNote": "We'll check that you're at the quest location.",
+    "audience": "Only your friends can see this post.",
+    "progress": "{{step}} of 2",
+    "retakePlace": "Retake place",
+    "retakeSelfie": "Retake selfie",
+    "coopExplain": "Team bonus: you both get bonus XP if you tag each other on the same day.",
+    "checking": "We're checking whether your quest went through.",
+    "checkFailed": "We couldn't check whether your quest went through. Your photos are still here. Try again in a moment.",
+    "checkAgain": "Check again",
+    "backToToday": "Back to Today"
   },
   "success": {
     "title": "Quest done",
@@ -240,7 +258,24 @@
     "milestoneFreezes_one": "{{days}}-day milestone: +{{xp}} XP and {{count}} streak shield",
     "milestoneFreezes_other": "{{days}}-day milestone: +{{xp}} XP and {{count}} streak shields",
     "badgesTitle_one": "New badge",
-    "badgesTitle_other": "{{count}} new badges"
+    "badgesTitle_other": "{{count}} new badges",
+    "dry": "The couch survived.",
+    "firstReveal": "You've uncovered part of your city.",
+    "newCells_one": "{{count}} new cell uncovered",
+    "newCells_other": "{{count}} new cells uncovered",
+    "newCellsLong_one": "{{count}} new cell of your city is now visible.",
+    "newCellsLong_other": "{{count}} new cells of your city are now visible.",
+    "milestoneLead_one": "{{count}} day in a row",
+    "milestoneLead_other": "{{count}} days in a row",
+    "rowQuest": "Quest",
+    "rowBoost": "Boost ×{{multiplier}}",
+    "rowCoop": "Team bonus with {{names}}",
+    "rowReferral": "Welcome bonus",
+    "rowMilestone": "Milestone: {{days}} days",
+    "rowMilestoneFreezes_one": "Milestone: {{days}} days and {{count}} streak shield",
+    "rowMilestoneFreezes_other": "Milestone: {{days}} days and {{count}} streak shields",
+    "streakLine_one": "{{count}} day in a row",
+    "streakLine_other": "{{count}} days in a row"
   },
   "friends": {
     "title": "Friends",
@@ -271,11 +306,13 @@
     "todayTitle": "Today",
     "doneToday": "Quest done",
     "notYet": "No quest yet",
-    "streakOpen_one": "{{count}}-day streak in danger",
-    "streakOpen_other": "{{count}}-day streak in danger",
+    "streakOpen_one": "{{count}} day streak, still open today",
+    "streakOpen_other": "{{count}} day streak, still open today",
     "nudge": "Nudge",
     "nudged": "Nudged",
-    "suggestions": "People you may know"
+    "suggestions": "People you may know",
+    "todaySummary_one": "{{done}} of {{count}} friend was out today.",
+    "todaySummary_other": "{{done}} of {{count}} friends were out today."
   },
   "feed": {
     "title": "Feed",
@@ -289,12 +326,14 @@
     "commentsA11y_other": "{{count}} comments",
     "openComments": "View comments",
     "loadMore": "Load more",
-    "emptyTitle": "Quiet in here",
-    "emptyText": "As soon as you or your friends finish a quest, you'll see it here.",
-    "emptyNoFriendsTitle": "It's boring alone",
-    "emptyNoFriendsText": "Add friends to see their quests and challenge them to a duel.",
+    "emptyTitle": "No one's posted today yet.",
+    "emptyText": "As soon as you or your friends finish a quest, it shows up here.",
+    "emptyNoFriendsTitle": "No one here yet",
+    "emptyNoFriendsText": "Search for a username or share your invite link.",
     "openProfileA11y": "Open {{name}}'s profile",
-    "with": "with {{names}}"
+    "with": "with {{names}}",
+    "streakShort_one": "{{count}} day streak",
+    "streakShort_other": "{{count}} day streak"
   },
   "comments": {
     "title": "Comments",
@@ -321,7 +360,9 @@
     "scoreA11y": "You have {{me}} XP, {{name}} has {{them}} XP.",
     "newTitle": "Start a duel",
     "newText": "Choose a friend. The duel runs this week, Monday to Sunday.",
-    "send": "Challenge"
+    "send": "Challenge",
+    "emptyShort": "Most XP by Sunday wins.",
+    "tied": "Tied. Runs until {{date}}."
   },
   "report": {
     "title": "Why are you reporting this?",
@@ -373,7 +414,10 @@
     "monthQuests": "Quests",
     "monthXp": "XP",
     "monthDays": "active days",
-    "monthDistricts": "new districts"
+    "monthDistricts": "new districts",
+    "weekTitle": "This week",
+    "streakDays_one": "{{count}} day in a row",
+    "streakDays_other": "{{count}} days in a row"
   },
   "settings": {
     "title": "Settings",
@@ -482,7 +526,10 @@
     "INVALID_TOKEN": "Push could not be set up.",
     "CANNOT_BAN_SELF": "You can't suspend yourself.",
     "CANNOT_CHANGE_OWN_ROLE": "You can't change your own role.",
-    "QUEST_NOT_FOUND": "This quest doesn't exist."
+    "QUEST_NOT_FOUND": "This quest doesn't exist.",
+    "LOCATION_DENIED": "Location access is off. Allow it in settings and we'll quickly check that you're at the place.",
+    "LOCATION_UNAVAILABLE": "We can't reach your location right now. Check that location services are on and try again.",
+    "LOCATION_INACCURATE": "We can't get a precise location yet. Try again outdoors."
   },
   "boost": {
     "title": "{{multiplier}}× XP",
@@ -516,7 +563,10 @@
     "cardMilestone_other": "{{count}} days in a row",
     "cardInvite": "Join me on quo · code {{code}}",
     "inviteMessage": "A small quest in your city every day. Join me on quo: {{link}} (code: {{code}}) {{hashtag}}",
-    "questMessage": "Done today: {{quest}}. Join me on quo, code {{code}}"
+    "questMessage": "Done today: {{quest}}. Join me on quo, code {{code}}",
+    "previewNote": "This is all that leaves Quo: just this card, with no place. You decide whether it's shared.",
+    "withPhoto": "Put my photo on the card",
+    "resultMessage": "Done today: +{{xp}} XP. Join me on quo, code {{code}}"
   },
   "invite": {
     "title": "Invite friends",
@@ -560,7 +610,8 @@
     "unlockedOn": "Unlocked on {{date}}",
     "progressA11y": "{{progress}} of {{target}}",
     "summary_one": "{{count}} of {{total}} badges unlocked",
-    "summary_other": "{{count}} of {{total}} badges unlocked"
+    "summary_other": "{{count}} of {{total}} badges unlocked",
+    "earnedShort": "Earned"
   },
   "userProfile": {
     "mutual_one": "{{count}} mutual friend",
@@ -924,5 +975,23 @@
     "audit": {
       "intro": "The last 200 changes in the admin area."
     }
+  },
+  "week": {
+    "a11y": "This week",
+    "status": {
+      "complete": "done",
+      "today": "today, still open",
+      "missed": "missed",
+      "frozen": "saved by a freeze",
+      "future": "still to come",
+      "before": "before you joined"
+    }
+  },
+  "photo": {
+    "rear": "Photo of the place",
+    "selfie": "Selfie",
+    "open": "Open full screen",
+    "close": "Close",
+    "swap": "Show {{name}} large"
   }
 }

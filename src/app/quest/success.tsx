@@ -1,44 +1,84 @@
+import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Check, Flame, Gift, Handshake, Share2, Snowflake, Swords, Zap } from 'lucide-react-native';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { ScrollView, View, type ViewInstance } from 'react-native';
+import { Share2 } from 'lucide-react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, ScrollView, Switch, View, type ViewInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { fetchMyMap } from '@/api/quests';
 import type { CompletionResult, StatName } from '@/api/types';
 import { AppText } from '@/components/AppText';
-import { BadgeIcon } from '@/components/BadgeIcon';
+import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
-import { Chip } from '@/components/Chip';
 import { CountUp } from '@/components/CountUp';
+import { FlameIcon, FrozenDayIcon } from '@/components/marks';
+import { RevealGrid } from '@/components/RevealGrid';
 import { ShareCard } from '@/components/ShareCard';
+import { useMyProfile } from '@/hooks/queries';
 import { formatNumber } from '@/i18n/format';
+import { FOG_DEFAULTS } from '@/lib/fog';
+import { cityCenters } from '@/lib/geo';
 import { requestNotificationPermission } from '@/lib/notifications';
 import { registerForPush } from '@/lib/push';
+import { queryKeys } from '@/lib/queryClient';
+import { cellKeys, newCellsLayout } from '@/lib/reveal';
 import { shareViewAsImage } from '@/lib/share';
-import { useFlag } from '@/store/remote';
-import { fonts, layout, makeStyles, motion, radius, spacing, useColors } from '@/theme';
+import { useConfig, useFlag } from '@/store/remote';
+import { useRevealStore } from '@/store/reveal';
+import { fonts, layout, makeStyles, motion, spacing, useColors } from '@/theme';
 
 const STATS: StatName[] = ['courage', 'curiosity', 'social', 'explorer'];
+
+type Row = { key: string; label: string; value?: string };
 
 export default function SuccessScreen() {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
+  const queryClient = useQueryClient();
   const params = useLocalSearchParams<{ result: string; photo?: string }>();
-  const result = JSON.parse(params.result ?? '{}') as CompletionResult;
+  const result = useMemo(() => JSON.parse(params.result ?? '{}') as CompletionResult, [params.result]);
+  const profile = useMyProfile();
   const shareEnabled = useFlag('share_cards');
   const invitesEnabled = useFlag('invites');
   const pushEnabled = useFlag('push_notifications');
+  const cellSizeM = useConfig('map.cell_size_m', FOG_DEFAULTS.cellSizeM);
+  const radiusCells = useConfig('map.reveal_radius_cells', FOG_DEFAULTS.radiusCells);
+  const before = useRevealStore((s) => s.before);
   const cardRef = useRef<ViewInstance>(null);
   const [sharing, setSharing] = useState(false);
+  const [withPhoto, setWithPhoto] = useState(false);
+  const [reveal, setReveal] = useState<ReturnType<typeof newCellsLayout>>(null);
 
-  // Short "you did it" vibration.
+  // The new cells: the map before the quest against the map now. Plain squares only.
+  const cityId = (profile.data?.city_id ?? 'vienna') as keyof typeof cityCenters;
+  useEffect(() => {
+    if (!before) return;
+    let cancelled = false;
+    queryClient
+      .fetchQuery({ queryKey: queryKeys.map, queryFn: fetchMyMap, staleTime: 0 })
+      .then((map) => {
+        if (cancelled) return;
+        const center = cityCenters[cityId] ?? cityCenters.vienna;
+        const after = cellKeys(map.places, { cellSizeM, radiusCells, refLatitude: center.latitude });
+        setReveal(newCellsLayout(before, after));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [before, cellSizeM, radiusCells, cityId, queryClient]);
+
+  // The result is read out once, when it is confirmed.
   useEffect(() => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    AccessibilityInfo.announceForAccessibility(
+      `${t('success.title')}. +${result.xp_awarded ?? 0} XP.`,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // After the first quest is a good moment to ask for push permission.
@@ -49,35 +89,51 @@ export default function SuccessScreen() {
       .catch(() => {});
   }, [pushEnabled]);
 
-  const gains = STATS.filter((s) => (result.stat_gains?.[s] ?? 0) > 0);
   const close = () => router.dismissAll();
   const badges = result.achievements ?? [];
   const milestone = result.milestone ?? null;
   const boosted = (result.boost_multiplier ?? 1) > 1;
+  const gains = STATS.filter((s) => (result.stat_gains?.[s] ?? 0) > 0);
+  const firstReveal = !!before && before.size === 0;
 
-  const bonusLines: { key: string; icon: ReactNode; text: string }[] = [];
+  // One meaningful change leads. A level beats everything, then a milestone, then the map.
+  const lead = result.level_up
+    ? t('success.levelUp', { level: result.level })
+    : milestone
+      ? t('success.milestoneLead', { count: milestone.days })
+      : reveal
+        ? firstReveal
+          ? t('success.firstReveal')
+          : t('success.newCells', { count: reveal.cells.length })
+        : null;
+
+  // Everything else is one breakdown. Rows without a value for the person are left out.
+  const rows: Row[] = [];
+  if (result.base_xp) rows.push({ key: 'base', label: t('success.rowQuest'), value: `+${formatNumber(result.base_xp)}` });
   if (boosted) {
-    bonusLines.push({
+    rows.push({
       key: 'boost',
-      icon: <Zap size={18} color={colors.accent} />,
-      text: t('success.boost', { multiplier: formatNumber(result.boost_multiplier ?? 1, { maximumFractionDigits: 1 }) }),
+      label: t('success.rowBoost', { multiplier: formatNumber(result.boost_multiplier ?? 1, { maximumFractionDigits: 1 }) }),
+      value: result.bonus_xp ? `+${formatNumber(result.bonus_xp)}` : undefined,
     });
   }
   if (result.coop_xp) {
-    bonusLines.push({
+    rows.push({
       key: 'coop',
-      icon: <Handshake size={18} color={colors.accent} />,
-      text: t('success.coop', {
-        xp: result.coop_xp,
-        names: (result.coop_partners ?? []).map((p) => p.display_name).join(', '),
-      }),
+      label: t('success.rowCoop', { names: (result.coop_partners ?? []).map((p) => p.display_name).join(', ') }),
+      value: `+${formatNumber(result.coop_xp)}`,
     });
   }
-  if (result.referral_xp) {
-    bonusLines.push({ key: 'referral', icon: <Gift size={18} color={colors.accent} />, text: t('success.referral', { xp: result.referral_xp }) });
-  }
-  if (result.freeze_used) {
-    bonusLines.push({ key: 'freeze', icon: <Snowflake size={18} color={colors.accent} />, text: t('success.freezeUsed') });
+  if (result.referral_xp) rows.push({ key: 'referral', label: t('success.rowReferral'), value: `+${formatNumber(result.referral_xp)}` });
+  if (milestone) {
+    rows.push({
+      key: 'milestone',
+      label:
+        milestone.freezes > 0
+          ? t('success.rowMilestoneFreezes', { days: milestone.days, count: milestone.freezes })
+          : t('success.rowMilestone', { days: milestone.days }),
+      value: milestone.xp ? `+${formatNumber(milestone.xp)}` : undefined,
+    });
   }
 
   const shareHeadline = milestone
@@ -91,7 +147,7 @@ export default function SuccessScreen() {
     try {
       await shareViewAsImage(
         cardRef,
-        t('share.questMessage', { quest: result.quest_title ?? '', code: result.invite_code ?? '' }),
+        t('share.resultMessage', { xp: result.xp_awarded ?? 0, code: result.invite_code ?? '' }),
       );
     } finally {
       setSharing(false);
@@ -101,125 +157,111 @@ export default function SuccessScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={motion.pop} style={styles.checkCircle}>
-          <Check size={56} color={colors.onAccent} strokeWidth={2.5} />
-        </Animated.View>
-
-        <AppText variant="title" accessibilityRole="header" style={styles.center}>
-          {t('success.title')}
-        </AppText>
-
-        <CountUp value={result.xp_awarded ?? 0} prefix="+" suffix=" XP" variant="display" style={styles.xp} />
-
-        {result.level_up ? <Chip label={t('success.levelUp', { level: result.level })} tone="olive" /> : null}
-
-        {bonusLines.length > 0 ? (
-          <Card index={1} style={styles.card}>
-            {bonusLines.map((b) => (
-              <View key={b.key} style={styles.row}>
-                {b.icon}
-                <AppText variant="body" style={styles.flex}>
-                  {b.text}
-                </AppText>
-              </View>
-            ))}
-          </Card>
-        ) : null}
-
-        <Card index={2} style={styles.card}>
-          <View style={styles.row}>
-            <Flame size={24} color={colors.warm} />
-            <CountUp
-              value={result.streak ?? 0}
-              from={Math.max(0, (result.streak ?? 0) - 1)}
-              variant="title"
-              style={styles.number}
-            />
-            <AppText variant="bodyStrong">{t('success.streakDays', { count: result.streak ?? 0 })}</AppText>
-          </View>
-          {milestone ? (
-            <AppText variant="bodyStrong" style={styles.olive}>
-              {milestone.freezes > 0
-                ? t('success.milestoneFreezes', { days: milestone.days, xp: milestone.xp, count: milestone.freezes })
-                : t('success.milestone', { days: milestone.days, xp: milestone.xp })}
+        <Animated.View entering={motion.pop} style={styles.lead}>
+          <AppText variant="label" accessibilityRole="header">
+            {t('success.title')}
+          </AppText>
+          <CountUp value={result.xp_awarded ?? 0} prefix="+" suffix=" XP" variant="display" style={styles.xp} />
+          {lead ? (
+            <AppText variant="heading" accessibilityLiveRegion="polite">
+              {lead}
             </AppText>
           ) : null}
-          {result.location_verified ? <AppText variant="secondary">{t('success.locationVerified')}</AppText> : null}
-        </Card>
+          <AppText variant="secondary">{t('success.dry')}</AppText>
+        </Animated.View>
+
+        {reveal ? (
+          <View style={styles.reveal}>
+            <RevealGrid cells={reveal.cells} cols={reveal.cols} rows={reveal.rows} />
+            <AppText variant="secondary" style={styles.flex}>
+              {firstReveal ? t('success.firstReveal') : t('success.newCellsLong', { count: reveal.cells.length })}
+            </AppText>
+          </View>
+        ) : null}
+
+        <View style={styles.block}>
+          {rows.map((r) => (
+            <View key={r.key} style={styles.line}>
+              <AppText variant="body" style={styles.flex}>
+                {r.label}
+              </AppText>
+              {r.value ? <AppText variant="bodyStrong" style={styles.tabular}>{r.value}</AppText> : null}
+            </View>
+          ))}
+          <View style={styles.line}>
+            <FlameIcon size={20} color={colors.warm} filled />
+            <AppText variant="bodyStrong" style={styles.flex}>
+              {t('success.streakLine', { count: result.streak ?? 0 })}
+            </AppText>
+          </View>
+          {result.freeze_used ? (
+            <View style={styles.line}>
+              <FrozenDayIcon size={20} color={colors.muted} />
+              <AppText variant="body" style={styles.flex}>
+                {t('success.freezeUsed')}
+              </AppText>
+            </View>
+          ) : null}
+          {gains.length > 0 ? (
+            <View style={styles.line}>
+              <AppText variant="body" style={styles.flex}>
+                {gains.map((s) => `${t(`stats.${s}`)} +${result.stat_gains[s]}`).join(', ')}
+              </AppText>
+            </View>
+          ) : null}
+        </View>
 
         {badges.length > 0 ? (
-          <Card index={3} style={styles.card}>
-            <AppText variant="heading">{t('success.badgesTitle', { count: badges.length })}</AppText>
+          <View style={styles.block}>
+            <AppText variant="label">{t('success.badgesTitle', { count: badges.length })}</AppText>
             {badges.map((b) => (
-              <View key={b.id} style={styles.row}>
-                <View style={styles.badgeCircle}>
-                  <BadgeIcon name={b.icon} size={22} color={colors.onAccent} />
-                </View>
+              <View key={b.id} style={styles.line}>
+                <Badge icon={b.icon} earned size={44} />
                 <View style={styles.flex}>
                   <AppText variant="bodyStrong">{b.title}</AppText>
                   <AppText variant="secondary">{b.description}</AppText>
                 </View>
-                {b.reward_xp > 0 ? <Chip label={`+${b.reward_xp} XP`} tone="outline" /> : null}
+                {b.reward_xp > 0 ? <AppText variant="bodyStrong" style={styles.tabular}>+{b.reward_xp}</AppText> : null}
               </View>
             ))}
-          </Card>
-        ) : null}
-
-        {gains.length > 0 ? (
-          <Card index={4} style={styles.card}>
-            <AppText variant="heading">{t('success.statsTitle')}</AppText>
-            <View style={styles.chips}>
-              {gains.map((s) => (
-                <Chip key={s} label={`${t(`stats.${s}`)} +${result.stat_gains[s]}`} tone="clay" />
-              ))}
-            </View>
-          </Card>
+          </View>
         ) : null}
 
         {shareEnabled ? (
-          <View style={styles.shareSection}>
-            <AppText variant="heading" style={styles.center}>
-              {t('share.title')}
-            </AppText>
+          <View style={styles.block}>
+            <AppText variant="label">{t('share.title')}</AppText>
+            <AppText variant="secondary">{t('share.previewNote')}</AppText>
             <ShareCard
               ref={cardRef}
-              photoUri={params.photo}
-              questTitle={result.quest_title ?? t('success.title')}
-              streak={result.streak ?? 0}
               xp={result.xp_awarded ?? 0}
-              inviteCode={invitesEnabled ? result.invite_code : null}
+              streak={result.streak ?? 0}
               headline={shareHeadline}
+              inviteCode={invitesEnabled ? result.invite_code : null}
+              photoUri={withPhoto ? params.photo : null}
             />
+            {params.photo ? (
+              <View style={styles.line}>
+                <AppText variant="body" style={styles.flex}>
+                  {t('share.withPhoto')}
+                </AppText>
+                <Switch
+                  value={withPhoto}
+                  onValueChange={setWithPhoto}
+                  accessibilityLabel={t('share.withPhoto')}
+                  trackColor={{ true: colors.accent, false: colors.line }}
+                  thumbColor={colors.surface}
+                />
+              </View>
+            ) : null}
             <Button
               title={t('share.button')}
               variant="secondary"
               icon={<Share2 size={18} color={colors.text} />}
               onPress={onShare}
               loading={sharing}
-              style={styles.card}
             />
           </View>
         ) : null}
-
-        <Card index={5} dark style={styles.card}>
-          <View style={styles.row}>
-            <Swords size={22} color={colors.onDeep} />
-            <AppText variant="bodyStrong" style={styles.light}>
-              {t('success.duelTitle')}
-            </AppText>
-          </View>
-          <AppText variant="body" style={styles.lightSoft}>
-            {t('success.duelText')}
-          </AppText>
-          <Button
-            title={t('success.duelButton')}
-            variant="light"
-            onPress={() => {
-              router.dismissAll();
-              router.navigate('/friends');
-            }}
-          />
-        </Card>
       </ScrollView>
       <View style={styles.footer}>
         <Button title={t('common.done')} onPress={close} />
@@ -232,36 +274,25 @@ const useStyles = makeStyles((colors) => ({
   safe: { flex: 1, backgroundColor: colors.bg },
   content: {
     padding: layout.screenPadding,
-    alignItems: 'center',
-    gap: spacing.lg,
+    gap: spacing.xxl,
   },
-  checkCircle: {
-    marginTop: spacing.xxxl,
-    width: 112,
-    height: 112,
-    borderRadius: radius.pill,
-    backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
+  lead: { gap: spacing.sm, paddingTop: spacing.xxl },
+  xp: { color: colors.accent, fontVariant: ['tabular-nums'] },
+  reveal: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
+  block: {
+    gap: spacing.md,
+    paddingTop: spacing.xl,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
   },
-  center: { textAlign: 'center' },
-  xp: { color: colors.accent },
-  olive: { color: colors.accent },
-  card: { alignSelf: 'stretch' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  line: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
-  number: { fontFamily: fonts.headingBold },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  badgeCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.pill,
-    backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
+  tabular: { fontFamily: fonts.bodySemiBold, fontVariant: ['tabular-nums'] },
+  footer: {
+    paddingHorizontal: layout.screenPadding,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
   },
-  shareSection: { alignSelf: 'stretch', gap: spacing.md },
-  light: { color: colors.onDeep },
-  lightSoft: { color: colors.tint },
-  footer: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.lg },
 }));

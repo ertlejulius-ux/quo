@@ -5,10 +5,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
+import { Logo } from './Logo';
 
 type Props = {
   title: string;
   subtitle?: string;
+  brand?: boolean; // show the quo wordmark instead of the title (Today only)
   headerRight?: ReactNode; // e.g. the streak pill
   children?: ReactNode;
   refreshing?: boolean;
@@ -16,7 +18,7 @@ type Props = {
 };
 
 // Base layout for every tab screen: sand background, safe area, side margin 20, big title.
-export function Screen({ title, subtitle, headerRight, children, refreshing, onRefresh }: Props) {
+export function Screen({ title, subtitle, brand, headerRight, children, refreshing, onRefresh }: Props) {
   const styles = useStyles();
   const colors = useColors();
   return (
@@ -36,9 +38,13 @@ export function Screen({ title, subtitle, headerRight, children, refreshing, onR
         }
       >
         <View style={styles.header}>
-          <AppText variant="title" accessibilityRole="header" style={styles.title}>
-            {title}
-          </AppText>
+          {brand ? (
+            <Logo size={30} />
+          ) : (
+            <AppText variant="title" accessibilityRole="header" style={styles.title}>
+              {title}
+            </AppText>
+          )}
           {headerRight}
         </View>
         {subtitle ? <AppText variant="secondary">{subtitle}</AppText> : null}

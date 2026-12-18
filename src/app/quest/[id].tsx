@@ -1,32 +1,50 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Check, MapPin, X } from 'lucide-react-native';
+import { X } from 'lucide-react-native';
 import { useRef, useState } from 'react';
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { completeQuest } from '@/api/quests';
+import { completeQuest, fetchMyMap, fetchToday } from '@/api/quests';
 import { deleteFiles, resizeImage, uploadJpeg } from '@/api/storage';
-import type { Quest } from '@/api/types';
+import type { Quest, Today } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FriendTagPicker } from '@/components/FriendTagPicker';
 import { IconButton } from '@/components/IconButton';
+import { RevealMark } from '@/components/marks';
+import { PhotoPair } from '@/components/PhotoPair';
 import { LoadingView } from '@/components/StateViews';
 import { useFriends, useLanguage, useMyProfile, useToday } from '@/hooks/queries';
-import { errorMessage } from '@/lib/errors';
-import { distanceMeters, findDistrict } from '@/lib/geo';
+import { AppError, errorMessage, getErrorCode } from '@/lib/errors';
+import { cityCenters, distanceMeters, findDistrict } from '@/lib/geo';
 import { getCheckInLocation } from '@/lib/location';
+import { queryKeys } from '@/lib/queryClient';
+import { FOG_DEFAULTS } from '@/lib/fog';
+import { cellKeys } from '@/lib/reveal';
 import { useConfig, useFlag } from '@/store/remote';
+import { useRevealStore } from '@/store/reveal';
 import { useUserId } from '@/store/session';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 type Step = 'back' | 'front' | 'review';
 
 const PHOTO_MAX_WIDTH = 1080;
+
+// What went wrong decides which recovery we offer.
+type Problem = {
+  kind: 'denied' | 'inaccurate' | 'unavailable' | 'far' | 'stale' | 'unknown' | 'other';
+  message: string;
+};
+
+function isDoneToday(today: Today, quest: Quest): boolean {
+  if (today.main.id === quest.id) return today.completed_slot === 'main';
+  if (today.easy.id === quest.id) return today.completed_slot === 'easy';
+  if (today.boss?.id === quest.id) return today.boss_completed;
+  return false;
+}
 
 export default function ProofScreen() {
   const styles = useStyles();
@@ -36,14 +54,18 @@ export default function ProofScreen() {
   const quest: Quest | undefined = [today.data?.main, today.data?.easy, today.data?.boss].find(
     (q) => q?.id === id,
   ) ?? undefined;
-
+  const [started, setStarted] = useState(false);
   const [permission, requestPermission] = useCameraPermissions();
 
   if (!quest) return <LoadingView />;
+
+  // First explain what is asked of the person. Permissions come after that.
+  if (!started) return <Intro quest={quest} onStart={() => setStarted(true)} />;
+
   if (!permission) return <LoadingView />;
   if (!permission.granted) {
     return (
-      <SafeAreaView style={[styles.safe, styles.permission]}>
+      <SafeAreaView style={[styles.canvas, styles.permission]}>
         <AppText variant="title" style={styles.light}>
           {t('proof.cameraTitle')}
         </AppText>
@@ -60,10 +82,39 @@ export default function ProofScreen() {
     );
   }
 
-  return <ProofCamera quest={quest} />;
+  return <ProofFlow quest={quest} />;
 }
 
-function ProofCamera({ quest }: { quest: Quest }) {
+function Intro({ quest, onStart }: { quest: Quest; onStart: () => void }) {
+  const styles = useStyles();
+  const colors = useColors();
+  const { t } = useTranslation();
+  const needsLocation = quest.latitude !== null && quest.longitude !== null;
+  return (
+    <SafeAreaView style={styles.page}>
+      <View style={styles.topBar}>
+        <IconButton icon={<X size={24} color={colors.text} />} onPress={() => router.back()} accessibilityLabel={t('common.close')} />
+      </View>
+      <ScrollView contentContainerStyle={styles.introContent}>
+        <RevealMark size={40} />
+        <AppText variant="title" accessibilityRole="header">
+          {quest.title}
+        </AppText>
+        <AppText variant="body">{quest.description}</AppText>
+        <View style={styles.notes}>
+          <AppText variant="secondary">{t('proof.introPhotos')}</AppText>
+          {needsLocation ? <AppText variant="secondary">{t('proof.locationNote')}</AppText> : null}
+          <AppText variant="secondary">{t('proof.audience')}</AppText>
+        </View>
+      </ScrollView>
+      <View style={styles.footer}>
+        <Button title={t('proof.introCta')} onPress={onStart} />
+      </View>
+    </SafeAreaView>
+  );
+}
+
+function ProofFlow({ quest }: { quest: Quest }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -75,90 +126,142 @@ function ProofCamera({ quest }: { quest: Quest }) {
   const friends = useFriends();
   const tagsEnabled = useFlag('coop_tags');
   const maxTags = useConfig<number>('coop.max_tags', 3);
+  const maxDistanceBonus = useConfig<number>('location.max_accuracy_bonus_m', 50);
+  const minAccuracy = useConfig<number>('location.min_accuracy_m', 100);
+  const cellSizeM = useConfig('map.cell_size_m', FOG_DEFAULTS.cellSizeM);
+  const radiusCells = useConfig('map.reveal_radius_cells', FOG_DEFAULTS.radiusCells);
   const [tagged, setTagged] = useState<string[]>([]);
   const friendList = (friends.data ?? []).filter((f) => f.status === 'friends');
-  const maxDistanceBonus = useConfig<number>('location.max_accuracy_bonus_m', 50);
 
   const [step, setStep] = useState<Step>('back');
   const [cameraReady, setCameraReady] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [backUri, setBackUri] = useState<string | null>(null);
   const [frontUri, setFrontUri] = useState<string | null>(null);
-  const [busy, setBusy] = useState<null | 'capture' | 'submit'>(null);
+  const [capturing, setCapturing] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [problem, setProblem] = useState<Problem | null>(null);
+  // A second tap in the same frame must not start a second upload.
+  const submitLock = useRef(false);
+  // Photos that are already uploaded. Kept after an unknown result so a retry
+  // does not upload twice and so a completion that did arrive keeps its photos.
+  const uploaded = useRef<{ back: string; front: string } | null>(null);
 
   const needsLocation = quest.latitude !== null && quest.longitude !== null;
 
   async function onShutter() {
-    if (!camera.current || !cameraReady || busy || switching) return;
-    setBusy('capture');
-    setError(null);
+    if (!camera.current || !cameraReady || capturing || switching) return;
+    setCapturing(true);
     try {
       const photo = await camera.current.takePictureAsync({ quality: 0.85 });
       if (step === 'back') {
         setBackUri(photo.uri);
-        // Switch to the selfie camera. Give it a moment to start.
-        setSwitching(true);
-        setStep('front');
-        setTimeout(() => setSwitching(false), 700);
+        uploaded.current = null;
+        if (frontUri) {
+          setStep('review');
+        } else {
+          // Switch to the selfie camera. Give it a moment to start.
+          setSwitching(true);
+          setCameraReady(false);
+          setStep('front');
+          setTimeout(() => setSwitching(false), 700);
+        }
       } else {
         setFrontUri(photo.uri);
+        uploaded.current = null;
         setStep('review');
       }
     } catch (e) {
-      setError(errorMessage(e));
+      setProblem({ kind: 'other', message: errorMessage(e) });
     } finally {
-      setBusy(null);
+      setCapturing(false);
     }
   }
 
-  function onRetake() {
-    setBackUri(null);
-    setFrontUri(null);
-    setError(null);
-    setCameraReady(false); // the camera starts again and reports when it's ready
-    setStep('back');
+  // Retaking one photo keeps the other one.
+  function retake(which: 'back' | 'front') {
+    setProblem(null);
+    setCameraReady(false);
+    setStep(which);
+  }
+
+  function refreshAfterCompletion() {
+    for (const key of ['challenges', 'achievements', 'invite', 'leaderboard', 'notifications', 'profile', 'today', 'progress', 'feed', 'map', 'duels']) {
+      queryClient.invalidateQueries({ queryKey: [key] });
+    }
+  }
+
+  // Did the quest arrive although we did not get an answer? true / false / null (cannot tell).
+  async function reconcile(): Promise<boolean | null> {
+    try {
+      const fresh = await queryClient.fetchQuery({
+        queryKey: queryKeys.today(lang),
+        queryFn: () => fetchToday(lang),
+        staleTime: 0,
+      });
+      return isDoneToday(fresh, quest);
+    } catch {
+      return null;
+    }
   }
 
   async function onSubmit() {
-    if (!userId || !backUri || !frontUri) return;
-    setBusy('submit');
-    setError(null);
-    const uploaded: string[] = [];
+    if (submitLock.current || !userId || !backUri || !frontUri) return;
+    submitLock.current = true;
+    setSubmitting(true);
+    setProblem(null);
+    let saving = false;
     try {
       // 1. Location check-in (only used for the check and your own map).
       setStatus(t('proof.statusLocation'));
       const location = await getCheckInLocation(needsLocation);
-      if (needsLocation && location && quest.radius_m) {
-        const distance = distanceMeters(location.latitude, location.longitude, quest.latitude!, quest.longitude!);
-        const tolerance = Math.min(location.accuracy ?? 0, maxDistanceBonus);
-        if (distance > quest.radius_m + tolerance) {
-          setError(t('proof.tooFar', { meters: Math.round(distance - quest.radius_m) }));
-          return;
+      if (needsLocation && location) {
+        if (location.accuracy !== null && location.accuracy > minAccuracy) throw new AppError('LOCATION_INACCURATE');
+        if (quest.radius_m) {
+          const distance = distanceMeters(location.latitude, location.longitude, quest.latitude!, quest.longitude!);
+          const tolerance = Math.min(location.accuracy ?? 0, maxDistanceBonus);
+          if (distance > quest.radius_m + tolerance) {
+            setProblem({ kind: 'far', message: t('proof.tooFar', { meters: Math.round(distance - quest.radius_m) }) });
+            return;
+          }
         }
       }
       const cityId = profile.data?.city_id;
-      const districtId =
-        location && cityId ? findDistrict(cityId, location.latitude, location.longitude) : null;
+      const districtId = location && cityId ? findDistrict(cityId, location.latitude, location.longitude) : null;
 
-      // 2. Make photos smaller and upload them.
-      setStatus(t('proof.statusUpload'));
-      const [backSmall, frontSmall] = await Promise.all([
-        resizeImage(backUri, PHOTO_MAX_WIDTH),
-        resizeImage(frontUri, PHOTO_MAX_WIDTH / 2),
-      ]);
-      const backPath = await uploadJpeg('proofs', userId, backSmall);
-      uploaded.push(backPath);
-      const frontPath = await uploadJpeg('proofs', userId, frontSmall);
-      uploaded.push(frontPath);
+      // 2. Make photos smaller and upload them (skipped when they are already up).
+      if (!uploaded.current) {
+        setStatus(t('proof.statusUpload'));
+        const [backSmall, frontSmall] = await Promise.all([
+          resizeImage(backUri, PHOTO_MAX_WIDTH),
+          resizeImage(frontUri, PHOTO_MAX_WIDTH / 2),
+        ]);
+        const backPath = await uploadJpeg('proofs', userId, backSmall);
+        const frontPath = await uploadJpeg('proofs', userId, frontSmall).catch((e) => {
+          deleteFiles('proofs', [backPath]).catch(() => {});
+          throw e;
+        });
+        uploaded.current = { back: backPath, front: frontPath };
+      }
+
+      // The map as it is right now, to show the new cells on the result screen.
+      // Not essential: without it the result simply has no reveal section.
+      try {
+        const map = await queryClient.fetchQuery({ queryKey: queryKeys.map, queryFn: fetchMyMap, staleTime: 0 });
+        const center = cityCenters[(cityId as keyof typeof cityCenters) ?? 'vienna'] ?? cityCenters.vienna;
+        useRevealStore.getState().setBefore(cellKeys(map.places, { cellSizeM, radiusCells, refLatitude: center.latitude }));
+      } catch {
+        useRevealStore.getState().setBefore(null);
+      }
 
       // 3. The server checks everything and awards XP and streak.
       setStatus(t('proof.statusSaving'));
+      saving = true;
       const result = await completeQuest({
         questId: quest.id,
-        photoBackPath: backPath,
-        photoFrontPath: frontPath,
+        photoBackPath: uploaded.current.back,
+        photoFrontPath: uploaded.current.front,
         latitude: location?.latitude ?? null,
         longitude: location?.longitude ?? null,
         accuracy: location?.accuracy ?? null,
@@ -166,223 +269,289 @@ function ProofCamera({ quest }: { quest: Quest }) {
         taggedUserIds: tagsEnabled ? tagged : [],
         lang,
       });
-
-      for (const key of ['challenges', 'achievements', 'invite', 'leaderboard', 'notifications', 'profile']) {
-        queryClient.invalidateQueries({ queryKey: [key] });
-      }
-      queryClient.invalidateQueries({ queryKey: ['today'] });
-      queryClient.invalidateQueries({ queryKey: ['progress'] });
-      queryClient.invalidateQueries({ queryKey: ['feed'] });
-      queryClient.invalidateQueries({ queryKey: ['map'] });
-      queryClient.invalidateQueries({ queryKey: ['duels'] });
-
+      uploaded.current = null;
+      refreshAfterCompletion();
       router.replace({
         pathname: '/quest/success',
         params: { result: JSON.stringify(result), photo: backUri },
       });
     } catch (e) {
-      // Don't leave unused photos lying around.
-      deleteFiles('proofs', uploaded).catch(() => {});
-      setError(errorMessage(e));
+      const code = getErrorCode(e);
+      // No answer from the server: find out what happened before we say anything.
+      if (saving && (code === 'NETWORK' || code === null)) {
+        setStatus(t('proof.checking'));
+        const arrived = await reconcile();
+        if (arrived) {
+          uploaded.current = null;
+          refreshAfterCompletion();
+          router.dismissAll();
+          return;
+        }
+        if (arrived === null) {
+          setProblem({ kind: 'unknown', message: t('proof.checkFailed') });
+          return;
+        }
+      }
+      if (code === 'ALREADY_COMPLETED') {
+        refreshAfterCompletion();
+        setProblem({ kind: 'stale', message: errorMessage(e) });
+      } else {
+        if (uploaded.current && code !== 'NETWORK') {
+          deleteFiles('proofs', [uploaded.current.back, uploaded.current.front]).catch(() => {});
+          uploaded.current = null;
+        }
+        setProblem({
+          kind:
+            code === 'LOCATION_DENIED' || code === 'LOCATION_REQUIRED'
+              ? 'denied'
+              : code === 'LOCATION_UNAVAILABLE'
+                ? 'unavailable'
+                : code === 'LOCATION_INACCURATE'
+                  ? 'inaccurate'
+                  : code === 'OUT_OF_RANGE'
+                    ? 'far'
+                    : code === 'QUEST_NOT_ASSIGNED'
+                      ? 'stale'
+                      : 'other',
+          message: errorMessage(e),
+        });
+        if (code === 'QUEST_NOT_ASSIGNED') queryClient.invalidateQueries({ queryKey: ['today'] });
+      }
     } finally {
-      setBusy(null);
+      submitLock.current = false;
+      setSubmitting(false);
       setStatus(null);
     }
   }
 
-  const steps = [
-    { key: 'back', label: t('proof.stepPlace'), done: !!backUri },
-    { key: 'front', label: t('proof.stepSelfie'), done: !!frontUri },
-    { key: 'location', label: needsLocation ? t('proof.stepCheckIn') : t('proof.stepSend'), done: false },
-  ];
-
-  return (
-    <View style={styles.safe}>
-      {step === 'review' && backUri ? (
-        <Image source={{ uri: backUri }} style={StyleSheet.absoluteFill} contentFit="cover" />
-      ) : (
-        <CameraView
-          ref={camera}
-          style={StyleSheet.absoluteFill}
-          facing={step === 'front' ? 'front' : 'back'}
-          mirror={step === 'front'}
-          onCameraReady={() => setCameraReady(true)}
-          accessibilityLabel={step === 'front' ? t('proof.a11yFrontCamera') : t('proof.a11yBackCamera')}
-        />
-      )}
-
-      <SafeAreaView style={styles.overlay} edges={['top', 'bottom']}>
+  if (step === 'review' && backUri && frontUri) {
+    return (
+      <SafeAreaView style={styles.page}>
         <View style={styles.topBar}>
-          <View style={styles.closeButton}>
-            <IconButton
-              icon={<X size={24} color={colors.onDeep} />}
-              onPress={() => router.back()}
-              accessibilityLabel={t('common.close')}
-            />
-          </View>
-          {backUri && step !== 'back' ? (
-            <View style={styles.selfieWindow}>
-              <Image
-                source={{ uri: step === 'review' ? (frontUri ?? backUri) : backUri }}
-                style={StyleSheet.absoluteFill}
-                contentFit="cover"
-                accessibilityLabel={t('proof.a11yPreview')}
-              />
-            </View>
-          ) : null}
+          <IconButton icon={<X size={24} color={colors.text} />} onPress={() => router.back()} accessibilityLabel={t('common.close')} />
         </View>
-
-        <View style={styles.hint}>
-          <AppText variant="bodyStrong" style={styles.light}>
+        <ScrollView contentContainerStyle={styles.reviewContent} keyboardShouldPersistTaps="handled">
+          <AppText variant="heading" accessibilityRole="header">
             {quest.title}
           </AppText>
-          <AppText variant="secondary" style={styles.lightSoft}>
-            {step === 'front' ? t('proof.hintSelfie') : t('proof.hintPlace')}
-          </AppText>
-        </View>
-
-        <View style={styles.bottom}>
-          <View style={styles.steps}>
-            {steps.map((s, i) => (
-              <View key={s.key} style={styles.stepRow}>
-                <View style={[styles.stepDot, s.done && styles.stepDotDone]}>
-                  {s.done ? (
-                    <Check size={14} color={colors.text} strokeWidth={3} />
-                  ) : s.key === 'location' && needsLocation ? (
-                    <MapPin size={14} color={colors.onDeep} />
-                  ) : (
-                    <AppText variant="label" style={styles.light}>
-                      {i + 1}
-                    </AppText>
-                  )}
-                </View>
-                <AppText variant="secondary" style={styles.light}>
-                  {s.label}
-                </AppText>
-              </View>
-            ))}
+          <PhotoPair backUri={backUri} frontUri={frontUri} label={quest.title} />
+          <View style={styles.retakeRow}>
+            <Button title={t('proof.retakePlace')} variant="ghost" onPress={() => retake('back')} disabled={submitting} style={styles.flex} />
+            <Button title={t('proof.retakeSelfie')} variant="ghost" onPress={() => retake('front')} disabled={submitting} style={styles.flex} />
           </View>
 
-          {error ? (
-            <AppText variant="bodyStrong" style={styles.error} accessibilityLiveRegion="assertive">
-              {error}
-            </AppText>
+          {tagsEnabled && maxTags > 0 && friendList.length > 0 ? (
+            <View style={styles.tagBlock}>
+              <FriendTagPicker friends={friendList} selected={tagged} max={maxTags} onChange={setTagged} />
+              <AppText variant="secondary">{t('proof.coopExplain')}</AppText>
+            </View>
+          ) : null}
+
+          <AppText variant="secondary">{t('proof.audience')}</AppText>
+          {needsLocation ? <AppText variant="secondary">{t('proof.locationNote')}</AppText> : null}
+        </ScrollView>
+
+        <View style={styles.footer}>
+          {problem ? (
+            <View accessibilityLiveRegion="assertive">
+              <AppText variant="bodyStrong" style={styles.problem}>
+                {problem.message}
+              </AppText>
+              {problem.kind === 'denied' ? (
+                <Button title={t('proof.openSettings')} variant="secondary" onPress={() => Linking.openSettings()} />
+              ) : null}
+              {problem.kind === 'stale' ? (
+                <Button title={t('proof.backToToday')} variant="secondary" onPress={() => router.dismissAll()} />
+              ) : null}
+            </View>
           ) : null}
           {status ? (
-            <AppText variant="secondary" style={styles.lightSoft} accessibilityLiveRegion="polite">
+            <AppText variant="secondary" accessibilityLiveRegion="polite">
               {status}
             </AppText>
           ) : null}
-
-          {step === 'review' && tagsEnabled && maxTags > 0 && friendList.length > 0 ? (
-            <FriendTagPicker friends={friendList} selected={tagged} max={maxTags} onChange={setTagged} light />
-          ) : null}
-
-          {step === 'review' ? (
-            <View style={styles.reviewButtons}>
-              <Button title={t('proof.send')} variant="light" onPress={onSubmit} loading={busy === 'submit'} />
-              <Button
-                title={t('proof.retake')}
-                variant="ghostLight"
-                onPress={onRetake}
-                disabled={busy !== null}
-              />
-            </View>
-          ) : (
-            <Pressable
-              onPress={onShutter}
-              disabled={!cameraReady || busy !== null || switching}
-              accessibilityRole="button"
-              accessibilityLabel={step === 'back' ? t('proof.shutterPlace') : t('proof.shutterSelfie')}
-              style={({ pressed }) => [
-                styles.shutter,
-                (pressed || !cameraReady || switching) && styles.shutterPressed,
-              ]}
-            >
-              <View style={styles.shutterInner} />
-            </Pressable>
-          )}
+          <Button
+            title={problem?.kind === 'unknown' ? t('proof.checkAgain') : t('proof.send')}
+            onPress={onSubmit}
+            loading={submitting}
+            disabled={problem?.kind === 'stale'}
+          />
         </View>
       </SafeAreaView>
-    </View>
+    );
+  }
+
+  const isFront = step === 'front';
+  return (
+    <SafeAreaView style={styles.canvas} edges={['top', 'bottom']}>
+      <View style={styles.cameraTop}>
+        <IconButton icon={<X size={24} color={colors.onDeep} />} onPress={() => router.back()} accessibilityLabel={t('common.close')} />
+        <View
+          style={styles.progress}
+          accessible
+          accessibilityRole="progressbar"
+          accessibilityLabel={t('proof.progress', { step: isFront ? 2 : 1 })}
+          accessibilityValue={{ min: 1, max: 2, now: isFront ? 2 : 1 }}
+        >
+          <View style={[styles.segment, styles.segmentOn]} />
+          <View style={[styles.segment, isFront && styles.segmentOn]} />
+        </View>
+        <AppText variant="label" style={styles.lightSoftLeft}>
+          {t('proof.progress', { step: isFront ? 2 : 1 })}
+        </AppText>
+      </View>
+
+      <View style={styles.previewWrap}>
+        <View style={styles.preview}>
+          <CameraView
+            key={step}
+            ref={camera}
+            style={styles.cameraFill}
+            facing={isFront ? 'front' : 'back'}
+            mirror={isFront}
+            onCameraReady={() => setCameraReady(true)}
+            accessibilityLabel={isFront ? t('proof.a11yFrontCamera') : t('proof.a11yBackCamera')}
+          />
+        </View>
+      </View>
+
+      <View style={styles.instruction}>
+        <AppText variant="heading" style={styles.light} accessibilityLiveRegion="polite">
+          {isFront ? t('proof.hintSelfie') : t('proof.hintPlace')}
+        </AppText>
+        <AppText variant="secondary" style={styles.lightSoft} numberOfLines={1}>
+          {quest.title}
+        </AppText>
+        {problem ? (
+          <AppText variant="secondary" style={styles.lightSoft} accessibilityLiveRegion="assertive">
+            {problem.message}
+          </AppText>
+        ) : null}
+      </View>
+
+      <View style={styles.shutterRow}>
+        <Pressable
+          onPress={onShutter}
+          disabled={!cameraReady || capturing || switching}
+          accessibilityRole="button"
+          accessibilityLabel={isFront ? t('proof.shutterSelfie') : t('proof.shutterPlace')}
+          style={({ pressed }) => [styles.shutter, (pressed || !cameraReady || switching) && styles.shutterPressed]}
+        >
+          <View style={styles.shutterInner} />
+        </Pressable>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const SHUTTER = 78;
 
 const useStyles = makeStyles((colors) => ({
-  safe: {
+  canvas: {
     flex: 1,
     backgroundColor: colors.canvas,
-  },
-  permission: {
-    padding: layout.screenPadding,
-    justifyContent: 'center',
-    gap: spacing.lg,
-  },
-  overlay: {
-    flex: 1,
-    justifyContent: 'space-between',
     paddingHorizontal: layout.screenPadding,
   },
+  permission: {
+    justifyContent: 'center',
+    gap: spacing.lg,
+  },
+  page: {
+    flex: 1,
+    backgroundColor: colors.bg,
+  },
   topBar: {
+    paddingHorizontal: spacing.sm,
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    paddingTop: spacing.sm,
   },
-  closeButton: {
-    backgroundColor: 'rgba(33,30,25,0.55)',
+  introContent: {
+    padding: layout.screenPadding,
+    gap: spacing.lg,
+  },
+  notes: {
+    gap: spacing.sm,
+    paddingTop: spacing.lg,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+  },
+  reviewContent: {
+    padding: layout.screenPadding,
+    gap: spacing.lg,
+  },
+  retakeRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  flex: { flex: 1 },
+  tagBlock: {
+    gap: spacing.sm,
+  },
+  footer: {
+    paddingHorizontal: layout.screenPadding,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
+    gap: spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+    backgroundColor: colors.bg,
+  },
+  problem: {
+    color: colors.text,
+    marginBottom: spacing.sm,
+  },
+  cameraTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    marginLeft: -spacing.sm,
+  },
+  progress: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: spacing.xs,
+  },
+  segment: {
+    flex: 1,
+    height: 4,
     borderRadius: radius.pill,
+    backgroundColor: colors.onDeepMuted,
+    opacity: 0.35,
   },
-  selfieWindow: {
-    width: 104,
-    height: 140,
+  segmentOn: {
+    backgroundColor: colors.onDeep,
+    opacity: 1,
+  },
+  lightSoftLeft: {
+    color: colors.onDeepMuted,
+    minWidth: 40,
+    textAlign: 'right',
+  },
+  previewWrap: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: spacing.md,
+  },
+  preview: {
+    height: '100%',
+    maxWidth: '100%',
+    aspectRatio: 4 / 5,
     borderRadius: radius.button,
     overflow: 'hidden',
-    borderWidth: 2,
-    borderColor: colors.onDeep,
     backgroundColor: colors.canvas,
+    borderWidth: 1,
+    borderColor: colors.onDeepMuted,
   },
-  hint: {
-    alignSelf: 'center',
+  cameraFill: {
+    flex: 1,
+  },
+  instruction: {
     alignItems: 'center',
     gap: spacing.xs,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    borderRadius: radius.card,
-    backgroundColor: 'rgba(33,30,25,0.6)',
-    maxWidth: '100%',
+    paddingBottom: spacing.md,
   },
-  bottom: {
+  shutterRow: {
     alignItems: 'center',
-    gap: spacing.lg,
-    paddingBottom: spacing.lg,
-    paddingTop: spacing.lg,
-    borderRadius: radius.cardLarge,
-    backgroundColor: 'rgba(33,30,25,0.6)',
-    paddingHorizontal: spacing.lg,
-  },
-  steps: {
-    alignSelf: 'stretch',
-    gap: spacing.sm,
-  },
-  stepRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  stepDot: {
-    width: 24,
-    height: 24,
-    borderRadius: radius.pill,
-    borderWidth: 1.5,
-    borderColor: colors.onDeep,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  stepDotDone: {
-    backgroundColor: colors.onDeep,
+    paddingBottom: spacing.sm,
   },
   shutter: {
     width: SHUTTER,
@@ -402,18 +571,11 @@ const useStyles = makeStyles((colors) => ({
     borderRadius: (SHUTTER - 16) / 2,
     backgroundColor: colors.onDeep,
   },
-  reviewButtons: {
-    alignSelf: 'stretch',
-    gap: spacing.sm,
-  },
   light: {
     color: colors.onDeep,
-  },
-  lightSoft: {
-    color: colors.onDeepMuted,
     textAlign: 'center',
   },
-  error: {
+  lightSoft: {
     color: colors.onDeepMuted,
     textAlign: 'center',
   },

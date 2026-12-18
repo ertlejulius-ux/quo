@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
-import { Check, Hand, UserPlus } from 'lucide-react-native';
+import { ChevronRight, Hand, Trophy, UserPlus } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +18,6 @@ import { DuelCard } from '@/components/DuelCard';
 import { FeedCard } from '@/components/FeedCard';
 import { IconButton } from '@/components/IconButton';
 import { InviteCard } from '@/components/InviteCard';
-import { LeaderboardList } from '@/components/LeaderboardList';
 import { Screen } from '@/components/Screen';
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
 import { useDuels, useFeed, useFriends, useLeaderboard, useMyProfile } from '@/hooks/queries';
@@ -47,8 +46,11 @@ export default function FriendsScreen() {
   const received = (friends.data ?? []).filter((f) => f.status === 'request_received');
   const friendList = (friends.data ?? []).filter((f) => f.status === 'friends');
   const friendCount = friendList.length;
-  // Friends who did not do their quest today come first (they can be nudged).
-  const friendsToday = [...friendList].sort((a, b) => Number(!!a.completed_today) - Number(!!b.completed_today));
+    const doneToday = friendList.filter((f) => f.completed_today).length;
+  // Nudge only people whose streak is still open today. The server enforces the daily limit too.
+  const nudgeable = nudgesEnabled
+    ? friendList.filter((f) => !f.completed_today && f.current_streak > 0).slice(0, 3)
+    : [];
   // The duel of this week (not finished) comes first, otherwise last week's result.
   const duel = (duels.data ?? []).find((d) => !d.finished) ?? (duels.data ?? [])[0] ?? null;
   const items = feed.data?.pages.flat() ?? [];
@@ -139,72 +141,6 @@ export default function FriendsScreen() {
         />
       }
     >
-      <DuelCard
-        duel={duel}
-        myName={profile.data?.display_name ?? ''}
-        myAvatarPath={profile.data?.avatar_path}
-        busy={duelBusy}
-        onChallenge={() => (friendCount > 0 ? router.push('/duel/new') : router.push('/friends/add'))}
-        onRespond={onRespondDuel}
-      />
-
-      {friendCount > 0 ? (
-        <Card>
-          <AppText variant="heading" accessibilityRole="header">
-            {t('friends.todayTitle')}
-          </AppText>
-          {friendsToday.slice(0, 8).map((f) => (
-            <View key={f.user_id} style={styles.requestRow}>
-              <Pressable
-                onPress={() => router.push({ pathname: '/user/[id]', params: { id: f.user_id } })}
-                accessibilityRole="button"
-                accessibilityLabel={f.display_name}
-                style={styles.person}
-              >
-                <Avatar name={f.display_name} path={f.avatar_path} />
-                <View style={styles.flex}>
-                  <AppText variant="bodyStrong" numberOfLines={1}>
-                    {f.display_name}
-                  </AppText>
-                  <AppText variant="label">
-                    {f.completed_today
-                      ? t('friends.doneToday')
-                      : f.current_streak > 0
-                        ? t('friends.streakOpen', { count: f.current_streak })
-                        : t('friends.notYet')}
-                  </AppText>
-                </View>
-              </Pressable>
-              {f.completed_today ? (
-                <Check size={20} color={colors.accent} />
-              ) : nudgesEnabled ? (
-                <Button
-                  title={f.nudged_today ? t('friends.nudged') : t('friends.nudge')}
-                  variant="secondary"
-                  icon={<Hand size={16} color={colors.text} />}
-                  disabled={!!f.nudged_today}
-                  loading={nudging === f.user_id}
-                  onPress={() => onNudge(f)}
-                  style={styles.smallButton}
-                />
-              ) : null}
-            </View>
-          ))}
-        </Card>
-      ) : null}
-
-      {leaderboardEnabled && (leaderboard.data?.length ?? 0) > 1 ? (
-        <Card>
-          <AppText variant="heading" accessibilityRole="header">
-            {t('leaderboard.weekTitle')}
-          </AppText>
-          <LeaderboardList entries={leaderboard.data ?? []} limit={5} />
-          <Button title={t('leaderboard.showAll')} variant="ghost" onPress={() => router.push('/leaderboard')} />
-        </Card>
-      ) : null}
-
-      {friendCount < 5 ? <InviteCard /> : null}
-
       {received.length > 0 ? (
         <Card>
           <AppText variant="heading" accessibilityRole="header">
@@ -229,9 +165,63 @@ export default function FriendsScreen() {
         </Card>
       ) : null}
 
-      <AppText variant="heading" accessibilityRole="header">
-        {t('feed.title')}
-      </AppText>
+      {friendCount > 0 ? (
+        <View style={styles.today}>
+          <AppText variant="secondary" accessibilityRole="header">
+            {t('friends.todaySummary', { done: doneToday, count: friendCount })}
+          </AppText>
+          {nudgeable.map((f) => (
+            <View key={f.user_id} style={styles.requestRow}>
+              <Pressable
+                onPress={() => router.push({ pathname: '/user/[id]', params: { id: f.user_id } })}
+                accessibilityRole="button"
+                accessibilityLabel={f.display_name}
+                style={styles.person}
+              >
+                <Avatar name={f.display_name} path={f.avatar_path} size={36} />
+                <View style={styles.flex}>
+                  <AppText variant="bodyStrong" numberOfLines={1}>
+                    {f.display_name}
+                  </AppText>
+                  <AppText variant="label">{t('friends.streakOpen', { count: f.current_streak })}</AppText>
+                </View>
+              </Pressable>
+              <Button
+                title={f.nudged_today ? t('friends.nudged') : t('friends.nudge')}
+                variant="secondary"
+                icon={<Hand size={16} color={colors.text} />}
+                disabled={!!f.nudged_today}
+                loading={nudging === f.user_id}
+                onPress={() => onNudge(f)}
+                style={styles.smallButton}
+              />
+            </View>
+          ))}
+        </View>
+      ) : null}
+
+      <DuelCard
+        duel={duel}
+        myName={profile.data?.display_name ?? ''}
+        myAvatarPath={profile.data?.avatar_path}
+        busy={duelBusy}
+        onChallenge={() => (friendCount > 0 ? router.push('/duel/new') : router.push('/friends/add'))}
+        onRespond={onRespondDuel}
+      />
+
+      {leaderboardEnabled && (leaderboard.data?.length ?? 0) > 1 ? (
+        <Pressable
+          onPress={() => router.push('/leaderboard')}
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.linkRow, pressed && styles.pressed]}
+        >
+          <Trophy size={20} color={colors.text} strokeWidth={1.8} />
+          <AppText variant="bodyStrong" style={styles.flex}>
+            {t('leaderboard.weekTitle')}
+          </AppText>
+          <ChevronRight size={20} color={colors.muted} />
+        </Pressable>
+      ) : null}
 
       {feed.isPending ? (
         <LoadingView />
@@ -244,16 +234,18 @@ export default function FriendsScreen() {
             text={friendCount === 0 ? t('feed.emptyNoFriendsText') : t('feed.emptyText')}
           />
           {friendCount === 0 ? (
-            <Button title={t('friends.find')} variant="secondary" onPress={() => router.push('/friends/add')} />
+            <View style={styles.emptyActions}>
+              <Button title={t('friends.find')} variant="secondary" onPress={() => router.push('/friends/add')} />
+              <InviteCard />
+            </View>
           ) : null}
         </View>
       ) : (
         <>
-          {items.map((item, index) => (
+          {items.map((item) => (
             <FeedCard
               key={item.completion_id}
               item={item}
-              index={index}
               onToggleFlame={() => onToggleFlame(item)}
               onOpenComments={() => openComments(item)}
               onOpenMenu={() => onOpenMenu(item)}
@@ -281,6 +273,15 @@ export default function FriendsScreen() {
 }
 
 const styles = StyleSheet.create({
+  today: { gap: spacing.md },
+  linkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: 56,
+  },
+  pressed: { opacity: 0.6 },
+  emptyActions: { gap: spacing.lg, marginTop: spacing.lg },
   requestRow: {
     flexDirection: 'row',
     alignItems: 'center',

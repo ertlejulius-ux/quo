@@ -69,7 +69,8 @@ export type Progress = {
   longest_streak: number;
   completed_today: boolean;
   streak_at_risk: boolean;
-  week: { date: string; done: boolean }[];
+  today?: string; // Vienna calendar day, from the server
+  week: WeekDay[];
   stats: Stats;
   places_count: number;
   districts_discovered: number;
@@ -97,6 +98,10 @@ export type UnlockedAchievement = {
   description: string;
   reward_xp: number;
 };
+
+// One day of the current Monday-to-Sunday week.
+// `frozen` and `joined` come from the server; older servers may not send them.
+export type WeekDay = { date: string; done: boolean; frozen?: boolean; joined?: boolean };
 
 export type CompletionResult = {
   completion_id: string;

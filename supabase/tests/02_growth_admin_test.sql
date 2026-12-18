@@ -271,6 +271,8 @@ begin
                      where user_id = '00000000-0000-0000-0000-0000000000e1' and day = d), 'today is not frozen';
   w := public.get_my_progress() -> 'week';
   assert jsonb_array_length(w) = 7;
+  assert (public.get_my_progress() ->> 'today')::date = d, 'progress carries the Vienna day';
+  assert (select (x ->> 'joined')::boolean from jsonb_array_elements(w) as x where (x ->> 'date')::date = d), 'today is after joining';
   assert (select bool_and(w_day ? 'frozen' and w_day ? 'joined') from jsonb_array_elements(w) as w_day),
     'week days carry frozen and joined';
   assert (select count(*) from jsonb_array_elements(w) as w_day where (w_day ->> 'done')::boolean and (w_day ->> 'frozen')::boolean) = 0,
