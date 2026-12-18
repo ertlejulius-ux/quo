@@ -6,6 +6,15 @@ misst dich in wöchentlichen Duellen mit Freunden.
 
 Expo (SDK 58) · TypeScript · Expo Router · Supabase · React Query · zustand · i18next
 
+**Wachstum:** Einladungscodes mit Belohnung, Teilen-Karten, Freunde auf Quests markieren
+(Co-op-Bonus), Freunde anstupsen, wöchentliche Rangliste, Abzeichen, Streak-Freezes und
+Meilensteine, Community-Challenges pro Stadt, XP-Boosts, Benachrichtigungen mit Push.
+
+**Admin:** Dashboard, Moderation, Nutzerverwaltung, Quests und Quest-Planung, Live-Events,
+Banner, Push an alle, Feature-Flags mit Rollout, Konfiguration, Texte ohne Update ändern,
+Abzeichen, Stufen, Audit-Log, Wartungsmodus, Zwangs-Update und OTA-Updates.
+Alles dazu in **[`docs/ADMIN.md`](docs/ADMIN.md)**.
+
 ---
 
 ## Ordnerstruktur
@@ -22,7 +31,9 @@ Expo (SDK 58) · TypeScript · Expo Router · Supabase · React Query · zustand
 | `src/lib` | Supabase-Client, Login, Standort, Benachrichtigungen, Geo-Daten. |
 | `supabase/` | Datenbank-Migration, Seed-Quests, Edge Function, SQL-Tests. |
 | `assets/` | App-Icon, Splash, Bezirks-Platzhalter (`assets/geo`). |
-| `docs/` | Release-Checkliste und Moderation. |
+| `src/app/admin` | Admin-Bereich (nur für Konten in der Tabelle `admins`). |
+| `website/` | Demo-Seite und Einladungs-Landingpage (`invite.html`). |
+| `docs/` | Admin-Handbuch, Release-Checkliste und Moderation. |
 
 ---
 
@@ -41,11 +52,14 @@ Expo (SDK 58) · TypeScript · Expo Router · Supabase · React Query · zustand
    Den Connection-String findest du unter *Project Settings → Database*.
    Alternativ: Inhalt von `supabase/seed.sql` im SQL-Editor ausführen.
 
-3. Edge Function für das Löschen des Kontos deployen:
+3. Edge Functions deployen (Konto löschen und Push-Versand):
 
    ```bash
-   npx supabase functions deploy delete-account
+   npm run deploy:functions
    ```
+
+   Für Push zusätzlich ein Geheimnis setzen und den Minuten-Job anlegen, siehe
+   `docs/ADMIN.md`, Abschnitt 6.
 
    Die Function bekommt `SUPABASE_URL` und den Service-Key automatisch von Supabase.
    Der Service-Key kommt **nie** in die App.
@@ -90,6 +104,12 @@ Dann mit **Expo Go** (SDK 58) den QR-Code scannen.
 - Benachrichtigungen sind lokal geplant (10:00 und 19:00 Uhr) und funktionieren in Expo Go.
 - Google-Login öffnet den Browser und kommt über `exp://…` zurück. Dafür muss `exp://**`
   als Redirect-URL eingetragen sein.
+
+**Ersten Admin anlegen** (im SQL-Editor, User-ID aus *Authentication → Users*):
+
+```sql
+insert into public.admins (user_id, role) values ('<USER-UUID>', 'admin');
+```
 
 ## 3. Prüfen
 
@@ -145,3 +165,13 @@ Siehe `docs/RELEASE_CHECKLIST.md`. Kurz:
 - AGB, Datenschutz und Support-Links in `src/config/links.ts`
 - echte Bezirks-Polygone
 - Google-Maps-Key für Android
+- Einladungs-Landingpage hosten und `share.invite_base_url` setzen
+- EAS-Projekt-ID (`EAS_PROJECT_ID`) für OTA-Updates
+
+## Schnelle Updates
+
+| Was | Wie |
+| --- | --- |
+| Zahlen, Belohnungen, Texte, Quests, Banner, Events, Funktionen | im Admin-Bereich der App, sofort |
+| JavaScript-Code | `npm run update:production -- --message "..."` (EAS Update, ohne Store) |
+| Native Änderungen | neuer Store-Build, danach `app.min_version` / `app.latest_version` setzen |

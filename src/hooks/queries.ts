@@ -1,6 +1,17 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
+import {
+  fetchAchievements,
+  fetchChallenges,
+  fetchFriendSuggestions,
+  fetchInviteInfo,
+  fetchLeaderboard,
+  fetchNotificationPrefs,
+  fetchNotifications,
+  fetchProfile,
+  NOTIFICATIONS_PAGE,
+} from '@/api/growth';
 import { fetchMyProfile } from '@/api/profile';
 import { fetchMyMap, fetchProgress, fetchToday } from '@/api/quests';
 import {
@@ -12,7 +23,9 @@ import {
   searchUsers,
 } from '@/api/social';
 import { getSignedUrl, type Bucket } from '@/api/storage';
+import type { LeaderboardScope } from '@/api/types';
 import { queryKeys } from '@/lib/queryClient';
+import { useFlag } from '@/store/remote';
 import { useUserId } from '@/store/session';
 
 // One hook per kind of server data. Screens only use these hooks.
@@ -92,4 +105,68 @@ export function useSignedUrl(bucket: Bucket, path: string | null | undefined) {
     staleTime: 50 * 60 * 1000,
     gcTime: 50 * 60 * 1000,
   });
+}
+
+// ---------- Growth ----------
+
+export function useInviteInfo() {
+  const enabled = useFlag('invites');
+  return useQuery({ queryKey: queryKeys.invite, queryFn: fetchInviteInfo, enabled });
+}
+
+export function useFriendSuggestions() {
+  const enabled = useFlag('friend_suggestions');
+  return useQuery({ queryKey: queryKeys.suggestions, queryFn: fetchFriendSuggestions, enabled });
+}
+
+export function useProfile(userId: string) {
+  const lang = useLanguage();
+  return useQuery({
+    queryKey: queryKeys.profile(userId, lang),
+    queryFn: () => fetchProfile(userId, lang),
+  });
+}
+
+export function useLeaderboard(scope: LeaderboardScope) {
+  const enabled = useFlag('leaderboard');
+  return useQuery({
+    queryKey: queryKeys.leaderboard(scope),
+    queryFn: () => fetchLeaderboard(scope),
+    enabled,
+  });
+}
+
+export function useAchievements(userId?: string) {
+  const lang = useLanguage();
+  const enabled = useFlag('achievements');
+  return useQuery({
+    queryKey: queryKeys.achievements(lang, userId ?? 'me'),
+    queryFn: () => fetchAchievements(lang, userId),
+    enabled,
+  });
+}
+
+export function useChallenges() {
+  const lang = useLanguage();
+  const enabled = useFlag('community_challenges');
+  return useQuery({
+    queryKey: queryKeys.challenges(lang),
+    queryFn: () => fetchChallenges(lang),
+    enabled,
+  });
+}
+
+export function useNotifications() {
+  const lang = useLanguage();
+  return useInfiniteQuery({
+    queryKey: queryKeys.notifications(lang),
+    queryFn: ({ pageParam }) => fetchNotifications(lang, pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (lastPage) =>
+      lastPage.length < NOTIFICATIONS_PAGE ? undefined : lastPage[lastPage.length - 1].created_at,
+  });
+}
+
+export function useNotificationPrefs() {
+  return useQuery({ queryKey: queryKeys.notificationPrefs, queryFn: fetchNotificationPrefs });
 }

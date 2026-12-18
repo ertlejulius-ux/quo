@@ -34,6 +34,19 @@ export type Quest = {
   latitude: number | null;
   longitude: number | null;
   radius_m: number | null;
+  // Extras from the server (live-ops): planned by the team, how many did it, XP boost.
+  featured?: boolean;
+  done_count?: number;
+  boost_multiplier?: number;
+  boosted_xp?: number;
+};
+
+export type ActiveBoost = {
+  id: string;
+  name: string | null;
+  multiplier: number;
+  tier: QuestTier | null;
+  ends_at: string;
 };
 
 export type Today = {
@@ -43,6 +56,8 @@ export type Today = {
   boss: Quest | null;
   completed_slot: 'main' | 'easy' | null;
   boss_completed: boolean;
+  rerolls_left?: number;
+  boost?: ActiveBoost | null;
 };
 
 export type Progress = {
@@ -66,17 +81,45 @@ export type Progress = {
     new_districts: number;
     active_days: number;
   };
+  streak_freezes?: number;
+  max_freezes?: number;
+  next_milestone?: number | null;
+  invite_code?: string;
+  unread_notifications?: number;
+  quests_total?: number;
+  achievements_unlocked?: number;
+};
+
+export type UnlockedAchievement = {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  reward_xp: number;
 };
 
 export type CompletionResult = {
   completion_id: string;
   slot: 'main' | 'easy' | 'boss';
+  quest_title?: string;
+  tier?: QuestTier;
   xp_awarded: number;
+  base_xp?: number;
+  boost_multiplier?: number;
+  bonus_xp?: number;
+  coop_xp?: number;
+  coop_partners?: { id: string; display_name: string }[];
+  referral_xp?: number;
+  milestone?: { days: number; xp: number; freezes: number } | null;
+  freeze_used?: boolean;
+  streak_freezes?: number;
+  achievements?: UnlockedAchievement[];
   xp_total: number;
   level: number;
   level_up: boolean;
   streak: number;
   location_verified: boolean;
+  invite_code?: string;
   stat_gains: Stats;
 };
 
@@ -91,6 +134,8 @@ export type Friend = {
   status: FriendshipStatus;
   current_streak: number;
   level: number;
+  completed_today?: boolean;
+  nudged_today?: boolean;
 };
 
 export type UserSearchResult = {
@@ -119,6 +164,8 @@ export type FeedItem = {
   i_reacted: boolean;
   comment_count: number;
   is_own: boolean;
+  tagged_users?: { id: string; display_name: string }[] | null;
+  streak?: number;
 };
 
 export type Comment = {
@@ -160,3 +207,168 @@ export type MapData = {
 
 export type ReportReason = 'inappropriate' | 'spam' | 'harassment' | 'privacy' | 'other';
 export type ReportTarget = 'completion' | 'comment' | 'user';
+
+// ---------- Growth ----------
+
+export type InviteInfo = {
+  code: string;
+  username: string;
+  link: string;
+  invited: number;
+  rewarded: number;
+  inviter_xp: number;
+  invitee_xp: number;
+  inviter_freezes: number;
+  can_redeem: boolean;
+};
+
+export type RedeemResult = {
+  inviter_id: string;
+  display_name: string;
+  username: string;
+  reward_xp: number;
+};
+
+export type FriendSuggestion = {
+  id: string;
+  username: string;
+  display_name: string;
+  mutual_count: number;
+};
+
+export type Relationship = 'self' | 'friends' | 'request_sent' | 'request_received' | null;
+
+export type PublicProfile = {
+  id: string;
+  username: string;
+  display_name: string;
+  avatar_path: string | null;
+  city_id: CityId | null;
+  relationship: Relationship;
+  friendship_id: string | null;
+  member_since: string;
+  mutual_friends: number;
+  // Only for friends and yourself:
+  level?: number;
+  xp_total?: number;
+  current_streak?: number;
+  longest_streak?: number;
+  stats?: Stats;
+  quests_count?: number;
+  districts_count?: number;
+  week_xp?: number;
+  achievements?: { id: string; icon: string; title: string; unlocked_at: string }[];
+  recent?: {
+    completion_id: string;
+    quest_title: string;
+    tier: QuestTier;
+    created_at: string;
+    photo_back_path: string;
+    photo_front_path: string;
+  }[];
+};
+
+export type LeaderboardScope = 'week' | 'month' | 'all';
+
+export type LeaderboardEntry = {
+  rank: number;
+  user_id: string;
+  username: string;
+  display_name: string;
+  avatar_path: string | null;
+  xp: number;
+  current_streak: number;
+  is_me: boolean;
+};
+
+export type Achievement = {
+  id: string;
+  icon: string;
+  kind: string;
+  title: string;
+  description: string;
+  threshold: number;
+  reward_xp: number;
+  progress: number;
+  unlocked_at: string | null;
+};
+
+export type Challenge = {
+  id: string;
+  title: string;
+  description: string | null;
+  city_id: CityId | null;
+  target: number;
+  reward_xp: number;
+  starts_at: string;
+  ends_at: string;
+  ended: boolean;
+  progress: number;
+  my_count: number;
+  claimed: boolean;
+};
+
+export type NotificationType =
+  | 'friend_request'
+  | 'friend_accepted'
+  | 'flame'
+  | 'comment'
+  | 'duel_challenge'
+  | 'duel_accepted'
+  | 'nudge'
+  | 'tagged'
+  | 'coop_bonus'
+  | 'referral_joined'
+  | 'referral_reward'
+  | 'achievement'
+  | 'challenge_reached'
+  | 'broadcast';
+
+export type AppNotification = {
+  id: string;
+  type: NotificationType;
+  created_at: string;
+  read: boolean;
+  data: Record<string, unknown> & {
+    completion_id?: string;
+    title?: string;
+    body?: string;
+    url?: string;
+    xp?: number;
+    count?: number;
+  };
+  actor: { id: string; display_name: string; username: string; avatar_path: string | null } | null;
+};
+
+export type NotificationCategory = 'social' | 'friends' | 'duels' | 'nudges' | 'news';
+export type NotificationPrefs = Record<NotificationCategory, boolean>;
+
+// ---------- Remote config (from get_app_bootstrap) ----------
+
+export type AnnouncementStyle = 'info' | 'event' | 'warning' | 'celebration';
+
+export type Announcement = {
+  id: string;
+  title: string | null;
+  body: string | null;
+  cta_label: string | null;
+  cta_url: string | null;
+  style: AnnouncementStyle;
+  dismissible: boolean;
+  ends_at: string | null;
+};
+
+export type Bootstrap = {
+  server_time: string;
+  today: string;
+  config: Record<string, unknown>;
+  flags: Record<string, boolean>;
+  announcements: Announcement[];
+  translations: Record<string, string>;
+  force_update: boolean;
+  update_available: boolean;
+  store_url: string | null;
+  maintenance: { enabled: boolean; message: string | null };
+  staff_role: 'admin' | 'moderator' | null;
+  banned: boolean;
+};

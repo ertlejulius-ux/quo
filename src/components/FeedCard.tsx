@@ -1,4 +1,5 @@
 import * as Haptics from 'expo-haptics';
+import { router } from 'expo-router';
 import { Flame, MapPinCheck, MessageCircle, MoreHorizontal } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -28,11 +29,26 @@ export function FeedCard({ item, index, onToggleFlame, onOpenComments, onOpenMen
   return (
     <Card index={Math.min(index, 4)}>
       <View style={styles.header}>
-        <Avatar name={item.display_name} path={item.avatar_path} size={40} />
-        <View style={styles.headerText}>
-          <AppText variant="bodyStrong">{item.is_own ? t('feed.you') : item.display_name}</AppText>
-          <AppText variant="label">{formatPostTime(item.created_at)}</AppText>
-        </View>
+        <Pressable
+          onPress={() => router.push({ pathname: '/user/[id]', params: { id: item.user_id } })}
+          accessibilityRole="button"
+          accessibilityLabel={t('feed.openProfileA11y', { name: item.display_name })}
+          style={({ pressed }) => [styles.headerPerson, pressed && styles.pressed]}
+        >
+          <Avatar name={item.display_name} path={item.avatar_path} size={40} />
+          <View style={styles.headerText}>
+            <View style={styles.nameRow}>
+              <AppText variant="bodyStrong">{item.is_own ? t('feed.you') : item.display_name}</AppText>
+              {item.streak && item.streak > 1 ? (
+                <View style={styles.streak}>
+                  <Flame size={12} color={colors.terracotta} />
+                  <AppText variant="label">{item.streak}</AppText>
+                </View>
+              ) : null}
+            </View>
+            <AppText variant="label">{formatPostTime(item.created_at)}</AppText>
+          </View>
+        </Pressable>
         <IconButton
           icon={<MoreHorizontal size={22} color={colors.stone} />}
           onPress={onOpenMenu}
@@ -43,6 +59,11 @@ export function FeedCard({ item, index, onToggleFlame, onOpenComments, onOpenMen
       <ProofPhoto backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
 
       <AppText variant="heading">{item.quest_title}</AppText>
+      {item.tagged_users?.length ? (
+        <AppText variant="secondary">
+          {t('feed.with', { names: item.tagged_users.map((u) => u.display_name).join(', ') })}
+        </AppText>
+      ) : null}
       <View style={styles.chips}>
         <Chip label={t('quest.xp', { xp: item.xp_awarded })} tone="olive" />
         <Chip label={t(`tiers.${item.tier}`)} tone="clay" />
@@ -89,8 +110,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
   },
+  headerPerson: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
   headerText: {
     flex: 1,
+  },
+  nameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  streak: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
   },
   chips: {
     flexDirection: 'row',

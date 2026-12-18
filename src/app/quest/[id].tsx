@@ -13,12 +13,14 @@ import { deleteFiles, resizeImage, uploadJpeg } from '@/api/storage';
 import type { Quest } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { FriendTagPicker } from '@/components/FriendTagPicker';
 import { IconButton } from '@/components/IconButton';
 import { LoadingView } from '@/components/StateViews';
-import { useMyProfile, useToday } from '@/hooks/queries';
+import { useFriends, useLanguage, useMyProfile, useToday } from '@/hooks/queries';
 import { errorMessage } from '@/lib/errors';
 import { distanceMeters, findDistrict } from '@/lib/geo';
 import { getCheckInLocation } from '@/lib/location';
+import { useConfig, useFlag } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { colors, layout, radius, spacing } from '@/theme';
 
@@ -65,7 +67,14 @@ function ProofCamera({ quest }: { quest: Quest }) {
   const queryClient = useQueryClient();
   const userId = useUserId();
   const profile = useMyProfile();
+  const lang = useLanguage();
   const camera = useRef<CameraView>(null);
+  const friends = useFriends();
+  const tagsEnabled = useFlag('coop_tags');
+  const maxTags = useConfig<number>('coop.max_tags', 3);
+  const [tagged, setTagged] = useState<string[]>([]);
+  const friendList = (friends.data ?? []).filter((f) => f.status === 'friends');
+  const maxDistanceBonus = useConfig<number>('location.max_accuracy_bonus_m', 50);
 
   const [step, setStep] = useState<Step>('back');
   const [cameraReady, setCameraReady] = useState(false);
@@ -120,7 +129,7 @@ function ProofCamera({ quest }: { quest: Quest }) {
       const location = await getCheckInLocation(needsLocation);
       if (needsLocation && location && quest.radius_m) {
         const distance = distanceMeters(location.latitude, location.longitude, quest.latitude!, quest.longitude!);
-        const tolerance = Math.min(location.accuracy ?? 0, 50);
+        const tolerance = Math.min(location.accuracy ?? 0, maxDistanceBonus);
         if (distance > quest.radius_m + tolerance) {
           setError(t('proof.tooFar', { meters: Math.round(distance - quest.radius_m) }));
           return;
@@ -151,15 +160,23 @@ function ProofCamera({ quest }: { quest: Quest }) {
         longitude: location?.longitude ?? null,
         accuracy: location?.accuracy ?? null,
         districtId,
+        taggedUserIds: tagsEnabled ? tagged : [],
+        lang,
       });
 
+      for (const key of ['challenges', 'achievements', 'invite', 'leaderboard', 'notifications', 'profile']) {
+        queryClient.invalidateQueries({ queryKey: [key] });
+      }
       queryClient.invalidateQueries({ queryKey: ['today'] });
       queryClient.invalidateQueries({ queryKey: ['progress'] });
       queryClient.invalidateQueries({ queryKey: ['feed'] });
       queryClient.invalidateQueries({ queryKey: ['map'] });
       queryClient.invalidateQueries({ queryKey: ['duels'] });
 
-      router.replace({ pathname: '/quest/success', params: { result: JSON.stringify(result) } });
+      router.replace({
+        pathname: '/quest/success',
+        params: { result: JSON.stringify(result), photo: backUri },
+      });
     } catch (e) {
       // Don't leave unused photos lying around.
       deleteFiles('proofs', uploaded).catch(() => {});
@@ -252,6 +269,10 @@ function ProofCamera({ quest }: { quest: Quest }) {
             <AppText variant="secondary" style={styles.lightSoft} accessibilityLiveRegion="polite">
               {status}
             </AppText>
+          ) : null}
+
+          {step === 'review' && tagsEnabled && maxTags > 0 && friendList.length > 0 ? (
+            <FriendTagPicker friends={friendList} selected={tagged} max={maxTags} onChange={setTagged} light />
           ) : null}
 
           {step === 'review' ? (

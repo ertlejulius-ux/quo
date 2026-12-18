@@ -38,7 +38,39 @@ i18n.use(initReactI18next).init({
   supportedLngs: supportedLanguages,
   interpolation: { escapeValue: false }, // React already protects against XSS
   initAsync: false, // texts are bundled, so we can start synchronously
+  react: { bindI18nStore: 'added' }, // re-render when the team changes a text remotely
 });
+
+// ---------- Text changes from the admin area ----------
+// The team can change any app text without a new release (admin -> Texts).
+// The key is the same as in the JSON files, e.g. "today.allDone".
+const overridden: Partial<Record<string, string[]>> = {};
+
+function bundledText(lang: string, key: string): string | undefined {
+  const bundle = (resources as Record<string, { translation: unknown }>)[lang]?.translation;
+  let node: unknown = bundle;
+  for (const part of key.split('.')) {
+    if (!node || typeof node !== 'object') return undefined;
+    node = (node as Record<string, unknown>)[part];
+  }
+  return typeof node === 'string' ? node : undefined;
+}
+
+export function applyTextOverrides(lang: string, overrides: Record<string, string> | undefined) {
+  if (!isSupported(lang)) return;
+  const next = overrides ?? {};
+  // Put back the original text where an override was removed.
+  const restore: Record<string, string> = {};
+  for (const key of overridden[lang] ?? []) {
+    if (!(key in next)) {
+      const original = bundledText(lang, key);
+      if (original !== undefined) restore[key] = original;
+    }
+  }
+  const changes = { ...restore, ...next };
+  overridden[lang] = Object.keys(next);
+  if (Object.keys(changes).length > 0) i18n.addResources(lang, 'translation', changes);
+}
 
 // Used later in the profile to let the user switch language.
 export function changeLanguage(code: LanguageCode) {

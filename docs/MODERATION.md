@@ -1,5 +1,8 @@
 # Moderation
 
+> **Neu:** Meldungen lassen sich jetzt direkt in der App prüfen: Einstellungen → Admin →
+> Meldungen (siehe `docs/ADMIN.md`). Die SQL-Befehle unten bleiben als Notlösung.
+
 Wenn jemand einen Beitrag (Quest-Foto) oder Kommentar meldet, wird er sofort auf
 `moderation_status = 'under_review'` gesetzt und ist für Freunde unsichtbar.
 Der Ersteller sieht ihn weiter. Gemeldete Nutzer werden nicht automatisch gesperrt.

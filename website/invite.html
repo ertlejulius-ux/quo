@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einladung zu quo</title>
+<meta name="description" content="Jeden Tag eine kleine Quest in deiner Stadt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Landing page for invite links: https://<your-site>/invite.html?c=CODE
+     Set the admin setting "share.invite_base_url" to "https://<your-site>/invite.html?c=".
+     Store links: fill in STORE below once the app is in the stores. */
+  :root { --sand:#F4EEE4; --paper:#FBF8F3; --line:#E3D9CA; --ink:#211E19; --stone:#6B6358; --olive:#56632F; --olive-dark:#2F3818; --clay:#EBD9C8; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--olive-dark); color:var(--sand); font-family:Inter, system-ui, sans-serif; display:flex; align-items:center; justify-content:center; padding:24px; }
+  main { width:100%; max-width:420px; display:flex; flex-direction:column; gap:20px; }
+  .logo { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:32px; letter-spacing:-0.5px; color:var(--clay); }
+  h1 { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:30px; line-height:1.15; margin:0; }
+  p { margin:0; line-height:1.5; color:var(--clay); }
+  .code { border:1px dashed var(--clay); border-radius:16px; padding:16px; text-align:center; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:30px; letter-spacing:6px; }
+  .label { font-size:13px; color:var(--clay); text-align:center; margin-top:-12px; }
+  a.button, button { display:flex; align-items:center; justify-content:center; min-height:54px; border-radius:16px; border:1px solid var(--sand); background:var(--sand); color:var(--ink); font:600 16px Inter, sans-serif; text-decoration:none; cursor:pointer; width:100%; }
+  a.secondary { background:transparent; color:var(--sand); }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--clay); outline-offset:2px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-label="quo">quo</div>
+  <h1>Du wurdest zu quo eingeladen</h1>
+  <p>Jeden Tag eine kleine Quest in Wien oder Graz. Foto machen, Streak halten, mit Freunden Duelle gewinnen.</p>
+  <div id="codeBox" class="hidden">
+    <div class="code" id="code" aria-live="polite"></div>
+  </div>
+  <p class="label hidden" id="codeHint">Gib diesen Code bei der Anmeldung ein. Ihr bekommt beide Bonus-XP.</p>
+  <a class="button" id="open" href="quo://">In der App öffnen</a>
+  <a class="button secondary" id="ios" href="#">App Store</a>
+  <a class="button secondary" id="android" href="#">Google Play</a>
+  <button type="button" id="copy" class="hidden">Code kopieren</button>
+</main>
+<script>
+  const STORE = {
+    ios: 'https://apps.apple.com/',
+    android: 'https://play.google.com/store/apps/details?id=at.quoapp.quo',
+  };
+  const params = new URLSearchParams(location.search);
+  const raw = params.get('c') || location.hash.slice(1) || '';
+  const code = raw.toUpperCase().replace(/[^A-Z0-9_.]/g, '').slice(0, 20);
+  document.getElementById('ios').href = STORE.ios;
+  document.getElementById('android').href = STORE.android;
+  if (code) {
+    document.getElementById('code').textContent = code;
+    document.getElementById('codeBox').classList.remove('hidden');
+    document.getElementById('codeHint').classList.remove('hidden');
+    const copy = document.getElementById('copy');
+    copy.classList.remove('hidden');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(code); copy.textContent = 'Kopiert'; } catch (e) {}
+    });
+    const deepLink = 'quo://invite/' + encodeURIComponent(code);
+    document.getElementById('open').href = deepLink;
+    // Try to open the app right away (works when it is installed).
+    setTimeout(() => { location.href = deepLink; }, 300);
+  }
+  if (!/android/i.test(navigator.userAgent)) document.getElementById('android').classList.add('secondary');
+  if (/android/i.test(navigator.userAgent)) document.getElementById('ios').classList.add('hidden');
+  if (/iphone|ipad/i.test(navigator.userAgent)) document.getElementById('android').classList.add('hidden');
+</script>
+</body>
+</html>

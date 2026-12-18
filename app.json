@@ -4,6 +4,13 @@
     "slug": "quo",
     "scheme": "quo",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "checkAutomatically": "ON_LOAD"
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -15,7 +22,10 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "CFBundleLocalizations": ["de", "en"],
+        "CFBundleLocalizations": [
+          "de",
+          "en"
+        ],
         "CFBundleDevelopmentRegion": "de"
       }
     },

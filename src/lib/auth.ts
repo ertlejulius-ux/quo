@@ -4,6 +4,7 @@ import * as Crypto from 'expo-crypto';
 import * as WebBrowser from 'expo-web-browser';
 import { Platform } from 'react-native';
 
+import { unregisterForPush } from './push';
 import { queryClient } from './queryClient';
 import { supabase } from './supabase';
 
@@ -119,6 +120,7 @@ export function isValidEmail(email: string) {
 // ---------- Sign out ----------
 
 export async function signOut() {
+  await unregisterForPush();
   await supabase.auth.signOut();
   queryClient.clear(); // forget all cached data of this user
 }

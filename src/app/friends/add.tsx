@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { MoreHorizontal } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { Gift, MoreHorizontal } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -16,9 +17,10 @@ import { IconButton } from '@/components/IconButton';
 import { ModalHeader } from '@/components/ModalHeader';
 import { LoadingView } from '@/components/StateViews';
 import { TextField } from '@/components/TextField';
-import { useFriends, useUserSearch } from '@/hooks/queries';
+import { useFriendSuggestions, useFriends, useUserSearch } from '@/hooks/queries';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { errorMessage } from '@/lib/errors';
+import { useFlag } from '@/store/remote';
 import { colors, layout, spacing } from '@/theme';
 
 export default function AddFriendScreen() {
@@ -29,14 +31,17 @@ export default function AddFriendScreen() {
   const friends = useFriends();
   const safety = useSafetyActions();
   const [busyId, setBusyId] = useState<string | null>(null);
+  const suggestions = useFriendSuggestions();
+  const invitesEnabled = useFlag('invites');
 
-  async function onAdd(user: UserSearchResult) {
+  async function onAdd(user: Pick<UserSearchResult, 'id'>) {
     setBusyId(user.id);
     try {
       await sendFriendRequest(user.id);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['search'] }),
         queryClient.invalidateQueries({ queryKey: ['friends'] }),
+        queryClient.invalidateQueries({ queryKey: ['suggestions'] }),
       ]);
     } catch (e) {
       Alert.alert(errorMessage(e));
@@ -81,8 +86,39 @@ export default function AddFriendScreen() {
           onChangeText={setQuery}
           autoCapitalize="none"
           autoCorrect={false}
-          autoFocus
         />
+
+        {invitesEnabled ? (
+          <Button
+            title={t('invite.openButton')}
+            variant="secondary"
+            icon={<Gift size={18} color={colors.ink} />}
+            onPress={() => router.push('/invite-friends')}
+          />
+        ) : null}
+
+        {query.trim().length < 2 && (suggestions.data?.length ?? 0) > 0 ? (
+          <View style={styles.section}>
+            <AppText variant="heading" accessibilityRole="header">
+              {t('friends.suggestions')}
+            </AppText>
+            {suggestions.data!.map((s) => (
+              <View key={s.id} style={styles.row}>
+                <Avatar name={s.display_name} size={44} />
+                <View style={styles.flex}>
+                  <AppText variant="bodyStrong">{s.display_name}</AppText>
+                  <AppText variant="label">{t('userProfile.mutual', { count: s.mutual_count })}</AppText>
+                </View>
+                <Button
+                  title={t('friends.add')}
+                  onPress={() => onAdd(s)}
+                  loading={busyId === s.id}
+                  style={styles.smallButton}
+                />
+              </View>
+            ))}
+          </View>
+        ) : null}
 
         {query.trim().length >= 2 ? (
           search.isPending ? (

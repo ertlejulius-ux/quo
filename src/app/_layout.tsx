@@ -9,11 +9,14 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { AppEffects } from '@/components/AppEffects';
 import { Button } from '@/components/Button';
+import { RemoteGate } from '@/components/RemoteGate';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { useMyProfile } from '@/hooks/queries';
 import { signOut } from '@/lib/auth';
 import { queryClient } from '@/lib/queryClient';
+import { useStaffRole } from '@/store/remote';
 import { startSessionListener, useSessionStore } from '@/store/session';
 import '@/store/settings'; // loads the saved language setting
 import { colors, fontAssets, layout } from '@/theme';
@@ -29,7 +32,9 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <StatusBar style="dark" />
-      <RootNavigator fontsReady={fontsLoaded || !!fontError} />
+      <RemoteGate>
+        <RootNavigator fontsReady={fontsLoaded || !!fontError} />
+      </RemoteGate>
     </QueryClientProvider>
   );
 }
@@ -39,6 +44,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   const session = useSessionStore((s) => s.session);
   const sessionReady = useSessionStore((s) => s.initialized);
   const profile = useMyProfile();
+  const staffRole = useStaffRole();
 
   const loggedIn = !!session;
   const profileReady = !loggedIn || profile.isSuccess || profile.isError;
@@ -71,41 +77,60 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
     );
   }
 
+  const inApp = loggedIn && !ageBlocked && onboarded;
+
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: colors.sand },
-      }}
-    >
-      {/* Not logged in: welcome + login */}
-      <Stack.Protected guard={!loggedIn}>
-        <Stack.Screen name="(auth)" />
-      </Stack.Protected>
+    <>
+      {inApp ? <AppEffects /> : null}
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.sand },
+        }}
+      >
+        {/* Not logged in: welcome + login */}
+        <Stack.Protected guard={!loggedIn}>
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
 
-      {/* Under 18: no access */}
-      <Stack.Protected guard={loggedIn && ageBlocked}>
-        <Stack.Screen name="blocked" />
-      </Stack.Protected>
+        {/* Under 18: no access */}
+        <Stack.Protected guard={loggedIn && ageBlocked}>
+          <Stack.Screen name="blocked" />
+        </Stack.Protected>
 
-      {/* Logged in, onboarding not finished */}
-      <Stack.Protected guard={loggedIn && !ageBlocked && !onboarded}>
-        <Stack.Screen name="(onboarding)" />
-      </Stack.Protected>
+        {/* Logged in, onboarding not finished */}
+        <Stack.Protected guard={loggedIn && !ageBlocked && !onboarded}>
+          <Stack.Screen name="(onboarding)" />
+        </Stack.Protected>
 
-      {/* The real app */}
-      <Stack.Protected guard={loggedIn && !ageBlocked && onboarded}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="quest/[id]" options={{ presentation: 'fullScreenModal' }} />
-        <Stack.Screen name="quest/success" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-        <Stack.Screen name="completion/[id]" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="friends/add" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="duel/new" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="settings/index" />
-        <Stack.Screen name="settings/edit-profile" />
-        <Stack.Screen name="settings/blocked" />
-      </Stack.Protected>
-    </Stack>
+        {/* The real app */}
+        <Stack.Protected guard={inApp}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="quest/[id]" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="quest/success" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+          <Stack.Screen name="completion/[id]" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="friends/add" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="duel/new" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="settings/index" />
+          <Stack.Screen name="settings/edit-profile" />
+          <Stack.Screen name="settings/blocked" />
+          <Stack.Screen name="settings/notifications" />
+          <Stack.Screen name="notifications" />
+          <Stack.Screen name="user/[id]" />
+          <Stack.Screen name="leaderboard" />
+          <Stack.Screen name="achievements" />
+          <Stack.Screen name="invite-friends" options={{ presentation: 'modal' }} />
+        </Stack.Protected>
+
+        {/* Admin area: only for staff (the server checks every action again) */}
+        <Stack.Protected guard={inApp && !!staffRole}>
+          <Stack.Screen name="admin" />
+        </Stack.Protected>
+
+        {/* Invite links work in every state */}
+        <Stack.Screen name="invite/[code]" />
+      </Stack>
+    </>
   );
 }
 

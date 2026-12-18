@@ -1,12 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query';
+import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
-import { UserPlus } from 'lucide-react-native';
+import { Check, Hand, UserPlus } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { nudgeFriend } from '@/api/growth';
 import { respondDuel, respondFriendRequest, setFlame } from '@/api/social';
-import type { FeedItem } from '@/api/types';
+import type { FeedItem, Friend } from '@/api/types';
 import { ActionSheet } from '@/components/ActionSheet';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
@@ -15,11 +17,14 @@ import { Card } from '@/components/Card';
 import { DuelCard } from '@/components/DuelCard';
 import { FeedCard } from '@/components/FeedCard';
 import { IconButton } from '@/components/IconButton';
+import { InviteCard } from '@/components/InviteCard';
+import { LeaderboardList } from '@/components/LeaderboardList';
 import { Screen } from '@/components/Screen';
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
-import { useDuels, useFeed, useFriends, useMyProfile } from '@/hooks/queries';
+import { useDuels, useFeed, useFriends, useLeaderboard, useMyProfile } from '@/hooks/queries';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { errorMessage } from '@/lib/errors';
+import { useFlag } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { colors, spacing } from '@/theme';
 
@@ -33,9 +38,16 @@ export default function FriendsScreen() {
   const feed = useFeed();
   const safety = useSafetyActions();
   const [duelBusy, setDuelBusy] = useState(false);
+  const [nudging, setNudging] = useState<string | null>(null);
+  const leaderboardEnabled = useFlag('leaderboard');
+  const nudgesEnabled = useFlag('nudges');
+  const leaderboard = useLeaderboard('week');
 
   const received = (friends.data ?? []).filter((f) => f.status === 'request_received');
-  const friendCount = (friends.data ?? []).filter((f) => f.status === 'friends').length;
+  const friendList = (friends.data ?? []).filter((f) => f.status === 'friends');
+  const friendCount = friendList.length;
+  // Friends who did not do their quest today come first (they can be nudged).
+  const friendsToday = [...friendList].sort((a, b) => Number(!!a.completed_today) - Number(!!b.completed_today));
   // The duel of this week (not finished) comes first, otherwise last week's result.
   const duel = (duels.data ?? []).find((d) => !d.finished) ?? (duels.data ?? [])[0] ?? null;
   const items = feed.data?.pages.flat() ?? [];
@@ -45,7 +57,21 @@ export default function FriendsScreen() {
     feed.refetch();
     friends.refetch();
     duels.refetch();
+    leaderboard.refetch();
   };
+
+  async function onNudge(friend: Friend) {
+    setNudging(friend.user_id);
+    try {
+      await nudgeFriend(friend.user_id);
+      Haptics.selectionAsync().catch(() => {});
+      await queryClient.invalidateQueries({ queryKey: ['friends'] });
+    } catch (e) {
+      Alert.alert(errorMessage(e));
+    } finally {
+      setNudging(null);
+    }
+  }
 
   async function onRespondRequest(requestId: string, accept: boolean) {
     try {
@@ -120,6 +146,63 @@ export default function FriendsScreen() {
         onChallenge={() => (friendCount > 0 ? router.push('/duel/new') : router.push('/friends/add'))}
         onRespond={onRespondDuel}
       />
+
+      {friendCount > 0 ? (
+        <Card>
+          <AppText variant="heading" accessibilityRole="header">
+            {t('friends.todayTitle')}
+          </AppText>
+          {friendsToday.slice(0, 8).map((f) => (
+            <View key={f.user_id} style={styles.requestRow}>
+              <Pressable
+                onPress={() => router.push({ pathname: '/user/[id]', params: { id: f.user_id } })}
+                accessibilityRole="button"
+                accessibilityLabel={f.display_name}
+                style={styles.person}
+              >
+                <Avatar name={f.display_name} path={f.avatar_path} />
+                <View style={styles.flex}>
+                  <AppText variant="bodyStrong" numberOfLines={1}>
+                    {f.display_name}
+                  </AppText>
+                  <AppText variant="label">
+                    {f.completed_today
+                      ? t('friends.doneToday')
+                      : f.current_streak > 0
+                        ? t('friends.streakOpen', { count: f.current_streak })
+                        : t('friends.notYet')}
+                  </AppText>
+                </View>
+              </Pressable>
+              {f.completed_today ? (
+                <Check size={20} color={colors.olive} />
+              ) : nudgesEnabled ? (
+                <Button
+                  title={f.nudged_today ? t('friends.nudged') : t('friends.nudge')}
+                  variant="secondary"
+                  icon={<Hand size={16} color={colors.ink} />}
+                  disabled={!!f.nudged_today}
+                  loading={nudging === f.user_id}
+                  onPress={() => onNudge(f)}
+                  style={styles.smallButton}
+                />
+              ) : null}
+            </View>
+          ))}
+        </Card>
+      ) : null}
+
+      {leaderboardEnabled && (leaderboard.data?.length ?? 0) > 1 ? (
+        <Card>
+          <AppText variant="heading" accessibilityRole="header">
+            {t('leaderboard.weekTitle')}
+          </AppText>
+          <LeaderboardList entries={leaderboard.data ?? []} limit={5} />
+          <Button title={t('leaderboard.showAll')} variant="ghost" onPress={() => router.push('/leaderboard')} />
+        </Card>
+      ) : null}
+
+      {friendCount < 5 ? <InviteCard /> : null}
 
       {received.length > 0 ? (
         <Card>
@@ -203,6 +286,12 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   flex: { flex: 1 },
+  person: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
   smallButton: {
     minHeight: 44,
     paddingHorizontal: spacing.md,

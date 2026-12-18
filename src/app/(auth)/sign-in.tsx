@@ -11,6 +11,7 @@ import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
 import { TextField } from '@/components/TextField';
 import { featureFlags } from '@/config/featureFlags';
+import { useFlag } from '@/store/remote';
 import {
   isAppleSignInAvailable,
   isValidEmail,
@@ -28,6 +29,7 @@ type Busy = null | 'apple' | 'google' | 'code';
 
 export default function SignInScreen() {
   const { t } = useTranslation();
+  const phoneLoginRemote = useFlag('phone_login');
   const [appleAvailable, setAppleAvailable] = useState(false);
   const [channel, setChannel] = useState<Channel>('email');
   const [value, setValue] = useState('');
@@ -106,7 +108,7 @@ export default function SignInScreen() {
             <View style={styles.line} />
           </View>
 
-          {featureFlags.phoneLogin ? (
+          {featureFlags.phoneLogin || phoneLoginRemote ? (
             <View style={styles.segment} accessibilityRole="tablist">
               {(['email', 'phone'] as const).map((c) => (
                 <Button

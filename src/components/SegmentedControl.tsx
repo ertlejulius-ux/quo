@@ -1,0 +1,59 @@
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { colors, radius, spacing } from '@/theme';
+
+import { AppText } from './AppText';
+
+type Props<T extends string> = {
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+};
+
+export function SegmentedControl<T extends string>({ options, value, onChange }: Props<T>) {
+  return (
+    <View style={styles.row} accessibilityRole="tablist">
+      {options.map((o) => {
+        const selected = o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            onPress={() => onChange(o.value)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected }}
+            style={[styles.item, selected && styles.selected]}
+          >
+            <AppText variant="label" style={selected ? styles.selectedText : undefined}>
+              {o.label}
+            </AppText>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    backgroundColor: colors.paper,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.line,
+    padding: 3,
+  },
+  item: {
+    flex: 1,
+    minHeight: 40,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.sm,
+  },
+  selected: {
+    backgroundColor: colors.ink,
+  },
+  selectedText: {
+    color: colors.sand,
+  },
+});

@@ -1,4 +1,3 @@
-import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
@@ -12,11 +11,12 @@ import { Card } from '@/components/Card';
 import { ChoiceCard } from '@/components/ChoiceCard';
 import { SettingsRow } from '@/components/SettingsRow';
 import { SubScreen } from '@/components/SubScreen';
-import { links } from '@/config/links';
 import i18n from '@/i18n';
+import { versionLabel } from '@/lib/appInfo';
 import { signOut } from '@/lib/auth';
 import { errorMessage } from '@/lib/errors';
 import { cancelAllReminders, requestNotificationPermission } from '@/lib/notifications';
+import { useFlag, useLinks, useStaffRole } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { type LanguageSetting, useSettingsStore } from '@/store/settings';
 import { colors, spacing } from '@/theme';
@@ -31,6 +31,9 @@ export default function SettingsScreen() {
   const remindersEnabled = useSettingsStore((s) => s.remindersEnabled);
   const setRemindersEnabled = useSettingsStore((s) => s.setRemindersEnabled);
   const [deleting, setDeleting] = useState(false);
+  const links = useLinks();
+  const staffRole = useStaffRole();
+  const invitesEnabled = useFlag('invites');
 
   async function onChangeLanguage(value: LanguageSetting) {
     setLanguage(value);
@@ -85,6 +88,9 @@ export default function SettingsScreen() {
         </AppText>
         <SettingsRow label={t('settings.editProfile')} onPress={() => router.push('/settings/edit-profile')} />
         <SettingsRow label={t('settings.blockedUsers')} onPress={() => router.push('/settings/blocked')} />
+        {invitesEnabled ? (
+          <SettingsRow label={t('invite.title')} onPress={() => router.push('/invite-friends')} />
+        ) : null}
       </Card>
 
       <Card>
@@ -113,7 +119,25 @@ export default function SettingsScreen() {
           value={remindersEnabled}
           onValueChange={onToggleReminders}
         />
+        <SettingsRow
+          label={t('settings.pushCategories')}
+          description={t('settings.pushCategoriesText')}
+          onPress={() => router.push('/settings/notifications')}
+        />
       </Card>
+
+      {staffRole ? (
+        <Card>
+          <AppText variant="heading" accessibilityRole="header">
+            {t('admin.title')}
+          </AppText>
+          <SettingsRow
+            label={t('admin.open')}
+            description={t(staffRole === 'admin' ? 'admin.roleAdmin' : 'admin.roleModerator')}
+            onPress={() => router.push('/admin')}
+          />
+        </Card>
+      ) : null}
 
       <Card>
         <AppText variant="heading" accessibilityRole="header">
@@ -128,7 +152,7 @@ export default function SettingsScreen() {
       <Button title={t('settings.deleteAccount')} variant="danger" onPress={onDeleteAccount} loading={deleting} />
 
       <AppText variant="label" style={styles.version}>
-        quo {Constants.expoConfig?.version ?? ''}
+        quo {versionLabel()}
       </AppText>
     </SubScreen>
   );

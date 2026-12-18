@@ -1,20 +1,24 @@
 import { router } from 'expo-router';
-import { Settings } from 'lucide-react-native';
+import { Settings, Snowflake } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { StatName } from '@/api/types';
+import { AchievementGrid } from '@/components/AchievementGrid';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
+import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { CountUp } from '@/components/CountUp';
 import { IconButton } from '@/components/IconButton';
+import { InviteCard } from '@/components/InviteCard';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { StatBar } from '@/components/StatBar';
 import { ErrorView, LoadingView } from '@/components/StateViews';
-import { useMyProfile, useProgress } from '@/hooks/queries';
+import { useAchievements, useMyProfile, useProgress } from '@/hooks/queries';
 import { formatDate, formatNumber } from '@/i18n/format';
+import { useFlag } from '@/store/remote';
 import { colors, fonts, spacing } from '@/theme';
 
 const STATS: { key: StatName; color: string }[] = [
@@ -28,6 +32,8 @@ export default function ProfileScreen() {
   const { t } = useTranslation();
   const profile = useMyProfile();
   const progress = useProgress();
+  const achievementsEnabled = useFlag('achievements');
+  const achievements = useAchievements();
 
   const settingsButton = (
     <IconButton
@@ -92,7 +98,34 @@ export default function ProfileScreen() {
         </View>
         <ProgressBar value={levelValue} accessibilityLabel={t('progress.levelA11y', { level: p.level })} />
         <AppText variant="label">{t('profile.longestStreak', { count: p.longest_streak })}</AppText>
+        {p.max_freezes ? (
+          <View style={styles.freezeRow}>
+            <Snowflake size={16} color={colors.olive} />
+            <AppText variant="secondary">
+              {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
+            </AppText>
+          </View>
+        ) : null}
       </Card>
+
+      {achievementsEnabled && achievements.data?.length ? (
+        <Card index={1}>
+          <View style={styles.between}>
+            <AppText variant="heading" accessibilityRole="header">
+              {t('achievements.title')}
+            </AppText>
+            <AppText variant="secondary">
+              {achievements.data.filter((a) => a.unlocked_at).length} / {achievements.data.length}
+            </AppText>
+          </View>
+          <AchievementGrid
+            achievements={[...achievements.data].sort((a, b) => Number(!!b.unlocked_at) - Number(!!a.unlocked_at))}
+            showProgress={false}
+            limit={8}
+          />
+          <Button title={t('achievements.showAll')} variant="ghost" onPress={() => router.push('/achievements')} />
+        </Card>
+      ) : null}
 
       <Card index={1}>
         <AppText variant="heading" accessibilityRole="header">
@@ -135,6 +168,8 @@ export default function ProfileScreen() {
           <MonthStat label={t('profile.monthDistricts')} value={p.month.new_districts} />
         </View>
       </Card>
+
+      <InviteCard index={4} />
     </Screen>
   );
 }
@@ -189,6 +224,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'baseline',
+    gap: spacing.sm,
+  },
+  freezeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.sm,
   },
   monthGrid: {

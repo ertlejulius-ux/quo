@@ -13,11 +13,12 @@ import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
 import { OnboardingLayout } from '@/components/OnboardingLayout';
 import { TextField } from '@/components/TextField';
-import { links } from '@/config/links';
 import { pickAvatar, saveAvatar } from '@/lib/avatar';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
+import { useInviteStore } from '@/store/invite';
 import { useOnboardingStore } from '@/store/onboarding';
+import { useFlag, useLinks } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { colors, radius, spacing } from '@/theme';
 import i18n from '@/i18n';
@@ -35,6 +36,11 @@ export default function ProfileStepScreen() {
   const [username, setUsername] = useState('');
   const [avatarUri, setAvatarUri] = useState<string | null>(null);
   const [accepted, setAccepted] = useState(false);
+  const links = useLinks();
+  const invitesEnabled = useFlag('invites');
+  const pendingCode = useInviteStore((s) => s.pendingCode);
+  const setPendingCode = useInviteStore((s) => s.setPendingCode);
+  const [inviteCode, setInviteCode] = useState(pendingCode ?? '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -93,6 +99,8 @@ export default function ProfileStepScreen() {
           // The avatar is optional: continue without it.
         }
       }
+      // Redeemed automatically as soon as the app opens (see AppEffects).
+      if (invitesEnabled && inviteCode.trim()) setPendingCode(inviteCode);
       await completeOnboarding({
         username: username.trim().toLowerCase(),
         displayName: displayName.trim(),
@@ -167,6 +175,18 @@ export default function ProfileStepScreen() {
         hint={usernameState === 'free' ? t('profileSetup.usernameFree') : t('profileSetup.usernameHint')}
         error={usernameMessage}
       />
+
+      {invitesEnabled ? (
+        <TextField
+          label={t('profileSetup.inviteCode')}
+          hint={t('profileSetup.inviteCodeHint')}
+          value={inviteCode}
+          onChangeText={setInviteCode}
+          autoCapitalize="characters"
+          autoCorrect={false}
+          maxLength={20}
+        />
+      ) : null}
 
       <Checkbox
         checked={accepted}

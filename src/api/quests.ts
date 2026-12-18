@@ -28,6 +28,8 @@ export async function completeQuest(input: {
   longitude: number | null;
   accuracy: number | null;
   districtId: string | null;
+  taggedUserIds?: string[];
+  lang: string;
 }): Promise<CompletionResult> {
   const { data, error } = await supabase.rpc('complete_quest', {
     p_quest_id: input.questId,
@@ -37,6 +39,8 @@ export async function completeQuest(input: {
     p_longitude: input.longitude,
     p_accuracy_m: input.accuracy,
     p_district_id: input.districtId,
+    p_tagged_user_ids: input.taggedUserIds?.length ? input.taggedUserIds : null,
+    p_lang: input.lang,
   });
   if (error) throw error;
   return data as CompletionResult;

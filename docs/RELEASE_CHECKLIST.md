@@ -4,16 +4,24 @@
 
 - [ ] **Bundle-ID / Package-Name**: `at.quoapp.quo` ist ein Platzhalter (`app.json`, iOS und Android).
       Nach dem ersten Store-Upload nicht mehr änderbar.
-- [ ] **Rechtliche Seiten** online stellen und in `src/config/links.ts` eintragen:
+- [ ] **Rechtliche Seiten** online stellen und eintragen (Admin → Konfiguration → `links`,
+      Fallback in `src/config/links.ts`):
       AGB, Datenschutzerklärung (DSGVO, Supabase als Auftragsverarbeiter, Region Frankfurt), Support-Kontakt.
 - [ ] **Bezirksdaten**: Platzhalter in `assets/geo/` durch echte Polygone ersetzen
       (Wien und Graz, Open Government Data, Lizenz CC BY 4.0 → Quelle in der App nennen).
+- [ ] **Einladungsseite** `website/invite.html` hosten, `STORE`-Links darin anpassen und
+      `share.invite_base_url` in der Konfiguration setzen
+- [ ] **Store-Links** in `app.store_urls` eintragen (für Update-Hinweis und Zwangs-Update)
 - [ ] **E-Mail-Versand**: eigenen SMTP-Server in Supabase eintragen (der eingebaute ist stark limitiert).
 
 ## 2. Konten und Schlüssel
 
 - [ ] Apple Developer Program (99 $/Jahr), Google Play Console (25 $ einmalig)
-- [ ] Expo-Konto: `npx eas login`, dann `npx eas init` (trägt die Projekt-ID in `app.json` ein)
+- [ ] Expo-Konto: `npx eas-cli login`, dann `npx eas-cli init`. Die Projekt-ID als
+      `EAS_PROJECT_ID` in `.env` und als EAS-Variable eintragen (sonst keine OTA-Updates)
+- [ ] Push: `PUSH_CRON_SECRET` setzen, `npm run deploy:functions`, Minuten-Job anlegen
+      (`docs/ADMIN.md`, Abschnitt 6); iOS-Push-Key und Android-FCM-Key in den EAS-Credentials
+- [ ] Ersten Admin anlegen (`docs/ADMIN.md`, Abschnitt 1)
 - [ ] Sign in with Apple in Supabase mit der echten Bundle-ID konfiguriert
 - [ ] Google-OAuth-Client in Supabase konfiguriert
 - [ ] Android-Google-Maps-Key als EAS-Secret:
@@ -47,6 +55,12 @@ npx eas submit --profile production --platform android
 - [ ] Sprache Deutsch/Englisch, große Systemschrift, VoiceOver/TalkBack, „Bewegung reduzieren“
 - [ ] Flugmodus → Fehlermeldung mit „Erneut versuchen“
 - [ ] Konto löschen → Login danach unmöglich, Fotos im Storage weg
+- [ ] Einladungslink öffnen → App startet mit Code; nach erster Quest bekommen beide XP
+- [ ] Freund auf Quest markieren → beide bekommen den Co-op-Bonus
+- [ ] Anstupsen, Flamme, Kommentar → Push kommt an, Tippen öffnet den richtigen Screen
+- [ ] Admin: Banner anlegen, Text überschreiben, Flag ausschalten → nach Neustart sichtbar
+- [ ] `app.min_version` höher als die App → Sperrbildschirm „Aktualisieren“; Wartungsmodus testen
+- [ ] EAS Update veröffentlichen → kommt beim nächsten Start an
 
 ## 5. App Store (iOS)
 
@@ -72,6 +86,7 @@ npx eas submit --profile production --platform android
 
 ## 7. Nach dem Launch
 
-- [ ] Meldungen täglich prüfen (`docs/MODERATION.md`)
+- [ ] Meldungen täglich prüfen (Admin → Meldungen)
 - [ ] Supabase: Backups, Nutzungslimits, Logs
-- [ ] Neue Quests über `quests` und `quest_translations` ergänzen
+- [ ] Neue Quests im Admin unter Quests anlegen, Events und Boosts planen
+- [ ] Dashboard wöchentlich ansehen (Retention, Einladungen, aktive Streaks)

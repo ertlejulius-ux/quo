@@ -8,6 +8,10 @@ insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000b', 'ben@test.local'),
   ('00000000-0000-0000-0000-00000000000c', 'kid@test.local');
 
+-- Badges give extra XP; this test checks the exact quest XP, so switch them off
+-- here (02_growth_admin_test.sql tests them).
+update public.feature_flags set enabled = false where key = 'achievements';
+
 do $$ begin
   assert (select count(*) from public.profiles) = 3, 'profiles created by trigger';
   assert (select count(*) from public.private_profiles) = 3, 'private profiles created';
@@ -286,4 +290,4 @@ do $$ begin
   assert (select count(*) from public.profiles where id = '00000000-0000-0000-0000-00000000000a') = 0;
 end $$;
 
-select 'ALL TESTS PASSED' as result;
+select 'FLOW TESTS PASSED' as result;

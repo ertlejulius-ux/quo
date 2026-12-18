@@ -1,0 +1,74 @@
+import { useQueryClient } from '@tanstack/react-query';
+import * as Notifications from 'expo-notifications';
+import { useEffect, useRef } from 'react';
+import { Alert } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { redeemInvite } from '@/api/growth';
+import { getErrorCode } from '@/lib/errors';
+import { openNotificationTarget, registerForPush } from '@/lib/push';
+import { useInviteStore } from '@/store/invite';
+import { useFlag } from '@/store/remote';
+
+// Background jobs that run while the main app is open (logged in + onboarded):
+// push registration, opening tapped notifications, redeeming invite links.
+export function AppEffects() {
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const pushEnabled = useFlag('push_notifications');
+  const invitesEnabled = useFlag('invites');
+  const pendingCode = useInviteStore((s) => s.pendingCode);
+  const setPendingCode = useInviteStore((s) => s.setPendingCode);
+  const lastResponse = Notifications.useLastNotificationResponse();
+  const handled = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (pushEnabled) registerForPush();
+  }, [pushEnabled]);
+
+  // A push arrived while the app is open: refresh the bell and the feed.
+  useEffect(() => {
+    const sub = Notifications.addNotificationReceivedListener(() => {
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      queryClient.invalidateQueries({ queryKey: ['progress'] });
+    });
+    return () => sub.remove();
+  }, [queryClient]);
+
+  // The user tapped a push message: open the right screen.
+  useEffect(() => {
+    if (!lastResponse) return;
+    const id = lastResponse.notification.request.identifier;
+    if (handled.current === id) return;
+    handled.current = id;
+    const data = lastResponse.notification.request.content.data as Record<string, unknown> | undefined;
+    if (!data || typeof data.type !== 'string') return; // e.g. a local reminder: stay on Today
+    openNotificationTarget({ type: data.type, data });
+  }, [lastResponse]);
+
+  // Opened through an invite link: become friends with the inviter.
+  useEffect(() => {
+    if (!pendingCode || !invitesEnabled) return;
+    let cancelled = false;
+    redeemInvite(pendingCode)
+      .then((result) => {
+        if (cancelled) return;
+        queryClient.invalidateQueries({ queryKey: ['friends'] });
+        queryClient.invalidateQueries({ queryKey: ['invite'] });
+        Alert.alert(t('invite.redeemedTitle'), t('invite.redeemedText', { name: result.display_name, xp: result.reward_xp }));
+      })
+      .catch((e) => {
+        const code = getErrorCode(e);
+        // Old account or already used: quietly forget the code.
+        if (code === 'INVALID_INVITE_CODE' && !cancelled) Alert.alert(t('errors.INVALID_INVITE_CODE'));
+      })
+      .finally(() => {
+        if (!cancelled) setPendingCode(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingCode, invitesEnabled, queryClient, setPendingCode, t]);
+
+  return null;
+}

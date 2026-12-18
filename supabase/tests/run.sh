@@ -11,4 +11,7 @@ for f in migrations/*.sql; do
   psql -q -v ON_ERROR_STOP=1 -d $DB -f "$f"
 done
 psql -q -v ON_ERROR_STOP=1 -d $DB -f seed.sql
-psql -v ON_ERROR_STOP=1 -d $DB -f tests/01_flow_test.sql
+for f in tests/0[1-9]_*_test.sql; do
+  psql -v ON_ERROR_STOP=1 -d $DB -f "$f"
+done
+echo "ALL TESTS PASSED"

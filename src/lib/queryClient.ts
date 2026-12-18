@@ -30,4 +30,13 @@ export const queryKeys = {
   duels: ['duels'] as const,
   map: ['map'] as const,
   signedUrl: (bucket: string, path: string) => ['signedUrl', bucket, path] as const,
+  invite: ['invite'] as const,
+  suggestions: ['suggestions'] as const,
+  profile: (userId: string, lang: string) => ['profile', userId, lang] as const,
+  leaderboard: (scope: string) => ['leaderboard', scope] as const,
+  achievements: (lang: string, userId: string) => ['achievements', lang, userId] as const,
+  challenges: (lang: string) => ['challenges', lang] as const,
+  notifications: (lang: string) => ['notifications', lang] as const,
+  notificationPrefs: ['notificationPrefs'] as const,
+  admin: (...parts: string[]) => ['admin', ...parts] as const,
 };
