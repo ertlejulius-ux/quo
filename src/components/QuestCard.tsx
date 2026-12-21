@@ -1,6 +1,7 @@
 import { usePersonal } from '@/store/style';
 import { ArrowUpRight, Check, ChevronRight, MapPin, Zap } from 'lucide-react-native';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { feedback } from '@/lib/haptics';

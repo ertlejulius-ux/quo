@@ -1,6 +1,7 @@
 import { Check, ChevronDown, X } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import { FlatList, Linking, Modal, Pressable, View } from 'react-native';
+import { FlatList, Linking, Modal, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 

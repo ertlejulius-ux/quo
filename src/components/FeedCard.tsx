@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { EmojiSheet } from './EmojiSheet';
 import { router } from 'expo-router';
 import { Heart, MessageCircle, MoreHorizontal } from 'lucide-react-native';
-import { Animated, Pressable, View } from 'react-native';
+import { Animated, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import type { FeedItem } from '@/api/types';

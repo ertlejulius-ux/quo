@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 import { Maximize2 } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';

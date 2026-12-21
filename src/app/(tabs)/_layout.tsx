@@ -5,11 +5,13 @@ import { Tabs } from 'expo-router/js-tabs';
 import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { CalendarDays, Map, House, User, PanelsTopLeft } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Keyboard, PanResponder, Platform, Pressable, useWindowDimensions, View } from 'react-native';
+import { Animated, Keyboard, PanResponder, Platform, useWindowDimensions, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
+import { swipeEnded, swipeStarted } from '@/lib/swipeGuard';
 import { useFlag } from '@/store/remote';
 import { useColors } from '@/theme';
 
@@ -176,6 +178,7 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
       backBehavior="initialRoute"
       tabBarPosition="bottom"
       tabBar={props => <PillBar {...(props as unknown as BarProps)} />}
+      screenListeners={{ swipeStart: swipeStarted, swipeEnd: swipeEnded }}
       screenOptions={{
         swipeEnabled: true,
         lazy: true,
@@ -187,7 +190,7 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
       <TopTabs.Screen name="map" options={{ title: t('tabs.map') }} />
       <TopTabs.Screen name="index" options={{ title: t('tabs.today') }} />
       <TopTabs.Protected guard={showEvents}>
-        {/* Event cards are swiped themselves, so the page stays put. */}
+        {/* Event cards are swiped themselves; the page is left by the screen edges (see EdgeSwipe). */}
         <TopTabs.Screen name="events" options={{ title: t('tabs.events'), swipeEnabled: false }} />
       </TopTabs.Protected>
       <TopTabs.Screen name="profile" options={{ title: t('tabs.profile') }} />

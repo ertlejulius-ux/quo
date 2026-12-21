@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 

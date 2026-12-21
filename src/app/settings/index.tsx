@@ -7,7 +7,8 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { Alert, Linking, Pressable, Switch, View } from 'react-native';
+import { Alert, Linking, Switch, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { setPlaceSharing, shareDelayHours, usePlaceSharing } from '@/api/places';

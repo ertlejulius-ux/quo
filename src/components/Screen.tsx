@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
+import { RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTabBarSpace } from '@/lib/glass';

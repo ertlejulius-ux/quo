@@ -1,7 +1,8 @@
 import { feedback } from '@/lib/haptics';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { type ReactNode, useEffect, useState } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { sudoku } from '@/lib/sudoku';

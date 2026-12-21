@@ -3,7 +3,8 @@ import { useQueries } from '@tanstack/react-query';
 import { useFocusEffect } from 'expo-router';
 import { ArrowUpRight, X } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Linking, Modal, Pressable, ScrollView, View } from 'react-native';
+import { Alert, Linking, Modal, ScrollView, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 

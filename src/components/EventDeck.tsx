@@ -1,6 +1,7 @@
 import { Bookmark, MapPin, RotateCcw, X } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
-import { AccessibilityInfo, Alert, Animated, Linking, Pressable, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Alert, Animated, Linking, useWindowDimensions, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useTranslation } from 'react-i18next';
 

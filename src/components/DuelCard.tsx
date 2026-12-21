@@ -1,5 +1,6 @@
 import { ChevronRight, Swords } from 'lucide-react-native';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import type { Duel } from '@/api/types';

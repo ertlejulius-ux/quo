@@ -1,6 +1,7 @@
 import { useGlassEnabled } from '@/lib/glass';
 import { GlassSurface } from './GlassSurface';
-import { Modal, Pressable, View } from 'react-native';
+import { Modal, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 

@@ -2,7 +2,8 @@ import { feedback } from '@/lib/haptics';
 import { useGlassEnabled } from '@/lib/glass';
 import { GlassSurface } from './GlassSurface';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 
 import { layout, radius } from '@/theme';
 

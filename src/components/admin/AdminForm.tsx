@@ -1,4 +1,5 @@
-import { Pressable, Switch, View } from 'react-native';
+import { Switch, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { makeStyles, radius, spacing, useColors } from '@/theme';

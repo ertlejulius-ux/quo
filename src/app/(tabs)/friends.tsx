@@ -7,7 +7,8 @@ import { useQueries, useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
 import { ChevronRight, Hand, Trophy, UserPlus } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { nudgeFriend } from '@/api/growth';

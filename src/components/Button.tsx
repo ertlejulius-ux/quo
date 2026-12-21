@@ -1,7 +1,8 @@
 import { feedback } from '@/lib/haptics';
 import { GlassSurface } from './GlassSurface';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 
 import { type Colors, layout, radius, spacing, useColors } from '@/theme';
 

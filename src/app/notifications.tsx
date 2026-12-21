@@ -2,7 +2,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Award, Bell, Flame, Gift, Handshake, Megaphone, MessageCircle, Swords, Tag, UserPlus, Users } from 'lucide-react-native';
 import type { TFunction } from 'i18next';
 import { useEffect } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { markNotificationsRead } from '@/api/growth';

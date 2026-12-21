@@ -5,7 +5,8 @@ import * as Picker from 'expo-image-picker';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { Images, X } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, StyleSheet, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 

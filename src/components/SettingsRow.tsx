@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Pressable, Switch, View } from 'react-native';
+import { Switch, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 
 import { makeStyles, spacing, useColors } from '@/theme';
 

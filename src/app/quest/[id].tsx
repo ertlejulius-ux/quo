@@ -6,7 +6,8 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router, useLocalSearchParams } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { useRef, useState } from 'react';
-import { Alert, Linking, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Alert, Linking, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 

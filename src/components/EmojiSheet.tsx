@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { FlatList, Modal, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { FlatList, Modal, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 

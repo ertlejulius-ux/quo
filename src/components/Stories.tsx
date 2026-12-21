@@ -6,7 +6,8 @@ import { Image } from 'expo-image';
 import { IconButton } from './IconButton';
 import { StoryCamera, StoryPreview, type Pair } from './StoryCamera';
 import { useEffect, useState } from 'react';
-import { Alert, Modal, Pressable, ScrollView, View } from 'react-native';
+import { Alert, Modal, ScrollView, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 

@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 import { Settings } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import type { StatName } from '@/api/types';

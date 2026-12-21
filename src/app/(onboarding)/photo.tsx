@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { Camera } from 'lucide-react-native';
-import { Pressable } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/Button';

@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Flame } from 'lucide-react-native';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import type { LeaderboardEntry } from '@/api/types';

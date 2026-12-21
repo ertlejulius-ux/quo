@@ -1,6 +1,7 @@
 import { useGlassEnabled } from '@/lib/glass';
 import { GlassSurface } from './GlassSurface';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 
 import { makeStyles, radius, spacing } from '@/theme';
 
