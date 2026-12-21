@@ -24,6 +24,7 @@ import { useUserId } from '@/store/session';
 import { QuestCard } from '@/components/QuestCard';
 import { Screen } from '@/components/Screen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
+import { FriendsToday } from '@/components/FriendsToday';
 import { StreakPill } from '@/components/StreakPill';
 import { useChallenges, useLanguage, useProgress, useToday } from '@/hooks/queries';
 import { useReminderSync } from '@/hooks/useReminderSync';
@@ -166,6 +167,8 @@ export default function TodayScreen() {
     </>
   );
 
+  const hasMore = ideasEnabled || !!d.boss || openChallenges.length > 0 || announcements.length > 0;
+
   const more = (
     <>
       {ideasEnabled && <SuggestQuest />}
@@ -197,7 +200,7 @@ export default function TodayScreen() {
   );
 
   return (
-    <Screen key={d.date + d.main.id} detail={{ title: t('today.more'), content: more }} brand title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
+    <Screen key={d.date + d.main.id} brand title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
       {updateAvailable && storeUrl ? (
         <Card>
           <AppText variant="bodyStrong">{t('gate.softUpdateTitle')}</AppText>
@@ -235,6 +238,14 @@ export default function TodayScreen() {
         </>
       )}
 
+      <FriendsToday day={d.date} />
+
+      {hasMore ? (
+        <View style={styles.section}>
+          <AppText variant="label" accessibilityRole="header">{t('today.more')}</AppText>
+          {more}
+        </View>
+      ) : null}
     </Screen>
   );
 }

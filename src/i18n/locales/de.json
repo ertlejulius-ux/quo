@@ -258,7 +258,11 @@
     "openFeed": "Zum Feed",
     "switchQuest": "Wechseln",
     "more": "Mehr",
-    "backToQuest": "Zurück zur Quest"
+    "backToQuest": "Zurück zur Quest",
+    "friendsOne": "{{name}} ist heute dabei.",
+    "friendsMore": "{{name}} und {{others}} weitere sind heute dabei.",
+    "friendsNone": "Heute hat noch niemand etwas geteilt.",
+    "friendsA11y": "Zum Feed"
   },
   "progress": {
     "level": "Level {{level}}",

@@ -11,6 +11,9 @@ import { AppText } from '@/components/AppText';
 import { useFlag } from '@/store/remote';
 import { useColors } from '@/theme';
 
+// Today sits in the middle so it is the easiest tab to reach.
+export const unstable_settings = { initialRouteName: 'index' };
+
 const icons = { index: House, friends: PanelsTopLeft, map: Map, events: CalendarDays, profile: User };
 
 function PillBar({ state, descriptors, emitter, navigateToTab, hide }: BottomTabBarProps & { hide: string[] }) {
@@ -132,17 +135,17 @@ export default function TabLayout() {
   if (nativeGlass) {
     return (
       <NativeTabs tintColor={colors.accent}>
-        <NativeTabs.Trigger name="index">
-          <NativeTabs.Trigger.Label hidden>{t('tabs.today')}</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} />
+        <NativeTabs.Trigger name="map">
+          <NativeTabs.Trigger.Label hidden>{t('tabs.map')}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="friends">
           <NativeTabs.Trigger.Label hidden>{t('tabs.friends')}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf={{ default: 'rectangle.stack', selected: 'rectangle.stack.fill' }} />
         </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="map">
-          <NativeTabs.Trigger.Label hidden>{t('tabs.map')}</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} />
+        <NativeTabs.Trigger name="index">
+          <NativeTabs.Trigger.Label hidden>{t('tabs.today')}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="events" hidden={!showEvents}>
           <NativeTabs.Trigger.Label hidden>{t('tabs.events')}</NativeTabs.Trigger.Label>
@@ -158,9 +161,9 @@ export default function TabLayout() {
   return (
     <Tabs tabBar={props => <PillBar {...props} hide={showEvents ? [] : ['events']} />}
       screenOptions={{ tabBarPosition: Platform.OS === 'web' && width >= 1024 ? 'left' : 'bottom', headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}>
-      <Tabs.Screen name="index" options={{ title: t('tabs.today') }} />
-      <Tabs.Screen name="friends" options={{ title: t('tabs.friends') }} />
       <Tabs.Screen name="map" options={{ title: t('tabs.map') }} />
+      <Tabs.Screen name="friends" options={{ title: t('tabs.friends') }} />
+      <Tabs.Screen name="index" options={{ title: t('tabs.today') }} />
       <Tabs.Screen name="events" options={{ title: t('tabs.events'), href: showEvents ? undefined : null }} />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
     </Tabs>

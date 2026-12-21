@@ -258,7 +258,11 @@
     "openFeed": "Open feed",
     "switchQuest": "Switch quest",
     "more": "More",
-    "backToQuest": "Back to quest"
+    "backToQuest": "Back to quest",
+    "friendsOne": "{{name}} is in today.",
+    "friendsMore": "{{name}} and {{others}} more are in today.",
+    "friendsNone": "No one’s posted today yet.",
+    "friendsA11y": "Open the feed"
   },
   "progress": {
     "level": "Level {{level}}",
