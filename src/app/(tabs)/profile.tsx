@@ -102,19 +102,6 @@ export default function ProfileScreen() {
             {formatNumber(p.places_count)}
           </AppText>
         </View>
-        {p.districts_total > 0 && <>
-        <View style={styles.between}>
-          <AppText variant="body">{t('profile.districts')}</AppText>
-          <AppText variant="bodyStrong" style={styles.tabular}>
-            {p.districts_discovered} / {p.districts_total}
-          </AppText>
-        </View>
-        <ProgressBar
-          value={p.districts_total ? p.districts_discovered / p.districts_total : 0}
-          color={colors.accent}
-          accessibilityLabel={t('profile.districtsA11y', { count: p.districts_discovered, total: p.districts_total })}
-        />
-        </>}
       </Section>
 
       <Section title={t('profile.monthTitle', { month: monthName })}>
@@ -122,7 +109,6 @@ export default function ProfileScreen() {
           <MonthStat label={t('profile.monthQuests')} value={p.month.quests} />
           <MonthStat label={t('profile.monthXp')} value={p.month.xp} />
           <MonthStat label={t('profile.monthDays')} value={p.month.active_days} />
-          {p.districts_total > 0 && <MonthStat label={t('profile.monthDistricts')} value={p.month.new_districts} />}
         </View>
       </Section>
 

@@ -1,8 +1,9 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { barHeight, nativeGlass } from '@/lib/glass';
+import { type Href, router, usePathname } from 'expo-router';
 import { Tabs, type BottomTabBarProps } from 'expo-router/js-tabs';
 import { CalendarDays, Map, House, User, PanelsTopLeft } from 'lucide-react-native';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Keyboard, PanResponder, Platform, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -123,25 +124,20 @@ function PillBar({ state, descriptors, emitter, navigateToTab, hide }: BottomTab
   );
 }
 
-export default function TabLayout() {
+function TabNavigator({ showEvents }: { showEvents: boolean }) {
   const colors = useColors();
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
-  // Events holds campus quests, so it stays while any of its parts is on.
-  const campus = useFlag('campus');
-  const cityEvents = useFlag('city_events');
-  const weekend = useFlag('weekend');
-  const showEvents = campus || cityEvents || weekend;
   if (nativeGlass) {
     return (
       <NativeTabs tintColor={colors.accent}>
-        <NativeTabs.Trigger name="map">
-          <NativeTabs.Trigger.Label hidden>{t('tabs.map')}</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} />
-        </NativeTabs.Trigger>
         <NativeTabs.Trigger name="friends">
           <NativeTabs.Trigger.Label hidden>{t('tabs.friends')}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf={{ default: 'rectangle.stack', selected: 'rectangle.stack.fill' }} />
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger name="map">
+          <NativeTabs.Trigger.Label hidden>{t('tabs.map')}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="index">
           <NativeTabs.Trigger.Label hidden>{t('tabs.today')}</NativeTabs.Trigger.Label>
@@ -161,11 +157,57 @@ export default function TabLayout() {
   return (
     <Tabs tabBar={props => <PillBar {...props} hide={showEvents ? [] : ['events']} />}
       screenOptions={{ tabBarPosition: Platform.OS === 'web' && width >= 1024 ? 'left' : 'bottom', headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}>
-      <Tabs.Screen name="map" options={{ title: t('tabs.map') }} />
       <Tabs.Screen name="friends" options={{ title: t('tabs.friends') }} />
+      <Tabs.Screen name="map" options={{ title: t('tabs.map') }} />
       <Tabs.Screen name="index" options={{ title: t('tabs.today') }} />
       <Tabs.Screen name="events" options={{ title: t('tabs.events'), href: showEvents ? undefined : null }} />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
     </Tabs>
+  );
+}
+
+// Left to right: feed, map, Today, events, profile. Today sits in the middle.
+const ORDER = ['/friends', '/map', '/', '/events', '/profile'];
+const EDGE = 28; // on the map a swipe has to start at the edge, otherwise it pans the map
+
+// Swipe sideways anywhere on a page to go to the next tab. Children that scroll
+// sideways or react to touches claim the gesture first (bubbling phase).
+function SwipeBetweenTabs({ showEvents, children }: { showEvents: boolean; children: React.ReactNode }) {
+  const pathname = usePathname();
+  const { width } = useWindowDimensions();
+  const pan = useMemo(() => {
+    const tabs = ORDER.filter((path) => showEvents || path !== '/events');
+    const at = tabs.indexOf(pathname);
+    return PanResponder.create({
+      onMoveShouldSetPanResponder: (_, g) => {
+        if (at < 0) return false;
+        if (Math.abs(g.dx) < 24 || Math.abs(g.dx) < Math.abs(g.dy) * 2.2) return false;
+        return pathname !== '/map' || g.x0 < EDGE || g.x0 > width - EDGE;
+      },
+      onPanResponderRelease: (_, g) => {
+        if (at < 0 || (Math.abs(g.dx) < 60 && Math.abs(g.vx) < 0.5)) return;
+        const next = tabs[at + (g.dx < 0 ? 1 : -1)];
+        if (next) router.navigate(next as Href);
+      },
+    });
+  }, [pathname, showEvents, width]);
+
+  return (
+    <View style={{ flex: 1, flexDirection: Platform.OS === 'web' ? 'row' : 'column' }} {...pan.panHandlers}>
+      {children}
+    </View>
+  );
+}
+
+export default function TabLayout() {
+  // Events holds campus quests, so it stays while any of its parts is on.
+  const campus = useFlag('campus');
+  const cityEvents = useFlag('city_events');
+  const weekend = useFlag('weekend');
+  const showEvents = campus || cityEvents || weekend;
+  return (
+    <SwipeBetweenTabs showEvents={showEvents}>
+      <TabNavigator showEvents={showEvents} />
+    </SwipeBetweenTabs>
   );
 }

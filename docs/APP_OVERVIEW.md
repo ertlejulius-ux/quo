@@ -312,3 +312,11 @@ Code und Namen auf Englisch.
 ## Design update (field journal)
 
 The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for the three signature details (opening in the fog, paired photograph, week line), the new Today, Friends and Profile layouts, the capture flow with intro and per-photo retake, the result screen with the new map cells, and the location-free share card.
+
+## Update: Karte, Heute, Events und Tabs
+
+- **Tabs:** Feed, Karte, **Heute**, Events, Profil. Auf Feed, Heute, Events und Profil kann man seitlich wischen. Auf der Karte nur, wenn die Wischbewegung am Bildschirmrand beginnt.
+- **Karte:** Der Nebel ist entfernt, in allen Städten. Es ist eine normale Karte mit den eigenen Orten und den Orten von Freunden. Freunde sehen einen Ort nur, wenn die Person das beim Anlegen des Profils oder später in den Einstellungen erlaubt hat. Voreinstellung: aus. Orte erscheinen erst nach 24 Stunden (Admin-Einstellung `map.share_delay_hours`), sind auf etwa 100 m gerundet und nur für angenommene Freunde sichtbar. Ausschalten blendet alles sofort aus.
+- **Heute:** Fortschrittsbalken statt Wochenleiste (Tippen zeigt die Tage). Das Plakat hat die Farbe der Schwierigkeit, mehr Infos und den Freunde-Stapel. Ein Tipp auf den Stapel zeigt, wer dabei ist, und Vorschläge (Freunde von Freunden).
+- **Events:** Heute und die nächsten drei Tage als große Karten nach Tagen, danach eine kompakte Liste. Campus-Quests stehen oben.
+- Entfallen: Nebel, Bezirks-Fortschritt auf dem Profil, Aufdeck-Anzeige nach der Quest.

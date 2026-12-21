@@ -165,10 +165,6 @@ export default function UserProfileScreen() {
               <AppText variant="body">{t('userProfile.quests')}</AppText>
               <AppText variant="bodyStrong" style={styles.tabular}>{formatNumber(p.quests_count ?? 0)}</AppText>
             </View>
-            <View style={styles.between}>
-              <AppText variant="body">{t('profile.districts')}</AppText>
-              <AppText variant="bodyStrong" style={styles.tabular}>{formatNumber(p.districts_count ?? 0)}</AppText>
-            </View>
             <AppText variant="secondary">{t('profile.longestStreak', { count: p.longest_streak ?? 0 })}</AppText>
           </View>
 

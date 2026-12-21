@@ -11,7 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { useOutings } from '@/api/discovery';
-import { completeQuest, fetchMyMap, fetchToday } from '@/api/quests';
+import { completeQuest, fetchToday } from '@/api/quests';
 import { deleteFiles, resizeImage, uploadJpeg } from '@/api/storage';
 import type { Quest, Today } from '@/api/types';
 import { AppText } from '@/components/AppText';
@@ -25,13 +25,10 @@ import { useFriends, useLanguage, useMyProfile, useToday } from '@/hooks/queries
 import { cities } from '@/lib/cities';
 import { walkingRoute } from '@/lib/directions';
 import { AppError, errorMessage, getErrorCode } from '@/lib/errors';
-import { cityCenters, distanceMeters, findDistrict } from '@/lib/geo';
+import { distanceMeters, findDistrict } from '@/lib/geo';
 import { getCheckInLocation } from '@/lib/location';
 import { queryKeys } from '@/lib/queryClient';
-import { FOG_DEFAULTS } from '@/lib/fog';
-import { cellKeys } from '@/lib/reveal';
 import { useConfig, useFlag } from '@/store/remote';
-import { useRevealStore } from '@/store/reveal';
 import { useUserId } from '@/store/session';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
@@ -181,8 +178,6 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
   const maxTags = useConfig<number>('coop.max_tags', 3);
   const maxDistanceBonus = useConfig<number>('location.max_accuracy_bonus_m', 50);
   const minAccuracy = useConfig<number>('location.min_accuracy_m', 100);
-  const cellSizeM = useConfig('map.cell_size_m', FOG_DEFAULTS.cellSizeM);
-  const radiusCells = useConfig('map.reveal_radius_cells', FOG_DEFAULTS.radiusCells);
   const [tagged, setTagged] = useState<string[]>([]);
   const friendList = (friends.data ?? []).filter((f) => f.status === 'friends');
 
@@ -297,16 +292,6 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
           throw e;
         });
         uploaded.current = { back: backPath, front: frontPath };
-      }
-
-      // The map as it is right now, to show the new cells on the result screen.
-      // Not essential: without it the result simply has no reveal section.
-      try {
-        const map = await queryClient.fetchQuery({ queryKey: queryKeys.map, queryFn: fetchMyMap, staleTime: 0 });
-        const center = cityCenters[(cityId as keyof typeof cityCenters) ?? 'vienna'] ?? cityCenters.vienna;
-        useRevealStore.getState().setBefore(cellKeys(map.places, { cellSizeM, radiusCells, refLatitude: center.latitude }));
-      } catch {
-        useRevealStore.getState().setBefore(null);
       }
 
       // 3. The server checks everything and awards XP and streak.

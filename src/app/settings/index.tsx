@@ -9,7 +9,9 @@ import { useState } from 'react';
 import { Alert, Linking, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { setPlaceSharing, shareDelayHours, usePlaceSharing } from '@/api/places';
 import { deleteMyAccount, updateMyProfile } from '@/api/profile';
+import { useQueryClient } from '@tanstack/react-query';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -49,6 +51,8 @@ export default function SettingsScreen() {
   const links = useLinks();
   const staffRole = useStaffRole();
   const invitesEnabled = useFlag('invites');
+  const queryClient = useQueryClient();
+  const sharing = usePlaceSharing();
   const shopEnabled = useFlag('xp_shop');
   const emojiEnabled = useFlag('emoji_reactions');
   const storiesEnabled = useFlag('stories');
@@ -57,6 +61,15 @@ export default function SettingsScreen() {
     setLanguage(value);
     // Quest texts come from the server in this language.
     if (userId) updateMyProfile(userId, { language: i18n.language }).catch(() => {});
+  }
+
+  async function onTogglePlaces(value: boolean) {
+    try {
+      await setPlaceSharing(value);
+      await queryClient.invalidateQueries({ queryKey: ['placeSharing'] });
+    } catch {
+      Alert.alert(t('settings.sharePlacesFailed'));
+    }
   }
 
   async function onToggleReminders(value: boolean) {
@@ -107,6 +120,12 @@ export default function SettingsScreen() {
         {shopEnabled && <SettingsRow label={t('settings.shop')} onPress={() => router.push('/settings/shop')} />}
         <SettingsRow label={t('settings.editProfile')} onPress={() => router.push('/settings/edit-profile')} />
         <SettingsRow label={t('settings.blockedUsers')} onPress={() => router.push('/settings/blocked')} />
+        <SettingsRow
+          label={t('settings.sharePlaces')}
+          description={t('settings.sharePlacesText', { hours: shareDelayHours() })}
+          value={sharing.data?.enabled ?? false}
+          onValueChange={onTogglePlaces}
+        />
         {invitesEnabled ? (
           <SettingsRow label={t('invite.title')} onPress={() => router.push('/invite-friends')} />
         ) : null}

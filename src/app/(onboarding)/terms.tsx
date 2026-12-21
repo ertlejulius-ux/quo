@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { completeOnboarding } from '@/api/profile';
+import { setPlaceSharing } from '@/api/places';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
@@ -28,7 +29,7 @@ export default function TermsScreen() {
   const links = useLinks();
   const invitesEnabled = useFlag('invites');
   const setPendingCode = useInviteStore((s) => s.setPendingCode);
-  const { courageLevel, cityId, displayName, username, avatarUri, inviteCode, acceptedTerms, setAcceptedTerms } =
+  const { courageLevel, cityId, displayName, username, avatarUri, inviteCode, acceptedTerms, setAcceptedTerms, sharePlaces } =
     useOnboardingStore();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,6 +39,7 @@ export default function TermsScreen() {
   if (!cityId) return <Redirect href="/city" />;
   if (!displayName.trim()) return <Redirect href="/name" />;
   if (!username) return <Redirect href="/username" />;
+  if (sharePlaces === null) return <Redirect href="/places" />;
 
   async function onFinish() {
     if (!userId || !courageLevel || !cityId) return;
@@ -61,6 +63,8 @@ export default function TermsScreen() {
         language: i18n.language,
         acceptTerms: acceptedTerms,
       });
+      // Recorded after the profile exists. If it fails the person can set it in the settings.
+      await setPlaceSharing(sharePlaces === true).catch(() => {});
       // The root layout sees the finished onboarding and opens the app.
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
     } catch (e) {

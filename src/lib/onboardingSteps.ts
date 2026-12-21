@@ -12,9 +12,10 @@ export type OnboardingStep =
   | 'photo'
   | 'invite'
   | 'reminders'
+  | 'places'
   | 'terms';
 
-const ORDER: OnboardingStep[] = ['age', 'city', 'courage', 'name', 'username', 'terms'];
+const ORDER: OnboardingStep[] = ['age', 'city', 'courage', 'name', 'username', 'places', 'terms'];
 
 const ROUTES: Record<OnboardingStep, Href> = {
   age: '/',
@@ -25,6 +26,7 @@ const ROUTES: Record<OnboardingStep, Href> = {
   photo: '/photo',
   invite: '/invite-code',
   reminders: '/reminders',
+  places: '/places',
   terms: '/terms',
 };
 

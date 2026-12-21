@@ -223,9 +223,11 @@
     "anywhere": "Anywhere in your city",
     "xpBoosted": "{{xp}} XP",
     "featured": "Quest of the day",
-    "doneCount_one": "{{count}} person today",
-    "doneCount_other": "{{count}} people today",
-    "xpBoostedA11y": "{{xp}} XP instead of {{base}} XP, because of a boost"
+    "doneCount_one": "{{count}} person did it",
+    "doneCount_other": "{{count}} people did it",
+    "xpBoostedA11y": "{{xp}} XP instead of {{base}} XP, because of a boost",
+    "checkLocation": "Location check",
+    "boosted": "Double XP"
   },
   "today": {
     "title": "Today",
@@ -262,7 +264,16 @@
     "friendsOne": "{{name}} is in today.",
     "friendsMore": "{{name}} and {{others}} more are in today.",
     "friendsNone": "No one’s posted today yet.",
-    "friendsA11y": "Open the feed"
+    "friendsA11y": "Open the feed",
+    "friendsSheet": "In today",
+    "friendsSheetEmpty": "No one’s posted today yet.",
+    "suggestionsTitle": "People you may know",
+    "suggestionsEmpty": "No suggestions right now. Share your invite link or search for a username.",
+    "addFriend": "Add",
+    "requested": "Requested",
+    "findFriends": "Find friends",
+    "openProfile": "Open profile",
+    "close": "Close"
   },
   "progress": {
     "level": "Level {{level}}",
@@ -327,11 +338,8 @@
     "badgesTitle_one": "New badge",
     "badgesTitle_other": "{{count}} new badges",
     "dry": "The couch survived.",
-    "firstReveal": "You've uncovered part of your city.",
     "newCells_one": "{{count}} new cell uncovered",
     "newCells_other": "{{count}} new cells uncovered",
-    "newCellsLong_one": "{{count}} new cell of your city is now visible.",
-    "newCellsLong_other": "{{count}} new cells of your city are now visible.",
     "milestoneLead_one": "{{count}} day in a row",
     "milestoneLead_other": "{{count}} days in a row",
     "rowQuest": "Quest",
@@ -455,18 +463,20 @@
     "unblock": "Unblock"
   },
   "map": {
-    "approx": "Exploration areas by nearest centre · GeoNames CC BY 4.0",
     "title": "Map",
-    "stats": "{{cells}} cells · {{km}} km² uncovered",
-    "districts": "{{count}} of {{total}} districts",
-    "showDistricts": "Show districts",
-    "hideDistricts": "Hide districts",
-    "fogHint": "Still all fog. Your first quest turns the lights on.",
-    "privateHint": "Only you can see this map.",
-    "a11y": "Map of your city, hidden by fog. {{cells}} cells are uncovered.",
+    "a11y": "Map with your places and places from friends",
     "allowLocation": "Allow location",
     "loadCity": "Load city map from OpenStreetMap",
-    "locationHint": "Optionally save the place when you finish a quest for your private map."
+    "locationHint": "Optionally save the place when you finish a quest for your private map.",
+    "all": "All",
+    "mine": "Mine",
+    "friends": "Friends",
+    "summary": "{{mine}} yours · {{friends}} from friends",
+    "friendPlace": "{{name}} · {{date}}",
+    "sharingOff": "Friends can’t see your places. You can change this in the settings.",
+    "sharingOn": "Friends see your places after {{hours}} hours.",
+    "emptyFriends": "No places from friends yet. They show up when friends share.",
+    "settings": "Settings"
   },
   "profile": {
     "title": "Profile",
@@ -479,14 +489,10 @@
     "statsTitle": "Stats",
     "explorerTitle": "Discovered",
     "places": "Places",
-    "districts": "Districts",
-    "districtsA11y_one": "{{count}} of {{total}} districts discovered",
-    "districtsA11y_other": "{{count}} of {{total}} districts discovered",
     "monthTitle": "Your {{month}}",
     "monthQuests": "Quests",
     "monthXp": "XP",
     "monthDays": "active days",
-    "monthDistricts": "new districts",
     "weekTitle": "This week",
     "streakDays_one": "{{count}} day in a row",
     "streakDays_other": "{{count}} days in a row"
@@ -554,7 +560,10 @@
       "week": "Week on Today",
       "compact": "Smaller feed photos",
       "muted": "Start videos muted"
-    }
+    },
+    "sharePlaces": "Share places with friends",
+    "sharePlacesText": "Friends see where you did quests. Rounded to about 100 m and only after {{hours}} hours. Accepted friends only.",
+    "sharePlacesFailed": "That didn’t work. Please try again later."
   },
   "notifications": {
     "channelName": "Reminders",
@@ -1114,7 +1123,10 @@
       "frozen": "saved by a freeze",
       "future": "still to come",
       "before": "before you joined"
-    }
+    },
+    "barA11y": "Week: {{done}} of 7 days done",
+    "barHint": "Tap for the individual days",
+    "barLabel": "{{done}} of 7"
   },
   "photo": {
     "rear": "Photo of the place",
@@ -1158,12 +1170,6 @@
       "culture": "Culture",
       "market": "Markets"
     },
-    "period": {
-      "all": "All dates",
-      "today": "Today",
-      "tomorrow": "Tomorrow",
-      "weekend": "Weekend"
-    },
     "search": {
       "today": "Events today",
       "campus": "University clubs and campus events",
@@ -1171,7 +1177,15 @@
       "film": "Cinema listings",
       "market": "Weekend flea markets"
     },
-    "saved": "saved"
+    "saved": "saved",
+    "group": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "later": "Later",
+      "allDay": "all day",
+      "more": "Show more",
+      "a11y": "{{title}}, {{when}}"
+    }
   },
   "stories": {
     "failed": "Story unavailable. Please try again.",
@@ -1252,5 +1266,20 @@
     "colours": "App colour",
     "select": "select",
     "link": "XP shop ›"
+  },
+  "places": {
+    "title": "Share places with friends?",
+    "subtitle": "This is an important choice. You can change it at any time in the settings.",
+    "whatTitle": "What is shared",
+    "what": "The place where you finish a quest, rounded to about 100 metres, with the date and the quest’s difficulty.",
+    "whoTitle": "Who sees it",
+    "who": "Only friends you have accepted. No one else, and never in public.",
+    "whenTitle": "When",
+    "when": "Never live. A place shows up after {{hours}} hours.",
+    "offTitle": "Turning it off",
+    "off": "Any time in the settings. Friends stop seeing your places right away.",
+    "yes": "Yes, share places",
+    "no": "No, keep them to myself",
+    "note": "If you say no, you still see places from friends who share. Only you see your own."
   }
 }

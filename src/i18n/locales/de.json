@@ -223,9 +223,11 @@
     "anywhere": "Überall in deiner Stadt",
     "xpBoosted": "{{xp}} XP",
     "featured": "Quest des Tages",
-    "doneCount_one": "{{count}} Person heute",
-    "doneCount_other": "{{count}} Personen heute",
-    "xpBoostedA11y": "{{xp}} XP statt {{base}} XP, wegen eines Boosts"
+    "doneCount_one": "{{count}} hat es geschafft",
+    "doneCount_other": "{{count}} haben es geschafft",
+    "xpBoostedA11y": "{{xp}} XP statt {{base}} XP, wegen eines Boosts",
+    "checkLocation": "Ortsprüfung",
+    "boosted": "Doppelt XP"
   },
   "today": {
     "title": "Heute",
@@ -262,7 +264,16 @@
     "friendsOne": "{{name}} ist heute dabei.",
     "friendsMore": "{{name}} und {{others}} weitere sind heute dabei.",
     "friendsNone": "Heute hat noch niemand etwas geteilt.",
-    "friendsA11y": "Zum Feed"
+    "friendsA11y": "Zum Feed",
+    "friendsSheet": "Heute dabei",
+    "friendsSheetEmpty": "Heute hat noch niemand etwas geteilt.",
+    "suggestionsTitle": "Leute, die du kennen könntest",
+    "suggestionsEmpty": "Gerade keine Vorschläge. Teile deinen Einladungslink oder such nach einem Benutzernamen.",
+    "addFriend": "Hinzufügen",
+    "requested": "Angefragt",
+    "findFriends": "Freunde suchen",
+    "openProfile": "Profil öffnen",
+    "close": "Schließen"
   },
   "progress": {
     "level": "Level {{level}}",
@@ -327,11 +338,8 @@
     "badgesTitle_one": "Neues Badge",
     "badgesTitle_other": "{{count}} neue Badges",
     "dry": "Das Sofa hat es überlebt.",
-    "firstReveal": "Ein Stück deiner Stadt ist jetzt sichtbar.",
     "newCells_one": "{{count}} neues Feld aufgedeckt",
     "newCells_other": "{{count}} neue Felder aufgedeckt",
-    "newCellsLong_one": "{{count}} neues Feld deiner Stadt ist jetzt sichtbar.",
-    "newCellsLong_other": "{{count}} neue Felder deiner Stadt sind jetzt sichtbar.",
     "milestoneLead_one": "{{count}} Tag in Folge",
     "milestoneLead_other": "{{count}} Tage in Folge",
     "rowQuest": "Quest",
@@ -455,18 +463,20 @@
     "unblock": "Freigeben"
   },
   "map": {
-    "approx": "Erkundungsgebiete nach dem nächsten Mittelpunkt · GeoNames CC BY 4.0",
     "title": "Karte",
-    "stats": "{{cells}} Felder · {{km}} km² aufgedeckt",
-    "districts": "{{count}} von {{total}} Bezirken",
-    "showDistricts": "Bezirke anzeigen",
-    "hideDistricts": "Bezirke ausblenden",
-    "fogHint": "Noch alles im Nebel. Deine erste Quest macht das Licht an.",
-    "privateHint": "Nur du siehst diese Karte.",
-    "a11y": "Karte deiner Stadt, verdeckt durch Nebel. {{cells}} Felder sind aufgedeckt.",
+    "a11y": "Karte mit deinen Orten und Orten von Freunden",
     "allowLocation": "Standort erlauben",
     "loadCity": "Stadtplan von OpenStreetMap laden",
-    "locationHint": "Optional speichert Quo beim Abschluss den Ort für deine private Karte."
+    "locationHint": "Optional speichert Quo beim Abschluss den Ort für deine private Karte.",
+    "all": "Alle",
+    "mine": "Meine",
+    "friends": "Freunde",
+    "summary": "{{mine}} eigene · {{friends}} von Freunden",
+    "friendPlace": "{{name}} · {{date}}",
+    "sharingOff": "Freunde sehen deine Orte nicht. Du kannst das in den Einstellungen ändern.",
+    "sharingOn": "Freunde sehen deine Orte nach {{hours}} Stunden.",
+    "emptyFriends": "Noch keine Orte von Freunden. Sie erscheinen, wenn Freunde teilen.",
+    "settings": "Einstellungen"
   },
   "profile": {
     "title": "Profil",
@@ -479,14 +489,10 @@
     "statsTitle": "Stats",
     "explorerTitle": "Entdeckt",
     "places": "Orte",
-    "districts": "Bezirke",
-    "districtsA11y_one": "{{count}} von {{total}} Bezirken entdeckt",
-    "districtsA11y_other": "{{count}} von {{total}} Bezirken entdeckt",
     "monthTitle": "Dein {{month}}",
     "monthQuests": "Quests",
     "monthXp": "XP",
     "monthDays": "aktive Tage",
-    "monthDistricts": "neue Bezirke",
     "weekTitle": "Diese Woche",
     "streakDays_one": "{{count}} Tag in Folge",
     "streakDays_other": "{{count}} Tage in Folge"
@@ -554,7 +560,10 @@
       "week": "Woche auf Heute",
       "compact": "Kleinere Feed-Fotos",
       "muted": "Videos stumm starten"
-    }
+    },
+    "sharePlaces": "Orte mit Freunden teilen",
+    "sharePlacesText": "Freunde sehen, wo du Quests gemacht hast. Gerundet auf etwa 100 m und erst nach {{hours}} Stunden. Nur für angenommene Freunde.",
+    "sharePlacesFailed": "Das hat nicht geklappt. Versuch es später noch einmal."
   },
   "notifications": {
     "channelName": "Erinnerungen",
@@ -1114,7 +1123,10 @@
       "frozen": "mit einem Freeze gerettet",
       "future": "kommt noch",
       "before": "vor deinem Start"
-    }
+    },
+    "barA11y": "Woche: {{done}} von 7 Tagen geschafft",
+    "barHint": "Tippen für die einzelnen Tage",
+    "barLabel": "{{done}} von 7"
   },
   "photo": {
     "rear": "Foto vom Ort",
@@ -1158,12 +1170,6 @@
       "culture": "Kultur",
       "market": "Märkte"
     },
-    "period": {
-      "all": "Alle Tage",
-      "today": "Heute",
-      "tomorrow": "Morgen",
-      "weekend": "Wochenende"
-    },
     "search": {
       "today": "Veranstaltungen heute",
       "campus": "Uni-Clubs und Campus-Events",
@@ -1171,7 +1177,15 @@
       "film": "Kinoprogramm",
       "market": "Flohmärkte am Wochenende"
     },
-    "saved": "gespeichert"
+    "saved": "gespeichert",
+    "group": {
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "later": "Später",
+      "allDay": "ganztägig",
+      "more": "Mehr anzeigen",
+      "a11y": "{{title}}, {{when}}"
+    }
   },
   "stories": {
     "failed": "Story konnte nicht verarbeitet werden. Bitte versuch es erneut.",
@@ -1252,5 +1266,20 @@
     "colours": "App-Farbe",
     "select": "auswählen",
     "link": "XP-Shop ›"
+  },
+  "places": {
+    "title": "Orte mit Freunden teilen?",
+    "subtitle": "Das ist eine wichtige Entscheidung. Du kannst sie jederzeit in den Einstellungen ändern.",
+    "whatTitle": "Was geteilt wird",
+    "what": "Der Ort, an dem du eine Quest abschließt. Auf etwa 100 Meter gerundet, mit Datum und Schwierigkeit der Quest.",
+    "whoTitle": "Wer es sieht",
+    "who": "Nur Freunde, die du angenommen hast. Niemand sonst und nie öffentlich.",
+    "whenTitle": "Wann",
+    "when": "Nie live. Ein Ort erscheint erst nach {{hours}} Stunden.",
+    "offTitle": "Ausschalten",
+    "off": "Jederzeit in den Einstellungen. Danach sehen Freunde deine Orte sofort nicht mehr.",
+    "yes": "Ja, Orte teilen",
+    "no": "Nein, nur für mich",
+    "note": "Wenn du nein sagst, siehst du trotzdem Orte von Freunden, die teilen. Du siehst nur selbst deine eigenen."
   }
 }

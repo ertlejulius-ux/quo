@@ -3,21 +3,20 @@ import { campuses } from '@/lib/campus';
 import { CityPicker } from './CityPicker';
 import { cities } from '@/lib/cities';
 import { feedback } from '@/lib/haptics';
-import { dayKey, inWindow } from '@/api/vienna';
-import { PageControls } from './PageControls';
+import { dayKey } from '@/api/vienna';
+import { EventList } from './EventList';
 import { useGlassEnabled } from '@/lib/glass';
 import { GlassSurface } from './GlassSurface';
 import { useQueries } from '@tanstack/react-query';
 import { ArrowUpRight } from 'lucide-react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Pressable, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { calendars, fetchCalendar } from '@/api/calendars';
 import type { CityId } from '@/api/types';
 import { useMyProfile } from '@/hooks/queries';
-import { formatDate } from '@/i18n/format';
 import { makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
@@ -62,11 +61,7 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
   const [picked, pick] = useState<CityId>();
   const city = picked ?? profile?.city_id ?? 'vienna';
   const [filter, select] = useState<typeof filters[number]>('all');
-  const [period, setPeriod] = useState(0);
-  const [page, setPage] = useState(0);
   const [directory, setDirectory] = useState(false);
-  const { height, fontScale } = useWindowDimensions();
-  const size = Math.max(1, Math.min(5, Math.floor((height - 510) / (94 * fontScale))));
   const localGuides = [...(guides[city] ?? []), ...((extraGuides as Record<string,string[][]>)[city] ?? [])];
   const matches = (kind: string) => filter === 'all' || filter === kind;
   const campus = campuses[city];
@@ -83,16 +78,13 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
   }, []);
   const today = dayKey(now);
   const seen = new Set<string>();
-  const events = results.flatMap(r => r.data ?? []).filter(e => matches(e.kind ?? e.source.kind) && (e.dayOnly ? dayKey(e.time) >= today : e.time >= now) && inWindow(dayKey(e.time), today, period)).sort((a,b) => a.time-b.time).filter(e => {
+  const events = results.flatMap(r => r.data ?? []).filter(e => matches(e.kind ?? e.source.kind) && (e.dayOnly ? dayKey(e.time) >= today : e.time >= now)).sort((a,b) => a.time-b.time).filter(e => {
     const key = (e.dayOnly ? dayKey(e.time) : e.time) + e.title.toLowerCase().replace(/\s+/g,'');
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
-  const periods = ['all', 'today', 'tomorrow', 'weekend'] as const;
   const terms = ['today', 'campus', 'music', 'film', 'market'] as const;
-  const pages = Math.ceil(events.length / size);
-  const current = Math.min(page, Math.max(0, pages - 1));
   function link(name: string, url: string, meta?: string) {
     return <Pressable key={url + meta + name} accessibilityRole="link" style={styles.row}
       onPress={() => Linking.openURL(url).catch(() => Alert.alert(t('calendar.linkUnavailable')))}>
@@ -104,7 +96,7 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
     </Pressable>;
   }
   const picker = <CityPicker value={city} onChange={id => {
-    pick(id); setPage(0); select('all'); setDirectory(false); setPeriod(0);
+    pick(id); select('all'); setDirectory(false);
   }} />;
   if (!guides[city] && !campus) {
     const location = cities.get(city);
@@ -127,18 +119,13 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
     </View>
     <View style={styles.wrap}>
       {filters.map(f => <Pressable key={f} accessibilityRole="button" accessibilityState={{ selected: filter === f }}
-        style={[styles.chip, filter === f && styles.active, glass && { backgroundColor: 'transparent', borderColor: 'transparent' }]} onPress={() => { if (f !== filter) feedback('tick'); select(f); setPage(0); }}>
+        style={[styles.chip, filter === f && styles.active, glass && { backgroundColor: 'transparent', borderColor: 'transparent' }]} onPress={() => { if (f !== filter) feedback('tick'); select(f); }}>
         {glass && <GlassSurface radius={22} tint={filter === f ? colors.brand : undefined} />}
         <AppText variant="label" style={{ color: filter === f ? colors.onDeep : colors.text }}>{t(`calendar.filter.${f}`)}</AppText>
       </Pressable>)}
     </View>
     {!directory ? <>
-    <View style={[styles.wrap,{justifyContent:'space-between'}]}>
-      {periods.map((name,i)=>
-        <Pressable key={name} accessibilityRole="button" accessibilityState={{selected:period===i}} onPress={()=>{if (i !== period) feedback('tick'); setPeriod(i);setPage(0);}} style={{justifyContent:'center',minHeight:44}}>
-          <AppText variant="label" style={{color:i===period?colors.accent:colors.muted,textDecorationLine:i===period?'underline':'none'}}>{t(`calendar.period.${name}`)}</AppText>
-        </Pressable>)}
-    </View>
+    {city === profile?.city_id ? children : null}
     {results.some(r => r.isFetching && !r.data) ? <ActivityIndicator color={colors.accent} /> : null}
     {results.some(r => r.isError) ? <AppText variant="secondary">{t('calendar.unavailable')} · {sources.filter((_,i) => results[i].isError).map(c => c.name).join(', ')}</AppText> : null}
     {results.every(r => !r.isFetching) && !events.length ? <>
@@ -146,14 +133,14 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
       {filter === 'campus' && campus && link(campus.uni, campus.agenda)}
       {filter !== 'all' && localGuides.filter(([kind])=>matches(kind)).map(([,name,path])=>link(name,'https://'+path))}
     </> : null}
-    <View>{events.slice(current * size, (current + 1) * size).map(e => link(e.title,e.url,formatDate(new Date(e.time), { weekday:'short', day:'numeric', month:'short', timeZone:'Europe/Vienna', hour:e.dayOnly ? undefined : '2-digit', minute:e.dayOnly ? undefined : '2-digit' }) + ' · ' + [e.venue && !e.title.includes(e.venue) ? e.venue : '',e.source.name,e.saved ? t('calendar.saved') : ''].filter(Boolean).join(' · ')))}</View>
-    <PageControls index={current} count={pages} onChange={setPage} />
+    <EventList events={events} today={today} />
     </> : <>
-    {city === profile?.city_id ? children :
+    {city !== profile?.city_id ? (
       <Pressable accessibilityRole="button" onPress={()=>router.push('/settings/edit-profile')} style={styles.row}>
         <AppText style={styles.grow}>{t('calendar.changeCity')}</AppText>
         <ArrowUpRight size={18} color={colors.accent}/>
-      </Pressable>}
+      </Pressable>
+    ) : null}
 
     <View>
       {campus && matches('campus') && <>

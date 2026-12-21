@@ -1,5 +1,4 @@
 import { QuestStamp } from '@/components/QuestStamp';
-import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Share2 } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -7,24 +6,16 @@ import { AccessibilityInfo, ScrollView, Switch, View, type ViewInstance } from '
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { fetchMyMap } from '@/api/quests';
 import type { CompletionResult, StatName } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { FlameIcon, FrozenDayIcon } from '@/components/marks';
 import { ParticipationInbox } from '@/components/ParticipationInbox';
-import { RevealGrid } from '@/components/RevealGrid';
 import { ShareCard } from '@/components/ShareCard';
-import { useMyProfile } from '@/hooks/queries';
 import { formatNumber } from '@/i18n/format';
-import { FOG_DEFAULTS } from '@/lib/fog';
-import { cityCenters } from '@/lib/geo';
-import { queryKeys } from '@/lib/queryClient';
-import { cellKeys, newCellsLayout } from '@/lib/reveal';
 import { shareViewAsImage } from '@/lib/share';
-import { useConfig, useFlag } from '@/store/remote';
-import { useRevealStore } from '@/store/reveal';
+import { useFlag } from '@/store/remote';
 import { fonts, layout, makeStyles, spacing, useColors } from '@/theme';
 
 const STATS: StatName[] = ['courage', 'curiosity', 'social', 'explorer'];
@@ -35,38 +26,14 @@ export default function SuccessScreen() {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const params = useLocalSearchParams<{ result: string; photo?: string }>();
   const result = useMemo(() => JSON.parse(params.result ?? '{}') as CompletionResult, [params.result]);
-  const profile = useMyProfile();
   const shareEnabled = useFlag('share_cards');
   const invitesEnabled = useFlag('invites');
-  const cellSizeM = useConfig('map.cell_size_m', FOG_DEFAULTS.cellSizeM);
-  const radiusCells = useConfig('map.reveal_radius_cells', FOG_DEFAULTS.radiusCells);
-  const before = useRevealStore((s) => s.before);
   const cardRef = useRef<ViewInstance>(null);
   const [sharing, setSharing] = useState(false);
   const [withPhoto, setWithPhoto] = useState(false);
-  const [reveal, setReveal] = useState<ReturnType<typeof newCellsLayout>>(null);
 
-  // The new cells: the map before the quest against the map now. Plain squares only.
-  const cityId = (profile.data?.city_id ?? 'vienna') as keyof typeof cityCenters;
-  useEffect(() => {
-    if (!before) return;
-    let cancelled = false;
-    queryClient
-      .fetchQuery({ queryKey: queryKeys.map, queryFn: fetchMyMap, staleTime: 0 })
-      .then((map) => {
-        if (cancelled) return;
-        const center = cityCenters[cityId] ?? cityCenters.vienna;
-        const after = cellKeys(map.places, { cellSizeM, radiusCells, refLatitude: center.latitude });
-        setReveal(newCellsLayout(before, after));
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [before, cellSizeM, radiusCells, cityId, queryClient]);
 
   const [details, setDetails] = useState(false);
 
@@ -83,7 +50,6 @@ export default function SuccessScreen() {
   const milestone = result.milestone ?? null;
   const boosted = (result.boost_multiplier ?? 1) > 1;
   const gains = STATS.filter((s) => (result.stat_gains?.[s] ?? 0) > 0);
-  const firstReveal = !!before && before.size === 0;
 
   const lead = result.level_up
     ? t('success.levelUp', { level: result.level })
@@ -155,15 +121,6 @@ export default function SuccessScreen() {
         {result.together ? <ParticipationInbox proof={result.completion_id} /> : null}
         <Button variant="ghost" title={t(details ? 'success.less' : shareEnabled ? 'success.details' : 'success.detailsOnly')} onPress={() => setDetails(!details)} />
         {details && <>
-          {reveal ? (
-            <View style={styles.reveal}>
-              <RevealGrid cells={reveal.cells} cols={reveal.cols} rows={reveal.rows} />
-              <AppText variant="secondary" style={styles.flex}>
-                {firstReveal ? t('success.firstReveal') : t('success.newCellsLong', { count: reveal.cells.length })}
-              </AppText>
-            </View>
-          ) : null}
-
           <View style={styles.block}>
             {rows.map((r) => (
               <View key={r.key} style={styles.line}>
@@ -268,7 +225,6 @@ const useStyles = makeStyles((colors) => ({
   lead: { gap: spacing.sm, alignItems: 'center', paddingTop: spacing.lg },
   center: { textAlign: 'center', flexShrink: 1 },
   xp: { color: colors.accent, fontVariant: ['tabular-nums'] },
-  reveal: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   block: {
     gap: spacing.md,
     paddingTop: spacing.xl,

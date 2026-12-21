@@ -18,13 +18,12 @@ import { NotificationBell } from '@/components/NotificationBell';
 
 import { DailyPuzzle } from '@/components/DailyPuzzle';
 import { ProofPhoto } from '@/components/ProofPhoto';
-import { WeekLine } from '@/components/WeekLine';
+import { WeekBar } from '@/components/WeekBar';
 import { supabase } from '@/lib/supabase';
 import { useUserId } from '@/store/session';
 import { QuestCard } from '@/components/QuestCard';
 import { Screen } from '@/components/Screen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
-import { FriendsToday } from '@/components/FriendsToday';
 import { StreakPill } from '@/components/StreakPill';
 import { useChallenges, useLanguage, useProgress, useToday } from '@/hooks/queries';
 import { useReminderSync } from '@/hooks/useReminderSync';
@@ -212,7 +211,7 @@ export default function TodayScreen() {
         <>
           {photo.data ? (
             <>
-              {showWeek && p?.week && <WeekLine compact week={p.week} today={d.date} />}
+              {showWeek && p?.week && <WeekBar week={p.week} today={d.date} />}
               <View style={{ width: '100%', maxWidth: 315, alignSelf: 'center', gap: spacing.sm }}>
                 <ProofPhoto backPath={photo.data.photo_back_path} frontPath={photo.data.photo_front_path}
                   questTitle={slot === 'easy' ? d.easy.title : d.main.title} />
@@ -237,8 +236,6 @@ export default function TodayScreen() {
           <Button variant="ghost" title={t('today.switchQuest')} onPress={() => setSwitching(true)} />
         </>
       )}
-
-      <FriendsToday day={d.date} />
 
       {hasMore ? (
         <View style={styles.section}>

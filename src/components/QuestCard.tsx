@@ -4,8 +4,10 @@ import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { feedback } from '@/lib/haptics';
+import { posterText, tierColors } from '@/lib/tierColors';
+import { FriendsStack } from './FriendsToday';
 import { RevealMark } from './marks';
-import { WeekLine } from './WeekLine';
+import { WeekBar } from './WeekBar';
 import type { Quest, WeekDay } from '@/api/types';
 import { useMyProfile } from '@/hooks/queries';
 import { formatDate } from '@/i18n/format';
@@ -61,47 +63,59 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
   const { height } = useWindowDimensions();
   const city = useMyProfile().data?.city_id ?? 'vienna';
   if (variant === 'main') {
+    const boosted = (quest.boost_multiplier ?? 1) > 1 && !!quest.boosted_xp;
+    const place = quest.district_name ?? (quest.latitude != null ? t('quest.fixedPlace') : t('quest.anywhere'));
     const facts = [
-      quest.district_name ?? (quest.latitude != null ? t('quest.fixedPlace') : t('quest.anywhere')),
-      quest.duration_minutes ? t('quest.minutes', { count: quest.duration_minutes }) : null,
-      (quest.boost_multiplier ?? 1) > 1 && quest.boosted_xp ? t('quest.xpBoosted', { xp: quest.boosted_xp }) : t('quest.xp', { xp: quest.xp }),
-    ].filter(Boolean) as string[];
+      { key: 'place', text: place, icon: <MapPin size={13} color={posterText.soft} /> },
+      quest.duration_minutes ? { key: 'time', text: t('quest.minutes', { count: quest.duration_minutes }) } : null,
+      { key: 'xp', text: boosted ? t('quest.xpBoosted', { xp: quest.boosted_xp }) : t('quest.xp', { xp: quest.xp }), icon: boosted ? <Zap size={13} color={posterText.strong} /> : null },
+      quest.latitude != null ? { key: 'check', text: t('quest.checkLocation') } : null,
+      quest.done_count ? { key: 'done', text: t('quest.doneCount', { count: quest.done_count }) } : null,
+    ].filter(Boolean) as { key: string; text: string; icon?: React.ReactNode }[];
     return (
       <View style={styles.main}>
-        {showWeek && day && week?.length ? <WeekLine compact week={week} today={day} /> : null}
-        <View style={[styles.poster, { minHeight: Math.max(340, Math.min(560, height - 380)) }]}>
+        {showWeek && day && week?.length ? <WeekBar week={week} today={day} /> : null}
+        <View style={[styles.poster, { backgroundColor: tierColors[quest.tier], minHeight: Math.max(380, Math.min(600, height - 340)) }]}>
           <View style={styles.mark} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            <RevealMark size={260} color={colors.onDeep} simple={false} />
+            <RevealMark size={260} color={posterText.strong} simple={false} />
           </View>
           <View style={styles.posterText}>
-            <AppText variant="label" style={styles.eyebrowOnDeep}>
-              {t(`cities.${city}`)}
-              {day ? '  ·  ' + formatDate(new Date(day + 'T12:00:00Z'), { day: 'numeric', month: 'long' }) : ''}
-              {quest.featured ? '  ·  ' + t('quest.featured') : ''}
-            </AppText>
+            <View style={styles.topLine}>
+              <View style={styles.tierChip}>
+                <AppText variant="label" style={styles.tierText}>{t(`tiers.${quest.tier}`)}</AppText>
+              </View>
+              <AppText variant="label" style={styles.eyebrowOnDeep} numberOfLines={1}>
+                {t(`cities.${city}`)}
+                {day ? '  ·  ' + formatDate(new Date(day + 'T12:00:00Z'), { day: 'numeric', month: 'long' }) : ''}
+                {quest.featured ? '  ·  ' + t('quest.featured') : ''}
+              </AppText>
+            </View>
             <AppText style={styles.headline} variant="display" accessibilityRole="header">
               {quest.title}
             </AppText>
             <AppText variant="body" style={styles.description}>{quest.description}</AppText>
             <View style={styles.facts}>
-              {facts.map((fact, i) => (
-                <View key={i} style={styles.fact}>
-                  {i === 0 ? <MapPin size={13} color={colors.onDeepMuted} /> : null}
-                  <AppText variant="label" style={styles.factText}>{fact}</AppText>
+              {facts.map((fact) => (
+                <View key={fact.key} style={styles.fact}>
+                  {fact.icon ?? null}
+                  <AppText variant="label" style={styles.factText}>{fact.text}</AppText>
                 </View>
               ))}
             </View>
           </View>
-          {done ? (
-            <View style={styles.doneRow}>
-              <Check size={18} color={colors.onDeep} strokeWidth={2.5} />
-              <AppText variant="bodyStrong" style={styles.doneText}>
-                {t('today.done')}
-              </AppText>
-            </View>
-          ) : (
-            <Button variant="light" cue="start" icon={<ArrowUpRight size={20} color={colors.accentDeep} />} title={t('today.startQuest').toLowerCase()} disabled={disabled} onPress={onStart} accessibilityHint={quest.title} />
-          )}
+          <View style={styles.bottom}>
+            {day ? <FriendsStack day={day} /> : null}
+            {done ? (
+              <View style={styles.doneRow}>
+                <Check size={18} color={posterText.strong} strokeWidth={2.5} />
+                <AppText variant="bodyStrong" style={styles.doneText}>
+                  {t('today.done')}
+                </AppText>
+              </View>
+            ) : (
+              <Button variant="light" cue="start" icon={<ArrowUpRight size={20} color={tierColors[quest.tier]} />} title={t('today.startQuest').toLowerCase()} disabled={disabled} onPress={onStart} accessibilityHint={quest.title} />
+            )}
+          </View>
         </View>
       </View>
     );
@@ -133,18 +147,20 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
 const useStyles = makeStyles((colors) => ({
   main: { gap: spacing.md, paddingVertical: spacing.sm },
   poster: {
-    backgroundColor: colors.accentDeep,
     borderRadius: 28,
     padding: spacing.xl,
     gap: spacing.xl,
     justifyContent: 'space-between',
     overflow: 'hidden',
   },
-  mark: { position: 'absolute', top: -40, right: -56, opacity: 0.08 },
+  mark: { position: 'absolute', top: -40, right: -56, opacity: 0.1 },
   posterText: { gap: spacing.md },
-  eyebrowOnDeep: { color: colors.onDeepMuted, textTransform: 'lowercase' },
-  headline: { color: colors.onDeep, textTransform: 'lowercase', fontSize: 38, lineHeight: 41, letterSpacing: -1.2 },
-  description: { color: colors.onDeepMuted, fontSize: 16, lineHeight: 23 },
+  topLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  tierChip: { backgroundColor: posterText.strong, borderRadius: 12, paddingHorizontal: spacing.md, minHeight: 24, justifyContent: 'center' },
+  tierText: { color: '#161615' },
+  eyebrowOnDeep: { flexShrink: 1, color: posterText.soft, textTransform: 'lowercase' },
+  headline: { color: posterText.strong, textTransform: 'lowercase', fontSize: 38, lineHeight: 41, letterSpacing: -1.2 },
+  description: { color: posterText.soft, fontSize: 16, lineHeight: 23 },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
   fact: {
     flexDirection: 'row',
@@ -154,9 +170,10 @@ const useStyles = makeStyles((colors) => ({
     minHeight: 30,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: colors.onDeep + '33',
+    borderColor: '#FFFFFA55',
   },
-  factText: { color: colors.onDeepMuted },
+  factText: { color: posterText.strong },
+  bottom: { gap: spacing.md },
   mainTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -189,7 +206,7 @@ const useStyles = makeStyles((colors) => ({
     minHeight: 54,
   },
   doneText: {
-    color: colors.onDeep,
+    color: posterText.strong,
   },
   row: {
     gap: spacing.sm,
