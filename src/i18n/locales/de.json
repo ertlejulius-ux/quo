@@ -254,7 +254,11 @@
     "rerollText_other": "Du bekommst eine andere Quest. Danach hast du heute noch {{count}} Tausche übrig.",
     "rerollsLeft_one": "Noch {{count}} Tausch heute",
     "rerollsLeft_other": "Noch {{count}} Tausche heute",
-    "rerollNone": "Heute kannst du nicht mehr tauschen."
+    "rerollNone": "Heute kannst du nicht mehr tauschen.",
+    "openFeed": "Zum Feed",
+    "switchQuest": "Wechseln",
+    "more": "Mehr",
+    "backToQuest": "Zurück zur Quest"
   },
   "progress": {
     "level": "Level {{level}}",
@@ -455,7 +459,10 @@
     "hideDistricts": "Bezirke ausblenden",
     "fogHint": "Noch alles im Nebel. Deine erste Quest macht das Licht an.",
     "privateHint": "Nur du siehst diese Karte.",
-    "a11y": "Karte deiner Stadt, verdeckt durch Nebel. {{cells}} Felder sind aufgedeckt."
+    "a11y": "Karte deiner Stadt, verdeckt durch Nebel. {{cells}} Felder sind aufgedeckt.",
+    "allowLocation": "Standort erlauben",
+    "loadCity": "Stadtplan von OpenStreetMap laden",
+    "locationHint": "Optional speichert Quo beim Abschluss den Ort für deine private Karte."
   },
   "profile": {
     "title": "Profil",
@@ -483,7 +490,11 @@
   "settings": {
     "previewStamp": "Questabschluss testen",
     "haptics": "Haptik",
-    "feedback": {"off":"Aus","soft":"Sanft","strong":"Stark"},
+    "feedback": {
+      "off": "Aus",
+      "soft": "Sanft",
+      "strong": "Stark"
+    },
     "title": "Einstellungen",
     "profileSection": "Profil",
     "editProfile": "Profil bearbeiten",
@@ -531,6 +542,14 @@
       "system": "Wie am Gerät",
       "light": "Hell",
       "dark": "Dunkel"
+    },
+    "shop": "XP-Shop",
+    "quickReaction": "Schnellreaktion",
+    "personal": {
+      "stories": "Stories im Feed",
+      "week": "Woche auf Heute",
+      "compact": "Kleinere Feed-Fotos",
+      "muted": "Videos stumm starten"
     }
   },
   "notifications": {
@@ -767,7 +786,9 @@
       "tiers": "Schwierigkeiten",
       "tiersText": "Basis-XP und Stat-Punkte pro Schwierigkeit",
       "audit": "Protokoll",
-      "auditText": "Wer hat wann was geändert"
+      "auditText": "Wer hat wann was geändert",
+      "growth": "Zahlen",
+      "growthText": "Aktive, Wiederkehr, Einladungen und Meldungen im Blick"
     },
     "kpi": {
       "activeToday": "aktiv heute",
@@ -1038,6 +1059,46 @@
     },
     "audit": {
       "intro": "Die letzten 200 Änderungen im Admin-Bereich."
+    },
+    "growth": {
+      "title": "Zahlen",
+      "intro": "Nur Gruppen, keine Einzelpersonen. Verhältnisse erscheinen erst ab fünf Personen. Die Ziele sind Richtwerte und sollten nach den ersten echten Daten angepasst werden.",
+      "goal": "Aktiv in den letzten 7 Tagen",
+      "of": "von {{goal}}",
+      "month": "Aktiv in 30 Tagen: {{count}}",
+      "target": "Richtwert {{goal}}",
+      "cohort": "{{count}} Personen",
+      "tooFew": "Noch zu wenige Personen für eine Zahl.",
+      "places": "Aktive pro Ort (7 Tage)",
+      "privacy": "Berechnet aus Quest-Abschlüssen, Freundschaften und Einladungen. Es wird kein Verhalten einzelner Personen verfolgt.",
+      "activation": {
+        "title": "Aktivierung",
+        "text": "Neue Leute, die innerhalb von 3 Tagen drei Freunde haben und eine Quest abschließen."
+      },
+      "retentionD1": {
+        "title": "Wiederkehr Tag 1",
+        "text": "Wer am Tag nach der Anmeldung wieder eine Quest macht."
+      },
+      "retentionD7": {
+        "title": "Wiederkehr Tag 7",
+        "text": "Wer in der zweiten Woche nach der Anmeldung noch aktiv ist."
+      },
+      "retentionD30": {
+        "title": "Wiederkehr Tag 30",
+        "text": "Wer in Woche 5 nach der Anmeldung noch aktiv ist."
+      },
+      "quests": {
+        "title": "Quests pro Person",
+        "text": "Abgeschlossene Quests pro aktiver Person in 7 Tagen."
+      },
+      "invites": {
+        "title": "Einladungen pro Person",
+        "text": "Neue Anmeldungen über Einladungslinks pro aktiver Person in 30 Tagen."
+      },
+      "reports": {
+        "title": "Meldungen pro 100 Beiträge",
+        "text": "Gemeldete Beiträge in 30 Tagen. Niedriger ist besser."
+      }
     }
   },
   "week": {
@@ -1057,5 +1118,135 @@
     "open": "Vollbild öffnen",
     "close": "Schließen",
     "swap": "{{name}} groß anzeigen"
+  },
+  "emoji": {
+    "reactions": "Reaktionen",
+    "quick": "Schnellreaktion",
+    "done": "Fertig",
+    "searchLabel": "Emoji oder Suchwort",
+    "searchPlaceholder": "z. B. 🔥, Herz, smile",
+    "all": "Alle",
+    "noMatch": "Kein Treffer. Füge ein Emoji ein.",
+    "open": "Emoji wählen"
+  },
+  "cityPicker": {
+    "choose": "Stadt wählen",
+    "search": "Ort suchen",
+    "placeholder": "Wien, Graz, München …",
+    "noMatch": "Kein Treffer. Versuch einen Nachbarort.",
+    "campus": "Events & Quests",
+    "attribution": "Ortsdaten bearbeitet · GeoNames · CC BY 4.0"
+  },
+  "calendar": {
+    "linkUnavailable": "Link nicht verfügbar",
+    "noLive": "Noch kein Live-Kalender. Such lokal im Web.",
+    "showEvents": "‹ Termine",
+    "showGuides": "Quests & Programme ›",
+    "unavailable": "Kalender nicht erreichbar",
+    "changeCity": "Für lokale Quests die Profilstadt ändern",
+    "university": "Hochschule",
+    "campusCalendar": "Uni-Kalender",
+    "filter": {
+      "all": "Alle",
+      "campus": "Uni & Clubs",
+      "music": "Nightlife",
+      "film": "Kino",
+      "culture": "Kultur",
+      "market": "Märkte"
+    },
+    "period": {
+      "all": "Alle Tage",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "weekend": "Wochenende"
+    },
+    "search": {
+      "today": "Veranstaltungen heute",
+      "campus": "Uni-Clubs und Campus-Events",
+      "music": "Konzerte und Partys",
+      "film": "Kinoprogramm",
+      "market": "Flohmärkte am Wochenende"
+    },
+    "saved": "gespeichert"
+  },
+  "stories": {
+    "failed": "Story konnte nicht verarbeitet werden. Bitte versuch es erneut.",
+    "yours": "Deine Story",
+    "retry": "Erneut laden",
+    "close": "Schließen",
+    "delete": "Löschen",
+    "deleteTitle": "Story löschen?",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "done": "Fertig"
+  },
+  "storyCamera": {
+    "selfie": "Selfie",
+    "swap": "Fotos tauschen",
+    "photo": "Foto",
+    "video": "Video",
+    "pickVideo": "Wähle ein MP4 oder MOV bis 15 Sekunden und 25 MB.",
+    "captureFailed": "Aufnahme fehlgeschlagen. Versuch es erneut.",
+    "allowBrowser": "Erlaube die Kamera in den Browsereinstellungen.",
+    "retry": "Erneut versuchen",
+    "allowCamera": "Kamera erlauben",
+    "friendsOnly": "Für Freunde · 24 Stunden",
+    "retakeSelfie": "Selfie neu",
+    "post": "Story posten",
+    "silent": "15 Sekunden · ohne Ton",
+    "nowSelfie": "Jetzt dein Selfie",
+    "library": "Galerie",
+    "back": "zurück",
+    "close": "Schließen",
+    "retakeVideo": "Video neu",
+    "retakePhoto": "Foto neu"
+  },
+  "suggest": {
+    "open": "Quest vorschlagen",
+    "label": "Was sollen andere in deiner Stadt ausprobieren?",
+    "submit": "Einreichen",
+    "close": "Schließen",
+    "thanks": "Danke! Deine Idee ist zur Prüfung eingereicht.",
+    "failed": "Einreichen fehlgeschlagen. Maximal 5 Ideen pro Tag."
+  },
+  "puzzle": {
+    "start": "Lieber ein Rätsel lösen",
+    "solvedBadge": "✓ Mini-Sudoku",
+    "back": "Zurück zur Quest",
+    "solved": "Tagesrätsel gelöst!",
+    "rules": "Jede Zahl von 1 bis 4 genau einmal pro Zeile, Spalte und 2×2-Block.",
+    "almost": "Noch nicht ganz. Tippe ein Feld zum Ändern an.",
+    "saveFailed": "Speichern fehlgeschlagen",
+    "deviceOnly": "Nur auf diesem Gerät · ohne XP und Streak",
+    "cell": "Zeile {{row}}, Spalte {{col}}, {{value}}",
+    "empty": "leer",
+    "title": "Mini-Sudoku"
+  },
+  "selfieReply": {
+    "title": "Selfie-Antworten",
+    "available": "{{title}} vorhanden",
+    "failed": "Selfie nicht verfügbar. Versuch es erneut.",
+    "allowCamera": "Erlaube den Kamerazugriff in den Einstellungen.",
+    "ownHint": "Nur du und die jeweilige Person sehen ihre Antwort.",
+    "otherHint": "Nur für dich und {{name}}",
+    "remove": "Entfernen",
+    "removeTitle": "Antwort entfernen?",
+    "cancel": "Abbrechen",
+    "none": "Noch keine Selfie-Antworten.",
+    "send": "Selfie senden"
+  },
+  "pager": {
+    "previous": "Zurück",
+    "next": "Weiter"
+  },
+  "shop": {
+    "title": "XP-Shop",
+    "intro": "Deine XP schalten Designs frei. Beim Auswählen behältst du alle Punkte und dein Level.",
+    "remaining": "Noch {{count}} XP bis {{name}}",
+    "stamps": "Queststempel",
+    "colours": "App-Farbe",
+    "select": "auswählen",
+    "link": "XP-Shop ›"
   }
 }

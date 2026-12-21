@@ -9,7 +9,7 @@ import { Button } from '@/components/Button';
 import { MapPermission } from '@/components/MapPermission';
 import { Screen } from '@/components/Screen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
-import { useLanguage, useMyMap, useMyProfile } from '@/hooks/queries';
+import { useMyMap, useMyProfile } from '@/hooks/queries';
 import { formatNumber } from '@/i18n/format';
 import { cities } from '@/lib/cities';
 import { areaKm2, countCells, FOG_DEFAULTS, uncoveredCells } from '@/lib/fog';
@@ -17,7 +17,6 @@ import { useConfig } from '@/store/remote';
 
 export default function WebMap() {
   const { t } = useTranslation();
-  const de = useLanguage() === 'de';
   const profile = useMyProfile();
   const map = useMyMap();
   const [loadCity, setLoadCity] = useState('');
@@ -41,7 +40,7 @@ export default function WebMap() {
     {loadCity === city.id ? (
       <iframe title={t('map.title')} referrerPolicy="no-referrer" style={{ width:'100%', height:'52vh', border:0, borderRadius:16 }}
         src={'https://www.openstreetmap.org/export/embed.html?layer=mapnik&bbox=' + encodeURIComponent(box) + (target ? "&marker=" + encodeURIComponent(target) : "")} />
-    ) : <Button title={de ? 'Stadtplan von OpenStreetMap laden' : 'Load city map from OpenStreetMap'} onPress={() => setLoadCity(city.id)} />}
+    ) : <Button title={t('map.loadCity')} onPress={() => setLoadCity(city.id)} />}
     {campus && <Button variant="secondary" title={campus.target + ' · ' + t('directions.start')} onPress={()=>Linking.openURL(walkingRoute(target,false))} />}
     <MapPermission />
   </Screen>;

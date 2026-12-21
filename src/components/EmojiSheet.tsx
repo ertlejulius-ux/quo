@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 import type { FeedEmoji } from '@/api/types';
-import { useLanguage } from '@/hooks/queries';
 import emoji from '@/lib/emojis.json';
 import { usePersonal } from '@/store/style';
 import { useColors } from '@/theme';
@@ -20,7 +20,7 @@ const translations:Record<string,string> = {
 type Props = { selected?:string; reactions?:FeedEmoji[]; onSelect:(emoji:string)=>void; close:()=>void };
 
 export function EmojiSheet({ selected, reactions, onSelect, close }:Props) {
-  const de = useLanguage()==='de';
+  const { t } = useTranslation();
   const colors = useColors();
   const quick = usePersonal('quick');
   const [search, setSearch] = useState('');
@@ -45,8 +45,8 @@ export function EmojiSheet({ selected, reactions, onSelect, close }:Props) {
     <SafeAreaView style={{flex:1,backgroundColor:colors.bg}}>
       <View style={{flex:1,alignSelf:'center',width:'100%',maxWidth:540,paddingHorizontal:16,gap:8}}>
         <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
-          <AppText variant="heading">{reactions ? (de?'Reaktionen':'Reactions') : (de?'Schnellreaktion':'Quick reaction')}</AppText>
-          <Button title={de?'Fertig':'Done'} variant="ghost" onPress={close} />
+          <AppText variant="heading">{t(reactions ? 'emoji.reactions' : 'emoji.quick')}</AppText>
+          <Button title={t('emoji.done')} variant="ghost" onPress={close} />
         </View>
         <View><ScrollView horizontal showsHorizontalScrollIndicator={false}>
           {[...new Set([quick,'❤️','😂','🔥','👏','😮','🥹','👍',...(reactions??[]).map(r=>r.glyph)])].map(g=>button(g))}
@@ -57,19 +57,19 @@ export function EmojiSheet({ selected, reactions, onSelect, close }:Props) {
             <AppText>{r.glyph} {r.total}{r.mine?' ✓':''}</AppText>
           </Pressable>)}
         </ScrollView></View>}
-        <TextField label={de?'Emoji oder Suchwort':'Emoji or keyword'} value={search} onChangeText={setSearch}
-          placeholder={de?'z. B. 🔥, Herz, smile':'e.g. 🔥, heart, smile'} autoCorrect={false} clearButtonMode="always"/>
+        <TextField label={t('emoji.searchLabel')} value={search} onChangeText={setSearch}
+          placeholder={t('emoji.searchPlaceholder')} autoCorrect={false} clearButtonMode="always"/>
         <View><ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           {['',...categories].map((cat,i)=><Pressable key={cat} accessibilityRole="button"
-            accessibilityLabel={cat || (de?'Alle':'All')} onPress={()=>{setSearch('');setGroup(cat);}}
+            accessibilityLabel={cat || t('emoji.all')} onPress={()=>{setSearch('');setGroup(cat);}}
             style={{minWidth:46,padding:12,alignItems:'center',borderRadius:22,backgroundColor:cat===group?colors.tint:'transparent'}}>
-            <AppText>{i ? icons[i-1] : de?'Alle':'All'}</AppText>
+            <AppText>{i ? icons[i-1] : t('emoji.all')}</AppText>
           </Pressable>)}
         </ScrollView></View>
         <FlatList key={columns+group+search} numColumns={columns} keyboardShouldPersistTaps="handled"
           data={results} keyExtractor={row=>row[0]} renderItem={({item})=>button(item[0],item[2])}
           initialNumToRender={12} windowSize={4} getItemLayout={(_,i)=>({length:48,offset:48*i,index:i})}
-          ListEmptyComponent={<AppText>{de?'Kein Treffer. Füge ein Emoji ein.':'No match. Paste an emoji.'}</AppText>} />
+          ListEmptyComponent={<AppText>{t('emoji.noMatch')}</AppText>} />
       </View>
     </SafeAreaView>
   </Modal>;

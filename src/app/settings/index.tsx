@@ -38,10 +38,7 @@ export default function SettingsScreen() {
   const edit = useEditStyle();
   const quick = usePersonal('quick');
   const [picking, setPicking] = useState(false);
-  const de = i18n.language === 'de';
   const flags = { stories: usePersonal('stories'), week: usePersonal('week'), compact: usePersonal('compact'), muted: usePersonal('muted') };
-  const labels = de ? ['Stories im Feed','Woche auf Heute','Kleinere Feed-Fotos','Videos stumm starten'] :
-    ['Stories in feed','Week on Today','Smaller feed photos','Start videos muted'];
   const [preview, setPreview] = useState(0);
   const haptics = useSettingsStore(s => s.haptics);
   const themeMode = useSettingsStore((s) => s.themeMode);
@@ -52,6 +49,9 @@ export default function SettingsScreen() {
   const links = useLinks();
   const staffRole = useStaffRole();
   const invitesEnabled = useFlag('invites');
+  const shopEnabled = useFlag('xp_shop');
+  const emojiEnabled = useFlag('emoji_reactions');
+  const storiesEnabled = useFlag('stories');
 
   async function onChangeLanguage(value: LanguageSetting) {
     setLanguage(value);
@@ -104,7 +104,7 @@ export default function SettingsScreen() {
         <AppText variant="heading" accessibilityRole="header">
           {t('settings.profileSection')}
         </AppText>
-        <SettingsRow label={de?'XP-Shop':'XP shop'} onPress={() => router.push('/settings/shop')} />
+        {shopEnabled && <SettingsRow label={t('settings.shop')} onPress={() => router.push('/settings/shop')} />}
         <SettingsRow label={t('settings.editProfile')} onPress={() => router.push('/settings/edit-profile')} />
         <SettingsRow label={t('settings.blockedUsers')} onPress={() => router.push('/settings/blocked')} />
         {invitesEnabled ? (
@@ -126,12 +126,12 @@ export default function SettingsScreen() {
             />
           ))}
         </View>
-        <SettingsRow label={(de?'Schnellreaktion  ':'Quick reaction  ') + quick} onPress={()=>setPicking(true)} />
-        {picking && <EmojiSheet selected={quick} close={()=>setPicking(false)} onSelect={glyph=>edit({quick:glyph})} />}
-        {(Object.keys(flags) as (keyof typeof flags)[]).map((key,i) => (
+        {emojiEnabled && <SettingsRow label={t('settings.quickReaction') + '  ' + quick} onPress={()=>setPicking(true)} />}
+        {emojiEnabled && picking && <EmojiSheet selected={quick} close={()=>setPicking(false)} onSelect={glyph=>edit({quick:glyph})} />}
+        {(Object.keys(flags) as (keyof typeof flags)[]).filter(key => key !== 'stories' || storiesEnabled).map(key => (
           <View key={key} style={{flexDirection:'row',alignItems:'center',gap:12,minHeight:44}}>
-            <AppText style={{flex:1}}>{labels[i]}</AppText>
-            <Switch accessibilityLabel={labels[i]} value={flags[key]} onValueChange={v=>edit({[key]:v})} />
+            <AppText style={{flex:1}}>{t(`settings.personal.${key}`)}</AppText>
+            <Switch accessibilityLabel={t(`settings.personal.${key}`)} value={flags[key]} onValueChange={v=>edit({[key]:v})} />
           </View>
         ))}
         <AppText variant="heading">{t('settings.haptics')}</AppText>

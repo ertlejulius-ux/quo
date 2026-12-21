@@ -48,6 +48,26 @@ export type Dashboard = {
 
 export const fetchDashboard = () => rpc<Dashboard>('admin_get_dashboard');
 
+// ---------- Growth ----------
+
+// A ratio is null while fewer than five people are behind it.
+export type Ratio = { pct: number | null; cohort: number };
+
+export type Growth = {
+  generated_at: string;
+  active_7d: number;
+  active_30d: number;
+  activation: Ratio;
+  retention: { d1: Ratio; d7: Ratio; d30: Ratio };
+  quests_per_active: number | null;
+  invites_per_active: number | null;
+  reports_per_100_posts: number | null;
+  posts_30d: number;
+  by_city: { city_id: string; active_7d: number }[];
+};
+
+export const fetchGrowth = () => rpc<Growth>('admin_get_growth');
+
 // ---------- Moderation ----------
 
 export type ReportGroup = {

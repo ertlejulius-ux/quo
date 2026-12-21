@@ -254,7 +254,11 @@
     "rerollText_other": "You'll get a different quest. After that you have {{count}} swaps left today.",
     "rerollsLeft_one": "{{count}} swap left today",
     "rerollsLeft_other": "{{count}} swaps left today",
-    "rerollNone": "No swaps left today."
+    "rerollNone": "No swaps left today.",
+    "openFeed": "Open feed",
+    "switchQuest": "Switch quest",
+    "more": "More",
+    "backToQuest": "Back to quest"
   },
   "progress": {
     "level": "Level {{level}}",
@@ -455,7 +459,10 @@
     "hideDistricts": "Hide districts",
     "fogHint": "Still all fog. Your first quest turns the lights on.",
     "privateHint": "Only you can see this map.",
-    "a11y": "Map of your city, hidden by fog. {{cells}} cells are uncovered."
+    "a11y": "Map of your city, hidden by fog. {{cells}} cells are uncovered.",
+    "allowLocation": "Allow location",
+    "loadCity": "Load city map from OpenStreetMap",
+    "locationHint": "Optionally save the place when you finish a quest for your private map."
   },
   "profile": {
     "title": "Profile",
@@ -483,7 +490,11 @@
   "settings": {
     "previewStamp": "Preview quest completion",
     "haptics": "Haptics",
-    "feedback": {"off":"Off","soft":"Soft","strong":"Strong"},
+    "feedback": {
+      "off": "Off",
+      "soft": "Soft",
+      "strong": "Strong"
+    },
     "title": "Settings",
     "profileSection": "Profile",
     "editProfile": "Edit profile",
@@ -531,6 +542,14 @@
       "system": "Same as device",
       "light": "Light",
       "dark": "Dark"
+    },
+    "shop": "XP shop",
+    "quickReaction": "Quick reaction",
+    "personal": {
+      "stories": "Stories in feed",
+      "week": "Week on Today",
+      "compact": "Smaller feed photos",
+      "muted": "Start videos muted"
     }
   },
   "notifications": {
@@ -767,7 +786,9 @@
       "tiers": "Difficulties",
       "tiersText": "Base XP and stat points per difficulty",
       "audit": "Log",
-      "auditText": "Who changed what and when"
+      "auditText": "Who changed what and when",
+      "growth": "Numbers",
+      "growthText": "Active people, return rate, invites and reports at a glance"
     },
     "kpi": {
       "activeToday": "active today",
@@ -1038,6 +1059,46 @@
     },
     "audit": {
       "intro": "The last 200 changes in the admin area."
+    },
+    "growth": {
+      "title": "Numbers",
+      "intro": "Groups only, never individuals. Ratios appear once five people are behind them. Targets are rules of thumb. Adjust them after the first real data.",
+      "goal": "Active in the last 7 days",
+      "of": "of {{goal}}",
+      "month": "Active in 30 days: {{count}}",
+      "target": "Rule of thumb {{goal}}",
+      "cohort": "{{count}} people",
+      "tooFew": "Not enough people for a number yet.",
+      "places": "Active per place (7 days)",
+      "privacy": "Calculated from quest completions, friendships and invites. No individual behaviour is tracked.",
+      "activation": {
+        "title": "Activation",
+        "text": "New people who get three friends and finish a quest within 3 days."
+      },
+      "retentionD1": {
+        "title": "Return, day 1",
+        "text": "Who does a quest again the day after signing up."
+      },
+      "retentionD7": {
+        "title": "Return, day 7",
+        "text": "Who is still active in the second week after signing up."
+      },
+      "retentionD30": {
+        "title": "Return, day 30",
+        "text": "Who is still active in week 5 after signing up."
+      },
+      "quests": {
+        "title": "Quests per person",
+        "text": "Finished quests per active person in 7 days."
+      },
+      "invites": {
+        "title": "Invites per person",
+        "text": "New sign-ups through invite links per active person in 30 days."
+      },
+      "reports": {
+        "title": "Reports per 100 posts",
+        "text": "Reported posts in 30 days. Lower is better."
+      }
     }
   },
   "week": {
@@ -1057,5 +1118,135 @@
     "open": "Open full screen",
     "close": "Close",
     "swap": "Show {{name}} large"
+  },
+  "emoji": {
+    "reactions": "Reactions",
+    "quick": "Quick reaction",
+    "done": "Done",
+    "searchLabel": "Emoji or keyword",
+    "searchPlaceholder": "e.g. 🔥, heart, smile",
+    "all": "All",
+    "noMatch": "No match. Paste an emoji.",
+    "open": "Pick an emoji"
+  },
+  "cityPicker": {
+    "choose": "Choose city",
+    "search": "Search places",
+    "placeholder": "Vienna, Graz, Munich …",
+    "noMatch": "No match. Try a nearby town.",
+    "campus": "Events & quests",
+    "attribution": "Adapted places · GeoNames · CC BY 4.0"
+  },
+  "calendar": {
+    "linkUnavailable": "Link unavailable",
+    "noLive": "No live calendar yet. Search the web nearby.",
+    "showEvents": "‹ Events",
+    "showGuides": "Quests & guides ›",
+    "unavailable": "Calendars unavailable",
+    "changeCity": "Change your profile city for local quests",
+    "university": "University",
+    "campusCalendar": "Campus calendar",
+    "filter": {
+      "all": "All",
+      "campus": "Uni & clubs",
+      "music": "Nightlife",
+      "film": "Film",
+      "culture": "Culture",
+      "market": "Markets"
+    },
+    "period": {
+      "all": "All dates",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "weekend": "Weekend"
+    },
+    "search": {
+      "today": "Events today",
+      "campus": "University clubs and campus events",
+      "music": "Concerts and parties",
+      "film": "Cinema listings",
+      "market": "Weekend flea markets"
+    },
+    "saved": "saved"
+  },
+  "stories": {
+    "failed": "Story unavailable. Please try again.",
+    "yours": "Your story",
+    "retry": "Retry",
+    "close": "Close",
+    "delete": "Delete",
+    "deleteTitle": "Delete story?",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done"
+  },
+  "storyCamera": {
+    "selfie": "Selfie",
+    "swap": "Swap photos",
+    "photo": "Photo",
+    "video": "Video",
+    "pickVideo": "Choose an MP4 or MOV up to 15 seconds and 25 MB.",
+    "captureFailed": "Capture failed. Try again.",
+    "allowBrowser": "Allow the camera in your browser settings.",
+    "retry": "Try again",
+    "allowCamera": "Allow camera",
+    "friendsOnly": "Friends only · 24 hours",
+    "retakeSelfie": "Retake selfie",
+    "post": "Post story",
+    "silent": "15 seconds · silent",
+    "nowSelfie": "Now your selfie",
+    "library": "Library",
+    "back": "back",
+    "close": "Close",
+    "retakeVideo": "Retake video",
+    "retakePhoto": "Retake photo"
+  },
+  "suggest": {
+    "open": "Suggest a quest",
+    "label": "What should people try in your city?",
+    "submit": "Submit",
+    "close": "Close",
+    "thanks": "Thanks! Your idea is awaiting review.",
+    "failed": "Submission failed. Limit of 5 ideas per day."
+  },
+  "puzzle": {
+    "start": "Solve a puzzle instead",
+    "solvedBadge": "✓ Mini sudoku",
+    "back": "Back to quest",
+    "solved": "Daily puzzle solved!",
+    "rules": "Use 1 to 4 once in each row, column and 2×2 box.",
+    "almost": "Almost. Tap a cell to change it.",
+    "saveFailed": "Save failed",
+    "deviceOnly": "On this device only · no XP or streak credit",
+    "cell": "Row {{row}}, column {{col}}, {{value}}",
+    "empty": "empty",
+    "title": "Mini sudoku"
+  },
+  "selfieReply": {
+    "title": "Selfie replies",
+    "available": "{{title}} available",
+    "failed": "Selfie unavailable. Please try again.",
+    "allowCamera": "Allow camera access in settings.",
+    "ownHint": "Only you and each sender see their reply.",
+    "otherHint": "Only for you and {{name}}",
+    "remove": "Remove",
+    "removeTitle": "Remove reply?",
+    "cancel": "Cancel",
+    "none": "No selfie replies yet.",
+    "send": "Send selfie"
+  },
+  "pager": {
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "shop": {
+    "title": "XP shop",
+    "intro": "Your XP unlock designs. Choosing one keeps all your points and your level.",
+    "remaining": "{{count}} XP to {{name}}",
+    "stamps": "Quest stamps",
+    "colours": "App colour",
+    "select": "select",
+    "link": "XP shop ›"
   }
 }

@@ -60,6 +60,8 @@ export default function TodayScreen() {
   const storeUrl = useRemoteStore((s) => s.bootstrap?.store_url ?? null);
   const rerollEnabled = useFlag('quest_reroll');
   const inboxEnabled = useFlag('notifications_inbox');
+  const ideasEnabled = useFlag('quest_ideas');
+  const puzzleEnabled = useFlag('daily_puzzle');
   const [switching, setSwitching] = useState(false);
   const [rerolling, setRerolling] = useState(false);
   const [claiming, setClaiming] = useState<string | null>(null);
@@ -150,9 +152,23 @@ export default function TodayScreen() {
   );
   const openChallenges = (challenges.data ?? []).filter((c) => !c.ended || (c.progress >= c.target && !c.claimed));
 
+  const easyBlock = (
+    <>
+      <QuestCard quest={d.easy} variant="easy" onStart={() => open(d.easy.id)} />
+      {rerollEnabled && (canReroll ? (
+        <View style={styles.rerollRow}>
+          <Button title={t('today.reroll')} variant="ghost" onPress={onReroll} loading={rerolling} style={styles.rerollButton} />
+          <AppText variant="secondary">{t('today.rerollsLeft', { count: d.rerolls_left ?? 0 })}</AppText>
+        </View>
+      ) : (
+        <AppText variant="secondary">{t('today.rerollNone')}</AppText>
+      ))}
+    </>
+  );
+
   const more = (
     <>
-      <SuggestQuest />
+      {ideasEnabled && <SuggestQuest />}
       {d.boss ? (
         <QuestCard index={2} quest={d.boss} variant="boss" done={d.boss_completed} onStart={() => open(d.boss!.id)} />
       ) : null}
@@ -181,7 +197,7 @@ export default function TodayScreen() {
   );
 
   return (
-    <Screen key={d.date + d.main.id} detail={{ title: lang === 'de' ? 'mehr' : 'more', content: more }} brand title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
+    <Screen key={d.date + d.main.id} detail={{ title: t('today.more'), content: more }} brand title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
       {updateAvailable && storeUrl ? (
         <Card>
           <AppText variant="bodyStrong">{t('gate.softUpdateTitle')}</AppText>
@@ -203,24 +219,19 @@ export default function TodayScreen() {
               </View>
             </>
           ) : mainQuest}
-          <Button title={lang === 'de' ? 'zum feed' : 'open feed'} onPress={() => router.navigate('/friends')} />
+          <Button title={t('today.openFeed')} onPress={() => router.navigate('/friends')} />
         </>
       ) : switching ? (
-        <DailyPuzzle day={d.date} onBack={() => setSwitching(false)}>
-          <QuestCard quest={d.easy} variant="easy" onStart={() => open(d.easy.id)} />
-          {rerollEnabled && (canReroll ? (
-            <View style={styles.rerollRow}>
-              <Button title={t('today.reroll')} variant="ghost" onPress={onReroll} loading={rerolling} style={styles.rerollButton} />
-              <AppText variant="secondary">{t('today.rerollsLeft', { count: d.rerolls_left ?? 0 })}</AppText>
-            </View>
-          ) : (
-            <AppText variant="secondary">{t('today.rerollNone')}</AppText>
-          ))}
-        </DailyPuzzle>
+        puzzleEnabled ? <DailyPuzzle day={d.date} onBack={() => setSwitching(false)}>{easyBlock}</DailyPuzzle> : (
+          <>
+            {easyBlock}
+            <Button title={t('today.backToQuest')} onPress={() => setSwitching(false)} />
+          </>
+        )
       ) : (
         <>
           {mainQuest}
-          <Button variant="ghost" title={lang === 'de' ? 'wechseln' : 'switch quest'} onPress={() => setSwitching(true)} />
+          <Button variant="ghost" title={t('today.switchQuest')} onPress={() => setSwitching(true)} />
         </>
       )}
 

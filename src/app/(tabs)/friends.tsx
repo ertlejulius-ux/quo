@@ -33,7 +33,8 @@ import { useUserId } from '@/store/session';
 import { spacing, useColors } from '@/theme';
 
 export default function FriendsScreen() {
-  const showStories = usePersonal('stories');
+  const storiesEnabled = useFlag('stories');
+  const showStories = usePersonal('stories') && storiesEnabled;
   const colors = useColors();
   const { t } = useTranslation();
   const queryClient = useQueryClient();

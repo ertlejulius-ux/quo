@@ -1,6 +1,8 @@
 -- One proof, multiple personal credits. Use separate accounts from the admin suite.
 \set ON_ERROR_STOP 1
 reset role;
+-- The freeze migration switched these off; the tests check the features themselves.
+update public.feature_flags set enabled = true where key in ('together','city_events','weekend','memories','campus');
 insert into auth.users(id) select ('10000000-0000-0000-0000-00000000000'||n)::uuid from generate_series(1,5) n;
 do $$
 declare person uuid;

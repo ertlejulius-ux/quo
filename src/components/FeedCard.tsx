@@ -1,3 +1,4 @@
+import { useFlag } from '@/store/remote';
 import { usePersonal } from '@/store/style';
 import { useState } from 'react';
 import { EmojiSheet } from './EmojiSheet';
@@ -28,7 +29,10 @@ type Props = {
 export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }: Props) {
   const [picking, setPicking] = useState(false);
   const [busy, setBusy] = useState(false);
-  const quick = usePersonal('quick');
+  const emojiEnabled = useFlag('emoji_reactions');
+  const repliesEnabled = useFlag('selfie_replies');
+  const personalQuick = usePersonal('quick');
+  const quick = emojiEnabled ? personalQuick : '❤️';
   const mine = item.reactions?.find(r => r.mine)?.glyph ?? (item.i_reacted ? '❤️' : undefined);
   const shown = mine;
   async function react(glyph: string | null) {
@@ -70,7 +74,7 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
       </View>
 
       <View style={[styles.print, compact && {maxWidth:270}]}>
-        <ProofPhoto onLongPress={() => setPicking(true)} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+        <ProofPhoto onLongPress={emojiEnabled ? () => setPicking(true) : undefined} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
       </View>
 
       <View style={styles.footer}>
@@ -83,7 +87,7 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
           ) : null}
         </View>
         <View style={styles.actions}>
-          <Pressable disabled={busy} onLongPress={() => setPicking(true)}
+          <Pressable disabled={busy} onLongPress={emojiEnabled ? () => setPicking(true) : undefined}
             onPress={() => react(mine ? null : quick)}
             accessibilityRole="button" accessibilityState={{ selected: !!mine }}
             accessibilityLabel={(mine ?? quick) + ' · ' + item.flame_count}
@@ -94,10 +98,10 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
               {item.reactions?.filter(r=>r.glyph!==(mine ?? quick)).slice(0,2).map(r=>r.glyph).join('')}{' '}{item.flame_count}
             </AppText>}
           </Pressable>
-          <IconButton plain icon={<SmilePlus size={21} color={colors.text} />} onPress={() => setPicking(true)} accessibilityLabel="Emoji" />
-          {picking && <EmojiSheet reactions={item.reactions ?? []} selected={mine}
+          {emojiEnabled && <IconButton plain icon={<SmilePlus size={21} color={colors.text} />} onPress={() => setPicking(true)} accessibilityLabel={t('emoji.open')} />}
+          {emojiEnabled && picking && <EmojiSheet reactions={item.reactions ?? []} selected={mine}
             close={() => setPicking(false)} onSelect={react} />}
-          <SelfieReply item={item} marked={hasReply} />
+          {repliesEnabled && <SelfieReply item={item} marked={hasReply} />}
           <Pressable
             onPress={onOpenComments}
             accessibilityRole="button"

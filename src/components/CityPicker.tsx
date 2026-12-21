@@ -8,6 +8,7 @@ import type { CityId } from '@/api/types';
 import { campuses } from '@/lib/campus';
 import { cities, searchCities } from '@/lib/cities';
 import { feedback } from '@/lib/haptics';
+import { useFlag } from '@/store/remote';
 import { useColors } from '@/theme';
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
@@ -21,16 +22,16 @@ type Props = {
 };
 
 export function CityPicker({ value, onChange, clearable, disabled }: Props) {
-  const { t, i18n } = useTranslation();
-  const de = i18n.language === 'de';
+  const { t } = useTranslation();
+  const allCities = useFlag('dach_cities');
   const colors = useColors();
   const [open, show] = useState(false);
   const [search, setSearch] = useState('');
   const ids = useMemo(() => {
     if (!open) return [];
-    const result = searchCities(search);
+    const result = searchCities(search, !allCities);
     return !search && value && cities.has(value) ? [value, ...result.filter(id => id !== value)] : result;
-  }, [open, search, value]);
+  }, [open, search, value, allCities]);
   const select = (id: CityId) => {
     feedback('tick');
     onChange(id);
@@ -42,7 +43,7 @@ export function CityPicker({ value, onChange, clearable, disabled }: Props) {
         style={{ minHeight: 46, flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}
         onPress={() => { setSearch(''); show(true); }}>
         <AppText variant="heading" style={{ flexShrink: 1 }}>
-          {value ? t(`cities.${value}`) : clearable ? t('admin.form.none') : de ? 'Stadt wählen' : 'Choose city'}
+          {value ? t(`cities.${value}`) : clearable ? t('admin.form.none') : t('cityPicker.choose')}
         </AppText>
         <ChevronDown size={18} color={colors.accent} />
       </Pressable>
@@ -54,24 +55,24 @@ export function CityPicker({ value, onChange, clearable, disabled }: Props) {
               <IconButton icon={<X size={21} color={colors.text}/>} accessibilityLabel={t('common.close')} onPress={() => show(false)} />
             </View>
             <TextField autoFocus value={search} onChangeText={setSearch} autoCorrect={false} clearButtonMode="always"
-              label={de ? 'Ort suchen' : 'Search places'} placeholder="Wien, München, Zürich …" />
+              label={t('cityPicker.search')} placeholder={t('cityPicker.placeholder')} />
             <FlatList style={{flex: 1}} key={search} data={ids} keyExtractor={id => id} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
               ListHeaderComponent={clearable && !search ? <Pressable onPress={() => select('')} accessibilityRole="button" style={{ paddingVertical: 16 }}><AppText>{t('admin.form.none')}</AppText></Pressable> : undefined}
-              ListEmptyComponent={<AppText style={{paddingVertical: 20}}>{de ? 'Kein Treffer. Versuch einen Nachbarort.' : 'No match. Try a nearby town.'}</AppText>}
+              ListEmptyComponent={<AppText style={{paddingVertical: 20}}>{t('cityPicker.noMatch')}</AppText>}
               renderItem={({item}) => {
                 const city = cities.get(item)!;
                 return <Pressable accessibilityRole="button" accessibilityState={{selected: item === value}}
                   onPress={() => select(item)} style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 0.5, borderColor: colors.line }}>
                   <View style={{flex: 1}}>
                     <AppText variant="bodyStrong">{t(`cities.${item}`)}</AppText>
-                    <AppText variant="secondary">{city.region} · {city.country}{campuses[item] ? ' · ' + (de ? 'Events & Quests' : 'Events & quests') : ''}</AppText>
+                    <AppText variant="secondary">{city.region} · {city.country}{campuses[item] ? ' · ' + t('cityPicker.campus') : ''}</AppText>
                   </View>
                   {item === value && <Check size={18} color={colors.accent} />}
                 </Pressable>;
               }}
             />
             <AppText variant="label" accessibilityRole="link" style={{paddingVertical: 12}} onPress={() => Linking.openURL('https://www.geonames.org/export/')}>
-              {de ? 'Ortsdaten bearbeitet' : 'Adapted places'} · GeoNames · CC BY 4.0
+              {t('cityPicker.attribution')}
             </AppText>
           </View>
         </SafeAreaView>

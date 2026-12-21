@@ -26,12 +26,14 @@ function indexCities() {
   return rows.map(([id, name]) => ({ id, key: normalize(name), alias: normalize(aliases[name] ?? '') }));
 }
 let index: ReturnType<typeof indexCities> | undefined;
-export function searchCities(text: string) {
+// `onlyFeatured` limits the search to the cities with campus content.
+export function searchCities(text: string, onlyFeatured = false) {
   index ??= indexCities();
   const term = normalize(text.trim());
   if (!term) return Object.keys(featured).sort((a,b) => cities.get(a)!.name.localeCompare(cities.get(b)!.name, 'de'));
   const exact: CityId[] = [], start: CityId[] = [], partial: CityId[] = [];
   for (const { id, key, alias } of index) {
+    if (onlyFeatured && !(id in featured)) continue;
     if (key === term || alias === term) exact.push(id);
     else if (key.startsWith(term) || alias.startsWith(term)) start.push(id);
     else if (key.includes(term) || alias.includes(term)) partial.push(id);

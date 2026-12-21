@@ -1,5 +1,6 @@
 import { Check, LockKeyhole } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
 import { StampIcons } from '@/components/QuestStamp';
@@ -12,7 +13,7 @@ import { useColors } from '@/theme';
 
 export default function Shop() {
   const lang = useLanguage() === 'de' ? 'de' : 'en';
-  const de = lang === 'de';
+  const { t } = useTranslation();
   const progress = useProgress();
   const c = useColors();
   const ink = usePersonal('ink');
@@ -20,17 +21,16 @@ export default function Shop() {
   const edit = useEditStyle();
   const xp = progress.data?.xp_total ?? 0;
   const next = [...inks,...stamps].filter(item => item.xp > xp).sort((a,b) => a.xp-b.xp)[0];
-  return <SubScreen title={de ? 'XP-Shop' : 'XP shop'}>
+  return <SubScreen title={t('shop.title')}>
     {progress.isPending ? <LoadingView /> : progress.isError ? <ErrorView error={progress.error} onRetry={() => progress.refetch()} /> : <>
       <View style={{gap: 6}}>
         <AppText variant="display" style={{color:c.accent}}>{xp} XP</AppText>
-        <AppText>{de ? 'Deine XP schalten Designs frei. Beim Auswählen behältst du alle Punkte und dein Level.' :
-          'Your XP unlock designs. Choosing a style keeps your XP and level intact.'}</AppText>
-        {next && <AppText variant="secondary">{de ? 'Noch ' + (next.xp-xp) + ' XP bis ' + next[lang] : (next.xp-xp)+' XP to '+next[lang]}</AppText>}
+        <AppText>{t('shop.intro')}</AppText>
+        {next && <AppText variant="secondary">{t('shop.remaining', { count: next.xp - xp, name: next[lang] })}</AppText>}
       </View>
       {(['stamp','ink'] as const).map(key => (
         <View key={key}>
-          <AppText variant="heading">{key === 'stamp' ? (de?'Queststempel':'Quest stamps') : (de?'App-Farbe':'App colour')}</AppText>
+          <AppText variant="heading">{t(key === 'stamp' ? 'shop.stamps' : 'shop.colours')}</AppText>
           {(key==='stamp' ? stamps : inks).map((item,i) => {
             const active = (key==='stamp' ? stamp : ink)===i;
             const locked = xp < item.xp;
@@ -44,7 +44,7 @@ export default function Shop() {
               <AppText style={{flex:1}}>{item[lang]}</AppText>
               {active ? <Check size={19} color={c.accent}/> : locked ? <>
                 <LockKeyhole size={14} color={c.muted}/><AppText variant="secondary">{item.xp} XP</AppText>
-              </> : <AppText variant="secondary">{de?'auswählen':'select'}</AppText>}
+              </> : <AppText variant="secondary">{t('shop.select')}</AppText>}
             </Pressable>;
           })}
         </View>

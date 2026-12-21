@@ -8,11 +8,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
+import { useFlag } from '@/store/remote';
 import { useColors } from '@/theme';
 
 const icons = { index: House, friends: PanelsTopLeft, map: Map, events: CalendarDays, profile: User };
 
-function PillBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarProps) {
+function PillBar({ state, descriptors, emitter, navigateToTab, hide }: BottomTabBarProps & { hide: string[] }) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { width: screenWidth } = useWindowDimensions();
@@ -23,8 +24,11 @@ function PillBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarPro
   const [x] = useState(() => new Animated.Value(0));
   const track = useRef<React.ComponentRef<typeof View>>(null);
   const [left, setLeft] = useState(20);
-  const cell = width / state.routes.length;
-  const active = preview ?? state.index;
+  // Tabs switched off by a flag are left out. `visible` keeps the real route index.
+  const visible = state.routes.map((route, i) => ({ route, i })).filter(({ route }) => !hide.includes(route.name));
+  const current = Math.max(0, visible.findIndex(({ i }) => i === state.index));
+  const cell = width / visible.length;
+  const active = preview ?? current;
 
   useEffect(() => {
     const show = Keyboard.addListener('keyboardDidShow', () => setHidden(true));
@@ -35,16 +39,17 @@ function PillBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarPro
   useEffect(() => {
     if (preview !== undefined) return;
     const animation = Animated.timing(x, {
-      toValue: cell * state.index, duration: 185, easing: Easing.out(Easing.cubic), useNativeDriver: true,
+      toValue: cell * current, duration: 185, easing: Easing.out(Easing.cubic), useNativeDriver: true,
     });
     animation.start();
     return () => animation.stop();
-  }, [cell, state.index, preview, x]);
+  }, [cell, current, preview, x]);
 
-  function select(index: number) {
-    const route = state.routes[index];
-    const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-    if (index !== state.index && !event.defaultPrevented) navigateToTab(route.key);
+  function select(position: number) {
+    const target = visible[Math.min(visible.length - 1, Math.max(0, position))];
+    if (!target) return;
+    const event = emitter.emit({ type: 'tabPress', target: target.route.key, canPreventDefault: true });
+    if (target.i !== state.index && !event.defaultPrevented) navigateToTab(target.route.key);
   }
 
   const position = (pageX: number) => Math.max(0, Math.min(width - cell, pageX - left - cell / 2));
@@ -67,9 +72,9 @@ function PillBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarPro
 
   if (desktop) return (
     <View style={{ width: 216, padding: 18, gap: 8, justifyContent: 'center', backgroundColor: colors.bg }}>
-      {state.routes.map((route, i) => {
+      {visible.map(({ route }, i) => {
         const Icon = icons[route.name as keyof typeof icons];
-        const selected = i === state.index;
+        const selected = i === current;
         const color = selected ? colors.onDeep : colors.text;
         return (
           <Pressable key={route.key} accessibilityRole="tab" accessibilityState={{ selected }}
@@ -96,12 +101,12 @@ function PillBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarPro
             position: 'absolute', left: 0, top: 0, height: 48, width: cell,
             borderRadius: 24, backgroundColor: colors.brand, transform: [{ translateX: x }],
           }} />}
-          {state.routes.map((route, i) => {
+          {visible.map(({ route }, i) => {
             const Icon = icons[route.name as keyof typeof icons];
             return (
               <Pressable key={route.key} accessibilityRole="tab"
                 accessibilityLabel={descriptors[route.key].options.title}
-                accessibilityState={{ selected: state.index === i }}
+                accessibilityState={{ selected: current === i }}
                 onPress={() => select(i)}
                 onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
                 style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -119,6 +124,11 @@ export default function TabLayout() {
   const colors = useColors();
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
+  // Events holds campus quests, so it stays while any of its parts is on.
+  const campus = useFlag('campus');
+  const cityEvents = useFlag('city_events');
+  const weekend = useFlag('weekend');
+  const showEvents = campus || cityEvents || weekend;
   if (nativeGlass) {
     return (
       <NativeTabs tintColor={colors.accent}>
@@ -134,7 +144,7 @@ export default function TabLayout() {
           <NativeTabs.Trigger.Label hidden>{t('tabs.map')}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} />
         </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="events">
+        <NativeTabs.Trigger name="events" hidden={!showEvents}>
           <NativeTabs.Trigger.Label hidden>{t('tabs.events')}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf={{ default: 'calendar.circle', selected: 'calendar.circle.fill' }} />
         </NativeTabs.Trigger>
@@ -146,12 +156,12 @@ export default function TabLayout() {
     );
   }
   return (
-    <Tabs tabBar={props => <PillBar {...props} />}
+    <Tabs tabBar={props => <PillBar {...props} hide={showEvents ? [] : ['events']} />}
       screenOptions={{ tabBarPosition: Platform.OS === 'web' && width >= 1024 ? 'left' : 'bottom', headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}>
       <Tabs.Screen name="index" options={{ title: t('tabs.today') }} />
       <Tabs.Screen name="friends" options={{ title: t('tabs.friends') }} />
       <Tabs.Screen name="map" options={{ title: t('tabs.map') }} />
-      <Tabs.Screen name="events" options={{ title: t('tabs.events') }} />
+      <Tabs.Screen name="events" options={{ title: t('tabs.events'), href: showEvents ? undefined : null }} />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
     </Tabs>
   );

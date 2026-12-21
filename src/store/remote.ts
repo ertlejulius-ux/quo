@@ -33,6 +33,14 @@ export const DEFAULT_FLAGS = {
   friend_suggestions: true,
   push_notifications: true,
   notifications_inbox: true,
+  // Outside the core loop. Off until the first test shows the core works.
+  stories: false,
+  selfie_replies: false,
+  emoji_reactions: false,
+  quest_ideas: false,
+  daily_puzzle: false,
+  xp_shop: false,
+  dach_cities: false,
 } as const;
 
 export type FlagKey = keyof typeof DEFAULT_FLAGS;

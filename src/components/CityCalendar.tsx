@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 
 import { calendars, fetchCalendar } from '@/api/calendars';
 import type { CityId } from '@/api/types';
-import { useLanguage, useMyProfile } from '@/hooks/queries';
+import { useMyProfile } from '@/hooks/queries';
 import { formatDate } from '@/i18n/format';
 import { makeStyles, spacing, useColors } from '@/theme';
 
@@ -53,7 +53,6 @@ const filters = ['all','campus','music','film','culture','market'] as const;
 
 export function CityCalendar({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
-  const de = useLanguage() === 'de';
   const colors = useColors();
   const styles = useStyles();
   const glass = useGlassEnabled();
@@ -90,12 +89,13 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
     seen.add(key);
     return true;
   });
-  const labels = de ? ['alle','uni & clubs','nightlife','kino','kultur','märkte'] : ['all','uni & clubs','nightlife','film','culture','markets'];
+  const periods = ['all', 'today', 'tomorrow', 'weekend'] as const;
+  const terms = ['today', 'campus', 'music', 'film', 'market'] as const;
   const pages = Math.ceil(events.length / size);
   const current = Math.min(page, Math.max(0, pages - 1));
   function link(name: string, url: string, meta?: string) {
     return <Pressable key={url + meta + name} accessibilityRole="link" style={styles.row}
-      onPress={() => Linking.openURL(url).catch(() => Alert.alert(de ? 'Link nicht verfügbar' : 'Link unavailable'))}>
+      onPress={() => Linking.openURL(url).catch(() => Alert.alert(t('calendar.linkUnavailable')))}>
       <View style={styles.grow}>
         {meta ? <AppText variant="secondary" numberOfLines={2}>{meta}</AppText> : null}
         <AppText variant="bodyStrong" numberOfLines={2}>{name}</AppText>
@@ -113,10 +113,8 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
     return <View style={styles.container}>
       {picker}
       {city === profile?.city_id && children}
-      <AppText variant="secondary">{de ? 'Noch kein Live-Kalender. Lokal im Web suchen' : 'No live calendar yet. Search the web nearby'}</AppText>
-      {(de ? ['Veranstaltungen heute', 'Uni-Clubs und Campus-Events', 'Konzerte und Partys', 'Kinoprogramm', 'Flohmärkte am Wochenende'] :
-        ['Events today', 'University clubs and campus events', 'Concerts and parties', 'Cinema listings', 'Weekend flea markets'])
-        .map(term => link(term, search(term)))}
+      <AppText variant="secondary">{t('calendar.noLive')}</AppText>
+      {terms.map(key => link(t(`calendar.search.${key}`), search(t(`calendar.search.${key}`))))}
     </View>;
   }
   return <View style={styles.container}>
@@ -124,43 +122,43 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
       {picker}
       <Pressable accessibilityRole="button" style={[styles.tab, { marginLeft: 'auto', paddingRight: 0 }]}
         onPress={() => setDirectory(!directory)}>
-        <AppText variant="secondary">{directory ? (de ? '‹ termine' : '‹ events') : (de ? 'quests & programme ›' : 'quests & guides ›')}</AppText>
+        <AppText variant="secondary">{t(directory ? 'calendar.showEvents' : 'calendar.showGuides')}</AppText>
       </Pressable>
     </View>
     <View style={styles.wrap}>
-      {filters.map((f,i) => <Pressable key={f} accessibilityRole="button" accessibilityState={{ selected: filter === f }}
+      {filters.map(f => <Pressable key={f} accessibilityRole="button" accessibilityState={{ selected: filter === f }}
         style={[styles.chip, filter === f && styles.active, glass && { backgroundColor: 'transparent', borderColor: 'transparent' }]} onPress={() => { if (f !== filter) feedback('tick'); select(f); setPage(0); }}>
         {glass && <GlassSurface radius={22} tint={filter === f ? colors.brand : undefined} />}
-        <AppText variant="label" style={{ color: filter === f ? colors.onDeep : colors.text }}>{labels[i]}</AppText>
+        <AppText variant="label" style={{ color: filter === f ? colors.onDeep : colors.text }}>{t(`calendar.filter.${f}`)}</AppText>
       </Pressable>)}
     </View>
     {!directory ? <>
     <View style={[styles.wrap,{justifyContent:'space-between'}]}>
-      {(de ? ['alle tage','heute','morgen','wochenende'] : ['all dates','today','tomorrow','weekend']).map((name,i)=>
+      {periods.map((name,i)=>
         <Pressable key={name} accessibilityRole="button" accessibilityState={{selected:period===i}} onPress={()=>{if (i !== period) feedback('tick'); setPeriod(i);setPage(0);}} style={{justifyContent:'center',minHeight:44}}>
-          <AppText variant="label" style={{color:i===period?colors.accent:colors.muted,textDecorationLine:i===period?'underline':'none'}}>{name}</AppText>
+          <AppText variant="label" style={{color:i===period?colors.accent:colors.muted,textDecorationLine:i===period?'underline':'none'}}>{t(`calendar.period.${name}`)}</AppText>
         </Pressable>)}
     </View>
     {results.some(r => r.isFetching && !r.data) ? <ActivityIndicator color={colors.accent} /> : null}
-    {results.some(r => r.isError) ? <AppText variant="secondary">{de ? 'Kalender nicht erreichbar' : 'Calendars unavailable'} · {sources.filter((_,i) => results[i].isError).map(c => c.name).join(', ')}</AppText> : null}
+    {results.some(r => r.isError) ? <AppText variant="secondary">{t('calendar.unavailable')} · {sources.filter((_,i) => results[i].isError).map(c => c.name).join(', ')}</AppText> : null}
     {results.every(r => !r.isFetching) && !events.length ? <>
       <AppText variant="secondary">{t('tabs.emptyEvents')}</AppText>
       {filter === 'campus' && campus && link(campus.uni, campus.agenda)}
       {filter !== 'all' && localGuides.filter(([kind])=>matches(kind)).map(([,name,path])=>link(name,'https://'+path))}
     </> : null}
-    <View>{events.slice(current * size, (current + 1) * size).map(e => link(e.title,e.url,formatDate(new Date(e.time), { weekday:'short', day:'numeric', month:'short', timeZone:'Europe/Vienna', hour:e.dayOnly ? undefined : '2-digit', minute:e.dayOnly ? undefined : '2-digit' }) + ' · ' + [e.venue && !e.title.includes(e.venue) ? e.venue : '',e.source.name,e.saved ? (de?'gespeichert':'saved') : ''].filter(Boolean).join(' · ')))}</View>
+    <View>{events.slice(current * size, (current + 1) * size).map(e => link(e.title,e.url,formatDate(new Date(e.time), { weekday:'short', day:'numeric', month:'short', timeZone:'Europe/Vienna', hour:e.dayOnly ? undefined : '2-digit', minute:e.dayOnly ? undefined : '2-digit' }) + ' · ' + [e.venue && !e.title.includes(e.venue) ? e.venue : '',e.source.name,e.saved ? t('calendar.saved') : ''].filter(Boolean).join(' · ')))}</View>
     <PageControls index={current} count={pages} onChange={setPage} />
     </> : <>
     {city === profile?.city_id ? children :
       <Pressable accessibilityRole="button" onPress={()=>router.push('/settings/edit-profile')} style={styles.row}>
-        <AppText style={styles.grow}>{de?'Für lokale Quests die Profilstadt ändern':'Change profile city for local quests'}</AppText>
+        <AppText style={styles.grow}>{t('calendar.changeCity')}</AppText>
         <ArrowUpRight size={18} color={colors.accent}/>
       </Pressable>}
 
     <View>
       {campus && matches('campus') && <>
-        {link(campus.uni, campus.home, de ? 'Hochschule' : 'University')}
-        {campus.agenda !== campus.home && link(de ? 'Uni-Kalender' : 'Campus calendar', campus.agenda, campus.uni)}
+        {link(campus.uni, campus.home, t('calendar.university'))}
+        {campus.agenda !== campus.home && link(t('calendar.campusCalendar'), campus.agenda, campus.uni)}
       </>}
       {localGuides.filter(([kind]) => matches(kind)).map(([,name,path]) => link(name,'https://' + path))}
       {sources.filter(c=>(matches(c.kind) || (c.format==='schema' && c.kind==='culture')) && c.home !== campus?.home && c.home !== campus?.agenda).map(c => link(c.name,c.home))}

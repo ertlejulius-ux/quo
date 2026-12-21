@@ -8,9 +8,9 @@ import { StoryCamera, StoryPreview, type Pair } from './StoryCamera';
 import { useEffect, useState } from 'react';
 import { Alert, Modal, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 import { mediaBytes } from '@/api/storage';
-import { useLanguage } from '@/hooks/queries';
 import { supabase } from '@/lib/supabase';
 import { useUserId } from '@/store/session';
 import { useColors } from '@/theme';
@@ -41,7 +41,7 @@ function Thumbnail({row,viewer}:{row:Story;viewer?:string|null}) {
 }
 
 export function Stories() {
-  const de = useLanguage() === 'de';
+  const { t } = useTranslation();
   const c = useColors();
   const user = useUserId();
   const [busy, setBusy] = useState(false);
@@ -70,7 +70,7 @@ export function Stories() {
     if (busy) return;
     setBusy(true);
     try { await action(); }
-    catch { Alert.alert(de ? 'Story konnte nicht verarbeitet werden. Bitte versuche es erneut.' : 'Story unavailable. Please try again.'); }
+    catch { Alert.alert(t('stories.failed')); }
     finally { setBusy(false); }
   }
   const bucket = supabase.storage.from('stories');
@@ -120,9 +120,9 @@ export function Stories() {
         <View style={{width:60,height:60,borderRadius:30,borderWidth:1,borderColor:c.line,backgroundColor:c.tint,alignItems:'center',justifyContent:'center'}}>
           <Plus size={25} color={c.accent}/>
         </View>
-        <AppText variant="label">{de?'Deine Story':'Your story'}</AppText>
+        <AppText variant="label">{t('stories.yours')}</AppText>
       </Pressable>
-      {feed.isError && <Pressable onPress={()=>feed.refetch()}><AppText variant="secondary">{de?'Erneut laden':'Retry'}</AppText></Pressable>}
+      {feed.isError && <Pressable onPress={()=>feed.refetch()}><AppText variant="secondary">{t('stories.retry')}</AppText></Pressable>}
       {active.map(row=><Pressable accessibilityRole="button" disabled={busy} key={row.id} onPress={()=>run(()=>view(row))} style={{alignItems:'center',width:68,gap:5}}>
         <Thumbnail row={row} viewer={user}/>
         <AppText variant="label" numberOfLines={1}>{row.display_name}</AppText>
@@ -135,13 +135,13 @@ export function Stories() {
           <View style={{flexDirection:'row',alignItems:'center',gap:12}}>
             <AppText variant="heading" numberOfLines={1} style={{flex:1}}>{current?.display_name}</AppText>
             {index>=0 && <AppText variant="secondary">{index+1} / {active.length}</AppText>}
-            <IconButton icon={<X color={c.text} size={22}/>} accessibilityLabel={de?'Schließen':'Close'} onPress={close} disabled={busy}/>
+            <IconButton icon={<X color={c.text} size={22}/>} accessibilityLabel={t('stories.close')} onPress={close} disabled={busy}/>
           </View>
           {pair && <StoryPreview key={current?.id} pair={pair}/>}
           <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-            {current?.author===user && <Button title={de?'Löschen':'Delete'} variant="danger" disabled={busy} onPress={()=>Alert.alert(de?'Story löschen?':'Delete story?',undefined,[{text:de?'Abbrechen':'Cancel',style:'cancel'},{text:de?'Löschen':'Delete',style:'destructive',onPress:()=>run(remove)}])}/>}
-            {index>0 && <Button title={de?'Zurück':'Back'} variant="ghost" disabled={busy} onPress={()=>run(()=>view(active[index-1]))}/>}
-            <Button title={next?(de?'Weiter':'Next'):de?'Fertig':'Done'} loading={busy} onPress={()=>next?run(()=>view(next)):close()}/>
+            {current?.author===user && <Button title={t('stories.delete')} variant="danger" disabled={busy} onPress={()=>Alert.alert(t('stories.deleteTitle'),undefined,[{text:t('stories.cancel'),style:'cancel'},{text:t('stories.delete'),style:'destructive',onPress:()=>run(remove)}])}/>}
+            {index>0 && <Button title={t('stories.back')} variant="ghost" disabled={busy} onPress={()=>run(()=>view(active[index-1]))}/>}
+            <Button title={t(next ? 'stories.next' : 'stories.done')} loading={busy} onPress={()=>next?run(()=>view(next)):close()}/>
           </View>
         </View>
       </SafeAreaView>}

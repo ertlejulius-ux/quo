@@ -2,8 +2,8 @@ import { feedback } from '@/lib/haptics';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '@/hooks/queries';
 import { sudoku } from '@/lib/sudoku';
 import { useUserId } from '@/store/session';
 import { useColors } from '@/theme';
@@ -19,7 +19,7 @@ export function DailyPuzzle({ day, children, onBack }: { day: string; children: 
 function Puzzle({ day, storageKey, children, onBack }: { day: string; onBack: () => void; storageKey: string; children: ReactNode }) {
   const c = useColors();
   const { height } = useWindowDimensions();
-  const de = useLanguage() === 'de';
+  const { t } = useTranslation();
   const [{ clues, solution }] = useState(() => sudoku(day));
   const [board, setBoard] = useState(clues);
   const [selected, select] = useState(clues.indexOf(0));
@@ -48,19 +48,19 @@ function Puzzle({ day, storageKey, children, onBack }: { day: string; onBack: ()
     }
   }
 
-  if (!open) return <>{children}<Button variant="ghost" title={done ? '✓ mini-sudoku' : de ? 'lieber ein rätsel lösen' : 'solve a puzzle instead'} onPress={() => show(true)} />
-    <Button title={de ? 'zurück zur quest' : 'back to quest'} onPress={onBack} /></>;
+  if (!open) return <>{children}<Button variant="ghost" title={done ? t('puzzle.solvedBadge') : t('puzzle.start')} onPress={() => show(true)} />
+    <Button title={t('puzzle.back')} onPress={onBack} /></>;
   return <View style={{ gap: 10, paddingVertical: 4 }}>
-    <AppText variant="title">{done ? '✓ ' : ''}mini-sudoku</AppText>
-    {done ? <AppText accessibilityLiveRegion="polite">{de ? 'tagesrätsel gelöst!' : 'daily puzzle solved!'}</AppText> : <>
-      <AppText>{de ? 'Jede Zahl von 1 bis 4 genau einmal pro Zeile, Spalte und 2×2-Block.' : 'Use 1 to 4 once in each row, column and 2×2 box.'}</AppText>
+    <AppText variant="title">{done ? '✓ ' : ''}{t('puzzle.title')}</AppText>
+    {done ? <AppText accessibilityLiveRegion="polite">{t('puzzle.solved')}</AppText> : <>
+      <AppText>{t('puzzle.rules')}</AppText>
       <View style={{ width: '100%', maxWidth: Math.max(192, Math.min(320, height - 460)), alignSelf: 'center', gap: 2 }}>
         {[0,1,2,3].map(row => <View key={row} style={{ flexDirection: 'row', gap: 2, marginTop: row === 2 ? 5 : 0 }}>
           {board.slice(row*4,row*4+4).map((value,col) => {
             const i = row*4+col;
             return <Pressable key={i} disabled={!!clues[i]} onPress={() => select(i)}
               accessibilityRole="button" accessibilityState={{ selected: i === selected, disabled: !!clues[i] }}
-              accessibilityLabel={de ? 'Zeile '+(row+1)+', Spalte '+(col+1)+', '+(value || 'leer') : 'Row '+(row+1)+', column '+(col+1)+', '+(value || 'empty')}
+              accessibilityLabel={t('puzzle.cell', { row: row + 1, col: col + 1, value: value || t('puzzle.empty') })}
               style={{ flex: 1, aspectRatio: 1, marginLeft: col === 2 ? 5 : 0, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: selected === i ? c.brand : clues[i] ? c.surface : c.tint }}>
               <AppText variant="title" style={{ color: selected === i ? c.onDeep : clues[i] ? c.text : c.accent }}>{value || ''}</AppText>
             </Pressable>;
@@ -70,9 +70,9 @@ function Puzzle({ day, storageKey, children, onBack }: { day: string; onBack: ()
       <View style={{ flexDirection: 'row', gap: 6 }}>
         {[1,2,3,4,0].map(n => <Button cue="none" key={n} style={{ flex: 1, paddingHorizontal: 0 }} variant="secondary" title={n ? String(n) : '⌫'} onPress={() => enter(n)} />)}
       </View>
-      {!board.includes(0) && <AppText>{de ? 'Noch nicht ganz. Tippe ein Feld zum Ändern an.' : 'Almost. Tap a cell to change it.'}</AppText>}
+      {!board.includes(0) && <AppText>{t('puzzle.almost')}</AppText>}
     </>}
-    <AppText variant="secondary">{failed ? (de ? 'Speichern fehlgeschlagen' : 'Save failed') : de ? 'Nur auf diesem Gerät · ohne XP und Streak' : 'On this device only · no XP or streak credit'}</AppText>
-    <Button variant="ghost" title={de ? 'zurück zur quest' : 'back to quest'} onPress={onBack} />
+    <AppText variant="secondary">{failed ? t('puzzle.saveFailed') : t('puzzle.deviceOnly')}</AppText>
+    <Button variant="ghost" title={t('puzzle.back')} onPress={onBack} />
   </View>;
 }

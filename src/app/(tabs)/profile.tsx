@@ -33,10 +33,11 @@ const statList = (colors: Colors): { key: StatName; color: string }[] => [
 export default function ProfileScreen() {
   const styles = useStyles();
   const colors = useColors();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const profile = useMyProfile();
   const progress = useProgress();
   const achievementsEnabled = useFlag('achievements');
+  const shopEnabled = useFlag('xp_shop');
   const achievements = useAchievements();
 
   const settingsButton = (
@@ -155,9 +156,11 @@ export default function ProfileScreen() {
             {formatNumber(p.xp_total)} / {formatNumber(p.level_xp_next)} XP
           </AppText>
         </View>
-        <Pressable accessibilityRole="button" onPress={() => router.push('/settings/shop')} style={{minHeight:44,justifyContent:'center'}}>
-          <AppText variant="bodyStrong" style={{color:colors.accent}}>{i18n.language==='de'?'XP-Shop ›':'XP shop ›'}</AppText>
-        </Pressable>
+        {shopEnabled && (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/settings/shop')} style={{minHeight:44,justifyContent:'center'}}>
+            <AppText variant="bodyStrong" style={{color:colors.accent}}>{t('shop.link')}</AppText>
+          </Pressable>
+        )}
         <ProgressBar value={levelValue} accessibilityLabel={t('progress.levelA11y', { level: p.level })} />
       </View>
 

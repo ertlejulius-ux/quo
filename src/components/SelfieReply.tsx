@@ -21,15 +21,14 @@ import { ErrorView, LoadingView } from './StateViews';
 type Reply = { sender: string; jpeg: string; profiles: { display_name: string } | null };
 
 export function SelfieReply({ item, marked }: { item: FeedItem; marked: boolean }) {
-  const { t, i18n } = useTranslation();
-  const de = i18n.language === 'de';
+  const { t } = useTranslation();
   const repliesClient = useQueryClient();
   const user = useUserId();
   const colors = useColors();
   const [open, show] = useState(false);
   const [busy, setBusy] = useState(false);
   const [draft, setDraft] = useState('');
-  const title = de ? 'Selfie-Antworten' : 'Selfie replies';
+  const title = t('selfieReply.title');
   const id = item.completion_id;
   // No image downloads while scrolling. Discard private images when closing.
   const replies = useQuery({
@@ -54,12 +53,12 @@ export function SelfieReply({ item, marked }: { item: FeedItem; marked: boolean 
     if (busy) return;
     setBusy(true);
     try { await action(); }
-    catch { Alert.alert(de ? 'Selfie nicht verfügbar. Versuch es erneut.' : 'Selfie unavailable. Please try again.'); }
+    catch { Alert.alert(t('selfieReply.failed')); }
     finally { setBusy(false); }
   }
   async function capture() {
     if (!(await Picker.requestCameraPermissionsAsync()).granted) {
-      Alert.alert(de ? 'Erlaube den Kamerazugriff in den Einstellungen.' : 'Allow camera access in settings.');
+      Alert.alert(t('selfieReply.allowCamera'));
       return;
     }
     const result = await Picker.launchCameraAsync({ cameraType: Picker.CameraType.front, mediaTypes: ['images'] });
@@ -90,7 +89,7 @@ export function SelfieReply({ item, marked }: { item: FeedItem; marked: boolean 
         <Camera size={22} strokeWidth={1.8} color={marked ? colors.accent : colors.text} />
         {marked && <View style={{position: 'absolute', right: -3, top: -3, backgroundColor: colors.accent, width: 7, height: 7, borderRadius: 4}} />}
       </View>}
-        onPress={() => show(true)} accessibilityLabel={marked ? title + (de ? ' vorhanden' : ' available') : title} />
+        onPress={() => show(true)} accessibilityLabel={marked ? t('selfieReply.available', { title }) : title} />
       <Modal visible={open} animationType="slide" presentationStyle="pageSheet" onRequestClose={close} allowSwipeDismissal={false}>
         <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
           <ScrollView contentContainerStyle={{ width: '100%', maxWidth: 520, alignSelf: 'center', padding: 20, gap: 18 }}>
@@ -99,23 +98,23 @@ export function SelfieReply({ item, marked }: { item: FeedItem; marked: boolean 
               <IconButton disabled={busy} icon={<X size={20} color={colors.text}/>} onPress={close} accessibilityLabel={t('common.close')} />
             </View>
             <AppText variant="secondary">{item.is_own
-              ? (de ? 'Nur du und die jeweilige Person sehen ihre Antwort.' : 'Only you and each sender see their reply.')
-              : (de ? 'Nur für dich und ' : 'Only for you and ') + item.display_name}</AppText>
+              ? t('selfieReply.ownHint')
+              : t('selfieReply.otherHint', { name: item.display_name })}</AppText>
             {replies.isPending ? <LoadingView /> : replies.isError ? <ErrorView error={replies.error} onRetry={() => replies.refetch()} /> :
               replies.data.length ? replies.data.map(row => (
                 <View key={row.sender} style={{ gap: 10, alignItems: 'center' }}>
                   {image(row.jpeg)}
                   <AppText>{row.profiles?.display_name}</AppText>
-                  <Button variant="ghost" title={de ? 'Entfernen' : 'Remove'} disabled={busy} onPress={() =>
-                    Alert.alert(de ? 'Antwort entfernen?' : 'Remove reply?', undefined, [
+                  <Button variant="ghost" title={t('selfieReply.remove')} disabled={busy} onPress={() =>
+                    Alert.alert(t('selfieReply.removeTitle'), undefined, [
                       { text: t('common.cancel'), style: 'cancel' },
-                      { text: de ? 'Entfernen' : 'Remove', style: 'destructive', onPress: () => run(() => remove(row.sender)) },
+                      { text: t('selfieReply.remove'), style: 'destructive', onPress: () => run(() => remove(row.sender)) },
                     ])} />
                 </View>
-              )) : item.is_own ? <AppText>{de ? 'Noch keine Selfie-Antworten.' : 'No selfie replies yet.'}</AppText> : (
+              )) : item.is_own ? <AppText>{t('selfieReply.none')}</AppText> : (
                 <>
                   {draft ? image(draft) : null}
-                  {draft ? <Button title={de ? 'Selfie senden' : 'Send selfie'} onPress={() => run(send)} loading={busy} /> : null}
+                  {draft ? <Button title={t('selfieReply.send')} onPress={() => run(send)} loading={busy} /> : null}
                   <Button variant={draft ? 'ghost' : 'primary'} title={draft ? t('proof.retakeSelfie') : t('proof.shutterSelfie')}
                     disabled={busy} onPress={() => run(capture)} />
                 </>
