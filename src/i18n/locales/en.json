@@ -1303,7 +1303,7 @@
   "events": {
     "keep": "Keep",
     "skip": "Next",
-    "cardHint": "Swipe right to keep, left for the next one. Tap shows details.",
+    "cardHint": "Tap for details and the link.",
     "savedA11y": "Kept: {{title}}",
     "allSeen": "You've seen it all.",
     "allSeenText": "New events keep coming in.",
@@ -1315,6 +1315,14 @@
     "more_one": "and {{count}} more",
     "more_other": "and {{count}} more",
     "remove": "Stop keeping {{title}}",
-    "openLink": "Open website"
+    "openLink": "Open website",
+    "alsoThatDay": "Same day",
+    "allCount": "All {{count}} events",
+    "allTitle": "All events",
+    "nothingDay": "Nothing found for this day.",
+    "savedSheet": "Saved",
+    "savedEmpty": "Nothing saved yet. Tap the bookmark on an event.",
+    "save": "Save",
+    "unsave": "Remove"
   }
 }

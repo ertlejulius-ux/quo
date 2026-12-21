@@ -4,7 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { Listing } from '@/api/calendars';
 
-// Events you swiped right ("merken") and the ones you swiped away. Stored only on
+// Events you kept with the bookmark (and, from older versions, ones you skipped). Stored only on
 // this phone, nothing goes to the server.
 export type SavedEvent = { key: string; title: string; url: string; time: number; dayOnly?: boolean; kind: Listing['source']['kind']; place: string };
 
@@ -14,6 +14,7 @@ type Store = {
   saved: SavedEvent[];
   skipped: Record<string, number>; // key -> event time, so old entries can be dropped
   save: (e: Listing) => void;
+  saveItem: (e: SavedEvent) => void;
   skip: (e: Listing) => void;
   remove: (key: string) => void;
   restart: () => void; // show skipped events again
@@ -30,6 +31,8 @@ export const useSavedEvents = create<Store>()(persist((set) => ({
       kind: e.kind ?? e.source.kind, place: e.venue ?? e.source.name };
     return { saved: [...s.saved, item].sort((a, b) => a.time - b.time) };
   }),
+  saveItem: (e) => set((s) => s.saved.some((x) => x.key === e.key) ? s
+    : { saved: [...s.saved, { key: e.key, title: e.title, url: e.url, time: e.time, dayOnly: e.dayOnly, kind: e.kind, place: e.place }].sort((a, b) => a.time - b.time) }),
   skip: (e) => set((s) => ({ skipped: { ...s.skipped, [eventKey(e)]: e.time } })),
   remove: (key) => set((s) => ({ saved: s.saved.filter((x) => x.key !== key) })),
   restart: () => set({ skipped: {} }),

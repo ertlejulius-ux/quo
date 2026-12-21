@@ -220,8 +220,7 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
       <TopTabs.Screen name="map" options={{ title: t('tabs.map') }} />
       <TopTabs.Screen name="index" options={{ title: t('tabs.today') }} />
       <TopTabs.Protected guard={showEvents}>
-        {/* Event cards are swiped themselves; the page is left by the screen edges (see EdgeSwipe). */}
-        <TopTabs.Screen name="events" options={{ title: t('tabs.events'), swipeEnabled: false }} />
+        <TopTabs.Screen name="events" options={{ title: t('tabs.events') }} />
       </TopTabs.Protected>
       <TopTabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
     </TopTabs>

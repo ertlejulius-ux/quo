@@ -1303,7 +1303,7 @@
   "events": {
     "keep": "Merken",
     "skip": "Weiter",
-    "cardHint": "Nach rechts wischen zum Merken, nach links für das nächste. Tippen zeigt Details.",
+    "cardHint": "Tippen zeigt Details und den Link.",
     "savedA11y": "Gemerkt: {{title}}",
     "allSeen": "Alles gesehen.",
     "allSeenText": "Neue Termine kommen laufend dazu.",
@@ -1315,6 +1315,14 @@
     "more_one": "und {{count}} weiteres",
     "more_other": "und {{count}} weitere",
     "remove": "{{title}} nicht mehr merken",
-    "openLink": "Zur Website"
+    "openLink": "Zur Website",
+    "alsoThatDay": "Auch an dem Tag",
+    "allCount": "Alle {{count}} Events",
+    "allTitle": "Alle Events",
+    "nothingDay": "Für diesen Tag haben wir nichts gefunden.",
+    "savedSheet": "Gemerkt",
+    "savedEmpty": "Noch nichts gemerkt. Tipp auf das Lesezeichen bei einem Event.",
+    "save": "Merken",
+    "unsave": "Nicht mehr merken"
   }
 }
