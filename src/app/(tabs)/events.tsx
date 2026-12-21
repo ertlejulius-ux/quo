@@ -37,6 +37,7 @@ export default function EventsScreen() {
     <View style={{ flex: 1 }}>
       <Screen
         scroll={false}
+        swipeTabs={false}
         title={t("tabs.events")}
         headerRight={
           <View

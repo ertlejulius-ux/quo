@@ -1,6 +1,6 @@
-import { Bookmark, MapPin, RotateCcw, X } from 'lucide-react-native';
+import { Bookmark, ExternalLink, MapPin, RotateCcw, X } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
-import { AccessibilityInfo, Alert, Animated, Linking, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Alert, Animated, Linking, Modal, useWindowDimensions, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +15,7 @@ import { fonts, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
+import { IconButton } from './IconButton';
 
 const open = (url: string, failed: string) => Linking.openURL(url).catch(() => Alert.alert(failed));
 
@@ -42,6 +43,7 @@ export function EventDeck({ events, today }: { events: Listing[]; today: string 
   const skipped = useSavedEvents((s) => s.skipped);
   const { save, skip, restart, prune } = useSavedEvents.getState();
   const [x] = useState(() => new Animated.Value(0));
+  const [details, setDetails] = useState<Details | null>(null);
 
   useEffect(() => { prune(); }, [prune]);
 
@@ -99,12 +101,12 @@ export function EventDeck({ events, today }: { events: Listing[]; today: string 
         ) : null}
         <GestureDetector gesture={pan}>
           <Animated.View style={[styles.cardWrap, { transform: [{ translateX: x }, { rotate }] }]}>
-            <Pressable style={styles.fill} accessibilityRole="link"
+            <Pressable style={styles.fill} accessibilityRole="button"
               accessibilityLabel={t('calendar.group.a11y', { title: top.title, when: when(top, today).date + ' ' + when(top, today).time })}
               accessibilityHint={t('events.cardHint')}
               accessibilityActions={[{ name: 'keep', label: t('events.keep') }, { name: 'skip', label: t('events.skip') }]}
               onAccessibilityAction={(e) => decide(e.nativeEvent.actionName === 'keep' ? 1 : -1)}
-              onPress={() => open(top.url, t('calendar.linkUnavailable'))}>
+              onPress={() => setDetails({ title: top.title, url: top.url, kind: top.kind ?? top.source.kind, place: top.venue ?? top.source.name, ...when(top, today) })}>
               <EventCard event={top} when={when(top, today)} />
               <Animated.View style={[styles.stamp, styles.stampKeep, { opacity: keepHint }]} pointerEvents="none">
                 <AppText variant="label" style={styles.stampText}>{t('events.keep')}</AppText>
@@ -125,6 +127,7 @@ export function EventDeck({ events, today }: { events: Listing[]; today: string 
           <Bookmark size={24} color={colors.onDeep} />
         </Pressable>
       </View>
+      <EventDetails details={details} onClose={() => setDetails(null)} />
     </View>
   );
 }
@@ -154,6 +157,38 @@ function EventCard({ event, when }: { event: Listing; when: { date: string; time
   );
 }
 
+type Details = { title: string; url: string; kind: Listing['source']['kind']; place: string; date: string; time: string };
+
+// A tap on an event never leaves the app by accident: it shows the details first, and the
+// website opens only from the button in there.
+function EventDetails({ details, onClose }: { details: Details | null; onClose: () => void }) {
+  const styles = useStyles();
+  const colors = useColors();
+  const { t } = useTranslation();
+  return (
+    <Modal visible={!!details} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+      {details ? (
+        <View style={[styles.sheet, { backgroundColor: colors.bg }]}>
+          <View style={styles.sheetTop}>
+            <IconButton icon={<X size={22} color={colors.text} />} accessibilityLabel={t('common.close')} onPress={onClose} />
+          </View>
+          <View style={[styles.sheetPoster, { backgroundColor: kindColors[details.kind] }]}>
+            <AppText variant="label" style={styles.soft}>{details.date}</AppText>
+            <AppText style={styles.time}>{details.time}</AppText>
+            <AppText style={styles.title}>{details.title}</AppText>
+            <View style={styles.placeRow}>
+              <MapPin size={14} color={posterText.soft} />
+              <AppText variant="label" style={styles.soft}>{details.place}</AppText>
+            </View>
+          </View>
+          <Button title={t('events.openLink')} icon={<ExternalLink size={18} color={colors.onDeep} />}
+            onPress={() => open(details.url, t('calendar.linkUnavailable'))} />
+        </View>
+      ) : null}
+    </Modal>
+  );
+}
+
 // The events you kept, small, under the stack. Tap opens, x removes.
 export function SavedEvents({ today, max = 3 }: { today: string; max?: number }) {
   const styles = useStyles();
@@ -162,13 +197,14 @@ export function SavedEvents({ today, max = 3 }: { today: string; max?: number })
   const when = useWhen();
   const saved = useSavedEvents((s) => s.saved);
   const remove = useSavedEvents((s) => s.remove);
+  const [details, setDetails] = useState<Details | null>(null);
   if (!saved.length) return null;
   const row = (e: SavedEvent) => {
     const w = when(e, today);
     return (
       <View key={e.key} style={styles.savedRow}>
         <View style={[styles.savedDot, { backgroundColor: kindColors[e.kind] }]} />
-        <Pressable style={styles.fill} accessibilityRole="link" onPress={() => open(e.url, t('calendar.linkUnavailable'))}>
+        <Pressable style={styles.fill} accessibilityRole="button" onPress={() => setDetails({ title: e.title, url: e.url, kind: e.kind, place: e.place, ...w })}>
           <AppText variant="bodyStrong" numberOfLines={1}>{e.title}</AppText>
           <AppText variant="label" style={{ color: colors.muted }} numberOfLines={1}>{w.date} · {w.time} · {e.place}</AppText>
         </Pressable>
@@ -183,6 +219,7 @@ export function SavedEvents({ today, max = 3 }: { today: string; max?: number })
       <AppText variant="label" style={{ color: colors.muted }}>{t('events.savedTitle', { count: saved.length })}</AppText>
       {saved.slice(0, max).map(row)}
       {saved.length > max ? <AppText variant="label" style={{ color: colors.muted }}>{t('events.more', { count: saved.length - max })}</AppText> : null}
+      <EventDetails details={details} onClose={() => setDetails(null)} />
     </View>
   );
 }
@@ -213,5 +250,8 @@ const useStyles = makeStyles((c) => ({
   done: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   saved: { gap: spacing.xs },
   savedRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 44 },
+  sheet: { flex: 1, padding: spacing.xl, gap: spacing.xl },
+  sheetTop: { flexDirection: 'row', justifyContent: 'flex-end' },
+  sheetPoster: { borderRadius: 28, padding: spacing.xl, gap: spacing.sm },
   savedDot: { width: 8, height: 8, borderRadius: 4 },
 }));

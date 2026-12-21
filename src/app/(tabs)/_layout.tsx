@@ -1,5 +1,6 @@
 import { GlassSurface } from '@/components/GlassSurface';
-import { barHeight, useGlassEnabled } from '@/lib/glass';
+import { barHeight, nativeGlass, useGlassEnabled } from '@/lib/glass';
+import { NativeTabs } from 'expo-router/native-tabs';
 import { feedback } from '@/lib/haptics';
 import { Tabs } from 'expo-router/js-tabs';
 import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
@@ -157,6 +158,35 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
+  // iOS 26: Apple's own Liquid Glass tab bar (slide along it, switch fast). A sideways
+  // swipe on a page switches tabs too (see useTabSwipe in Screen).
+  if (nativeGlass) {
+    return (
+        <NativeTabs tintColor={colors.accent}>
+          <NativeTabs.Trigger name="friends">
+            <NativeTabs.Trigger.Label hidden>{t('tabs.friends')}</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon sf={{ default: 'rectangle.stack', selected: 'rectangle.stack.fill' }} />
+          </NativeTabs.Trigger>
+          <NativeTabs.Trigger name="map">
+            <NativeTabs.Trigger.Label hidden>{t('tabs.map')}</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} />
+          </NativeTabs.Trigger>
+          <NativeTabs.Trigger name="index">
+            <NativeTabs.Trigger.Label hidden>{t('tabs.today')}</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} />
+          </NativeTabs.Trigger>
+          <NativeTabs.Trigger name="events" hidden={!showEvents}>
+            <NativeTabs.Trigger.Label hidden>{t('tabs.events')}</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon sf={{ default: 'calendar.circle', selected: 'calendar.circle.fill' }} />
+          </NativeTabs.Trigger>
+          <NativeTabs.Trigger name="profile">
+            <NativeTabs.Trigger.Label hidden>{t('tabs.profile')}</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon sf={{ default: 'person', selected: 'person.fill' }} />
+          </NativeTabs.Trigger>
+        </NativeTabs>
+    );
+  }
+
   // Wide web window: sidebar instead of a pager.
   if (Platform.OS === 'web' && width >= 1024) {
     return (
@@ -171,7 +201,7 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
     );
   }
 
-  // Phones: the pages follow the finger and the neighbour page slides in, like Instagram.
+  // Android and older iPhones: the pages follow the finger and the neighbour page slides in, like Instagram.
   // The bar floats on top as the only glass layer (controls), the pages stay solid (content).
   return (
     <TopTabs

@@ -1,17 +1,16 @@
 import { useState, type ReactNode } from 'react';
-import { RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Animated, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
+import { GestureDetector } from 'react-native-gesture-handler';
 import { Pressable } from '@/components/Pressable';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTabBarSpace } from '@/lib/glass';
+import { nativeGlass, useTabBarSpace } from '@/lib/glass';
+import { useTabSwipe } from '@/lib/tabSwipe';
 
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Logo } from './Logo';
-
-// The tab bar is our own floating bar on every device (pages slide like Instagram).
-const nativeGlass = false;
 
 type Props = {
   title: string;
@@ -21,11 +20,12 @@ type Props = {
   children?: ReactNode;
   onRefresh?: () => Promise<unknown>; // pull down to reload
   scroll?: boolean; // false: a fixed page that does not scroll
+  swipeTabs?: boolean; // false: sideways swipes belong to the page (event cards); edges still switch tabs
 };
 
 // Base layout for every tab screen: the same top everywhere (mark left, actions right),
 // side margin 20, room for the floating tab bar at the bottom.
-export function Screen({ title, detail, subtitle, headerRight, children, onRefresh, scroll = true }: Props) {
+export function Screen({ title, detail, subtitle, headerRight, children, onRefresh, scroll = true, swipeTabs = true }: Props) {
   const styles = useStyles();
   const { width } = useWindowDimensions();
   const column = { maxWidth: width >= 1024 ? 560 : 520 };
@@ -37,6 +37,7 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
   // Apple's tab bar insets the scroll view itself; our floating bar needs room.
   const barSpace = useTabBarSpace();
   const tabSpace = nativeGlass ? 0 : barSpace;
+  const swipe = useTabSwipe(swipeTabs);
 
   const header = (
     <View style={styles.header}>
@@ -97,7 +98,8 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
 
   return (
     <SafeAreaView style={styles.safeArea} edges={nativeGlass ? [] : ['top']}>
-      <View style={styles.flex}>
+      <GestureDetector gesture={swipe.gesture}>
+        <Animated.View style={[styles.flex, swipe.style]}>
           {scroll ? page : fixed}
           {showing && (
             <View style={{ flex: 1, paddingTop: nativeGlass ? insets.top : 0 }}>
@@ -113,7 +115,8 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
               </ScrollView>
             </View>
           )}
-      </View>
+        </Animated.View>
+      </GestureDetector>
     </SafeAreaView>
   );
 }

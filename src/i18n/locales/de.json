@@ -1303,7 +1303,7 @@
   "events": {
     "keep": "Merken",
     "skip": "Weiter",
-    "cardHint": "Nach rechts wischen zum Merken, nach links für das nächste. Tippen öffnet die Seite.",
+    "cardHint": "Nach rechts wischen zum Merken, nach links für das nächste. Tippen zeigt Details.",
     "savedA11y": "Gemerkt: {{title}}",
     "allSeen": "Alles gesehen.",
     "allSeenText": "Neue Termine kommen laufend dazu.",
@@ -1314,6 +1314,7 @@
     "savedTitle_other": "Gemerkt ({{count}})",
     "more_one": "und {{count}} weiteres",
     "more_other": "und {{count}} weitere",
-    "remove": "{{title}} nicht mehr merken"
+    "remove": "{{title}} nicht mehr merken",
+    "openLink": "Zur Website"
   }
 }

@@ -1303,7 +1303,7 @@
   "events": {
     "keep": "Keep",
     "skip": "Next",
-    "cardHint": "Swipe right to keep, left for the next one. Tap opens the page.",
+    "cardHint": "Swipe right to keep, left for the next one. Tap shows details.",
     "savedA11y": "Kept: {{title}}",
     "allSeen": "You've seen it all.",
     "allSeenText": "New events keep coming in.",
@@ -1314,6 +1314,7 @@
     "savedTitle_other": "Kept ({{count}})",
     "more_one": "and {{count}} more",
     "more_other": "and {{count}} more",
-    "remove": "Stop keeping {{title}}"
+    "remove": "Stop keeping {{title}}",
+    "openLink": "Open website"
   }
 }
