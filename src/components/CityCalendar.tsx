@@ -1,7 +1,7 @@
 import extraGuides from '@/api/campusGuides.json';
 import { useQueries } from '@tanstack/react-query';
 import { useFocusEffect } from 'expo-router';
-import { ArrowUpRight, X } from 'lucide-react-native';
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Linking, Modal, ScrollView, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
@@ -82,6 +82,29 @@ export function useCityEvents(city: CityId, filter: EventFilter) {
   };
 }
 
+// One category at a time, turned like a dial: arrows (or a tap on the name) move to the
+// next one. Starts on "all".
+export function CategoryDial({ value, onChange }: { value: EventFilter; onChange: (f: EventFilter) => void }) {
+  const styles = useStyles();
+  const colors = useColors();
+  const { t } = useTranslation();
+  const at = filters.indexOf(value);
+  const turn = (by: number) => { feedback('tick'); onChange(filters[(at + by + filters.length) % filters.length]); };
+  return (
+    <View style={styles.dial} accessible accessibilityRole="adjustable" accessibilityLabel={t('events.category')}
+      accessibilityValue={{ text: t(`calendar.filter.${value}`) }}
+      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+      onAccessibilityAction={(e) => turn(e.nativeEvent.actionName === 'increment' ? 1 : -1)}>
+      <Pressable hitSlop={10} onPress={() => turn(-1)} style={styles.dialArrow}><ChevronLeft size={20} color={colors.muted} /></Pressable>
+      <Pressable onPress={() => turn(1)} style={styles.dialLabel}>
+        {value !== 'all' ? <View style={[styles.dot, { backgroundColor: kindColors[value] }]} /> : null}
+        <AppText variant="bodyStrong">{t(`calendar.filter.${value}`)}</AppText>
+      </Pressable>
+      <Pressable hitSlop={10} onPress={() => turn(1)} style={styles.dialArrow}><ChevronRight size={20} color={colors.muted} /></Pressable>
+    </View>
+  );
+}
+
 // The category line: quiet text with a colour dot, the chosen one underlined.
 export function EventFilters({ value, onChange }: { value: EventFilter; onChange: (f: EventFilter) => void }) {
   const styles = useStyles();
@@ -146,6 +169,9 @@ export function SourcesSheet({ city, visible, onClose }: { city: CityId; visible
 }
 
 const useStyles = makeStyles(c => ({
+  dial: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', borderRadius: 20, borderWidth: 1, borderColor: c.line, backgroundColor: c.surface, minHeight: 40 },
+  dialArrow: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  dialLabel: { minWidth: 110, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, borderTopColor: c.line, borderTopWidth: 1 },
   grow: { flex: 1, gap: spacing.xs },
   filterScroll: { flexGrow: 0, marginHorizontal: -layout.screenPadding },

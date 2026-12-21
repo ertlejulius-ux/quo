@@ -1314,7 +1314,7 @@
   "events": {
     "keep": "Keep",
     "skip": "Next",
-    "cardHint": "Tap for details and the link.",
+    "cardHint": "Tap the right side for the next event, the left side for the previous one.",
     "savedA11y": "Kept: {{title}}",
     "allSeen": "You've seen it all.",
     "allSeenText": "New events keep coming in.",
@@ -1371,6 +1371,8 @@
     "community": "From the community",
     "previous": "Previous event",
     "next": "Next event",
-    "position": "{{index}} of {{count}}"
+    "position": "{{index}} of {{count}}",
+    "category": "Category",
+    "details": "Details"
   }
 }

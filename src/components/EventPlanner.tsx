@@ -1,4 +1,4 @@
-import { Bookmark, BookmarkCheck, ExternalLink, MapPin, X } from 'lucide-react-native';
+import { Bookmark, BookmarkCheck, ExternalLink, Info, MapPin, X } from 'lucide-react-native';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Alert, Linking, Modal, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -83,21 +83,35 @@ export function DayStrip({ today, value, onChange, counts }: { today: string; va
 }
 
 // The day's main event as a poster. Tap shows details; the bookmark keeps it.
-export function Highlight({ event, today, onOpen }: { event: Item; today: string; onOpen: (e: Item) => void }) {
+export function Highlight({ event, today, onOpen, onStep, position }: {
+  event: Item; today: string; onOpen: (e: Item) => void; onStep?: (by: number) => void; position?: string;
+}) {
   const styles = useStyles();
   const { t } = useTranslation();
   const w = useWhen()(event, today);
   const { saved, toggle } = useSaved(event);
   const Mark = saved ? BookmarkCheck : Bookmark;
   return (
-    <Pressable style={[styles.poster, { backgroundColor: kindColors[event.kind] }]} accessibilityRole="button"
-      accessibilityLabel={`${event.title}, ${w.date} ${w.time}, ${event.place}`} accessibilityHint={t('events.cardHint')}
-      onPress={() => onOpen(event)}>
-      <View style={styles.posterTop}>
+    <View style={[styles.poster, { backgroundColor: kindColors[event.kind] }]}
+      accessible accessibilityLabel={`${event.title}, ${w.date} ${w.time}, ${event.place}${position ? ', ' + position : ''}`}
+      accessibilityHint={t('events.cardHint')}
+      accessibilityActions={[{ name: 'activate' }, { name: 'increment', label: t('events.next') }, { name: 'decrement', label: t('events.previous') }]}
+      onAccessibilityAction={(e) => {
+        if (e.nativeEvent.actionName === 'increment') onStep?.(1);
+        else if (e.nativeEvent.actionName === 'decrement') onStep?.(-1);
+        else onOpen(event);
+      }}>
+      {/* Like stories: tap the right side for the next event, the left side to go back. */}
+      <View style={styles.zones}>
+        <Pressable style={styles.zoneBack} onPress={() => onStep?.(-1)} />
+        <Pressable style={styles.zoneNext} onPress={() => onStep?.(1)} />
+      </View>
+      <View style={styles.posterTop} pointerEvents="box-none">
         <View style={styles.kindChip}>
           <AppText variant="label" style={styles.kindText}>{t(`calendar.filter.${event.kind}`)}</AppText>
         </View>
-        <View style={styles.grow} />
+        {position ? <AppText variant="label" style={styles.soft}>{position}</AppText> : null}
+        <View style={styles.grow} pointerEvents="none" />
         {event.personalId ? null : (
           <Pressable accessibilityRole="button" accessibilityLabel={saved ? t('events.unsave') : t('events.save')}
             accessibilityState={{ selected: saved }} hitSlop={12} onPress={toggle} style={styles.posterMark}>
@@ -105,15 +119,21 @@ export function Highlight({ event, today, onOpen }: { event: Item; today: string
           </Pressable>
         )}
       </View>
-      <View style={styles.posterBottom}>
-        <AppText style={styles.time}>{w.time}</AppText>
-        <AppText style={styles.title} numberOfLines={5}>{event.title}</AppText>
-        <View style={styles.placeRow}>
-          <MapPin size={14} color={posterText.soft} />
-          <AppText variant="label" style={styles.soft} numberOfLines={1}>{event.place}</AppText>
+      <View style={styles.posterBottom} pointerEvents="box-none">
+        <View pointerEvents="none" style={styles.posterText}>
+          <AppText style={styles.time}>{w.time}</AppText>
+          <AppText style={styles.title} numberOfLines={5}>{event.title}</AppText>
+          <View style={styles.placeRow}>
+            <MapPin size={14} color={posterText.soft} />
+            <AppText variant="label" style={styles.soft} numberOfLines={1}>{event.place}</AppText>
+          </View>
         </View>
+        <Pressable accessibilityRole="button" onPress={() => onOpen(event)} style={styles.detailsButton} hitSlop={8}>
+          <Info size={16} color={posterText.ink} />
+          <AppText variant="label" style={styles.kindText}>{t('events.details')}</AppText>
+        </Pressable>
       </View>
-    </Pressable>
+    </View>
   );
 }
 
@@ -255,9 +275,15 @@ const useStyles = makeStyles((c) => ({
   dots: { flexDirection: 'row', gap: 3, height: 5 },
   countDot: { width: 4, height: 4, borderRadius: 2, opacity: 0.7 },
   poster: { flex: 1, minHeight: 240, borderRadius: 28, padding: spacing.xl, justifyContent: 'space-between', overflow: 'hidden' },
-  posterTop: { flexDirection: 'row', alignItems: 'center' },
+  posterTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  zones: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, flexDirection: 'row' },
+  zoneBack: { flex: 1 },
+  zoneNext: { flex: 1 },
+  detailsButton: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: spacing.sm,
+    backgroundColor: posterText.strong, borderRadius: 16, paddingHorizontal: spacing.md, minHeight: 32 },
   posterMark: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: posterText.line },
-  posterBottom: { gap: spacing.xs },
+  posterBottom: { alignItems: 'flex-start' },
+  posterText: { gap: spacing.xs },
   kindChip: { alignSelf: 'flex-start', backgroundColor: posterText.strong, borderRadius: 8, paddingHorizontal: spacing.md, minHeight: 24, justifyContent: 'center' },
   kindText: { color: posterText.ink },
   soft: { color: posterText.soft, flexShrink: 1 },

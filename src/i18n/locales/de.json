@@ -1314,7 +1314,7 @@
   "events": {
     "keep": "Merken",
     "skip": "Weiter",
-    "cardHint": "Tippen zeigt Details und den Link.",
+    "cardHint": "Rechts tippen für das nächste Event, links für das vorherige.",
     "savedA11y": "Gemerkt: {{title}}",
     "allSeen": "Alles gesehen.",
     "allSeenText": "Neue Termine kommen laufend dazu.",
@@ -1371,6 +1371,8 @@
     "community": "Aus der Community",
     "previous": "Vorheriges Event",
     "next": "Nächstes Event",
-    "position": "{{index}} von {{count}}"
+    "position": "{{index}} von {{count}}",
+    "category": "Kategorie",
+    "details": "Details"
   }
 }

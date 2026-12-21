@@ -1,4 +1,4 @@
-import { CalendarRange, ChevronLeft, ChevronRight, Library, Plus } from 'lucide-react-native';
+import { CalendarRange, Library, Plus } from 'lucide-react-native';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
@@ -9,7 +9,7 @@ import { fetchSubmittedEvents } from '@/api/eventSubmissions';
 import type { CityId } from '@/api/types';
 import { dayKey, plusDays } from '@/api/vienna';
 import { AppText } from '@/components/AppText';
-import { type EventFilter, EventFilters, SourcesSheet, useCityEvents } from '@/components/CityCalendar';
+import { CategoryDial, type EventFilter, SourcesSheet, useCityEvents } from '@/components/CityCalendar';
 import { feedback } from '@/lib/haptics';
 import { CityPicker } from '@/components/CityPicker';
 import {
@@ -74,7 +74,10 @@ export default function EventsScreen() {
     .map(toItem)
     .sort((a, b) => Number(b.kind === 'campus') - Number(a.kind === 'campus') || a.time - b.time), [events, day, filter]);
   const current = ofDay[Math.min(index, ofDay.length - 1)];
-  const step = (by: number) => { feedback('tick'); setIndex((i) => Math.max(0, Math.min(ofDay.length - 1, i + by))); };
+  const step = (by: number) => {
+    const next = Math.max(0, Math.min(ofDay.length - 1, index + by));
+    if (next !== index) { feedback('tick'); setIndex(next); }
+  };
   const showOpen = (e: Item) => { setSheet(null); setOpen(e); };
 
   return (
@@ -99,24 +102,16 @@ export default function EventsScreen() {
       <View style={styles.page}>
         <DayStrip today={today} value={day} onChange={(d) => { setDay(d); setIndex(0); }} counts={counts} />
         <View style={styles.filterRow}>
-          <View style={styles.grow}><EventFilters value={filter} onChange={(f) => { setFilter(f); setIndex(0); }} /></View>
+          <View style={styles.side} />
+          <CategoryDial value={filter} onChange={(f) => { setFilter(f); setIndex(0); }} />
           <IconButton icon={<Library size={20} color={colors.muted} />} accessibilityLabel={t('calendar.sourcesTitle')} onPress={() => setSheet('sources')} />
         </View>
         {loading && !events.length ? (
           <View style={styles.center}><ActivityIndicator color={colors.accent} /></View>
         ) : current ? (
           <>
-            <Highlight event={current} today={today} onOpen={setOpen} />
-            {/* Tap to go through the day, one big card at a time. */}
-            <View style={styles.pager}>
-              <IconButton icon={<ChevronLeft size={24} color={index > 0 ? colors.text : colors.line} />}
-                accessibilityLabel={t('events.previous')} disabled={index === 0} onPress={() => step(-1)} />
-              <AppText variant="bodyStrong" style={styles.counter} accessibilityLiveRegion="polite">
-                {t('events.position', { index: index + 1, count: ofDay.length })}
-              </AppText>
-              <IconButton icon={<ChevronRight size={24} color={index < ofDay.length - 1 ? colors.text : colors.line} />}
-                accessibilityLabel={t('events.next')} disabled={index >= ofDay.length - 1} onPress={() => step(1)} />
-            </View>
+            <Highlight event={current} today={today} onOpen={setOpen} onStep={step}
+              position={ofDay.length > 1 ? t('events.position', { index: index + 1, count: ofDay.length }) : undefined} />
           </>
         ) : (
           <View style={styles.center}>
@@ -137,7 +132,8 @@ export default function EventsScreen() {
 
 const useStyles = makeStyles((c) => ({
   page: { flex: 1, gap: spacing.md },
-  filterRow: { flexDirection: 'row', alignItems: 'center' },
+  filterRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  side: { width: 44 },
   grow: { flex: 1 },
   pager: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   counter: { fontVariant: ['tabular-nums'] },
