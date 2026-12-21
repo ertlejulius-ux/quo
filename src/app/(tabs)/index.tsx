@@ -10,7 +10,6 @@ import { useTranslation } from 'react-i18next';
 
 import { adminResetMyDay, claimChallengeReward } from '@/api/growth';
 import { AlternativeRoll } from '@/components/AlternativeRoll';
-import { Outings } from '@/components/Outings';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -228,8 +227,6 @@ export default function TodayScreen() {
           <Button variant="ghost" title={t('today.switchQuest')} onPress={() => setSwitching(true)} />
         </>
       )}
-
-      <Outings day={d.date} dailyDone={dailyDone} />
 
       {hasMore ? (
         <View style={styles.section}>

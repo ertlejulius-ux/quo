@@ -13,6 +13,7 @@ import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Avatar } from './Avatar';
+import { posterText } from '@/lib/tierColors';
 import { feedback } from '@/lib/haptics';
 
 import { IconButton } from './IconButton';
@@ -89,7 +90,7 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
       <View style={[styles.print, compact && {maxWidth:270}]}>
         <ProofPhoto onDoubleTap={likeByTap} onLongPress={emojiEnabled ? () => setPicking(true) : undefined} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
         <Animated.View pointerEvents="none" style={[styles.burst, { opacity: burst, transform: [{ scale: burst.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1.1] }) }] }]}>
-          <Heart size={88} color="#FFFFFA" fill="#FFFFFA" strokeWidth={1.5} />
+          <Heart size={88} color={posterText.strong} fill={posterText.strong} strokeWidth={1.5} />
         </Animated.View>
       </View>
 

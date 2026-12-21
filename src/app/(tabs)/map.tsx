@@ -41,7 +41,7 @@ export default function MapScreen() {
         </Pressable>
 
         <View style={[styles.chips, !glass && styles.solid]} accessibilityRole="tablist">
-          {glass ? <GlassSurface radius={18} /> : null}
+          {glass ? <GlassSurface radius={16} /> : null}
           {layers.map((value) => {
             const selected = value === layer;
             return (
@@ -86,9 +86,9 @@ const useStyles = makeStyles((colors) => ({
     left: spacing.md,
     flexDirection: 'row',
     padding: 3,
-    borderRadius: 18,
+    borderRadius: 16, // frame 28 minus inset 12
   },
-  chip: { paddingHorizontal: spacing.md, minHeight: 30, justifyContent: 'center', borderRadius: 15 },
+  chip: { paddingHorizontal: spacing.md, minHeight: 30, justifyContent: 'center', borderRadius: 13 }, // 16 minus padding 3
   open: {
     position: 'absolute',
     top: spacing.md,

@@ -92,7 +92,7 @@ export function EventFilters({ value, onChange }: { value: EventFilter; onChange
         const selected = value === f;
         return <Pressable key={f} accessibilityRole="button" accessibilityState={{ selected }}
           style={styles.filter} onPress={() => { if (!selected) feedback('tick'); onChange(f); }}>
-          {f !== 'all' ? <View style={[styles.dot, { backgroundColor: kindColors[f] }]} /> : null}
+          {f !== 'all' && selected ? <View style={[styles.dot, { backgroundColor: kindColors[f] }]} /> : null}
           <AppText variant="bodyStrong" style={{ color: selected ? colors.text : colors.muted }}>{t(`calendar.filter.${f}`)}</AppText>
           <View style={[styles.underline, selected && { backgroundColor: colors.text }]} />
         </Pressable>;

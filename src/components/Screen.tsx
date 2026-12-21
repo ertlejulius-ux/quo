@@ -1,15 +1,16 @@
 import { useState, type ReactNode } from 'react';
-import { Animated, Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
-import { GestureDetector } from 'react-native-gesture-handler';
+import { Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { nativeGlass, useTabBarSpace } from '@/lib/glass';
-import { useTabSwipe } from '@/lib/tabSwipe';
+import { useTabBarSpace } from '@/lib/glass';
 
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Logo } from './Logo';
+
+// The tab bar is our own floating bar on every device (pages slide like Instagram).
+const nativeGlass = false;
 
 type Props = {
   title: string;
@@ -35,7 +36,6 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
   // Apple's tab bar insets the scroll view itself; our floating bar needs room.
   const barSpace = useTabBarSpace();
   const tabSpace = nativeGlass ? 0 : barSpace;
-  const swipe = useTabSwipe();
 
   const header = (
     <View style={styles.header}>
@@ -96,8 +96,7 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
 
   return (
     <SafeAreaView style={styles.safeArea} edges={nativeGlass ? [] : ['top']}>
-      <GestureDetector gesture={swipe.gesture}>
-        <Animated.View style={[styles.flex, swipe.style]}>
+      <View style={styles.flex}>
           {scroll ? page : fixed}
           {showing && (
             <View style={{ flex: 1, paddingTop: nativeGlass ? insets.top : 0 }}>
@@ -113,8 +112,7 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
               </ScrollView>
             </View>
           )}
-        </Animated.View>
-      </GestureDetector>
+      </View>
     </SafeAreaView>
   );
 }

@@ -10,13 +10,17 @@ type Props<T extends string> = {
   options: { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  floating?: boolean; // floats above content: may use glass
+  onGlass?: boolean; // sits on a glass panel: clear background
 };
 
-export function SegmentedControl<T extends string>({ options, value, onChange }: Props<T>) {
+export function SegmentedControl<T extends string>({ options, value, onChange, floating, onGlass }: Props<T>) {
   const styles = useStyles();
-  const glass = useGlassEnabled();
+  // Glass only when it floats; on a glass panel it stays clear (no glass on glass).
+  const glassOn = useGlassEnabled();
+  const glass = glassOn && !!floating && !onGlass;
   return (
-    <View style={[styles.row, glass && { backgroundColor: 'transparent', borderColor: 'transparent' }]} accessibilityRole="tablist">
+    <View style={[styles.row, (glass || onGlass) && { backgroundColor: 'transparent', borderColor: 'transparent' }]} accessibilityRole="tablist">
       {glass && <GlassSurface radius={23} />}
       {options.map((o) => {
         const selected = o.value === value;

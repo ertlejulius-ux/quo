@@ -1,5 +1,4 @@
 import { feedback } from '@/lib/haptics';
-import { useGlassEnabled } from '@/lib/glass';
 import { GlassSurface } from './GlassSurface';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
@@ -44,7 +43,8 @@ export function Button({
 }: Props) {
   const colors = useColors();
   const v = getVariantStyles(colors)[variant];
-  const glass = useGlassEnabled() && variant !== 'ghost' && variant !== 'ghostLight';
+  // Buttons sit in the content layer: solid, never glass (glass is for floating controls).
+  const glass = false;
   const tinted = variant === 'primary' || variant === 'light';
   const inactive = disabled || loading;
 

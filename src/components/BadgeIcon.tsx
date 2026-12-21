@@ -17,7 +17,6 @@ import {
   Mountain,
   Rocket,
   Route,
-  Sparkles,
   Star,
   Sun,
   Target,
@@ -49,7 +48,7 @@ export const BADGE_ICONS: Record<string, LucideIcon> = {
   mountain: Mountain,
   rocket: Rocket,
   route: Route,
-  sparkles: Sparkles,
+  sparkles: Star, // no sparkle icon: it reads as "AI"
   star: Star,
   sun: Sun,
   target: Target,

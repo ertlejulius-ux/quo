@@ -1,4 +1,3 @@
-import { useGlassEnabled } from '@/lib/glass';
 import { GlassSurface } from './GlassSurface';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +13,7 @@ type Props = { streak: number; atRisk?: boolean };
 // No warning colours and no pulsing: an open day is just an open day.
 export function StreakPill({ streak, atRisk = false }: Props) {
   const styles = useStyles();
-  const glass = useGlassEnabled();
+  const glass = false; // the header scrolls with the content
   const colors = useColors();
   const { t } = useTranslation();
   return (

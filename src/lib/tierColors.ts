@@ -11,7 +11,7 @@ export const tierColors: Record<QuestTier, string> = {
 };
 
 // Text on the poster. Brighter than the generic muted text so it also passes on the lighter colours.
-export const posterText = { strong: '#FFFFFA', soft: '#E6E8E1' } as const;
+export const posterText = { strong: '#FFFFFA', soft: '#E6E8E1', ink: '#161615', line: '#FFFFFA55' } as const;
 
 // Colour of an event by kind. Used for the bar and the label on event cards.
 export const kindColors = {

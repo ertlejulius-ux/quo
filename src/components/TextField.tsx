@@ -1,4 +1,3 @@
-import { useGlassEnabled } from '@/lib/glass';
 import { GlassSurface } from './GlassSurface';
 import { forwardRef } from 'react';
 import { TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
@@ -18,7 +17,7 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
   ref,
 ) {
   const styles = useStyles();
-  const glass = useGlassEnabled();
+  const glass = false; // inputs are content, not floating controls
   const colors = useColors();
   return (
     <View style={styles.wrapper}>

@@ -32,6 +32,7 @@ export default function FullMapScreen() {
           <View style={[styles.panel, !glass && styles.solid]}>
             {glass ? <GlassSurface radius={22} /> : null}
             <SegmentedControl
+              onGlass
               value={layer}
               onChange={setLayer}
               options={[
@@ -43,7 +44,7 @@ export default function FullMapScreen() {
           </View>
           <View style={[styles.close, !glass && styles.solid]}>
             {glass ? <GlassSurface radius={24} /> : null}
-            <IconButton icon={<X size={22} color={colors.text} />} onPress={goBack} accessibilityLabel={t('common.close')} />
+            <IconButton plain icon={<X size={22} color={colors.text} />} onPress={goBack} accessibilityLabel={t('common.close')} />
           </View>
         </View>
       </SafeAreaView>

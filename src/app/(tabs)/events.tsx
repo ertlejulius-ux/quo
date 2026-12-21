@@ -10,7 +10,8 @@ import { CityPicker } from '@/components/CityPicker';
 import { EventDeck, SavedEvents } from '@/components/EventDeck';
 import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
-import { useMyProfile } from '@/hooks/queries';
+import { Outings } from '@/components/Outings';
+import { useMyProfile, useToday } from '@/hooks/queries';
 import { spacing, useColors } from '@/theme';
 
 // Events as a stack of cards: left = go on, right = keep. Kept events sit underneath.
@@ -23,7 +24,8 @@ export default function EventsScreen() {
   const city = picked ?? profile?.city_id ?? 'vienna';
   const [filter, setFilter] = useState<EventFilter>('all');
   const [sources, showSources] = useState(false);
-  const { events, today, loading, failed } = useCityEvents(city, filter);
+  const { events, today: day, loading, failed } = useCityEvents(city, filter);
+  const today = useToday();
 
   return (
     <Screen
@@ -36,20 +38,21 @@ export default function EventsScreen() {
         </View>
       }
     >
+      {today.data ? <Outings day={today.data.date} dailyDone={today.data.completed_slot !== null} /> : null}
       <EventFilters value={filter} onChange={setFilter} />
       {loading && !events.length ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <ActivityIndicator color={colors.accent} />
         </View>
       ) : (
-        <EventDeck key={city + filter} events={events} today={today} />
+        <EventDeck key={city + filter} events={events} today={day} />
       )}
       {failed.length ? (
         <AppText variant="label" style={{ color: colors.muted, textAlign: 'center' }} numberOfLines={1}>
           {t('calendar.unavailable')} · {failed.join(', ')}
         </AppText>
       ) : null}
-      <SavedEvents today={today} />
+      <SavedEvents today={day} />
       <SourcesSheet city={city} visible={sources} onClose={() => showSources(false)} />
     </Screen>
   );
