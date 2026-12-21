@@ -562,7 +562,8 @@
     },
     "sharePlaces": "Share places with friends",
     "sharePlacesText": "Friends see where you did quests. Rounded to about 100 m and only after {{hours}} hours. Accepted friends only.",
-    "sharePlacesFailed": "That didn’t work. Please try again later."
+    "sharePlacesFailed": "That didn’t work. Please try again later.",
+    "colorTitle": "App colour"
   },
   "notifications": {
     "channelName": "Reminders",
@@ -1184,7 +1185,8 @@
       "more": "Show more",
       "a11y": "{{title}}, {{when}}"
     },
-    "emptyTitle": "Nothing going on here right now."
+    "emptyTitle": "Nothing going on here right now.",
+    "sourcesTitle": "Sources and programmes"
   },
   "stories": {
     "failed": "Story unavailable. Please try again.",
@@ -1292,6 +1294,24 @@
     "left_other": "{{count}} rolls left today",
     "none": "No rolls left for today.",
     "rolling": "Rolling",
-    "landed": "Landed on: {{title}}"
+    "landed": "Landed on: {{title}}",
+    "againLeft_one": "Roll again · {{count}} left",
+    "againLeft_other": "Roll again · {{count}} left"
+  },
+  "events": {
+    "keep": "Keep",
+    "skip": "Next",
+    "cardHint": "Swipe right to keep, left for the next one. Tap opens the page.",
+    "savedA11y": "Kept: {{title}}",
+    "allSeen": "You've seen it all.",
+    "allSeenText": "New events keep coming in.",
+    "restart": "Show skipped ones again",
+    "left_one": "{{count}} left",
+    "left_other": "{{count}} left",
+    "savedTitle_one": "Kept ({{count}})",
+    "savedTitle_other": "Kept ({{count}})",
+    "more_one": "and {{count}} more",
+    "more_other": "and {{count}} more",
+    "remove": "Stop keeping {{title}}"
   }
 }

@@ -1,23 +1,56 @@
+import { Library } from 'lucide-react-native';
+import { useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from '@tanstack/react-query';
 
-import { CityCalendar } from '@/components/CityCalendar';
-import { Outings } from '@/components/Outings';
+import type { CityId } from '@/api/types';
+import { AppText } from '@/components/AppText';
+import { type EventFilter, EventFilters, SourcesSheet, useCityEvents } from '@/components/CityCalendar';
+import { CityPicker } from '@/components/CityPicker';
+import { EventDeck, SavedEvents } from '@/components/EventDeck';
+import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
-import { ErrorView, LoadingView } from '@/components/StateViews';
-import { useToday } from '@/hooks/queries';
+import { useMyProfile } from '@/hooks/queries';
+import { spacing, useColors } from '@/theme';
 
+// Events as a stack of cards: left = go on, right = keep. Kept events sit underneath.
+// The page does not scroll. City and sources live in the top right, like the bell on Today.
 export default function EventsScreen() {
   const { t } = useTranslation();
-  const today = useToday();
-  const client = useQueryClient();
+  const colors = useColors();
+  const profile = useMyProfile().data;
+  const [picked, pick] = useState<CityId>();
+  const city = picked ?? profile?.city_id ?? 'vienna';
+  const [filter, setFilter] = useState<EventFilter>('all');
+  const [sources, showSources] = useState(false);
+  const { events, today, loading, failed } = useCityEvents(city, filter);
+
   return (
-    <Screen title={t('tabs.events')} onRefresh={() => Promise.all([client.invalidateQueries({ queryKey: ['calendar'] }), today.refetch(), client.invalidateQueries({ queryKey: ['outings'] })])}>
-      <CityCalendar>
-      {today.isPending ? <LoadingView /> : today.isError ? (
-        <ErrorView error={today.error} onRetry={() => today.refetch()} />
-      ) : <Outings day={today.data.date} dailyDone={today.data.completed_slot !== null} />}
-      </CityCalendar>
+    <Screen
+      scroll={false}
+      title={t('tabs.events')}
+      headerRight={
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+          <CityPicker compact value={city} onChange={(id) => { pick(id); setFilter('all'); }} />
+          <IconButton icon={<Library size={22} color={colors.text} />} accessibilityLabel={t('calendar.sourcesTitle')} onPress={() => showSources(true)} />
+        </View>
+      }
+    >
+      <EventFilters value={filter} onChange={setFilter} />
+      {loading && !events.length ? (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <ActivityIndicator color={colors.accent} />
+        </View>
+      ) : (
+        <EventDeck key={city + filter} events={events} today={today} />
+      )}
+      {failed.length ? (
+        <AppText variant="label" style={{ color: colors.muted, textAlign: 'center' }} numberOfLines={1}>
+          {t('calendar.unavailable')} · {failed.join(', ')}
+        </AppText>
+      ) : null}
+      <SavedEvents today={today} />
+      <SourcesSheet city={city} visible={sources} onClose={() => showSources(false)} />
     </Screen>
   );
 }

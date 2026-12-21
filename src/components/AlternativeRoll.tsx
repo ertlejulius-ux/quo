@@ -7,7 +7,9 @@ import type { QuestTier, Today } from '@/api/types';
 import { errorMessage } from '@/lib/errors';
 import { feedback } from '@/lib/haptics';
 import { posterText, tierColors } from '@/lib/tierColors';
-import { makeStyles, radius, spacing } from '@/theme';
+import { makeStyles, radius, spacing, useColors } from '@/theme';
+import { Dices } from 'lucide-react-native';
+import { RevealMark } from './marks';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
@@ -32,6 +34,7 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
 // alternative stays hidden, afterwards the landed quest stays for the day.
 export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
   const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const rolled = (today.alt_rolls ?? 0) > 0;
   const left = today.alt_rolls_left ?? 0;
@@ -39,6 +42,7 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
   const [face, setFace] = useState(0);
   const [slide] = useState(() => new Animated.Value(1));
   const [landed] = useState(() => new Animated.Value(1));
+  const [turn] = useState(() => new Animated.Value(0));
   const alive = useRef(true);
   const busy = useRef(false);
 
@@ -65,6 +69,9 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
     busy.current = true;
     setSpinning(true);
     const reduced = await AccessibilityInfo.isReduceMotionEnabled().catch(() => true);
+    turn.setValue(0);
+    const spin = Animated.loop(Animated.timing(turn, { toValue: 1, duration: 520, easing: Easing.linear, useNativeDriver: true }));
+    if (!reduced) spin.start();
     AccessibilityInfo.announceForAccessibility(t('roll.rolling'));
     const request = rollAlternative(lang).then(
       (next) => ({ next }),
@@ -96,44 +103,56 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
       feedback('success');
       AccessibilityInfo.announceForAccessibility(t('roll.landed', { title: result.next.easy.title }));
     } finally {
+      spin.stop();
       busy.current = false;
       if (alive.current) setSpinning(false);
     }
   }
 
-  const reel = (
+  // One stage for waiting and rolling: the colour flickers through the difficulties,
+  // the die turns, the name of the face drops in.
+  const stage = (
     <View
-      style={[styles.reel, { backgroundColor: tierColors[FACES[face]] }]}
-      accessibilityRole="image"
-      accessibilityLabel={t('roll.rolling')}
+      style={[styles.stage, { backgroundColor: spinning ? tierColors[FACES[face]] : colors.accentDeep }]}
+      accessibilityRole={spinning ? 'image' : undefined}
+      accessibilityLabel={spinning ? t('roll.rolling') : undefined}
     >
-      <Animated.View style={{ opacity: slide, transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [-18, 0] }) }] }}>
-        <AppText variant="display" style={styles.reelText}>
-          {t(`tiers.${FACES[face]}`)}
-        </AppText>
+      <View style={styles.markLayer} pointerEvents="none">
+        <RevealMark size={300} color={posterText.strong} />
+      </View>
+      <Animated.View style={{ transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}>
+        <Dices size={spinning ? 64 : 72} color={posterText.strong} strokeWidth={1.6} />
       </Animated.View>
-    </View>
-  );
-
-  if (spinning) {
-    return <View style={styles.wrap}>{reel}</View>;
-  }
-
-  if (!rolled) {
-    return (
-      <View style={styles.wrap}>
-        <View style={styles.idle}>
-          <AppText variant="label" style={styles.idleLabel}>{t('roll.eyebrow')}</AppText>
-          <AppText variant="display" style={styles.idleTitle}>{t('roll.title')}</AppText>
-          <AppText variant="secondary" style={styles.idleText}>{t('roll.text')}</AppText>
+      {spinning ? (
+        <Animated.View style={{ opacity: slide, transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [-18, 0] }) }] }}>
+          <AppText variant="display" style={styles.stageTitle}>{t(`tiers.${FACES[face]}`)}</AppText>
+        </Animated.View>
+      ) : (
+        <>
+          <AppText variant="label" style={styles.stageEyebrow}>{t('roll.eyebrow')}</AppText>
+          <AppText variant="display" style={styles.stageTitle}>{t('roll.title')}</AppText>
+          <AppText variant="body" style={styles.stageText}>{t('roll.text')}</AppText>
           <View style={styles.faces}>
             {FACES.map((tier) => (
               <View key={tier} style={[styles.dot, { backgroundColor: tierColors[tier] }]} />
             ))}
           </View>
-        </View>
-        <Button title={t('roll.button')} onPress={roll} disabled={left < 1} accessibilityHint={t('roll.hint')} />
-        {left < 1 ? <AppText variant="secondary">{t('roll.none')}</AppText> : null}
+        </>
+      )}
+    </View>
+  );
+
+  if (spinning || !rolled) {
+    return (
+      <View style={styles.wrap}>
+        {stage}
+        {spinning ? null : (
+          <>
+            <Button title={t('roll.button')} icon={<Dices size={20} color={colors.onDeep} />} onPress={roll}
+              disabled={left < 1} accessibilityHint={t('roll.hint')} />
+            {left < 1 ? <AppText variant="secondary" style={styles.center}>{t('roll.none')}</AppText> : null}
+          </>
+        )}
       </View>
     );
   }
@@ -141,44 +160,33 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
   return (
     <View style={styles.wrap}>
       <Animated.View style={{ opacity: landed, transform: [{ scale: landed.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }}>
-        <QuestCard quest={today.easy} variant="easy" onStart={() => onOpen(today.easy.id)} />
+        <QuestCard quest={today.easy} variant="main" onStart={() => onOpen(today.easy.id)} />
       </Animated.View>
       {left > 0 ? (
-        <View style={styles.again}>
-          <Button title={t('roll.again')} variant="ghost" onPress={roll} style={styles.againButton} />
-          <AppText variant="secondary">{t('roll.left', { count: left })}</AppText>
-        </View>
+        <Button title={t('roll.againLeft', { count: left })} variant="ghost" icon={<Dices size={18} color={colors.text} />} onPress={roll} />
       ) : (
-        <AppText variant="secondary">{t('roll.none')}</AppText>
+        <AppText variant="secondary" style={styles.center}>{t('roll.none')}</AppText>
       )}
     </View>
   );
 }
 
 const useStyles = makeStyles((colors) => ({
-  wrap: { gap: spacing.lg },
-  reel: {
-    minHeight: 220,
-    borderRadius: radius.cardLarge,
+  wrap: { gap: spacing.lg, flexGrow: 1, justifyContent: 'center' },
+  stage: {
+    minHeight: 380,
+    borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    padding: spacing.xl,
+    padding: spacing.xxl,
+    gap: spacing.md,
   },
-  reelText: { color: posterText.strong, textAlign: 'center', textTransform: 'lowercase' },
-  idle: {
-    borderRadius: radius.cardLarge,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-    padding: spacing.xl,
-    gap: spacing.sm,
-  },
-  idleLabel: { color: colors.muted },
-  idleTitle: { color: colors.text },
-  idleText: { color: colors.muted },
+  markLayer: { position: 'absolute', top: -60, right: -80, opacity: 0.08 },
+  stageEyebrow: { color: posterText.soft, textTransform: 'lowercase', marginTop: spacing.sm },
+  stageTitle: { color: posterText.strong, textAlign: 'center', textTransform: 'lowercase', fontSize: 34, lineHeight: 38 },
+  stageText: { color: posterText.soft, textAlign: 'center', maxWidth: 280 },
   faces: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
-  dot: { width: 14, height: 14, borderRadius: radius.pill },
-  again: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
-  againButton: { alignSelf: 'flex-start' },
+  dot: { width: 12, height: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: posterText.soft },
+  center: { textAlign: 'center', color: colors.muted },
 }));

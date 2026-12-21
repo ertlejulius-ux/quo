@@ -9,6 +9,9 @@ export const inks = [
   { de: 'Bordeaux', en: 'Bordeaux', color: '#801C37', light: '#F3A0B1', xp: 50 },
   { de: 'Royalblau', en: 'Royal blue', color: '#17328C', light: '#A8BBFF', xp: 150 },
   { de: 'Violett', en: 'Violet', color: '#6230C3', light: '#C6A7FF', xp: 350 },
+  { de: 'Petrol', en: 'Petrol', color: '#0C5563', light: '#8FCAD4', xp: 0 },
+  { de: 'Ocker', en: 'Ochre', color: '#8A4B12', light: '#E9B98A', xp: 0 },
+  { de: 'Graphit', en: 'Graphite', color: '#2F3437', light: '#C9CED1', xp: 0 },
 ];
 export const stamps = [
   { de: 'Haken', en: 'Check', xp: 0 },

@@ -1,12 +1,11 @@
 import { GlassSurface } from '@/components/GlassSurface';
 import { barHeight, nativeGlass, useGlassEnabled } from '@/lib/glass';
 import { NativeTabs } from 'expo-router/native-tabs';
-import { type Href, router, usePathname } from 'expo-router';
 import { feedback } from '@/lib/haptics';
 import { Tabs } from 'expo-router/js-tabs';
 import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { CalendarDays, Map, House, User, PanelsTopLeft } from 'lucide-react-native';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Animated, Keyboard, PanResponder, Platform, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -157,11 +156,10 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
-  // iOS 26: Apple's own Liquid Glass tab bar (slide along it, switch fast). Pages are
-  // switched by a sideways swipe on the page as well.
+  // iOS 26: Apple's own Liquid Glass tab bar (slide along it, switch fast). A sideways
+  // swipe on a page switches tabs too (see useTabSwipe in Screen).
   if (nativeGlass) {
     return (
-      <SwipeBetweenTabs showEvents={showEvents}>
         <NativeTabs tintColor={colors.accent}>
           <NativeTabs.Trigger name="friends">
             <NativeTabs.Trigger.Label hidden>{t('tabs.friends')}</NativeTabs.Trigger.Label>
@@ -184,7 +182,6 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
             <NativeTabs.Trigger.Icon sf={{ default: 'person', selected: 'person.fill' }} />
           </NativeTabs.Trigger>
         </NativeTabs>
-      </SwipeBetweenTabs>
     );
   }
 
@@ -219,7 +216,8 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
       <TopTabs.Screen name="map" options={{ title: t('tabs.map') }} />
       <TopTabs.Screen name="index" options={{ title: t('tabs.today') }} />
       <TopTabs.Protected guard={showEvents}>
-        <TopTabs.Screen name="events" options={{ title: t('tabs.events') }} />
+        {/* Event cards are swiped themselves, so the page stays put. */}
+        <TopTabs.Screen name="events" options={{ title: t('tabs.events'), swipeEnabled: false }} />
       </TopTabs.Protected>
       <TopTabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
     </TopTabs>
@@ -233,28 +231,3 @@ export default function TabsLayout() {
   return <TabNavigator showEvents={campus || cityEvents || weekend} />;
 }
 
-// Left to right, as in the bar.
-const ORDER = ['/friends', '/map', '/', '/events', '/profile'];
-
-// With Apple's tab bar: a clear sideways swipe on a page goes to the next tab.
-// Children that scroll sideways claim the gesture first (bubbling phase).
-function SwipeBetweenTabs({ showEvents, children }: { showEvents: boolean; children: React.ReactNode }) {
-  const pathname = usePathname();
-  const pan = useMemo(() => {
-    const tabs = ORDER.filter((path) => showEvents || path !== '/events');
-    const at = tabs.indexOf(pathname);
-    return PanResponder.create({
-      onMoveShouldSetPanResponder: (_, g) =>
-        at >= 0 && Math.abs(g.dx) > 20 && Math.abs(g.dx) > Math.abs(g.dy) * 2,
-      onPanResponderRelease: (_, g) => {
-        if (at < 0 || (Math.abs(g.dx) < 50 && Math.abs(g.vx) < 0.4)) return;
-        const next = tabs[at + (g.dx < 0 ? 1 : -1)];
-        if (next) {
-          feedback('tick');
-          router.navigate(next as Href);
-        }
-      },
-    });
-  }, [pathname, showEvents]);
-  return <View style={{ flex: 1 }} {...pan.panHandlers}>{children}</View>;
-}

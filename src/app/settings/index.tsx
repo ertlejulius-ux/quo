@@ -1,12 +1,13 @@
 import { EmojiSheet } from '@/components/EmojiSheet';
-import { useEditStyle, usePersonal } from '@/store/style';
+import { inks, useEditStyle, usePersonal } from '@/store/style';
+import { Check } from 'lucide-react-native';
 import { QuestStamp } from '@/components/QuestStamp';
-import { stopHaptics } from '@/lib/haptics';
+import { feedback, stopHaptics } from '@/lib/haptics';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { Alert, Linking, Switch, View } from 'react-native';
+import { Alert, Linking, Pressable, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { setPlaceSharing, shareDelayHours, usePlaceSharing } from '@/api/places';
@@ -39,6 +40,7 @@ export default function SettingsScreen() {
   const setLanguage = useSettingsStore((s) => s.setLanguage);
   const edit = useEditStyle();
   const quick = usePersonal('quick');
+  const inkIndex = usePersonal('ink');
   const [picking, setPicking] = useState(false);
   const flags = { stories: usePersonal('stories'), week: usePersonal('week'), compact: usePersonal('compact'), muted: usePersonal('muted') };
   const [preview, setPreview] = useState(0);
@@ -145,6 +147,22 @@ export default function SettingsScreen() {
             />
           ))}
         </View>
+        <AppText variant="label" style={{ marginTop: spacing.sm }}>{t('settings.colorTitle')}</AppText>
+        <View style={styles.swatches} accessibilityRole="radiogroup">
+          {inks.map((ink, i) => {
+            const selected = inkIndex === i;
+            const name = i18n.language.startsWith('de') ? ink.de : ink.en;
+            return (
+              <Pressable key={ink.color} accessibilityRole="radio" accessibilityLabel={name} accessibilityState={{ selected }}
+                onPress={() => { feedback('tick'); edit({ ink: i }); }}
+                style={[styles.swatch, { borderColor: selected ? ink.color : 'transparent' }]}>
+                <View style={[styles.swatchInner, { backgroundColor: ink.color }]}>
+                  {selected ? <Check size={18} color="#FFFFFA" strokeWidth={2.5} /> : null}
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
         {emojiEnabled && <SettingsRow label={t('settings.quickReaction') + '  ' + quick} onPress={()=>setPicking(true)} />}
         {emojiEnabled && picking && <EmojiSheet selected={quick} close={()=>setPicking(false)} onSelect={glyph=>edit({quick:glyph})} />}
         {(Object.keys(flags) as (keyof typeof flags)[]).filter(key => key !== 'stories' || storiesEnabled).map(key => (
@@ -233,6 +251,9 @@ export default function SettingsScreen() {
 }
 
 const useStyles = makeStyles((colors) => ({
+  swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  swatch: { width: 48, height: 48, borderRadius: 24, borderWidth: 2, padding: 3 },
+  swatchInner: { flex: 1, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   choices: {
     gap: spacing.sm,
   },

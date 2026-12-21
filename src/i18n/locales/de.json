@@ -562,7 +562,8 @@
     },
     "sharePlaces": "Orte mit Freunden teilen",
     "sharePlacesText": "Freunde sehen, wo du Quests gemacht hast. Gerundet auf etwa 100 m und erst nach {{hours}} Stunden. Nur für angenommene Freunde.",
-    "sharePlacesFailed": "Das hat nicht geklappt. Versuch es später noch einmal."
+    "sharePlacesFailed": "Das hat nicht geklappt. Versuch es später noch einmal.",
+    "colorTitle": "Farbe der App"
   },
   "notifications": {
     "channelName": "Erinnerungen",
@@ -1184,7 +1185,8 @@
       "more": "Mehr anzeigen",
       "a11y": "{{title}}, {{when}}"
     },
-    "emptyTitle": "Gerade ist hier nichts los."
+    "emptyTitle": "Gerade ist hier nichts los.",
+    "sourcesTitle": "Quellen und Programme"
   },
   "stories": {
     "failed": "Story konnte nicht verarbeitet werden. Bitte versuch es erneut.",
@@ -1292,6 +1294,24 @@
     "left_other": "Noch {{count}} Würfe heute",
     "none": "Für heute sind keine Würfe mehr übrig.",
     "rolling": "Der Wurf läuft",
-    "landed": "Gelandet bei: {{title}}"
+    "landed": "Gelandet bei: {{title}}",
+    "againLeft_one": "Nochmal würfeln · noch {{count}}",
+    "againLeft_other": "Nochmal würfeln · noch {{count}}"
+  },
+  "events": {
+    "keep": "Merken",
+    "skip": "Weiter",
+    "cardHint": "Nach rechts wischen zum Merken, nach links für das nächste. Tippen öffnet die Seite.",
+    "savedA11y": "Gemerkt: {{title}}",
+    "allSeen": "Alles gesehen.",
+    "allSeenText": "Neue Termine kommen laufend dazu.",
+    "restart": "Übersprungene nochmal zeigen",
+    "left_one": "noch {{count}}",
+    "left_other": "noch {{count}}",
+    "savedTitle_one": "Gemerkt ({{count}})",
+    "savedTitle_other": "Gemerkt ({{count}})",
+    "more_one": "und {{count}} weiteres",
+    "more_other": "und {{count}} weitere",
+    "remove": "{{title}} nicht mehr merken"
   }
 }

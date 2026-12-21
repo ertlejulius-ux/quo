@@ -348,3 +348,13 @@ The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for
 - Karte: füllt fast die ganze Seite, Filter als kleine Glas-Leiste oben links, Vollbild-Knopf oben rechts, Infos als eine kleine Zeile darunter. Wischen geht über die Karte hinweg.
 - Feed: Profilbild im Kopf, Doppeltipp aufs Foto gibt ein Herz, Emoji-Knopf entfernt (lange drücken bleibt), gefülltes Herz wenn geliked.
 - Profil: Bild und Name mittig, drei Zahlen auf einen Blick (Level, Streak, Quests im Monat), eine Zeile bis zum nächsten Level, kompakte Woche.
+
+## Update: Wischen mit Gesture Handler, Event-Stapel, Farben
+
+- Wischen zwischen Tabs auf iOS 26 läuft jetzt über `react-native-gesture-handler` in jeder Seite (`src/lib/tabSwipe.ts`): die Seite folgt dem Finger ein Stück und blendet aus, dann öffnet der nächste Tab.
+- Nur der Feed scrollt richtig. Karte und Events sind feste Seiten (`Screen scroll={false}`).
+- Karte: füllt die ganze Seite, keine Infos mehr darunter.
+- Würfeln: große, zentrierte Bühne mit drehendem Würfel, Ergebnis als großes Plakat.
+- Events: Karten-Stapel. Rechts wischen = merken, links = weiter, Knöpfe dafür auch da. Gemerkte Events stehen klein darunter (nur auf dem Handy gespeichert). Stadt und Quellen oben rechts. Campus-Quests wanderten auf Heute.
+- Einstellungen: "Farbe der App" mit sieben Farben, ohne XP-Sperre.
+- Migration `20261228000000_admin_julius.sql`: das bestehende Konto @julius wird Admin.
