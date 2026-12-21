@@ -14,7 +14,7 @@ import { InviteCard } from '@/components/InviteCard';
 import { MemoryJournal } from '@/components/MemoryJournal';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
-import { FlameIcon, FrozenDayIcon, RevealIcon } from '@/components/marks';
+import { FlameIcon, RevealIcon } from '@/components/marks';
 import { StatBar } from '@/components/StatBar';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { WeekLine } from '@/components/WeekLine';
@@ -124,51 +124,42 @@ export default function ProfileScreen() {
     >
       <View style={styles.identity}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('settings.editProfile')} onPress={() => router.push('/settings/edit-profile')}>
-          <Avatar name={me.display_name ?? '?'} path={me.avatar_path} size={64} />
+          <Avatar name={me.display_name ?? '?'} path={me.avatar_path} size={88} />
         </Pressable>
-        <View style={styles.flex}>
-          <AppText variant="title">{me.display_name}</AppText>
-          <AppText variant="secondary">@{me.username}</AppText>
-          <AppText variant="label">
-            {t(`cities.${me.city_id ?? 'vienna'}`)} · {t('profile.memberSince', { date: formatDate(new Date(me.created_at), { month: 'long', year: 'numeric' }) })}
-          </AppText>
-        </View>
+        <AppText variant="title" style={styles.centerText}>{me.display_name}</AppText>
+        <AppText variant="secondary" style={styles.centerText}>
+          @{me.username} · {t(`cities.${me.city_id ?? 'vienna'}`)}
+        </AppText>
+      </View>
+
+      {/* Three numbers at a glance, nothing else competes with them. */}
+      <View style={styles.glance}>
+        <Glance value={formatNumber(p.level)} label={t('profile.glanceLevel')} />
+        <View style={styles.divider} />
+        <Glance value={formatNumber(p.current_streak)} label={t('profile.glanceStreak')}
+          icon={<FlameIcon size={18} color={colors.warm} filled={p.current_streak > 0} />} />
+        <View style={styles.divider} />
+        <Glance value={formatNumber(p.month.quests)} label={t('profile.glanceMonth', { month: monthName })} />
       </View>
 
       <View style={styles.levelBlock}>
-        <View style={styles.between}>
-          <AppText style={styles.levelNumber}>{t('progress.level', { level: p.level })}</AppText>
-          <AppText variant="secondary" style={styles.tabular}>
-            {formatNumber(p.xp_total)} / {formatNumber(p.level_xp_next)} XP
-          </AppText>
-        </View>
+        <ProgressBar value={levelValue} accessibilityLabel={t('progress.levelA11y', { level: p.level })} />
+        <AppText variant="label" style={[styles.muted, styles.centerText, styles.tabular]}>
+          {t('profile.toNextLevel', { xp: formatNumber(Math.max(0, p.level_xp_next - p.xp_total)), level: p.level + 1 })}
+        </AppText>
         {shopEnabled && (
-          <Pressable accessibilityRole="button" onPress={() => router.push('/settings/shop')} style={{minHeight:44,justifyContent:'center'}}>
-            <AppText variant="bodyStrong" style={{color:colors.accent}}>{t('shop.link')}</AppText>
+          <Pressable accessibilityRole="button" onPress={() => router.push('/settings/shop')} style={styles.shop}>
+            <AppText variant="label" style={{ color: colors.accent }}>{t('shop.link')}</AppText>
           </Pressable>
         )}
-        <ProgressBar value={levelValue} accessibilityLabel={t('progress.levelA11y', { level: p.level })} />
       </View>
 
       <Section title={t('profile.weekTitle')}>
-        <WeekLine week={p.week} today={todayKey} />
-        <View style={styles.streakRow}>
-          <FlameIcon size={20} color={colors.warm} filled={p.current_streak > 0} />
-          <AppText variant="bodyStrong" style={styles.tabular}>
-            {t('profile.streakDays', { count: p.current_streak })}
-          </AppText>
-          <AppText variant="secondary" style={styles.flexEnd}>
-            {t('profile.longestStreak', { count: p.longest_streak })}
-          </AppText>
-        </View>
-        {p.max_freezes ? (
-          <View style={styles.streakRow}>
-            <FrozenDayIcon size={20} color={colors.muted} />
-            <AppText variant="secondary" style={styles.flex}>
-              {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
-            </AppText>
-          </View>
-        ) : null}
+        <WeekLine compact week={p.week} today={todayKey} />
+        <AppText variant="label" style={styles.muted}>
+          {t('profile.longestStreak', { count: p.longest_streak })}
+          {p.max_freezes ? ' · ' + t('profile.freezesShort', { count: p.streak_freezes ?? 0, max: p.max_freezes }) : ''}
+        </AppText>
       </Section>
 
       <MemoryJournal current={p.month.start} joined={me.created_at} />
@@ -193,6 +184,19 @@ function Section({ title, aside, children }: { title: string; aside?: string; ch
   );
 }
 
+function Glance({ value, label, icon }: { value: string; label: string; icon?: ReactNode }) {
+  const styles = useStyles();
+  return (
+    <View style={styles.glanceItem} accessible accessibilityLabel={`${label}: ${value}`}>
+      <View style={styles.glanceValueRow}>
+        {icon}
+        <AppText style={styles.glanceValue}>{value}</AppText>
+      </View>
+      <AppText variant="label" style={[styles.muted, styles.centerText]} numberOfLines={1}>{label}</AppText>
+    </View>
+  );
+}
+
 function MonthStat({ label, value }: { label: string; value: number }) {
   const styles = useStyles();
   return (
@@ -205,16 +209,30 @@ function MonthStat({ label, value }: { label: string; value: number }) {
 
 const useStyles = makeStyles((colors) => ({
   identity: {
-    paddingVertical: spacing.sm,
+    paddingTop: spacing.md,
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  centerText: { textAlign: 'center' },
+  muted: { color: colors.muted },
+  glance: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.lg,
+    paddingVertical: spacing.lg,
+    borderRadius: 22,
+    backgroundColor: colors.surface,
   },
+  glanceItem: { flex: 1, alignItems: 'center', gap: 2, paddingHorizontal: spacing.xs },
+  glanceValueRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  glanceValue: { fontFamily: fonts.headingBold, fontSize: 28, lineHeight: 34, color: colors.text, fontVariant: ['tabular-nums'] },
+  divider: { width: 1, alignSelf: 'stretch', marginVertical: spacing.xs, backgroundColor: colors.line },
+  shop: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1, gap: 2 },
   flexEnd: { flex: 1, textAlign: 'right' },
   tabular: { fontVariant: ['tabular-nums'] },
   levelBlock: {
     gap: spacing.sm,
+    paddingHorizontal: spacing.sm,
   },
   levelNumber: {
     fontFamily: fonts.headingBold,

@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTabBarSpace } from '@/lib/glass';
+import { nativeGlass, useTabBarSpace } from '@/lib/glass';
 
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
@@ -28,14 +28,17 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
   const showing = expanded && !!detail;
   const [pulling, setPulling] = useState(false);
   const colors = useColors();
-  const tabSpace = useTabBarSpace();
+  const insets = useSafeAreaInsets();
+  // Apple's tab bar insets the scroll view itself; our floating bar needs room.
+  const barSpace = useTabBarSpace();
+  const tabSpace = nativeGlass ? 0 : barSpace;
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={nativeGlass ? [] : ['top']}>
       <ScrollView
         style={showing ? { display: 'none' } : undefined}
         overScrollMode="never"
         alwaysBounceHorizontal={false}
-        contentInsetAdjustmentBehavior="never"
+        contentInsetAdjustmentBehavior={nativeGlass ? 'automatic' : 'never'}
         contentContainerStyle={[styles.content, column, { paddingBottom: spacing.xxxl + tabSpace }]}
         keyboardShouldPersistTaps="handled"
         refreshControl={
@@ -69,7 +72,7 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
         {children}
       </ScrollView>
       {showing && (
-        <View style={{ flex: 1, paddingTop: 0 }}>
+        <View style={{ flex: 1, paddingTop: nativeGlass ? insets.top : 0 }}>
           <View style={[styles.header, { paddingHorizontal: layout.screenPadding }]}>
             <AppText variant="title" accessibilityRole="header" style={styles.title}>{detail.title}</AppText>
             <Pressable accessibilityRole="button" style={styles.switcher} onPress={() => setExpanded(false)}>
@@ -77,7 +80,7 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
             </Pressable>
           </View>
           <ScrollView contentInsetAdjustmentBehavior="never" keyboardShouldPersistTaps="handled"
-            contentContainerStyle={[styles.content, column, { paddingBottom: spacing.xxxl + tabSpace }]}>
+            contentContainerStyle={[styles.content, column, { paddingBottom: spacing.xxxl + (nativeGlass ? insets.bottom + 90 : tabSpace) }]}>
             {detail.content}
           </ScrollView>
         </View>

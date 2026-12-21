@@ -341,3 +341,10 @@ The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for
 - Alle Tabs haben denselben Kopf: Zeichen links, Aktionen rechts. Den Seitennamen hören nur Screenreader.
 - Die Tab-Leiste schwebt über dem Inhalt, mit Liquid Glass auf iOS 26 (sonst helle Fläche mit Schatten). Man kann mit dem Finger über die Leiste ziehen, um Tabs zu wechseln, und die Seiten selbst wischen.
 - Karte: im Tab eine eingerahmte Vorschau, die Wischen durchlässt. Antippen öffnet die echte Karte im Vollbild (`/map-full`).
+
+## Update: Apple-Leiste zurück, Karte groß, Feed und Profil ruhiger
+
+- iOS 26: wieder die echte Apple Liquid-Glass-Tableiste (`NativeTabs`), mit Schieben über die Leiste. Wischen auf der Seite wechselt den Tab (ohne Mitgleiten). Andere Geräte: Pager mit mitlaufender Pille wie zuvor.
+- Karte: füllt fast die ganze Seite, Filter als kleine Glas-Leiste oben links, Vollbild-Knopf oben rechts, Infos als eine kleine Zeile darunter. Wischen geht über die Karte hinweg.
+- Feed: Profilbild im Kopf, Doppeltipp aufs Foto gibt ein Herz, Emoji-Knopf entfernt (lange drücken bleibt), gefülltes Herz wenn geliked.
+- Profil: Bild und Name mittig, drei Zahlen auf einen Blick (Level, Streak, Quests im Monat), eine Zeile bis zum nächsten Level, kompakte Woche.

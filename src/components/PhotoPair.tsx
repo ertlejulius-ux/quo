@@ -2,7 +2,7 @@ import { GlassView } from 'expo-glass-effect';
 import { useGlassEnabled } from '@/lib/glass';
 import { Image } from 'expo-image';
 import { X } from 'lucide-react-native';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ import { IconButton } from './IconButton';
 
 type Props = {
   onLongPress?: () => void;
+  onDoubleTap?: () => void; // e.g. like a friend's post; a single tap still opens the photo
   backUri?: string | null;
   frontUri?: string | null;
   label: string; // what the screen reader hears, e.g. the quest title
@@ -22,7 +23,7 @@ type Props = {
 // trailing edge. Tap the selfie to swap which one is large; tap the large one to open
 // it full screen. Both have labelled buttons, so nothing depends on the gesture.
 // Never fall back to another photo while one is loading: an empty tint stays empty.
-export function PhotoPair({ onLongPress, backUri, frontUri, label }: Props) {
+export function PhotoPair({ onLongPress, onDoubleTap, backUri, frontUri, label }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const glass = useGlassEnabled();
@@ -30,6 +31,25 @@ export function PhotoPair({ onLongPress, backUri, frontUri, label }: Props) {
   const { t } = useTranslation();
   const [swapped, setSwapped] = useState(false);
   const [viewer, setViewer] = useState(false);
+  const lastTap = useRef(0);
+  const pending = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(pending.current), []);
+
+  function tap() {
+    if (!onDoubleTap) {
+      if (main) setViewer(true);
+      return;
+    }
+    const now = Date.now();
+    clearTimeout(pending.current);
+    if (now - lastTap.current < 280) {
+      lastTap.current = 0;
+      onDoubleTap();
+      return;
+    }
+    lastTap.current = now;
+    pending.current = setTimeout(() => { if (main) setViewer(true); }, 280);
+  }
 
   const main = swapped ? frontUri : backUri;
   const inset = swapped ? backUri : frontUri;
@@ -42,7 +62,7 @@ export function PhotoPair({ onLongPress, backUri, frontUri, label }: Props) {
         <Pressable
           style={StyleSheet.absoluteFill}
           onLongPress={onLongPress}
-          onPress={() => main && setViewer(true)}
+          onPress={tap}
           accessibilityRole="imagebutton"
           accessibilityLabel={`${label}. ${mainName}. ${t('photo.open')}`}
           accessibilityState={{ disabled: !main }}

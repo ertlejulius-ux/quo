@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Maximize2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { shareDelayHours, useFriendsMap, usePlaceSharing } from '@/api/places';
@@ -10,66 +11,84 @@ import { GlassSurface } from '@/components/GlassSurface';
 import { MapPermission } from '@/components/MapPermission';
 import { type MapLayer, PlacesMap } from '@/components/PlacesMap';
 import { Screen } from '@/components/Screen';
-import { SegmentedControl } from '@/components/SegmentedControl';
 import { ErrorView } from '@/components/StateViews';
 import { useMyMap } from '@/hooks/queries';
+import { feedback } from '@/lib/haptics';
 import { useGlassEnabled } from '@/lib/glass';
-import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
+import { makeStyles, spacing, useColors } from '@/theme';
 
-// The map tab: a framed preview with room around it, so a swipe anywhere on the
-// page still goes to the next tab. Tap the preview to open the real map.
+const layers: MapLayer[] = ['all', 'mine', 'friends'];
+
+// The map tab is mostly map: a framed preview that lets sideways swipes through
+// to the next tab. Small glass controls sit on it. Tap the map to open it full screen.
 export default function MapScreen() {
   const styles = useStyles();
   const colors = useColors();
   const glass = useGlassEnabled();
   const { t } = useTranslation();
-  const { height } = useWindowDimensions();
   const map = useMyMap();
   const friendsMap = useFriendsMap();
   const sharing = usePlaceSharing();
   const [layer, setLayer] = useState<MapLayer>('all');
   const hours = shareDelayHours();
+  const { height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  // Fills the page between the top and the tab bar, leaving room for one line of info.
+  const mapHeight = Math.max(320, height - insets.top - insets.bottom - 250);
+  const openFull = () => router.push({ pathname: '/map-full', params: { layer } });
 
   return (
     <Screen title={t('tabs.map')} onRefresh={() => Promise.all([map.refetch(), friendsMap.refetch()])}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('map.open')}
-        accessibilityHint={t('map.openHint')}
-        onPress={() => router.push({ pathname: '/map-full', params: { layer } })}
-        style={[styles.frame, { height: Math.max(260, Math.min(460, height * 0.48)) }]}
-      >
-        <PlacesMap layer={layer} interactive={false} />
-        <View style={[styles.open, !glass && styles.openSolid]} pointerEvents="none">
-          {glass ? <GlassSurface radius={20} /> : null}
-          <Maximize2 size={15} color={colors.text} />
-          <AppText variant="label">{t('map.open')}</AppText>
-        </View>
-      </Pressable>
-
-      <SegmentedControl
-        value={layer}
-        onChange={setLayer}
-        options={[
-          { value: 'all', label: t('map.all') },
-          { value: 'mine', label: t('map.mine') },
-          { value: 'friends', label: t('map.friends') },
-        ]}
-      />
-      <AppText variant="secondary" style={styles.center}>
-        {t('map.summary', { mine: map.data?.places.length ?? 0, friends: friendsMap.data?.length ?? 0 })}
-      </AppText>
-      {layer === 'friends' && friendsMap.data && friendsMap.data.length === 0 ? (
-        <AppText variant="label" style={styles.center}>{t('map.emptyFriends')}</AppText>
-      ) : null}
-      {sharing.data ? (
-        <Pressable accessibilityRole="button" onPress={() => router.push('/settings')} style={styles.hint}>
-          <AppText variant="label" style={styles.flex}>
-            {sharing.data.enabled ? t('map.sharingOn', { hours }) : t('map.sharingOff')}
-          </AppText>
-          <AppText variant="label" style={{ color: colors.accent }}>{t('map.settings')}</AppText>
+      <View style={[styles.frame, { height: mapHeight }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('map.open')}
+          accessibilityHint={t('map.openHint')}
+          onPress={openFull}
+          style={styles.fill}
+        >
+          <PlacesMap layer={layer} interactive={false} />
         </Pressable>
-      ) : null}
+
+        <View style={[styles.chips, !glass && styles.solid]} accessibilityRole="tablist">
+          {glass ? <GlassSurface radius={18} /> : null}
+          {layers.map((value) => {
+            const selected = value === layer;
+            return (
+              <Pressable
+                key={value}
+                accessibilityRole="tab"
+                accessibilityState={{ selected }}
+                onPress={() => { if (!selected) feedback('tick'); setLayer(value); }}
+                style={[styles.chip, selected && { backgroundColor: colors.brand }]}
+              >
+                <AppText variant="label" style={{ color: selected ? colors.onDeep : colors.text }}>
+                  {t(`map.${value}`)}
+                </AppText>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        <Pressable accessibilityRole="button" accessibilityLabel={t('map.open')} onPress={openFull}
+          style={[styles.open, !glass && styles.solid]}>
+          {glass ? <GlassSurface radius={18} /> : null}
+          <Maximize2 size={16} color={colors.text} />
+        </Pressable>
+      </View>
+
+      <View style={styles.info}>
+        <AppText variant="label" style={styles.muted}>
+          {t('map.summary', { mine: map.data?.places.length ?? 0, friends: friendsMap.data?.length ?? 0 })}
+          {layer === 'friends' && friendsMap.data?.length === 0 ? ' · ' + t('map.emptyFriends') : ''}
+        </AppText>
+        {sharing.data ? (
+          <AppText variant="label" accessibilityRole="link" onPress={() => router.push('/settings')} style={styles.muted}>
+            {sharing.data.enabled ? t('map.sharingOn', { hours }) : t('map.sharingOff')}{' '}
+            <AppText variant="label" style={{ color: colors.accent }}>{t('map.settings')}</AppText>
+          </AppText>
+        ) : null}
+      </View>
       <MapPermission />
       {map.isError ? <ErrorView error={map.error} onRetry={() => map.refetch()} /> : null}
     </Screen>
@@ -78,33 +97,31 @@ export default function MapScreen() {
 
 const useStyles = makeStyles((colors) => ({
   frame: {
-    borderRadius: 24,
+    borderRadius: 28,
     overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: colors.line,
     backgroundColor: colors.surface,
   },
+  fill: { flex: 1 },
+  chips: {
+    position: 'absolute',
+    top: spacing.md,
+    left: spacing.md,
+    flexDirection: 'row',
+    padding: 3,
+    borderRadius: 18,
+  },
+  chip: { paddingHorizontal: spacing.md, minHeight: 30, justifyContent: 'center', borderRadius: 15 },
   open: {
     position: 'absolute',
+    top: spacing.md,
     right: spacing.md,
-    bottom: spacing.md,
-    flexDirection: 'row',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     alignItems: 'center',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.md,
-    minHeight: 36,
-    borderRadius: 20,
+    justifyContent: 'center',
   },
-  openSolid: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
-  center: { textAlign: 'center' },
-  flex: { flex: 1 },
-  hint: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    minHeight: layout.minTouchSize,
-    paddingHorizontal: spacing.md,
-    borderRadius: radius.card,
-    backgroundColor: colors.tint,
-  },
+  solid: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  info: { alignItems: 'center', gap: 2 },
+  muted: { color: colors.muted, textAlign: 'center' },
 }));

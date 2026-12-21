@@ -489,7 +489,12 @@
     "monthDays": "active days",
     "weekTitle": "This week",
     "streakDays_one": "{{count}} day in a row",
-    "streakDays_other": "{{count}} days in a row"
+    "streakDays_other": "{{count}} days in a row",
+    "glanceLevel": "Level",
+    "glanceStreak": "day streak",
+    "glanceMonth": "quests in {{month}}",
+    "toNextLevel": "{{xp}} XP to level {{level}}",
+    "freezesShort": "{{count}}/{{max}} streak protection"
   },
   "settings": {
     "previewStamp": "Preview quest completion",

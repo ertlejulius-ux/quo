@@ -489,7 +489,12 @@
     "monthDays": "aktive Tage",
     "weekTitle": "Diese Woche",
     "streakDays_one": "{{count}} Tag in Folge",
-    "streakDays_other": "{{count}} Tage in Folge"
+    "streakDays_other": "{{count}} Tage in Folge",
+    "glanceLevel": "Level",
+    "glanceStreak": "Tage Streak",
+    "glanceMonth": "Quests im {{month}}",
+    "toNextLevel": "Noch {{xp}} XP bis Level {{level}}",
+    "freezesShort": "{{count}}/{{max}} Streak-Schutz"
   },
   "settings": {
     "previewStamp": "Questabschluss testen",

@@ -3,8 +3,8 @@ import { usePersonal } from '@/store/style';
 import { useState } from 'react';
 import { EmojiSheet } from './EmojiSheet';
 import { router } from 'expo-router';
-import { Heart, SmilePlus, MessageCircle, MoreHorizontal } from 'lucide-react-native';
-import { Pressable, View } from 'react-native';
+import { Heart, MessageCircle, MoreHorizontal } from 'lucide-react-native';
+import { Animated, Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { FeedItem } from '@/api/types';
@@ -12,6 +12,8 @@ import { formatPostTime } from '@/i18n/format';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
+import { Avatar } from './Avatar';
+import { feedback } from '@/lib/haptics';
 
 import { IconButton } from './IconButton';
 import { SelfieReply } from './SelfieReply';
@@ -41,6 +43,17 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
     try { await onReact(glyph === mine ? null : glyph); }
     finally { setBusy(false); }
   }
+  const [burst] = useState(() => new Animated.Value(0));
+  // Double tap on the photo: like it (never unlikes) with a short heart.
+  function likeByTap() {
+    feedback('reaction');
+    burst.setValue(0);
+    Animated.sequence([
+      Animated.spring(burst, { toValue: 1, friction: 5, tension: 120, useNativeDriver: true }),
+      Animated.timing(burst, { toValue: 0, duration: 260, delay: 280, useNativeDriver: true }),
+    ]).start();
+    if (!mine) void react(quick);
+  }
   const compact = usePersonal('compact');
   const styles = useStyles();
   const colors = useColors();
@@ -55,12 +68,12 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
           accessibilityLabel={t('feed.openProfileA11y', { name: item.display_name })}
           style={({ pressed }) => [styles.headerPerson, pressed && styles.pressed]}
         >
-
+          <Avatar name={item.display_name} path={item.avatar_path} size={34} />
           <View style={styles.headerText}>
-            <AppText variant="bodyStrong" numberOfLines={1} style={{flexShrink: 1}}>
+            <AppText variant="bodyStrong" numberOfLines={1}>
               {item.is_own ? t('feed.you') : item.display_name}
             </AppText>
-            <AppText variant="label">
+            <AppText variant="label" style={{ color: colors.muted }}>
               {formatPostTime(item.created_at)}
               {item.streak && item.streak > 1 ? ` · ${t('feed.streakShort', { count: item.streak })}` : ''}
             </AppText>
@@ -74,7 +87,10 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
       </View>
 
       <View style={[styles.print, compact && {maxWidth:270}]}>
-        <ProofPhoto onLongPress={emojiEnabled ? () => setPicking(true) : undefined} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+        <ProofPhoto onDoubleTap={likeByTap} onLongPress={emojiEnabled ? () => setPicking(true) : undefined} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+        <Animated.View pointerEvents="none" style={[styles.burst, { opacity: burst, transform: [{ scale: burst.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1.1] }) }] }]}>
+          <Heart size={88} color="#FFFFFA" fill="#FFFFFA" strokeWidth={1.5} />
+        </Animated.View>
       </View>
 
       <View style={styles.footer}>
@@ -92,13 +108,12 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
             accessibilityRole="button" accessibilityState={{ selected: !!mine }}
             accessibilityLabel={(mine ?? quick) + ' · ' + item.flame_count}
             style={({ pressed }) => [styles.action, pressed && styles.pressed]}>
-            {shown ? <AppText style={{fontSize:20}}>{shown}</AppText> :
-              quick === '❤️' ? <Heart size={22} strokeWidth={1.8} color={colors.text}/> : <AppText>{quick}</AppText>}
+            {shown === '❤️' ? <Heart size={23} strokeWidth={1.8} color={colors.warm} fill={colors.warm} /> : shown ? <AppText style={{fontSize:20}}>{shown}</AppText> :
+              quick === '❤️' ? <Heart size={23} strokeWidth={1.8} color={colors.text}/> : <AppText>{quick}</AppText>}
             {item.flame_count > 0 && <AppText variant="bodyStrong" style={styles.count}>
               {item.reactions?.filter(r=>r.glyph!==(mine ?? quick)).slice(0,2).map(r=>r.glyph).join('')}{' '}{item.flame_count}
             </AppText>}
           </Pressable>
-          {emojiEnabled && <IconButton plain icon={<SmilePlus size={21} color={colors.text} />} onPress={() => setPicking(true)} accessibilityLabel={t('emoji.open')} />}
           {emojiEnabled && picking && <EmojiSheet reactions={item.reactions ?? []} selected={mine}
             close={() => setPicking(false)} onSelect={react} />}
           {repliesEnabled && <SelfieReply item={item} marked={hasReply} />}
@@ -121,8 +136,10 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
 
 const useStyles = makeStyles((colors) => ({
   print: { alignSelf: 'center', width: '100%' },
+  burst: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   post: {
-    gap: spacing.md,
+    gap: spacing.sm,
+    paddingBottom: spacing.lg,
   },
   header: {
     flexDirection: 'row',
@@ -136,7 +153,6 @@ const useStyles = makeStyles((colors) => ({
     gap: spacing.md,
   },
   headerText: {
-    flexDirection: 'row', alignItems: 'center', gap: spacing.sm,
     flex: 1,
   },
   footer: {
@@ -149,6 +165,7 @@ const useStyles = makeStyles((colors) => ({
     minWidth: 94,
     flex: 1,
     paddingTop: spacing.sm,
+    gap: 2,
   },
   actions: {
     flexDirection: 'row',
