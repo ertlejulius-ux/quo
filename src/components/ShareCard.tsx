@@ -39,7 +39,7 @@ export const ShareCard = forwardRef<ViewInstance, Props>(function ShareCard(
       )}
       <View style={styles.body}>
         <View style={styles.top}>
-          <AppText style={styles.brand}>quo</AppText>
+          <RevealMark size={26} color={colors.onDeep} />
           {headline ? <AppText style={styles.headline}>{headline}</AppText> : null}
         </View>
         <View style={styles.row}>

@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useTabBarSpace } from '@/lib/glass';
+
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
@@ -11,14 +13,14 @@ type Props = {
   title: string;
   subtitle?: string;
   detail?: { title: string; content: ReactNode };
-  brand?: boolean; // show the quo wordmark instead of the title (Today only)
   headerRight?: ReactNode; // e.g. the streak pill
   children?: ReactNode;
   onRefresh?: () => Promise<unknown>; // pull down to reload
 };
 
-// Base layout for every tab screen: sand background, safe area, side margin 20, big title.
-export function Screen({ title, detail, subtitle, brand, headerRight, children, onRefresh }: Props) {
+// Base layout for every tab screen: the same top everywhere (mark left, actions right),
+// side margin 20, room for the floating tab bar at the bottom.
+export function Screen({ title, detail, subtitle, headerRight, children, onRefresh }: Props) {
   const styles = useStyles();
   const { width } = useWindowDimensions();
   const column = { maxWidth: width >= 1024 ? 560 : 520 };
@@ -26,6 +28,7 @@ export function Screen({ title, detail, subtitle, brand, headerRight, children, 
   const showing = expanded && !!detail;
   const [pulling, setPulling] = useState(false);
   const colors = useColors();
+  const tabSpace = useTabBarSpace();
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView
@@ -33,7 +36,7 @@ export function Screen({ title, detail, subtitle, brand, headerRight, children, 
         overScrollMode="never"
         alwaysBounceHorizontal={false}
         contentInsetAdjustmentBehavior="never"
-        contentContainerStyle={[styles.content, column]}
+        contentContainerStyle={[styles.content, column, { paddingBottom: spacing.xxxl + tabSpace }]}
         keyboardShouldPersistTaps="handled"
         refreshControl={
           onRefresh ? (
@@ -50,13 +53,10 @@ export function Screen({ title, detail, subtitle, brand, headerRight, children, 
         }
       >
         <View style={styles.header}>
-          {brand ? (
-            <Logo size={40} />
-          ) : (
-            <AppText variant="title" accessibilityRole="header" style={styles.title}>
-              {title}
-            </AppText>
-          )}
+          {/* Same top on every tab: the mark, the page name only for screen readers. */}
+          <View accessible accessibilityRole="header" accessibilityLabel={title}>
+            <Logo size={30} />
+          </View>
           <View style={styles.actions}>
             {detail && <Pressable accessibilityRole="button" accessibilityState={{ expanded: showing }}
               style={styles.switcher} onPress={() => setExpanded(!showing)}>
@@ -77,7 +77,7 @@ export function Screen({ title, detail, subtitle, brand, headerRight, children, 
             </Pressable>
           </View>
           <ScrollView contentInsetAdjustmentBehavior="never" keyboardShouldPersistTaps="handled"
-            contentContainerStyle={[styles.content, column]}>
+            contentContainerStyle={[styles.content, column, { paddingBottom: spacing.xxxl + tabSpace }]}>
             {detail.content}
           </ScrollView>
         </View>

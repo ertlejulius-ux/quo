@@ -137,7 +137,7 @@
   },
   "age": {
     "title": "Wann hast du Geburtstag?",
-    "subtitle": "Quo ist ab 18 Jahren.",
+    "subtitle": "Die App ist ab 18 Jahren.",
     "day": "Tag",
     "month": "Monat",
     "year": "Jahr",
@@ -199,8 +199,8 @@
     "inviteCodeHint": "Von Freunden bekommen? Dann gibt es Bonus-XP."
   },
   "blocked": {
-    "title": "Quo ist ab 18",
-    "text": "Laut deinem Geburtsdatum bist du noch keine 18. Deshalb kannst du Quo leider noch nicht nutzen. Wir freuen uns, wenn du wiederkommst."
+    "title": "Erst ab 18",
+    "text": "Laut deinem Geburtsdatum bist du noch keine 18. Deshalb kannst du die App leider noch nicht nutzen. Wir freuen uns, wenn du wiederkommst."
   },
   "tiers": {
     "easy": "Easy",
@@ -459,7 +459,7 @@
     "a11y": "Karte mit deinen Orten und Orten von Freunden",
     "allowLocation": "Standort erlauben",
     "loadCity": "Stadtplan von OpenStreetMap laden",
-    "locationHint": "Optional speichert Quo beim Abschluss den Ort für deine private Karte.",
+    "locationHint": "Optional speichern wir beim Abschluss den Ort für deine private Karte.",
     "all": "Alle",
     "mine": "Meine",
     "friends": "Freunde",
@@ -468,7 +468,9 @@
     "sharingOff": "Freunde sehen deine Orte nicht. Du kannst das in den Einstellungen ändern.",
     "sharingOn": "Freunde sehen deine Orte nach {{hours}} Stunden.",
     "emptyFriends": "Noch keine Orte von Freunden. Sie erscheinen, wenn Freunde teilen.",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "open": "Karte öffnen",
+    "openHint": "Öffnet die Karte im Vollbild zum Verschieben und Zoomen."
   },
   "profile": {
     "title": "Profil",
@@ -644,17 +646,17 @@
   "share": {
     "title": "Teil deinen Moment",
     "button": "Story teilen",
-    "dialogTitle": "Quo teilen",
+    "dialogTitle": "App teilen",
     "cardStreak_one": "{{count}} Tag",
     "cardStreak_other": "{{count}} Tage",
     "cardMilestone_one": "{{count}} Tag in Folge",
     "cardMilestone_other": "{{count}} Tage in Folge",
-    "cardInvite": "Mach mit bei quo · Code {{code}}",
-    "inviteMessage": "Jeden Tag eine kleine Quest in deiner Stadt. Mach mit bei quo: {{link}} (Code: {{code}}) {{hashtag}}",
-    "questMessage": "Heute geschafft: {{quest}}. Mach mit bei quo, Code {{code}}",
-    "previewNote": "Das verlässt Quo: nur diese Karte, ohne Ort. Du entscheidest, ob sie geteilt wird.",
+    "cardInvite": "Mach mit · Code {{code}}",
+    "inviteMessage": "Jeden Tag eine kleine Quest in deiner Stadt. Mach mit: {{link}} (Code: {{code}}) {{hashtag}}",
+    "questMessage": "Heute geschafft: {{quest}}. Mach mit, Code {{code}}",
+    "previewNote": "Nur diese Karte verlässt die App, ohne Ort. Du entscheidest, ob sie geteilt wird.",
     "withPhoto": "Mein Foto auf die Karte",
-    "resultMessage": "Heute geschafft: +{{xp}} XP. Mach mit bei quo, Code {{code}}"
+    "resultMessage": "Heute geschafft: +{{xp}} XP. Mach mit, Code {{code}}"
   },
   "invite": {
     "title": "Freunde einladen",
@@ -730,16 +732,16 @@
       "referral_reward": "{{name}} hat die erste Quest geschafft: +{{xp}} XP für dich",
       "achievement": "Neues Badge",
       "challenge_reached": "Gemeinsames Ziel erreicht",
-      "broadcast": "News von quo"
+      "broadcast": "Neuigkeiten"
     }
   },
   "gate": {
-    "updateTitle": "Bitte aktualisiere quo",
+    "updateTitle": "Bitte aktualisiere die App",
     "updateText": "Diese Version wird nicht mehr unterstützt. Die neue Version gibt es im Store.",
     "updateButton": "Jetzt aktualisieren",
-    "softUpdateTitle": "Eine neue Version von quo ist da.",
+    "softUpdateTitle": "Eine neue Version ist da.",
     "maintenanceTitle": "Kurze Pause",
-    "maintenanceText": "Wir machen quo gerade besser. Bitte versuch es gleich nochmal.",
+    "maintenanceText": "Wir machen die App gerade besser. Bitte versuch es gleich nochmal.",
     "bannedTitle": "Konto gesperrt",
     "bannedText": "Dein Konto wurde wegen eines Verstoßes gegen unsere Regeln gesperrt. Bei Fragen schreib an den Support."
   },

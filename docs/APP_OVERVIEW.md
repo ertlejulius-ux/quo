@@ -334,3 +334,10 @@ The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for
 - Dafür entfällt die native Liquid-Glass-Leiste von iOS 26. Die eigene Pillen-Leiste gilt auf allen Geräten.
 - Events: keine Chip-Leiste mehr. Kategorien sind eine ruhige Textzeile mit Farbpunkt, "Quellen und Programme" steht am Ende der Liste.
 - Leere und Lade-Zustände sitzen in der Mitte der freien Fläche. Das Quest-Plakat ist niedriger und der Inhalt steht mittig.
+
+## Update: Kein Name, gleicher Kopf, Glas-Leiste, Karten-Vorschau
+
+- Noch kein fester Name: Überall steht statt des Schriftzugs das neutrale Zeichen (die Quadrate). Texte sagen "die App" statt eines Namens. Das URL-Schema `quo://` und die Bundle-IDs bleiben technisch gleich.
+- Alle Tabs haben denselben Kopf: Zeichen links, Aktionen rechts. Den Seitennamen hören nur Screenreader.
+- Die Tab-Leiste schwebt über dem Inhalt, mit Liquid Glass auf iOS 26 (sonst helle Fläche mit Schatten). Man kann mit dem Finger über die Leiste ziehen, um Tabs zu wechseln, und die Seiten selbst wischen.
+- Karte: im Tab eine eingerahmte Vorschau, die Wischen durchlässt. Antippen öffnet die echte Karte im Vollbild (`/map-full`).

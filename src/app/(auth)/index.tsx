@@ -19,7 +19,7 @@ export default function WelcomeScreen() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <StatusBar style="light" />
       <View style={styles.wordmark}>
-        <Logo size={Math.min(width * 0.55, 215)} color={colors.onDeep} />
+        <Logo size={Math.min(width * 0.3, 112)} color={colors.onDeep} />
       </View>
       <View style={styles.bottom}>
         <AppText variant="display" accessibilityRole="header" style={styles.headline}>

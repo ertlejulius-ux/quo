@@ -1,9 +1,11 @@
-import { barHeight } from '@/lib/glass';
+import { GlassSurface } from '@/components/GlassSurface';
+import { barHeight, useGlassEnabled } from '@/lib/glass';
+import { feedback } from '@/lib/haptics';
 import { Tabs } from 'expo-router/js-tabs';
 import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { CalendarDays, Map, House, User, PanelsTopLeft } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
-import { Animated, Keyboard, Platform, Pressable, useWindowDimensions, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Keyboard, PanResponder, Platform, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -29,14 +31,20 @@ type BarProps = {
 
 function PillBar({ state, descriptors, emitter, navigateToTab, position, sidebar }: BarProps & { sidebar?: boolean }) {
   const colors = useColors();
+  const glass = useGlassEnabled();
   const insets = useSafeAreaInsets();
   const [width, setWidth] = useState(0);
+  const [left, setLeft] = useState(0);
+  const track = useRef<React.ComponentRef<typeof View>>(null);
   const [hidden, setHidden] = useState(Keyboard.isVisible());
+  const [preview, setPreview] = useState<number>();
   const count = state.routes.length;
   const current = state.index;
   const cell = width / Math.max(1, count);
   // Without a pager (web sidebar) the pill is moved by a short animation instead.
   const [still] = useState(() => new Animated.Value(0));
+  // While a finger slides along the bar, the pill sits under the finger.
+  const [scrub] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     const show = Keyboard.addListener('keyboardDidShow', () => setHidden(true));
@@ -52,11 +60,31 @@ function PillBar({ state, descriptors, emitter, navigateToTab, position, sidebar
   }, [current, position, still]);
 
   function select(index: number) {
-    const target = state.routes[index];
+    const target = state.routes[Math.min(count - 1, Math.max(0, index))];
     if (!target) return;
     const event = emitter.emit({ type: 'tabPress', target: target.key, canPreventDefault: true });
-    if (index !== state.index && !event.defaultPrevented) navigateToTab(target.key);
+    if (target.key !== state.routes[state.index]?.key && !event.defaultPrevented) navigateToTab(target.key);
   }
+
+  const offset = (pageX: number) => Math.max(0, Math.min(width - cell, pageX - left - cell / 2));
+  function drag(pageX: number) {
+    const x = offset(pageX);
+    scrub.setValue(x);
+    const next = Math.round(x / cell);
+    if (next !== preview) feedback('tick');
+    setPreview(next);
+  }
+  const slide = PanResponder.create({
+    onMoveShouldSetPanResponderCapture: (_, g) => cell > 0 && Math.abs(g.dx) > 4 && Math.abs(g.dx) > Math.abs(g.dy),
+    onPanResponderGrant: (e) => drag(e.nativeEvent.pageX),
+    onPanResponderMove: (e) => drag(e.nativeEvent.pageX),
+    onPanResponderRelease: (e) => {
+      const index = Math.round(offset(e.nativeEvent.pageX) / cell);
+      setPreview(undefined);
+      select(index);
+    },
+    onPanResponderTerminate: () => setPreview(undefined),
+  });
 
   if (sidebar) return (
     <View style={{ width: 216, padding: 18, gap: 8, justifyContent: 'center', backgroundColor: colors.bg }}>
@@ -79,18 +107,29 @@ function PillBar({ state, descriptors, emitter, navigateToTab, position, sidebar
 
   const progress = (position ?? still) as Animated.Value;
   const range = state.routes.map((_, i) => i);
-  const translateX = cell > 0 && count > 1
+  const follow = cell > 0 && count > 1
     ? progress.interpolate({ inputRange: range, outputRange: range.map((i) => i * cell), extrapolate: 'clamp' })
     : 0;
+  const active = preview ?? current;
   return (
-    <View style={{ backgroundColor: colors.bg, paddingBottom: Math.max(10, insets.bottom), paddingHorizontal: 14 }}>
-      <View style={{ borderRadius: barHeight / 2, padding: 6, backgroundColor: colors.surface }}>
-        <View
-          onLayout={e => setWidth(e.nativeEvent.layout.width)}
+    // Floats above the pages, so content scrolls underneath the glass.
+    <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0,
+      paddingBottom: Math.max(10, insets.bottom), paddingHorizontal: 14 }}>
+      <View style={[{ borderRadius: barHeight / 2, padding: 6 }, glass ? null : {
+        backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line,
+        shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 8,
+      }]}>
+        {glass ? <GlassSurface radius={barHeight / 2} /> : null}
+        <View ref={track} collapsable={false} {...slide.panHandlers}
+          onLayout={e => {
+            setWidth(e.nativeEvent.layout.width);
+            track.current?.measureInWindow((x) => setLeft(x));
+          }}
           style={{ flexDirection: 'row', height: 48 }}>
           {cell > 0 && <Animated.View pointerEvents="none" style={{
             position: 'absolute', left: 0, top: 0, height: 48, width: cell,
-            borderRadius: 24, backgroundColor: colors.brand, transform: [{ translateX }],
+            borderRadius: 24, backgroundColor: colors.brand,
+            transform: [{ translateX: preview !== undefined ? scrub : follow }],
           }} />}
           {state.routes.map((route, i) => {
             const Icon = icons[route.name as keyof typeof icons];
@@ -101,7 +140,7 @@ function PillBar({ state, descriptors, emitter, navigateToTab, position, sidebar
                 onPress={() => select(i)}
                 onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
                 style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <Icon size={22} strokeWidth={1.8} color={current === i ? colors.onDeep : colors.muted} />
+                <Icon size={22} strokeWidth={1.8} color={active === i ? colors.onDeep : colors.text} />
               </Pressable>
             );
           })}
@@ -143,8 +182,8 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
         sceneStyle: { backgroundColor: colors.bg },
       }}>
       <TopTabs.Screen name="friends" options={{ title: t('tabs.friends') }} />
-      {/* A map pans with the finger, so the pages stay put while it is open. Swiping onto it still works. */}
-      <TopTabs.Screen name="map" options={{ title: t('tabs.map'), swipeEnabled: false }} />
+      {/* The map tab shows a small preview; the real map opens full screen on tap. */}
+      <TopTabs.Screen name="map" options={{ title: t('tabs.map') }} />
       <TopTabs.Screen name="index" options={{ title: t('tabs.today') }} />
       <TopTabs.Protected guard={showEvents}>
         <TopTabs.Screen name="events" options={{ title: t('tabs.events') }} />

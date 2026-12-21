@@ -81,14 +81,14 @@ export default function TodayScreen() {
 
   if (today.isPending || progress.isPending) {
     return (
-      <Screen brand title={t('today.title')} headerRight={header}>
+      <Screen title={t('today.title')} headerRight={header}>
         <LoadingView />
       </Screen>
     );
   }
   if (today.isError) {
     return (
-      <Screen brand title={t('today.title')} headerRight={header}>
+      <Screen title={t('today.title')} headerRight={header}>
         <ErrorView error={today.error} onRetry={onRefresh} />
       </Screen>
     );
@@ -169,7 +169,7 @@ export default function TodayScreen() {
   );
 
   return (
-    <Screen key={d.date + d.main.id} brand title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
+    <Screen key={d.date + d.main.id} title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
       {updateAvailable && storeUrl ? (
         <Card>
           <AppText variant="bodyStrong">{t('gate.softUpdateTitle')}</AppText>

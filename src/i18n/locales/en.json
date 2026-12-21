@@ -137,7 +137,7 @@
   },
   "age": {
     "title": "When is your birthday?",
-    "subtitle": "Quo is for people aged 18 and over.",
+    "subtitle": "The app is for people aged 18 and over.",
     "day": "Day",
     "month": "Month",
     "year": "Year",
@@ -199,8 +199,8 @@
     "inviteCodeHint": "Got one from a friend? Then you get bonus XP."
   },
   "blocked": {
-    "title": "Quo is 18+",
-    "text": "According to your birthday you are not 18 yet, so you can't use Quo yet. We'd love to see you back later."
+    "title": "18+ only",
+    "text": "According to your birthday you are not 18 yet, so you can't use the app yet. We'd love to see you back later."
   },
   "tiers": {
     "easy": "Easy",
@@ -468,7 +468,9 @@
     "sharingOff": "Friends can’t see your places. You can change this in the settings.",
     "sharingOn": "Friends see your places after {{hours}} hours.",
     "emptyFriends": "No places from friends yet. They show up when friends share.",
-    "settings": "Settings"
+    "settings": "Settings",
+    "open": "Open map",
+    "openHint": "Opens the map full screen to pan and zoom."
   },
   "profile": {
     "title": "Profile",
@@ -644,17 +646,17 @@
   "share": {
     "title": "Share your moment",
     "button": "Share story",
-    "dialogTitle": "Share quo",
+    "dialogTitle": "Share the app",
     "cardStreak_one": "{{count}} day",
     "cardStreak_other": "{{count}} days",
     "cardMilestone_one": "{{count}} day in a row",
     "cardMilestone_other": "{{count}} days in a row",
-    "cardInvite": "Join me on quo · code {{code}}",
-    "inviteMessage": "A small quest in your city every day. Join me on quo: {{link}} (code: {{code}}) {{hashtag}}",
-    "questMessage": "Done today: {{quest}}. Join me on quo, code {{code}}",
-    "previewNote": "This is all that leaves Quo: just this card, with no place. You decide whether it's shared.",
+    "cardInvite": "Join me · code {{code}}",
+    "inviteMessage": "A small quest in your city every day. Join me: {{link}} (code: {{code}}) {{hashtag}}",
+    "questMessage": "Done today: {{quest}}. Join me, code {{code}}",
+    "previewNote": "Only this card leaves the app, with no place. You decide whether it's shared.",
     "withPhoto": "Put my photo on the card",
-    "resultMessage": "Done today: +{{xp}} XP. Join me on quo, code {{code}}"
+    "resultMessage": "Done today: +{{xp}} XP. Join me, code {{code}}"
   },
   "invite": {
     "title": "Invite friends",
@@ -730,16 +732,16 @@
       "referral_reward": "{{name}} finished their first quest: +{{xp}} XP for you",
       "achievement": "New badge",
       "challenge_reached": "Community goal reached",
-      "broadcast": "News from quo"
+      "broadcast": "News"
     }
   },
   "gate": {
-    "updateTitle": "Please update quo",
+    "updateTitle": "Please update the app",
     "updateText": "This version is no longer supported. Get the new version from the store.",
     "updateButton": "Update now",
-    "softUpdateTitle": "A new version of quo is available.",
+    "softUpdateTitle": "A new version is available.",
     "maintenanceTitle": "Short break",
-    "maintenanceText": "We are improving quo right now. Please try again in a moment.",
+    "maintenanceText": "We are improving the app right now. Please try again in a moment.",
     "bannedTitle": "Account suspended",
     "bannedText": "Your account was suspended for breaking our rules. If you have questions, contact support."
   },

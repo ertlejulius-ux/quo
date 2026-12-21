@@ -1,9 +1,18 @@
 import { isGlassEffectAPIAvailable, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { useSyncExternalStore } from 'react';
 import { AccessibilityInfo, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { spacing } from '@/theme';
 
 export const nativeGlass = Platform.OS === 'ios' && isGlassEffectAPIAvailable() && isLiquidGlassAvailable();
 export const barHeight = 60;
+
+// Space the floating tab bar takes at the bottom of a tab screen.
+export function useTabBarSpace() {
+  const insets = useSafeAreaInsets();
+  return barHeight + Math.max(10, insets.bottom) + spacing.md;
+}
 
 // One shared accessibility subscription for all visible glass controls.
 let enabled = nativeGlass;
