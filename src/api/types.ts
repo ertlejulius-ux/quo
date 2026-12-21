@@ -57,6 +57,8 @@ export type Today = {
   completed_slot: 'main' | 'easy' | null;
   boss_completed: boolean;
   rerolls_left?: number;
+  alt_rolls?: number;
+  alt_rolls_left?: number;
   boost?: ActiveBoost | null;
 };
 

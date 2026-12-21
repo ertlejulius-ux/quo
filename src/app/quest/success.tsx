@@ -1,5 +1,5 @@
 import { QuestStamp } from '@/components/QuestStamp';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { Share2 } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, ScrollView, Switch, View, type ViewInstance } from 'react-native';
@@ -17,6 +17,7 @@ import { formatNumber } from '@/i18n/format';
 import { shareViewAsImage } from '@/lib/share';
 import { useFlag } from '@/store/remote';
 import { fonts, layout, makeStyles, spacing, useColors } from '@/theme';
+import { closeAll } from '@/lib/nav';
 
 const STATS: StatName[] = ['courage', 'curiosity', 'social', 'explorer'];
 
@@ -45,7 +46,7 @@ export default function SuccessScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const close = () => router.dismissAll();
+  const close = () => closeAll();
   const badges = result.achievements ?? [];
   const milestone = result.milestone ?? null;
   const boosted = (result.boost_multiplier ?? 1) > 1;

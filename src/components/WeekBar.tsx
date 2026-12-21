@@ -6,7 +6,6 @@ import type { WeekDay } from '@/api/types';
 import { weekStatus } from '@/lib/weekLine';
 import { makeStyles, radius, spacing } from '@/theme';
 
-import { AppText } from './AppText';
 import { WeekLine } from './WeekLine';
 
 type Props = { week: WeekDay[]; today: string };
@@ -45,7 +44,6 @@ export function WeekBar({ week, today }: Props) {
             );
           })}
         </View>
-        <AppText variant="label" style={styles.count}>{t('week.barLabel', { done })}</AppText>
       </Pressable>
       {open ? <WeekLine compact week={week} today={today} /> : null}
     </View>
@@ -60,5 +58,4 @@ const useStyles = makeStyles((colors) => ({
   complete: { backgroundColor: colors.accent },
   frozen: { backgroundColor: colors.tint, borderWidth: 1, borderColor: colors.accent },
   today: { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: colors.accent },
-  count: { fontVariant: ['tabular-nums'] },
 }));

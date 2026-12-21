@@ -23,6 +23,7 @@ import {
 } from '@/lib/auth';
 import { errorMessage } from '@/lib/errors';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
+import { goBack } from '@/lib/nav';
 
 type Channel = 'email' | 'phone';
 type Busy = null | 'apple' | 'google' | 'code';
@@ -77,7 +78,7 @@ export default function SignInScreen() {
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <IconButton
             icon={<ArrowLeft size={24} color={colors.text} />}
-            onPress={() => router.back()}
+            onPress={() => goBack()}
             accessibilityLabel={t('common.back')}
           />
           <AppText variant="title" accessibilityRole="header">

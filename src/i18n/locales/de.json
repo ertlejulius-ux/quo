@@ -244,21 +244,13 @@
     "dayOpen": "offen",
     "streakA11y_one": "Streak: {{count}} Tag",
     "streakA11y_other": "Streak: {{count}} Tage",
-    "reroll": "Quest tauschen",
-    "rerollTitle": "Quest tauschen?",
-    "rerollConfirm": "Tauschen",
     "freezes_one": "{{count}} von {{max}} Streak-Schutz: rettet deinen Streak, wenn du einen Tag verpasst.",
     "freezes_other": "{{count}} von {{max}} Streak-Schutz: rettet deinen Streak, wenn du einen Tag verpasst.",
     "nextMilestone_one": "Noch {{count}} Tag bis zum {{days}}-Tage-Meilenstein.",
     "nextMilestone_other": "Noch {{count}} Tage bis zum {{days}}-Tage-Meilenstein.",
     "questOfTheDay": "Heutige Quest",
-    "rerollText_one": "Du bekommst eine andere Quest. Danach hast du heute noch {{count}} Tausch übrig.",
-    "rerollText_other": "Du bekommst eine andere Quest. Danach hast du heute noch {{count}} Tausche übrig.",
-    "rerollsLeft_one": "Noch {{count}} Tausch heute",
-    "rerollsLeft_other": "Noch {{count}} Tausche heute",
-    "rerollNone": "Heute kannst du nicht mehr tauschen.",
     "openFeed": "Zum Feed",
-    "switchQuest": "Wechseln",
+    "switchQuest": "Alternative würfeln",
     "more": "Mehr",
     "backToQuest": "Zurück zur Quest",
     "friendsOne": "{{name}} ist heute dabei.",
@@ -602,7 +594,7 @@
     "BANNED": "Dein Konto ist gesperrt.",
     "FORBIDDEN": "Dafür fehlen dir die Rechte.",
     "FEATURE_DISABLED": "Diese Funktion ist gerade ausgeschaltet.",
-    "NO_REROLLS_LEFT": "Du hast deine Quest heute schon getauscht.",
+    "NO_REROLLS_LEFT": "Du hast heute keine Würfe mehr.",
     "TOO_MANY_TAGS": "Du kannst nicht so viele Freunde markieren.",
     "ALREADY_NUDGED": "Du hast heute schon angestupst.",
     "NUDGE_LIMIT": "Für heute hast du genug angestupst.",
@@ -1125,8 +1117,7 @@
       "before": "vor deinem Start"
     },
     "barA11y": "Woche: {{done}} von 7 Tagen geschafft",
-    "barHint": "Tippen für die einzelnen Tage",
-    "barLabel": "{{done}} von 7"
+    "barHint": "Tippen für die einzelnen Tage"
   },
   "photo": {
     "rear": "Foto vom Ort",
@@ -1281,5 +1272,18 @@
     "yes": "Ja, Orte teilen",
     "no": "Nein, nur für mich",
     "note": "Wenn du nein sagst, siehst du trotzdem Orte von Freunden, die teilen. Du siehst nur selbst deine eigenen."
+  },
+  "roll": {
+    "eyebrow": "Heute mal anders",
+    "title": "Lass den Zufall entscheiden.",
+    "text": "Du bekommst eine zufällige Alternative zur Tages-Quest. Sie bleibt für heute gespeichert.",
+    "button": "Würfeln",
+    "hint": "Startet den Wurf. Das Ergebnis wählt der Zufall.",
+    "again": "Nochmal würfeln",
+    "left_one": "Noch {{count}} Wurf heute",
+    "left_other": "Noch {{count}} Würfe heute",
+    "none": "Für heute sind keine Würfe mehr übrig.",
+    "rolling": "Der Wurf läuft",
+    "landed": "Gelandet bei: {{title}}"
   }
 }

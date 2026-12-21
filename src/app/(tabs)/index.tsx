@@ -8,7 +8,8 @@ import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { claimChallengeReward, rerollQuest } from '@/api/growth';
+import { claimChallengeReward } from '@/api/growth';
+import { AlternativeRoll } from '@/components/AlternativeRoll';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -58,12 +59,10 @@ export default function TodayScreen() {
   const announcements = useAnnouncements();
   const updateAvailable = useRemoteStore((s) => s.bootstrap?.update_available ?? false);
   const storeUrl = useRemoteStore((s) => s.bootstrap?.store_url ?? null);
-  const rerollEnabled = useFlag('quest_reroll');
   const inboxEnabled = useFlag('notifications_inbox');
   const ideasEnabled = useFlag('quest_ideas');
   const puzzleEnabled = useFlag('daily_puzzle');
   const [switching, setSwitching] = useState(false);
-  const [rerolling, setRerolling] = useState(false);
   const [claiming, setClaiming] = useState<string | null>(null);
   useReminderSync(progress.data);
 
@@ -99,30 +98,6 @@ export default function TodayScreen() {
   const dailyDone = d.completed_slot !== null;
   const open = (questId: string) => router.push({ pathname: '/quest/[id]', params: { id: questId } });
 
-  const canReroll = rerollEnabled && !dailyDone && (d.rerolls_left ?? 0) > 0;
-
-  function onReroll() {
-    Alert.alert(t('today.rerollTitle'), t('today.rerollText', { count: d.rerolls_left ?? 0 }), [
-      { text: t('common.cancel'), style: 'cancel' },
-      {
-        text: t('today.rerollConfirm'),
-        onPress: async () => {
-          setRerolling(true);
-          try {
-            const next = await rerollQuest(lang);
-            setSwitching(false);
-            feedback('reaction');
-            queryClient.setQueryData(queryKeys.today(lang), next);
-          } catch (e) {
-            Alert.alert(errorMessage(e));
-          } finally {
-            setRerolling(false);
-          }
-        },
-      },
-    ]);
-  }
-
   async function onClaim(challengeId: string) {
     setClaiming(challengeId);
     try {
@@ -153,17 +128,12 @@ export default function TodayScreen() {
   const openChallenges = (challenges.data ?? []).filter((c) => !c.ended || (c.progress >= c.target && !c.claimed));
 
   const easyBlock = (
-    <>
-      <QuestCard quest={d.easy} variant="easy" onStart={() => open(d.easy.id)} />
-      {rerollEnabled && (canReroll ? (
-        <View style={styles.rerollRow}>
-          <Button title={t('today.reroll')} variant="ghost" onPress={onReroll} loading={rerolling} style={styles.rerollButton} />
-          <AppText variant="secondary">{t('today.rerollsLeft', { count: d.rerolls_left ?? 0 })}</AppText>
-        </View>
-      ) : (
-        <AppText variant="secondary">{t('today.rerollNone')}</AppText>
-      ))}
-    </>
+    <AlternativeRoll
+      today={d}
+      lang={lang}
+      onOpen={open}
+      onRolled={(next) => queryClient.setQueryData(queryKeys.today(lang), next)}
+    />
   );
 
   const hasMore = ideasEnabled || !!d.boss || openChallenges.length > 0 || announcements.length > 0;
@@ -255,14 +225,5 @@ const styles = StyleSheet.create({
   },
   section: {
     gap: spacing.md,
-  },
-  rerollRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  rerollButton: {
-    alignSelf: 'flex-start',
   },
 });

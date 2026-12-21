@@ -244,21 +244,13 @@
     "dayOpen": "open",
     "streakA11y_one": "Streak: {{count}} day",
     "streakA11y_other": "Streak: {{count}} days",
-    "reroll": "Swap quest",
-    "rerollTitle": "Swap quest?",
-    "rerollConfirm": "Swap",
     "freezes_one": "{{count}} of {{max}} streak shields: saves your streak if you miss a day.",
     "freezes_other": "{{count}} of {{max}} streak shields: saves your streak if you miss a day.",
     "nextMilestone_one": "{{count}} more day to the {{days}}-day milestone.",
     "nextMilestone_other": "{{count}} more days to the {{days}}-day milestone.",
     "questOfTheDay": "Today's quest",
-    "rerollText_one": "You'll get a different quest. After that you have {{count}} swap left today.",
-    "rerollText_other": "You'll get a different quest. After that you have {{count}} swaps left today.",
-    "rerollsLeft_one": "{{count}} swap left today",
-    "rerollsLeft_other": "{{count}} swaps left today",
-    "rerollNone": "No swaps left today.",
     "openFeed": "Open feed",
-    "switchQuest": "Switch quest",
+    "switchQuest": "Roll an alternative",
     "more": "More",
     "backToQuest": "Back to quest",
     "friendsOne": "{{name}} is in today.",
@@ -602,7 +594,7 @@
     "BANNED": "Your account is suspended.",
     "FORBIDDEN": "You don't have permission to do this.",
     "FEATURE_DISABLED": "This feature is switched off right now.",
-    "NO_REROLLS_LEFT": "You already swapped your quest today.",
+    "NO_REROLLS_LEFT": "You have no rolls left today.",
     "TOO_MANY_TAGS": "You can't tag that many friends.",
     "ALREADY_NUDGED": "You already nudged them today.",
     "NUDGE_LIMIT": "That's enough nudging for today.",
@@ -1125,8 +1117,7 @@
       "before": "before you joined"
     },
     "barA11y": "Week: {{done}} of 7 days done",
-    "barHint": "Tap for the individual days",
-    "barLabel": "{{done}} of 7"
+    "barHint": "Tap for the individual days"
   },
   "photo": {
     "rear": "Photo of the place",
@@ -1281,5 +1272,18 @@
     "yes": "Yes, share places",
     "no": "No, keep them to myself",
     "note": "If you say no, you still see places from friends who share. Only you see your own."
+  },
+  "roll": {
+    "eyebrow": "Something different",
+    "title": "Let chance decide.",
+    "text": "You get a random alternative to today's quest. It stays saved for today.",
+    "button": "Roll",
+    "hint": "Starts the roll. Chance picks the result.",
+    "again": "Roll again",
+    "left_one": "{{count}} roll left today",
+    "left_other": "{{count}} rolls left today",
+    "none": "No rolls left for today.",
+    "rolling": "Rolling",
+    "landed": "Landed on: {{title}}"
   }
 }

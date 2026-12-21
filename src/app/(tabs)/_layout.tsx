@@ -155,7 +155,7 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
     );
   }
   return (
-    <Tabs tabBar={props => <PillBar {...props} hide={showEvents ? [] : ['events']} />}
+    <Tabs backBehavior="initialRoute" tabBar={props => <PillBar {...props} hide={showEvents ? [] : ['events']} />}
       screenOptions={{ tabBarPosition: Platform.OS === 'web' && width >= 1024 ? 'left' : 'bottom', headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}>
       <Tabs.Screen name="friends" options={{ title: t('tabs.friends') }} />
       <Tabs.Screen name="map" options={{ title: t('tabs.map') }} />

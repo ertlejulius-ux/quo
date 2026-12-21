@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { ArrowLeft, Plus } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
@@ -9,6 +8,7 @@ import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from '../AppText';
 import { IconButton } from '../IconButton';
+import { goBack } from '@/lib/nav';
 
 type Props = {
   title: string;
@@ -28,7 +28,7 @@ export function AdminScreen({ title, children, onAdd, refreshing, onRefresh }: P
       <View style={styles.header}>
         <IconButton
           icon={<ArrowLeft size={24} color={colors.text} />}
-          onPress={() => router.back()}
+          onPress={() => goBack()}
           accessibilityLabel={t('common.back')}
         />
         <AppText variant="heading" accessibilityRole="header" style={styles.title}>

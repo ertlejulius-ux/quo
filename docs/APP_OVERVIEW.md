@@ -320,3 +320,10 @@ The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for
 - **Heute:** Fortschrittsbalken statt Wochenleiste (Tippen zeigt die Tage). Das Plakat hat die Farbe der Schwierigkeit, mehr Infos und den Freunde-Stapel. Ein Tipp auf den Stapel zeigt, wer dabei ist, und Vorschläge (Freunde von Freunden).
 - **Events:** Heute und die nächsten drei Tage als große Karten nach Tagen, danach eine kompakte Liste. Campus-Quests stehen oben.
 - Entfallen: Nebel, Bezirks-Fortschritt auf dem Profil, Aufdeck-Anzeige nach der Quest.
+
+## Update: Alternative per Zufall würfeln
+
+- Auf Heute führt "Alternative würfeln" zu einem Würfel-Screen. Der Server wählt zufällig eine Quest (Easy, Explore oder Social Light, nie die Tages-Quest). Die App spielt nur die Walzen-Animation ab und landet auf dem echten Ergebnis. Bei "Bewegung reduzieren" erscheint das Ergebnis sofort.
+- Bis zu 3 Würfe pro Tag (`quests.rolls_per_day`). Ist das Flag `quest_reroll` aus, gibt es genau einen Wurf. Das Ergebnis bleibt für den Tag gespeichert.
+- Der Fortschrittsbalken der Woche zeigt keine Zahl mehr. Antippen klappt Tage und Daten auf.
+- Zurück-Wege: Unterseiten, Modals und Admin-Seiten fallen auf den Start zurück, wenn es keinen Verlauf gibt (App per Link oder Mitteilung geöffnet). Auf Android führt Zurück von jedem Tab zuerst zu Heute.

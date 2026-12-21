@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +6,7 @@ import { spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
+import { goBack } from '@/lib/nav';
 
 // Title + close button for screens that open as a modal.
 export function ModalHeader({ title }: { title: string }) {
@@ -19,7 +19,7 @@ export function ModalHeader({ title }: { title: string }) {
       </AppText>
       <IconButton
         icon={<X size={24} color={colors.text} />}
-        onPress={() => router.back()}
+        onPress={() => goBack()}
         accessibilityLabel={t('common.close')}
       />
     </View>

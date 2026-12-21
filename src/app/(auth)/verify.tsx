@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, View } from 'react-native';
@@ -12,6 +12,7 @@ import { TextField } from '@/components/TextField';
 import { sendEmailCode, sendSmsCode, verifyEmailCode, verifySmsCode } from '@/lib/auth';
 import { errorMessage } from '@/lib/errors';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
+import { goBack } from '@/lib/nav';
 
 const RESEND_SECONDS = 30;
 
@@ -68,7 +69,7 @@ export default function VerifyScreen() {
         <View style={styles.content}>
           <IconButton
             icon={<ArrowLeft size={24} color={colors.text} />}
-            onPress={() => router.back()}
+            onPress={() => goBack()}
             accessibilityLabel={t('common.back')}
           />
           <AppText variant="title" accessibilityRole="header">

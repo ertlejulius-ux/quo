@@ -19,8 +19,8 @@ import type {
 
 // ---------- Quest of the day ----------
 
-export async function rerollQuest(lang: string): Promise<Today> {
-  const { data, error } = await supabase.rpc('reroll_quest', { p_lang: lang });
+export async function rollAlternative(lang: string): Promise<Today> {
+  const { data, error } = await supabase.rpc('roll_alternative', { p_lang: lang });
   if (error) throw error;
   return data as Today;
 }

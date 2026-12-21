@@ -31,6 +31,7 @@ import { queryKeys } from '@/lib/queryClient';
 import { useConfig, useFlag } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
+import { goBack } from '@/lib/nav';
 
 type Step = 'back' | 'front' | 'review';
 
@@ -91,7 +92,7 @@ export default function ProofScreen() {
           variant="light"
           onPress={() => (permission.canAskAgain ? requestPermission() : Linking.openSettings())}
         />
-        <Button title={t('common.cancel')} variant="ghostLight" onPress={() => router.back()} />
+        <Button title={t('common.cancel')} variant="ghostLight" onPress={() => goBack()} />
       </SafeAreaView>
     );
   }
@@ -127,7 +128,7 @@ function Intro({ quest, venue, onStart }: { quest: Quest; venue?: string; onStar
   return (
     <SafeAreaView style={styles.page}>
       <View style={styles.topBar}>
-        <IconButton icon={<X size={24} color={colors.text} />} onPress={() => router.back()} accessibilityLabel={t('common.close')} />
+        <IconButton icon={<X size={24} color={colors.text} />} onPress={() => goBack()} accessibilityLabel={t('common.close')} />
       </View>
       <ScrollView contentContainerStyle={styles.introContent}>
         <RevealMark size={40} />
@@ -370,7 +371,7 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
     return (
       <SafeAreaView style={styles.page}>
         <View style={styles.topBar}>
-          <IconButton icon={<X size={24} color={colors.text} />} onPress={() => router.back()} accessibilityLabel={t('common.close')} />
+          <IconButton icon={<X size={24} color={colors.text} />} onPress={() => goBack()} accessibilityLabel={t('common.close')} />
         </View>
         <ScrollView contentContainerStyle={styles.reviewContent} keyboardShouldPersistTaps="handled">
           <AppText variant="heading" style={{textAlign: 'center'}} accessibilityRole="header">
@@ -444,7 +445,7 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
   const isFront = step === 'front';
   const cameraControls = (
     <View style={styles.cameraTop}>
-        <IconButton plain icon={<X size={24} color={colors.onDeep} />} onPress={() => router.back()} accessibilityLabel={t('common.close')} />
+        <IconButton plain icon={<X size={24} color={colors.onDeep} />} onPress={() => goBack()} accessibilityLabel={t('common.close')} />
         <View
           style={styles.progress}
           accessible

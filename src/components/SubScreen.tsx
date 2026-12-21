@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
@@ -9,6 +8,7 @@ import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
+import { goBack } from '@/lib/nav';
 
 // Layout for screens you open from somewhere (settings etc.): back arrow + title.
 export function SubScreen({ title, children }: { title: string; children: ReactNode }) {
@@ -20,7 +20,7 @@ export function SubScreen({ title, children }: { title: string; children: ReactN
       <View style={styles.header}>
         <IconButton
           icon={<ArrowLeft size={24} color={colors.text} />}
-          onPress={() => router.back()}
+          onPress={() => goBack()}
           accessibilityLabel={t('common.back')}
         />
         <AppText variant="heading" accessibilityRole="header" style={styles.title}>
