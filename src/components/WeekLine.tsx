@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { WeekDay } from '@/api/types';
 import { formatDate } from '@/i18n/format';
 import { weekStatus, type WeekStatus } from '@/lib/weekLine';
-import { makeStyles, spacing, useColors } from '@/theme';
+import { makeStyles, spacing, useColors, radius } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -109,7 +109,7 @@ const useStyles = makeStyles((colors) => ({
     gap: spacing.xs,
     minWidth: 36,
   },
-  compact: { borderRadius: 22, paddingVertical: 7, flex: 1, minWidth: 0, maxWidth: 40 },
+  compact: { borderRadius: radius.pill, paddingVertical: 7, flex: 1, minWidth: 0, maxWidth: 40 },
   selected: { backgroundColor: colors.brand },
   white: { color: colors.onDeep },
   todayLabel: {

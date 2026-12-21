@@ -364,3 +364,14 @@ The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for
 - Migration `20261229000000_admin_test_mode.sql`: Admins (nur Rolle `admin`) würfeln und tauschen unbegrenzt, machen Quests ohne Standortnachweis (der Server zählt sie als vor Ort) und können mit `admin_reset_my_day()` den eigenen Tag zurücksetzen.
 - In der App: Auf Heute erscheint nach einer erledigten Quest "Test: Tag zurücksetzen". Die Standortprüfung wird für Admins übersprungen. `get_today` liefert `test_mode`.
 - XP aus Test-Quests bleiben stehen.
+
+## Update: Einheitliches Design über alle Tabs
+
+Ein Satz Regeln für jede Seite, im Code als gemeinsame Bausteine:
+
+- **Ecken** (`radius` in `src/theme/spacing.ts`): Etikett 8, kleine Foto-Kachel 10, Bedienelemente (Buttons, Felder, Tage) 16, Karten und Fotos 20, Plakate und Karte 28, runde Knöpfe als Kapsel. Innere Ecken sind die äußeren minus Abstand.
+- **Plakat** (`src/components/Poster.tsx`): Quest, Würfeln und Event nutzen dieselbe Fläche, Höhe, Ecke, dasselbe Zeichen im Hintergrund, Etikett oben links, Überschrift 34 pt, Fakten als Kapseln (Zeit, Ort, XP) und den hellen Button unten im Plakat.
+- **Abschnitte** (`SectionLabel`): kleines graues Label mit Haarlinie darüber.
+- **Blätter** (`Sheet`): gleiche Kopfzeile mit Titel links und Schließen rechts, gleiche Ränder.
+- **Kopfzeile**: Zeichen links, rechts nur Symbole in 24 pt ohne Rahmen (Streak, Glocke, Stadt, Hinzufügen, Woche, Einstellungen).
+- **Seiten ohne Scrollen**: Heute, Karte, Events, Profil. Es scrollen nur Feed, Einstellungen, Listen und Blätter.

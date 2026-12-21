@@ -9,11 +9,16 @@ export const spacing = {
   xxxl: 32,
 } as const;
 
+// One set of corners for the whole app. Inner corners are the outer corner minus the gap.
 export const radius = {
-  button: 14,
-  card: 12,
-  cardLarge: 14,
-  pill: 999,
+  chip: 8, // small labels on posters
+  thumb: 10, // small photo tiles
+  control: 16, // buttons, inputs, day cells, choice chips
+  button: 16,
+  card: 20, // cards, photos, stat blocks
+  cardLarge: 20,
+  poster: 28, // quest, roll and event posters, the map
+  pill: 999, // round buttons and capsules
 } as const;
 
 export const layout = {

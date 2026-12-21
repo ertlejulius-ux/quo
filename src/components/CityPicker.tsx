@@ -10,7 +10,7 @@ import { campuses } from '@/lib/campus';
 import { cities, searchCities } from '@/lib/cities';
 import { feedback } from '@/lib/haptics';
 import { useFlag } from '@/store/remote';
-import { useColors } from '@/theme';
+import { useColors, spacing } from '@/theme';
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
 import { TextField } from './TextField';
@@ -43,7 +43,7 @@ export function CityPicker({ value, onChange, clearable, disabled, compact }: Pr
     <>
       <Pressable accessibilityRole="button" disabled={disabled}
         style={{ minHeight: compact ? 36 : 46, flexDirection: 'row', alignItems: 'center', gap: compact ? 4 : 8, flexShrink: 1,
-          ...(compact ? { paddingHorizontal: 12, borderRadius: 18, borderWidth: 1, borderColor: colors.line } : null) }}
+          ...(compact ? { paddingHorizontal: spacing.sm } : null) }}
         onPress={() => { setSearch(''); show(true); }}>
         <AppText variant={compact ? 'bodyStrong' : 'heading'} numberOfLines={1} style={{ flexShrink: 1, maxWidth: compact ? 130 : undefined }}>
           {value ? t(`cities.${value}`) : clearable ? t('admin.form.none') : t('cityPicker.choose')}

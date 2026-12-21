@@ -1,11 +1,10 @@
 import extraGuides from '@/api/campusGuides.json';
 import { useQueries } from '@tanstack/react-query';
 import { useFocusEffect } from 'expo-router';
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react-native';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Linking, Modal, ScrollView, View } from 'react-native';
+import { Alert, Linking, ScrollView, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { calendars, fetchCalendar, type Listing } from '@/api/calendars';
@@ -15,10 +14,10 @@ import { campuses } from '@/lib/campus';
 import { cities } from '@/lib/cities';
 import { feedback } from '@/lib/haptics';
 import { kindColors } from '@/lib/tierColors';
-import { layout, makeStyles, spacing, useColors } from '@/theme';
+import { layout, makeStyles, spacing, useColors, radius } from '@/theme';
 
 import { AppText } from './AppText';
-import { IconButton } from './IconButton';
+import { Sheet } from './Sheet';
 
 const guides: Record<string, string[][]> = {
   vienna: [
@@ -148,12 +147,7 @@ export function SourcesSheet({ city, visible, onClose }: { city: CityId; visible
     </Pressable>;
   }
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
-      <SafeAreaView style={styles.sheet} edges={['top', 'bottom']}>
-        <View style={styles.sheetHeader}>
-          <AppText variant="title">{t('calendar.sourcesTitle')}</AppText>
-          <IconButton icon={<X size={22} color={colors.text} />} accessibilityLabel={t('common.close')} onPress={onClose} />
-        </View>
+    <Sheet visible={visible} title={t('calendar.sourcesTitle')} onClose={onClose}>
         <ScrollView contentContainerStyle={styles.sheetContent}>
           {campus ? <>
             {link(campus.uni, campus.home, t('calendar.university'))}
@@ -163,13 +157,12 @@ export function SourcesSheet({ city, visible, onClose }: { city: CityId; visible
           {sources.map(c => link(c.name, c.home))}
           {!localGuides.length && !campus ? terms.map(key => link(t(`calendar.search.${key}`), search(t(`calendar.search.${key}`)))) : null}
         </ScrollView>
-      </SafeAreaView>
-    </Modal>
+    </Sheet>
   );
 }
 
 const useStyles = makeStyles(c => ({
-  dial: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', borderRadius: 20, borderWidth: 1, borderColor: c.line, backgroundColor: c.surface, minHeight: 40 },
+  dial: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', borderRadius: radius.pill, borderWidth: 1, borderColor: c.line, backgroundColor: c.surface, minHeight: 40 },
   dialArrow: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   dialLabel: { minWidth: 110, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, borderTopColor: c.line, borderTopWidth: 1 },
@@ -179,7 +172,5 @@ const useStyles = makeStyles(c => ({
   filter: { minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   dot: { width: 8, height: 8, borderRadius: 4 },
   underline: { position: 'absolute', left: 0, right: 0, bottom: 2, height: 2, borderRadius: 1, backgroundColor: 'transparent' },
-  sheet: { flex: 1, backgroundColor: c.bg },
-  sheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: layout.screenPadding, paddingTop: spacing.md },
   sheetContent: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xxxl },
 }));

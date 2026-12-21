@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { feedback } from '@/lib/haptics';
 import { posterText, tierColors } from '@/lib/tierColors';
 import { FriendsStack } from './FriendsToday';
-import { RevealMark } from './marks';
+import { PosterChip, PosterFact, PosterFrame, posterMinHeight, usePosterStyles } from './Poster';
 import { WeekBar } from './WeekBar';
 import type { Quest, WeekDay } from '@/api/types';
 import { useMyProfile } from '@/hooks/queries';
@@ -57,6 +57,7 @@ function QuestFacts({ quest }: { quest: Quest }) {
 
 export function QuestCard({ quest, variant, done = false, disabled = false, onStart, day, week }: Props) {
   const styles = useStyles();
+  const poster = usePosterStyles();
   const colors = useColors();
   const { t } = useTranslation();
 
@@ -76,32 +77,22 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
     return (
       <View style={styles.main}>
         {showWeek && day && week?.length ? <WeekBar week={week} today={day} /> : null}
-        <View style={[styles.poster, { backgroundColor: tierColors[quest.tier], minHeight: Math.min(460, Math.max(260, height * 0.42)) }]}>
-          <View style={styles.mark} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            <RevealMark size={260} color={posterText.strong} simple={false} />
-          </View>
+        <PosterFrame color={tierColors[quest.tier]} minHeight={posterMinHeight(height)}>
           <View style={styles.posterText}>
-            <View style={styles.topLine}>
-              <View style={styles.tierChip}>
-                <AppText variant="label" style={styles.tierText}>{t(`tiers.${quest.tier}`)}</AppText>
-              </View>
+            <View style={poster.top}>
+              <PosterChip label={t(`tiers.${quest.tier}`)} />
               <AppText variant="label" style={styles.eyebrowOnDeep} numberOfLines={1}>
                 {t(`cities.${city}`)}
                 {day ? '  ·  ' + formatDate(new Date(day + 'T12:00:00Z'), { day: 'numeric', month: 'long' }) : ''}
                 {quest.featured ? '  ·  ' + t('quest.featured') : ''}
               </AppText>
             </View>
-            <AppText style={styles.headline} variant="display" accessibilityRole="header">
+            <AppText style={[poster.headline, styles.lower]} accessibilityRole="header">
               {quest.title}
             </AppText>
-            <AppText variant="body" style={styles.description}>{quest.description}</AppText>
-            <View style={styles.facts}>
-              {facts.map((fact) => (
-                <View key={fact.key} style={styles.fact}>
-                  {fact.icon ?? null}
-                  <AppText variant="label" style={styles.factText}>{fact.text}</AppText>
-                </View>
-              ))}
+            <AppText variant="body" style={poster.description}>{quest.description}</AppText>
+            <View style={poster.facts}>
+              {facts.map((fact) => <PosterFact key={fact.key} icon={fact.icon} text={fact.text} />)}
             </View>
           </View>
           <View style={styles.bottom}>
@@ -117,7 +108,7 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
               <Button variant="light" cue="start" icon={<ArrowUpRight size={20} color={tierColors[quest.tier]} />} title={t('today.startQuest').toLowerCase()} disabled={disabled} onPress={onStart} accessibilityHint={quest.title} />
             )}
           </View>
-        </View>
+        </PosterFrame>
       </View>
     );
   }
@@ -147,35 +138,9 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
 
 const useStyles = makeStyles((colors) => ({
   main: { flex: 1, gap: spacing.md },
-  poster: {
-    flex: 1,
-    maxHeight: 560,
-    borderRadius: 28,
-    padding: spacing.xl,
-    gap: spacing.xxl,
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  mark: { position: 'absolute', top: -40, right: -56, opacity: 0.1 },
   posterText: { gap: spacing.md },
-  topLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  tierChip: { backgroundColor: posterText.strong, borderRadius: 8, paddingHorizontal: spacing.md, minHeight: 24, justifyContent: 'center' },
-  tierText: { color: posterText.ink },
+  lower: { textTransform: 'lowercase' },
   eyebrowOnDeep: { flexShrink: 1, color: posterText.soft, textTransform: 'lowercase' },
-  headline: { color: posterText.strong, textTransform: 'lowercase', fontSize: 38, lineHeight: 41, letterSpacing: -1.2 },
-  description: { color: posterText.soft, fontSize: 16, lineHeight: 23 },
-  facts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
-  fact: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.md,
-    minHeight: 30,
-    borderRadius: 15,
-    borderWidth: 1,
-    borderColor: posterText.line,
-  },
-  factText: { color: posterText.strong },
   bottom: { gap: spacing.md },
   mainTop: {
     flexDirection: 'row',

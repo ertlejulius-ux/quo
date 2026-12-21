@@ -8,7 +8,7 @@ import { Pressable } from '@/components/Pressable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { layout, makeStyles, spacing, useColors } from '@/theme';
+import { layout, makeStyles, spacing, useColors, radius } from '@/theme';
 
 import { IconButton } from './IconButton';
 
@@ -87,7 +87,7 @@ export function PhotoPair({ onLongPress, onDoubleTap, backUri, frontUri, label }
           <View style={[styles.viewerBar, !glass && { position: 'absolute', top: insets.top + spacing.sm, right: layout.screenPadding }]}>
             <View>
               {glass && <GlassView pointerEvents="none" glassEffectStyle="clear" colorScheme="dark" tintColor={colors.canvas + '75'}
-                style={{ position: 'absolute', inset: 0, borderRadius: 22 }} />}
+                style={{ position: 'absolute', inset: 0, borderRadius: radius.card }} />}
             <IconButton plain
               icon={<X size={24} color={colors.onDeep} />}
               onPress={() => setViewer(false)}
@@ -105,7 +105,7 @@ const useStyles = makeStyles((colors) => ({
   frame: {
     width: '100%',
     aspectRatio: 4 / 5,
-    borderRadius: spacing.sm,
+    borderRadius: radius.card,
     overflow: 'hidden',
     backgroundColor: colors.tint,
   },
@@ -115,7 +115,7 @@ const useStyles = makeStyles((colors) => ({
     bottom: spacing.md,
     width: '30%',
     aspectRatio: 4 / 5,
-    borderRadius: spacing.md,
+    borderRadius: radius.chip, // card corner minus the 12 inset
     overflow: 'hidden',
     borderWidth: 3,
     borderColor: colors.surface,

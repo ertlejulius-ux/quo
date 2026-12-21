@@ -1,7 +1,6 @@
-import { Bookmark, BookmarkCheck, ExternalLink, Info, MapPin, X } from 'lucide-react-native';
+import { Bookmark, BookmarkCheck, Clock, ExternalLink, Info, MapPin } from 'lucide-react-native';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Alert, Linking, Modal, ScrollView, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Alert, Linking, ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Listing } from '@/api/calendars';
@@ -12,12 +11,13 @@ import { feedback } from '@/lib/haptics';
 import { kindColors, posterText } from '@/lib/tierColors';
 import { usePersonalEvents } from '@/store/personalEvents';
 import { eventKey, useSavedEvents } from '@/store/savedEvents';
-import { fonts, layout, makeStyles, spacing, useColors } from '@/theme';
+import { fonts, layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
 import { type EventFilter, EventFilters } from './CityCalendar';
-import { IconButton } from './IconButton';
+import { Sheet } from './Sheet';
+import { PosterChip, PosterFact, PosterFrame, usePosterStyles } from './Poster';
 
 // The events tab is a small planner: pick a day, see its best event large and a few more
 // below, keep what you like. Nothing on the page leaves the app; links open only from the
@@ -91,27 +91,23 @@ export function Highlight({ event, today, onOpen, onStep, position }: {
   const w = useWhen()(event, today);
   const { saved, toggle } = useSaved(event);
   const Mark = saved ? BookmarkCheck : Bookmark;
+  const poster = usePosterStyles();
   return (
-    <View style={[styles.poster, { backgroundColor: kindColors[event.kind] }]}
-      accessible accessibilityLabel={`${event.title}, ${w.date} ${w.time}, ${event.place}${position ? ', ' + position : ''}`}
-      accessibilityHint={t('events.cardHint')}
-      accessibilityActions={[{ name: 'activate' }, { name: 'increment', label: t('events.next') }, { name: 'decrement', label: t('events.previous') }]}
-      onAccessibilityAction={(e) => {
-        if (e.nativeEvent.actionName === 'increment') onStep?.(1);
-        else if (e.nativeEvent.actionName === 'decrement') onStep?.(-1);
-        else onOpen(event);
-      }}>
-      {/* Like stories: tap the right side for the next event, the left side to go back. */}
-      <View style={styles.zones}>
-        <Pressable style={styles.zoneBack} onPress={() => onStep?.(-1)} />
-        <Pressable style={styles.zoneNext} onPress={() => onStep?.(1)} />
+    <PosterFrame color={kindColors[event.kind]} style={styles.posterFill}>
+      <View style={styles.zones}
+        accessible accessibilityLabel={`${event.title}, ${w.date} ${w.time}, ${event.place}${position ? ', ' + position : ''}`}
+        accessibilityHint={t('events.cardHint')}
+        accessibilityActions={[{ name: 'increment', label: t('events.next') }, { name: 'decrement', label: t('events.previous') }]}
+        onAccessibilityAction={(e) => onStep?.(e.nativeEvent.actionName === 'increment' ? 1 : -1)}>
+        {/* Like stories: tap the right side for the next event, the left side to go back. */}
+        <Pressable style={styles.zone} onPress={() => onStep?.(-1)} />
+        <Pressable style={styles.zone} onPress={() => onStep?.(1)} />
       </View>
-      <View style={styles.posterTop} pointerEvents="box-none">
-        <View style={styles.kindChip}>
-          <AppText variant="label" style={styles.kindText}>{t(`calendar.filter.${event.kind}`)}</AppText>
+      <View style={[poster.top, styles.between]} pointerEvents="box-none">
+        <View style={poster.top} pointerEvents="none">
+          <PosterChip label={t(`calendar.filter.${event.kind}`)} />
+          {position ? <AppText variant="label" style={poster.soft}>{position}</AppText> : null}
         </View>
-        {position ? <AppText variant="label" style={styles.soft}>{position}</AppText> : null}
-        <View style={styles.grow} pointerEvents="none" />
         {event.personalId ? null : (
           <Pressable accessibilityRole="button" accessibilityLabel={saved ? t('events.unsave') : t('events.save')}
             accessibilityState={{ selected: saved }} hitSlop={12} onPress={toggle} style={styles.posterMark}>
@@ -121,19 +117,16 @@ export function Highlight({ event, today, onOpen, onStep, position }: {
       </View>
       <View style={styles.posterBottom} pointerEvents="box-none">
         <View pointerEvents="none" style={styles.posterText}>
-          <AppText style={styles.time}>{w.time}</AppText>
-          <AppText style={styles.title} numberOfLines={5}>{event.title}</AppText>
-          <View style={styles.placeRow}>
-            <MapPin size={14} color={posterText.soft} />
-            <AppText variant="label" style={styles.soft} numberOfLines={1}>{event.place}</AppText>
+          <AppText variant="label" style={poster.soft}>{w.date}</AppText>
+          <AppText style={poster.headline} numberOfLines={4}>{event.title}</AppText>
+          <View style={poster.facts}>
+            <PosterFact icon={<Clock size={13} color={posterText.soft} />} text={w.time} />
+            <PosterFact icon={<MapPin size={13} color={posterText.soft} />} text={event.place} />
           </View>
         </View>
-        <Pressable accessibilityRole="button" onPress={() => onOpen(event)} style={styles.detailsButton} hitSlop={8}>
-          <Info size={16} color={posterText.ink} />
-          <AppText variant="label" style={styles.kindText}>{t('events.details')}</AppText>
-        </Pressable>
+        <Button variant="light" title={t('events.details').toLowerCase()} icon={<Info size={20} color={kindColors[event.kind]} />} onPress={() => onOpen(event)} />
       </View>
-    </View>
+    </PosterFrame>
   );
 }
 
@@ -167,22 +160,6 @@ export function EventRow({ event, today, onOpen, showDate }: { event: Item; toda
   );
 }
 
-export function Sheet({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: ReactNode }) {
-  const styles = useStyles();
-  const colors = useColors();
-  const { t } = useTranslation();
-  return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
-      <SafeAreaView style={styles.sheet} edges={['top', 'bottom']}>
-        <View style={styles.sheetHeader}>
-          <AppText variant="title">{title}</AppText>
-          <IconButton icon={<X size={22} color={colors.text} />} accessibilityLabel={t('common.close')} onPress={onClose} />
-        </View>
-        {children}
-      </SafeAreaView>
-    </Modal>
-  );
-}
 
 // Details first, then the website: a tap never leaves the app by accident.
 export function EventDetails({ event, today, onClose }: { event: Item | null; today: string; onClose: () => void }) {
@@ -194,22 +171,22 @@ export function EventDetails({ event, today, onClose }: { event: Item | null; to
   const remove = useSavedEvents((s) => s.remove);
   const add = useSavedEvents((s) => s.saveItem);
   const removeMine = usePersonalEvents((s) => s.remove);
+  const poster = usePosterStyles();
   return (
     <Sheet visible={!!event} title="" onClose={onClose}>
       {event ? (
         <View style={styles.sheetBody}>
-          <View style={[styles.detailPoster, { backgroundColor: kindColors[event.kind] }]}>
-            <View style={styles.kindChip}>
-              <AppText variant="label" style={styles.kindText}>{t(`calendar.filter.${event.kind}`)}</AppText>
+          <PosterFrame color={kindColors[event.kind]} style={styles.detailPoster}>
+            <PosterChip label={t(`calendar.filter.${event.kind}`)} />
+            <View style={styles.posterText}>
+              <AppText variant="label" style={poster.soft}>{when(event, today).date}</AppText>
+              <AppText style={poster.headline}>{event.title}</AppText>
+              <View style={poster.facts}>
+                <PosterFact icon={<Clock size={13} color={posterText.soft} />} text={when(event, today).time} />
+                <PosterFact icon={<MapPin size={13} color={posterText.soft} />} text={event.place} />
+              </View>
             </View>
-            <AppText variant="label" style={styles.soft}>{when(event, today).date}</AppText>
-            <AppText style={styles.time}>{when(event, today).time}</AppText>
-            <AppText style={styles.title}>{event.title}</AppText>
-            <View style={styles.placeRow}>
-              <MapPin size={14} color={posterText.soft} />
-              <AppText variant="label" style={styles.soft}>{event.place}</AppText>
-            </View>
-          </View>
+          </PosterFrame>
           {event.pending ? <AppText variant="secondary" style={styles.center}>{t('events.pending')}</AppText> : null}
           <View style={styles.detailButtons}>
             {event.url ? (
@@ -264,42 +241,31 @@ export function AllEventsSheet({ visible, onClose, events, today, onOpen, top }:
   );
 }
 
-export { toItem, type Item };
+export { Sheet, toItem, type Item };
 
 const useStyles = makeStyles((c) => ({
   grow: { flex: 1 },
   center: { textAlign: 'center', paddingVertical: spacing.xl },
   strip: { flexDirection: 'row', gap: 4 },
-  day: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderRadius: 16, gap: 2 },
+  day: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderRadius: radius.control, gap: 2 },
   dayNumber: { fontFamily: fonts.headingBold, fontSize: 20, lineHeight: 24, fontVariant: ['tabular-nums'] },
   dots: { flexDirection: 'row', gap: 3, height: 5 },
   countDot: { width: 4, height: 4, borderRadius: 2, opacity: 0.7 },
-  poster: { flex: 1, minHeight: 240, borderRadius: 28, padding: spacing.xl, justifyContent: 'space-between', overflow: 'hidden' },
-  posterTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   zones: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, flexDirection: 'row' },
-  zoneBack: { flex: 1 },
-  zoneNext: { flex: 1 },
-  detailsButton: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: spacing.sm,
-    backgroundColor: posterText.strong, borderRadius: 16, paddingHorizontal: spacing.md, minHeight: 32 },
-  posterMark: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: posterText.line },
-  posterBottom: { alignItems: 'flex-start' },
-  posterText: { gap: spacing.xs },
-  kindChip: { alignSelf: 'flex-start', backgroundColor: posterText.strong, borderRadius: 8, paddingHorizontal: spacing.md, minHeight: 24, justifyContent: 'center' },
-  kindText: { color: posterText.ink },
-  soft: { color: posterText.soft, flexShrink: 1 },
-  time: { fontFamily: fonts.headingBold, fontSize: 40, lineHeight: 44, color: posterText.strong, fontVariant: ['tabular-nums'] },
-  title: { fontFamily: fonts.headingBold, fontSize: 24, lineHeight: 28, color: posterText.strong, letterSpacing: -0.4 },
-  placeRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  zone: { flex: 1 },
+  between: { justifyContent: 'space-between' },
+  posterFill: { maxHeight: undefined, minHeight: 240 },
+  posterMark: { width: 40, height: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: posterText.line },
+  posterBottom: { gap: spacing.lg },
+  posterText: { gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 52 },
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
   rowDot: { width: 8, height: 8, borderRadius: 4 },
   rowTime: { width: 50, fontVariant: ['tabular-nums'] },
   rowMark: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  sheet: { flex: 1, backgroundColor: c.bg },
-  sheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: layout.screenPadding, paddingVertical: spacing.md },
   sheetBody: { flex: 1, paddingHorizontal: layout.screenPadding, gap: spacing.xl, justifyContent: 'center' },
   sheetList: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xxl, gap: spacing.lg },
   group: { gap: 2 },
-  detailPoster: { borderRadius: 28, padding: spacing.xl, gap: spacing.sm },
+  detailPoster: { flex: 0, minHeight: 320 },
   detailButtons: { gap: spacing.sm },
 }));

@@ -11,7 +11,7 @@ import { errorMessage } from '@/lib/errors';
 import { feedback } from '@/lib/haptics';
 import { kindColors, posterText } from '@/lib/tierColors';
 import { usePersonalEvents } from '@/store/personalEvents';
-import { layout, makeStyles, spacing, useColors } from '@/theme';
+import { layout, makeStyles, spacing, useColors, radius } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
@@ -197,7 +197,7 @@ const useStyles = makeStyles((c) => ({
   form: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xxxl, gap: spacing.lg },
   field: { gap: spacing.sm },
   kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  kind: { borderWidth: 1.5, borderRadius: 16, paddingHorizontal: spacing.md, minHeight: 36, justifyContent: 'center' },
+  kind: { borderWidth: 1.5, borderRadius: radius.control, paddingHorizontal: spacing.md, minHeight: 36, justifyContent: 'center' },
   list: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xl, gap: spacing.lg },
   group: { gap: 2 },
   center: { textAlign: 'center', paddingVertical: spacing.md },

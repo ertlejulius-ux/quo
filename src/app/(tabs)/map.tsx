@@ -13,7 +13,7 @@ import { ErrorView } from '@/components/StateViews';
 import { useMyMap } from '@/hooks/queries';
 import { feedback } from '@/lib/haptics';
 import { useGlassEnabled } from '@/lib/glass';
-import { makeStyles, spacing, useColors } from '@/theme';
+import { makeStyles, spacing, useColors, radius } from '@/theme';
 
 const layers: MapLayer[] = ['all', 'mine', 'friends'];
 
@@ -76,7 +76,7 @@ export default function MapScreen() {
 const useStyles = makeStyles((colors) => ({
   frame: {
     flex: 1,
-    borderRadius: 28,
+    borderRadius: radius.poster,
     overflow: 'hidden',
     backgroundColor: colors.surface,
   },
@@ -96,7 +96,7 @@ const useStyles = makeStyles((colors) => ({
     right: spacing.md,
     width: 36,
     height: 36,
-    borderRadius: 18,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
   },

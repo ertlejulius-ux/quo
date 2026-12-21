@@ -9,7 +9,7 @@ import { feedback } from '@/lib/haptics';
 import { posterText, tierColors } from '@/lib/tierColors';
 import { makeStyles, radius, spacing, useColors } from '@/theme';
 import { Dices } from 'lucide-react-native';
-import { RevealMark } from './marks';
+import { PosterChip, PosterFrame, posterMinHeight, usePosterStyles } from './Poster';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
@@ -37,8 +37,7 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
   const colors = useColors();
   const { t } = useTranslation();
   const { height } = useWindowDimensions();
-  // Same size as the quest poster on Today, so rolling feels like the same card.
-  const posterHeight = Math.min(460, Math.max(260, height * 0.42));
+  const poster = usePosterStyles();
   const rolled = (today.alt_rolls ?? 0) > 0;
   const left = today.alt_rolls_left ?? 0;
   const [spinning, setSpinning] = useState(false);
@@ -114,33 +113,26 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
 
   // One stage for waiting and rolling: the colour flickers through the difficulties,
   // the die turns, the name of the face drops in.
+  // The same poster as the quest of the day: chip and die on top, headline, then the button
+  // inside the poster (where the quest has "start").
   const stage = (
-    <View
-      style={[styles.stage, { minHeight: posterHeight, backgroundColor: spinning ? tierColors[FACES[face]] : colors.accentDeep }]}
-      accessibilityRole={spinning ? 'image' : undefined}
-      accessibilityLabel={spinning ? t('roll.rolling') : undefined}
-    >
-      <View style={styles.markLayer} pointerEvents="none">
-        <RevealMark size={300} color={posterText.strong} />
-      </View>
-      {/* Laid out like the quest poster: chip and die on top, big title at the bottom. */}
-      <View style={styles.stageTop}>
-        <View style={styles.chip}>
-          <AppText variant="label" style={styles.chipText}>{t('roll.eyebrow')}</AppText>
+    <PosterFrame color={spinning ? tierColors[FACES[face]] : colors.accentDeep} minHeight={posterMinHeight(height)}>
+      <View style={styles.stageText} accessibilityRole={spinning ? 'image' : undefined}
+        accessibilityLabel={spinning ? t('roll.rolling') : undefined}>
+        <View style={[poster.top, styles.between]}>
+          <PosterChip label={t('roll.eyebrow')} />
+          <Animated.View style={{ transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}>
+            <Dices size={36} color={posterText.strong} strokeWidth={1.6} />
+          </Animated.View>
         </View>
-        <Animated.View style={{ transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}>
-          <Dices size={44} color={posterText.strong} strokeWidth={1.6} />
-        </Animated.View>
-      </View>
-      <View style={styles.stageBottom}>
         {spinning ? (
           <Animated.View style={{ opacity: slide, transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [-18, 0] }) }] }}>
-            <AppText variant="display" style={styles.stageTitle}>{t(`tiers.${FACES[face]}`)}</AppText>
+            <AppText style={[poster.headline, styles.lower]}>{t(`tiers.${FACES[face]}`)}</AppText>
           </Animated.View>
         ) : (
           <>
-            <AppText variant="display" style={styles.stageTitle}>{t('roll.title')}</AppText>
-            <AppText variant="body" style={styles.stageText}>{t('roll.text')}</AppText>
+            <AppText style={[poster.headline, styles.lower]} accessibilityRole="header">{t('roll.title')}</AppText>
+            <AppText variant="body" style={poster.description}>{t('roll.text')}</AppText>
           </>
         )}
         <View style={styles.faces}>
@@ -149,22 +141,17 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
           ))}
         </View>
       </View>
-    </View>
+      {spinning ? <View style={styles.buttonSpace} /> : left < 1 ? (
+        <AppText variant="bodyStrong" style={[styles.center, poster.soft]}>{t('roll.none')}</AppText>
+      ) : (
+        <Button variant="light" title={t('roll.button').toLowerCase()} icon={<Dices size={20} color={colors.accentDeep} />}
+          onPress={roll} accessibilityHint={t('roll.hint')} />
+      )}
+    </PosterFrame>
   );
 
   if (spinning || !rolled) {
-    return (
-      <View style={styles.wrap}>
-        {stage}
-        {spinning ? null : (
-          <>
-            <Button title={t('roll.button')} icon={<Dices size={20} color={colors.onDeep} />} onPress={roll}
-              disabled={left < 1} accessibilityHint={t('roll.hint')} />
-            {left < 1 ? <AppText variant="secondary" style={styles.center}>{t('roll.none')}</AppText> : null}
-          </>
-        )}
-      </View>
-    );
+    return <View style={styles.wrap}>{stage}</View>;
   }
 
   return (
@@ -183,22 +170,11 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
 
 const useStyles = makeStyles((colors) => ({
   wrap: { flex: 1, gap: spacing.md, justifyContent: 'center' },
-  stage: {
-    flex: 1,
-    maxHeight: 560,
-    borderRadius: 28,
-    justifyContent: 'space-between',
-    overflow: 'hidden',
-    padding: spacing.xl,
-  },
-  stageTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  stageBottom: { gap: spacing.sm },
-  chip: { backgroundColor: posterText.strong, borderRadius: 8, paddingHorizontal: spacing.md, minHeight: 24, justifyContent: 'center' },
-  chipText: { color: posterText.ink },
   dotOn: { transform: [{ scale: 1.5 }], borderColor: posterText.strong },
-  markLayer: { position: 'absolute', top: -60, right: -80, opacity: 0.08 },
-  stageTitle: { color: posterText.strong, fontSize: 34, lineHeight: 38, letterSpacing: -0.6 },
-  stageText: { color: posterText.soft, maxWidth: 300 },
+  stageText: { gap: spacing.md },
+  between: { justifyContent: 'space-between' },
+  lower: { textTransform: 'lowercase' },
+  buttonSpace: { height: 54 },
   faces: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
   dot: { width: 12, height: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: posterText.soft },
   center: { textAlign: 'center', color: colors.muted },

@@ -87,9 +87,9 @@ export default function EventsScreen() {
       headerRight={
         <View style={styles.actions}>
           <CityPicker compact value={city} onChange={pick} />
-          <IconButton icon={<Plus size={22} color={colors.text} />} accessibilityLabel={t('events.add')} onPress={() => setSheet('add')} />
+          <IconButton icon={<Plus size={24} color={colors.text} />} accessibilityLabel={t('events.add')} onPress={() => setSheet('add')} />
           <View>
-            <IconButton icon={<CalendarRange size={22} color={colors.text} />} accessibilityLabel={t('events.week')} onPress={() => setSheet('week')} />
+            <IconButton icon={<CalendarRange size={24} color={colors.text} />} accessibilityLabel={t('events.week')} onPress={() => setSheet('week')} />
             {savedCount ? (
               <View style={styles.badge} pointerEvents="none">
                 <AppText variant="label" style={styles.badgeText}>{savedCount}</AppText>

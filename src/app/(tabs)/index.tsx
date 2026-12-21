@@ -5,10 +5,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Modal, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { ChevronRight, X } from 'lucide-react-native';
-import { IconButton } from '@/components/IconButton';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { ChevronRight } from 'lucide-react-native';
+import { Sheet } from '@/components/Sheet';
 import { useTranslation } from 'react-i18next';
 
 import { adminResetMyDay, claimChallengeReward } from '@/api/growth';
@@ -240,15 +239,9 @@ export default function TodayScreen() {
       </View>
 
       {/* Boss, challenges and news live in a sheet, so the page itself never scrolls. */}
-      <Modal visible={moreOpen} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setMoreOpen(false)}>
-        <SafeAreaView style={[styles.sheet, { backgroundColor: colors.bg }]} edges={['top', 'bottom']}>
-          <View style={styles.sheetHeader}>
-            <AppText variant="title" accessibilityRole="header">{t('today.more')}</AppText>
-            <IconButton icon={<X size={22} color={colors.text} />} accessibilityLabel={t('common.close')} onPress={() => setMoreOpen(false)} />
-          </View>
-          <ScrollView contentContainerStyle={styles.sheetList}>{more}</ScrollView>
-        </SafeAreaView>
-      </Modal>
+      <Sheet visible={moreOpen} title={t('today.more')} onClose={() => setMoreOpen(false)}>
+        <ScrollView contentContainerStyle={styles.sheetList}>{more}</ScrollView>
+      </Sheet>
     </Screen>
   );
 }
@@ -264,7 +257,5 @@ const styles = StyleSheet.create({
   },
   // Quest and buttons sit together in the middle of the free space.
   stage: { flex: 1, gap: spacing.md, justifyContent: 'center' },
-  sheet: { flex: 1 },
-  sheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: layout.screenPadding, paddingVertical: spacing.md },
   sheetList: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xxxl, gap: spacing.lg },
 });

@@ -13,6 +13,7 @@ import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
 import { InviteCard } from '@/components/InviteCard';
 import { RecentWeek } from '@/components/RecentWeek';
+import { SectionLabel } from '@/components/SectionLabel';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { FlameIcon, RevealIcon } from '@/components/marks';
@@ -22,7 +23,7 @@ import { WeekLine } from '@/components/WeekLine';
 import { useAchievements, useMyProfile, useProgress } from '@/hooks/queries';
 import { formatDate, formatNumber } from '@/i18n/format';
 import { useFlag } from '@/store/remote';
-import { type Colors, fonts, makeStyles, spacing, useColors } from '@/theme';
+import { type Colors, fonts, makeStyles, spacing, useColors, radius } from '@/theme';
 
 const statList = (colors: Colors): { key: StatName; color: string }[] => [
   { key: 'courage', color: colors.accent },
@@ -175,12 +176,7 @@ function Section({ title, aside, children }: { title: string; aside?: string; ch
   const styles = useStyles();
   return (
     <View style={styles.section}>
-      <View style={styles.between}>
-        <AppText variant="heading" accessibilityRole="header">
-          {title}
-        </AppText>
-        {aside ? <AppText variant="secondary">{aside}</AppText> : null}
-      </View>
+      <SectionLabel title={title} aside={aside} />
       {children}
     </View>
   );
@@ -222,7 +218,7 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: spacing.lg,
-    borderRadius: 22,
+    borderRadius: radius.card,
     backgroundColor: colors.surface,
   },
   glanceItem: { flex: 1, alignItems: 'center', gap: 2, paddingHorizontal: spacing.xs },
@@ -244,8 +240,8 @@ const useStyles = makeStyles((colors) => ({
     color: colors.text,
   },
   section: {
-    gap: spacing.md,
-    paddingTop: spacing.xl,
+    gap: spacing.sm,
+    paddingTop: spacing.lg,
     borderTopWidth: 1,
     borderTopColor: colors.line,
   },
