@@ -1,13 +1,10 @@
 import { useTranslation } from 'react-i18next';
 
-import type { CityId } from '@/api/types';
+import { CityPicker } from '@/components/CityPicker';
 import { Button } from '@/components/Button';
-import { ChoiceCard } from '@/components/ChoiceCard';
 import { OnboardingLayout } from '@/components/OnboardingLayout';
 import { useOnboardingSteps } from '@/lib/onboardingSteps';
 import { useOnboardingStore } from '@/store/onboarding';
-
-const CITIES: CityId[] = ['vienna', 'graz'];
 
 export default function CityScreen() {
   const { t } = useTranslation();
@@ -22,14 +19,7 @@ export default function CityScreen() {
       subtitle={t('city.subtitle')}
       footer={<Button title={t('common.continue')} onPress={() => goNext('city')} disabled={cityId === null} />}
     >
-      {CITIES.map((city) => (
-        <ChoiceCard
-          key={city}
-          title={t(`cities.${city}`)}
-          selected={cityId === city}
-          onPress={() => setCityId(city)}
-        />
-      ))}
+      <CityPicker value={cityId} onChange={setCityId} />
     </OnboardingLayout>
   );
 }

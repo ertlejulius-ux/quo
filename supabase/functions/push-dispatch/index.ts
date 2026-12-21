@@ -29,7 +29,7 @@ const TEXTS: Record<Lang, Record<string, { title: string; body: string }>> = {
   de: {
     friend_request: { title: 'Neue Freundschaftsanfrage', body: '{name} möchte mit dir befreundet sein.' },
     friend_accepted: { title: 'Ihr seid jetzt Freunde', body: '{name} hat deine Anfrage angenommen.' },
-    flame: { title: 'Neue Flamme', body: '{name} hat deiner Quest eine Flamme gegeben.' },
+    flame: { title: 'Neue Reaktion', body: '{name} hat auf deine Quest reagiert.' },
     comment: { title: 'Neuer Kommentar', body: '{name}: {comment}' },
     duel_challenge: { title: 'Duell!', body: '{name} fordert dich diese Woche heraus.' },
     duel_accepted: { title: 'Duell angenommen', body: '{name} ist dabei. Viel Erfolg!' },
@@ -45,7 +45,7 @@ const TEXTS: Record<Lang, Record<string, { title: string; body: string }>> = {
   en: {
     friend_request: { title: 'New friend request', body: '{name} wants to be your friend.' },
     friend_accepted: { title: "You're friends now", body: '{name} accepted your request.' },
-    flame: { title: 'New flame', body: '{name} gave your quest a flame.' },
+    flame: { title: 'New reaction', body: '{name} reacted to your quest.' },
     comment: { title: 'New comment', body: '{name}: {comment}' },
     duel_challenge: { title: 'Duel!', body: '{name} challenges you this week.' },
     duel_accepted: { title: 'Duel accepted', body: '{name} is in. Good luck!' },

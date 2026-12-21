@@ -1,0 +1,938 @@
+[
+  {
+    "city": "de-2950159",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28443-germany-berlin",
+    "home": "https://www.songkick.com/metro-areas/28443-germany-berlin"
+  },
+  {
+    "city": "de-2950159",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--berlin/events/",
+    "home": "https://www.eventbrite.de/d/germany--berlin/events/"
+  },
+  {
+    "city": "de-2950159",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--berlin",
+    "home": "https://www.meetup.com/find/?location=de--berlin"
+  },
+  {
+    "city": "de-2950159",
+    "name": "HU Berlin",
+    "kind": "campus",
+    "format": "schema",
+    "url": "https://www.hu-berlin.de/veranstaltungen",
+    "home": "https://www.hu-berlin.de/veranstaltungen"
+  },
+  {
+    "city": "de-2867714",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28549-germany-munich",
+    "home": "https://www.songkick.com/metro-areas/28549-germany-munich"
+  },
+  {
+    "city": "de-2867714",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--munich/events/",
+    "home": "https://www.eventbrite.de/d/germany--munich/events/"
+  },
+  {
+    "city": "de-2867714",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--m%C3%BCnchen",
+    "home": "https://www.meetup.com/find/?location=de--m%C3%BCnchen"
+  },
+  {
+    "city": "de-2911298",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28498-germany-hamburg",
+    "home": "https://www.songkick.com/metro-areas/28498-germany-hamburg"
+  },
+  {
+    "city": "de-2911298",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--hamburg/events/",
+    "home": "https://www.eventbrite.de/d/germany--hamburg/events/"
+  },
+  {
+    "city": "de-2911298",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--hamburg",
+    "home": "https://www.meetup.com/find/?location=de--hamburg"
+  },
+  {
+    "city": "de-2886242",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28456-germany-cologne",
+    "home": "https://www.songkick.com/metro-areas/28456-germany-cologne"
+  },
+  {
+    "city": "de-2886242",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--cologne/events/",
+    "home": "https://www.eventbrite.de/d/germany--cologne/events/"
+  },
+  {
+    "city": "de-2886242",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--cologne",
+    "home": "https://www.meetup.com/find/?location=de--cologne"
+  },
+  {
+    "city": "de-2925533",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28480-germany-frankfurt",
+    "home": "https://www.songkick.com/metro-areas/28480-germany-frankfurt"
+  },
+  {
+    "city": "de-2925533",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--frankfurt-am-main/events/",
+    "home": "https://www.eventbrite.de/d/germany--frankfurt-am-main/events/"
+  },
+  {
+    "city": "de-2867543",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28550-germany-munster",
+    "home": "https://www.songkick.com/metro-areas/28550-germany-munster"
+  },
+  {
+    "city": "de-2867543",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--munster",
+    "home": "https://www.meetup.com/find/?location=de--munster"
+  },
+  {
+    "city": "de-3247449",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28429-germany-aachen",
+    "home": "https://www.songkick.com/metro-areas/28429-germany-aachen"
+  },
+  {
+    "city": "de-3247449",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--aachen/events/",
+    "home": "https://www.eventbrite.de/d/germany--aachen/events/"
+  },
+  {
+    "city": "de-3247449",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--aachen",
+    "home": "https://www.meetup.com/find/?location=de--aachen"
+  },
+  {
+    "city": "de-2947416",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28446-germany-bochum",
+    "home": "https://www.songkick.com/metro-areas/28446-germany-bochum"
+  },
+  {
+    "city": "de-2947416",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--bochum/events/",
+    "home": "https://www.eventbrite.de/d/germany--bochum/events/"
+  },
+  {
+    "city": "de-2947416",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--bochum",
+    "home": "https://www.meetup.com/find/?location=de--bochum"
+  },
+  {
+    "city": "de-2947416",
+    "name": "asta-bochum.de",
+    "kind": "campus",
+    "format": "tribe",
+    "url": "https://asta-bochum.de/wp-json/tribe/events/v1/events?per_page=50",
+    "home": "https://asta-bochum.de/"
+  },
+  {
+    "city": "de-2934246",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28470-germany-dusseldorf",
+    "home": "https://www.songkick.com/metro-areas/28470-germany-dusseldorf"
+  },
+  {
+    "city": "de-2934246",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--dusseldorf/events/",
+    "home": "https://www.eventbrite.de/d/germany--dusseldorf/events/"
+  },
+  {
+    "city": "de-2934246",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--dusseldorf",
+    "home": "https://www.meetup.com/find/?location=de--dusseldorf"
+  },
+  {
+    "city": "de-2879139",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28528-germany-leipzig",
+    "home": "https://www.songkick.com/metro-areas/28528-germany-leipzig"
+  },
+  {
+    "city": "de-2879139",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--leipzig/events/",
+    "home": "https://www.eventbrite.de/d/germany--leipzig/events/"
+  },
+  {
+    "city": "de-2879139",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--leipzig",
+    "home": "https://www.meetup.com/find/?location=de--leipzig"
+  },
+  {
+    "city": "de-2825297",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28591-germany-stuttgart",
+    "home": "https://www.songkick.com/metro-areas/28591-germany-stuttgart"
+  },
+  {
+    "city": "de-2825297",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--stuttgart/events/",
+    "home": "https://www.eventbrite.de/d/germany--stuttgart/events/"
+  },
+  {
+    "city": "de-2825297",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--stuttgart",
+    "home": "https://www.meetup.com/find/?location=de--stuttgart"
+  },
+  {
+    "city": "de-2935517",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28466-germany-dortmund",
+    "home": "https://www.songkick.com/metro-areas/28466-germany-dortmund"
+  },
+  {
+    "city": "de-2935517",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--dortmund/events/",
+    "home": "https://www.eventbrite.de/d/germany--dortmund/events/"
+  },
+  {
+    "city": "de-2935517",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--dortmund",
+    "home": "https://www.meetup.com/find/?location=de--dortmund"
+  },
+  {
+    "city": "de-2935517",
+    "name": "fzw.de",
+    "kind": "music",
+    "format": "tribe",
+    "url": "https://www.fzw.de/wp-json/tribe/events/v1/events?per_page=50",
+    "home": "https://www.fzw.de/"
+  },
+  {
+    "city": "de-2910831",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/34498-germany-hannover",
+    "home": "https://www.songkick.com/metro-areas/34498-germany-hannover"
+  },
+  {
+    "city": "de-2910831",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--hanover/events/",
+    "home": "https://www.eventbrite.de/d/germany--hanover/events/"
+  },
+  {
+    "city": "de-2910831",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--hannover",
+    "home": "https://www.meetup.com/find/?location=de--hannover"
+  },
+  {
+    "city": "de-2910831",
+    "name": "musikzentrum-hannover.de",
+    "kind": "music",
+    "format": "tribe",
+    "url": "https://www.musikzentrum-hannover.de/wp-json/tribe/events/v1/events?per_page=50",
+    "home": "https://www.musikzentrum-hannover.de/"
+  },
+  {
+    "city": "de-2944388",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28450-germany-bremen",
+    "home": "https://www.songkick.com/metro-areas/28450-germany-bremen"
+  },
+  {
+    "city": "de-2935022",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28467-germany-dresden",
+    "home": "https://www.songkick.com/metro-areas/28467-germany-dresden"
+  },
+  {
+    "city": "de-2935022",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--dresden/events/",
+    "home": "https://www.eventbrite.de/d/germany--dresden/events/"
+  },
+  {
+    "city": "de-2935022",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--dresden",
+    "home": "https://www.meetup.com/find/?location=de--dresden"
+  },
+  {
+    "city": "de-2928810",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28476-germany-essen",
+    "home": "https://www.songkick.com/metro-areas/28476-germany-essen"
+  },
+  {
+    "city": "de-2928810",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--essen/events/",
+    "home": "https://www.eventbrite.de/d/germany--essen/events/"
+  },
+  {
+    "city": "de-2928810",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--essen",
+    "home": "https://www.meetup.com/find/?location=de--essen"
+  },
+  {
+    "city": "de-2928810",
+    "name": "turock.de",
+    "kind": "music",
+    "format": "tribe",
+    "url": "https://www.turock.de/wp-json/tribe/events/v1/events?per_page=50",
+    "home": "https://www.turock.de/"
+  },
+  {
+    "city": "de-2892794",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28518-germany-karlsruhe",
+    "home": "https://www.songkick.com/metro-areas/28518-germany-karlsruhe"
+  },
+  {
+    "city": "de-2892794",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--karlsruhe/events/",
+    "home": "https://www.eventbrite.de/d/germany--karlsruhe/events/"
+  },
+  {
+    "city": "de-2892794",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--karlsruhe",
+    "home": "https://www.meetup.com/find/?location=de--karlsruhe"
+  },
+  {
+    "city": "de-2946447",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28447-germany-bonn",
+    "home": "https://www.songkick.com/metro-areas/28447-germany-bonn"
+  },
+  {
+    "city": "de-2946447",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--bonn/events/",
+    "home": "https://www.eventbrite.de/d/germany--bonn/events/"
+  },
+  {
+    "city": "de-2946447",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--bonn",
+    "home": "https://www.meetup.com/find/?location=de--bonn"
+  },
+  {
+    "city": "de-2946447",
+    "name": "harmonie-bonn.de",
+    "kind": "music",
+    "format": "tribe",
+    "url": "https://www.harmonie-bonn.de/wp-json/tribe/events/v1/events?per_page=50",
+    "home": "https://www.harmonie-bonn.de/"
+  },
+  {
+    "city": "de-2920512",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/34613-germany-giessen",
+    "home": "https://www.songkick.com/metro-areas/34613-germany-giessen"
+  },
+  {
+    "city": "de-2920512",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--giessen/events/",
+    "home": "https://www.eventbrite.de/d/germany--giessen/events/"
+  },
+  {
+    "city": "de-2920512",
+    "name": "Justus-Liebig-Universität",
+    "kind": "campus",
+    "format": "schema",
+    "url": "https://www.uni-giessen.de/de/ueber-uns/veranstaltungen",
+    "home": "https://www.uni-giessen.de/de/ueber-uns/veranstaltungen"
+  },
+  {
+    "city": "de-2907911",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28504-germany-heidelberg",
+    "home": "https://www.songkick.com/metro-areas/28504-germany-heidelberg"
+  },
+  {
+    "city": "de-2907911",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--heidelberg/events/",
+    "home": "https://www.eventbrite.de/d/germany--heidelberg/events/"
+  },
+  {
+    "city": "de-2907911",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--heidelberg",
+    "home": "https://www.meetup.com/find/?location=de--heidelberg"
+  },
+  {
+    "city": "de-2861650",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28558-germany-nuremberg",
+    "home": "https://www.songkick.com/metro-areas/28558-germany-nuremberg"
+  },
+  {
+    "city": "de-2861650",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--nuremberg/events/",
+    "home": "https://www.eventbrite.de/d/germany--nuremberg/events/"
+  },
+  {
+    "city": "de-2861650",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--nuremberg",
+    "home": "https://www.meetup.com/find/?location=de--nuremberg"
+  },
+  {
+    "city": "de-2874225",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28539-germany-mainz",
+    "home": "https://www.songkick.com/metro-areas/28539-germany-mainz"
+  },
+  {
+    "city": "de-2874225",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--mainz/events/",
+    "home": "https://www.eventbrite.de/d/germany--mainz/events/"
+  },
+  {
+    "city": "de-2874225",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--mainz",
+    "home": "https://www.meetup.com/find/?location=de--mainz"
+  },
+  {
+    "city": "de-2891122",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28522-germany-kiel",
+    "home": "https://www.songkick.com/metro-areas/28522-germany-kiel"
+  },
+  {
+    "city": "de-2891122",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--kiel/events/",
+    "home": "https://www.eventbrite.de/d/germany--kiel/events/"
+  },
+  {
+    "city": "de-2891122",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--kiel",
+    "home": "https://www.meetup.com/find/?location=de--kiel"
+  },
+  {
+    "city": "de-2938913",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28459-germany-darmstadt",
+    "home": "https://www.songkick.com/metro-areas/28459-germany-darmstadt"
+  },
+  {
+    "city": "de-2938913",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--darmstadt/events/",
+    "home": "https://www.eventbrite.de/d/germany--darmstadt/events/"
+  },
+  {
+    "city": "de-2938913",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--darmstadt",
+    "home": "https://www.meetup.com/find/?location=de--darmstadt"
+  },
+  {
+    "city": "de-2925177",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28481-germany-freiburg",
+    "home": "https://www.songkick.com/metro-areas/28481-germany-freiburg"
+  },
+  {
+    "city": "de-2925177",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--freiburg-im-breisgau/events/",
+    "home": "https://www.eventbrite.de/d/germany--freiburg-im-breisgau/events/"
+  },
+  {
+    "city": "de-2925177",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--freiburg-im-breisgau",
+    "home": "https://www.meetup.com/find/?location=de--freiburg-im-breisgau"
+  },
+  {
+    "city": "de-2805615",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/104751-germany-wurzburg",
+    "home": "https://www.songkick.com/metro-areas/104751-germany-wurzburg"
+  },
+  {
+    "city": "de-2805615",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--wurzburg/events/",
+    "home": "https://www.eventbrite.de/d/germany--wurzburg/events/"
+  },
+  {
+    "city": "de-2805615",
+    "name": "Uni Würzburg",
+    "kind": "campus",
+    "format": "schema",
+    "url": "https://www.uni-wuerzburg.de/",
+    "home": "https://www.uni-wuerzburg.de/"
+  },
+  {
+    "city": "de-2949186",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28444-germany-bielefeld",
+    "home": "https://www.songkick.com/metro-areas/28444-germany-bielefeld"
+  },
+  {
+    "city": "de-2949186",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--bielefeld/events/",
+    "home": "https://www.eventbrite.de/d/germany--bielefeld/events/"
+  },
+  {
+    "city": "de-2805753",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28611-germany-wuppertal",
+    "home": "https://www.songkick.com/metro-areas/28611-germany-wuppertal"
+  },
+  {
+    "city": "de-2805753",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--wuppertal/events/",
+    "home": "https://www.eventbrite.de/d/germany--wuppertal/events/"
+  },
+  {
+    "city": "de-2805753",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--wuppertal",
+    "home": "https://www.meetup.com/find/?location=de--wuppertal"
+  },
+  {
+    "city": "de-2873891",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28540-germany-mannheim",
+    "home": "https://www.songkick.com/metro-areas/28540-germany-mannheim"
+  },
+  {
+    "city": "de-2873891",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--mannheim/events/",
+    "home": "https://www.eventbrite.de/d/germany--mannheim/events/"
+  },
+  {
+    "city": "de-2873891",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--mannheim",
+    "home": "https://www.meetup.com/find/?location=de--mannheim"
+  },
+  {
+    "city": "de-2918632",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/63851-germany-gottingen",
+    "home": "https://www.songkick.com/metro-areas/63851-germany-gottingen"
+  },
+  {
+    "city": "de-2918632",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--gottingen/events/",
+    "home": "https://www.eventbrite.de/d/germany--gottingen/events/"
+  },
+  {
+    "city": "de-2820860",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28594-germany-tubingen",
+    "home": "https://www.songkick.com/metro-areas/28594-germany-tubingen"
+  },
+  {
+    "city": "de-2820860",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--tubingen",
+    "home": "https://www.meetup.com/find/?location=de--tubingen"
+  },
+  {
+    "city": "de-2820860",
+    "name": "stura-tuebingen.de",
+    "kind": "campus",
+    "format": "tribe",
+    "url": "https://www.stura-tuebingen.de/wp-json/tribe/events/v1/events?per_page=50",
+    "home": "https://www.stura-tuebingen.de/"
+  },
+  {
+    "city": "de-2929567",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/28474-germany-erlangen",
+    "home": "https://www.songkick.com/metro-areas/28474-germany-erlangen"
+  },
+  {
+    "city": "de-2929567",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.de/d/germany--erlangen/events/",
+    "home": "https://www.eventbrite.de/d/germany--erlangen/events/"
+  },
+  {
+    "city": "de-2929567",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=de--erlangen",
+    "home": "https://www.meetup.com/find/?location=de--erlangen"
+  },
+  {
+    "city": "vienna",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/26771-austria-vienna",
+    "home": "https://www.songkick.com/metro-areas/26771-austria-vienna"
+  },
+  {
+    "city": "vienna",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.at/d/austria--vienna/events/",
+    "home": "https://www.eventbrite.at/d/austria--vienna/events/"
+  },
+  {
+    "city": "vienna",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=at--vienna",
+    "home": "https://www.meetup.com/find/?location=at--vienna"
+  },
+  {
+    "city": "graz",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/26766-austria-graz",
+    "home": "https://www.songkick.com/metro-areas/26766-austria-graz"
+  },
+  {
+    "city": "graz",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.at/d/austria--graz/events/",
+    "home": "https://www.eventbrite.at/d/austria--graz/events/"
+  },
+  {
+    "city": "graz",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=at--graz",
+    "home": "https://www.meetup.com/find/?location=at--graz"
+  },
+  {
+    "city": "graz",
+    "name": "explosiv.at",
+    "kind": "music",
+    "format": "tribe",
+    "url": "https://www.explosiv.at/wp-json/tribe/events/v1/events?per_page=50",
+    "home": "https://www.explosiv.at/"
+  },
+  {
+    "city": "at-2775220",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/26767-austria-innsbruck",
+    "home": "https://www.songkick.com/metro-areas/26767-austria-innsbruck"
+  },
+  {
+    "city": "at-2775220",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.at/d/austria--innsbruck/events/",
+    "home": "https://www.eventbrite.at/d/austria--innsbruck/events/"
+  },
+  {
+    "city": "at-2775220",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=at--innsbruck",
+    "home": "https://www.meetup.com/find/?location=at--innsbruck"
+  },
+  {
+    "city": "at-2775220",
+    "name": "Uni Innsbruck",
+    "kind": "campus",
+    "format": "schema",
+    "url": "https://www.uibk.ac.at/events/",
+    "home": "https://www.uibk.ac.at/events/"
+  },
+  {
+    "city": "ch-2657896",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/104761-switzerland-zurich",
+    "home": "https://www.songkick.com/metro-areas/104761-switzerland-zurich"
+  },
+  {
+    "city": "ch-2657896",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.ch/d/switzerland--zurich/events/",
+    "home": "https://www.eventbrite.ch/d/switzerland--zurich/events/"
+  },
+  {
+    "city": "ch-2657896",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=ch--zurich",
+    "home": "https://www.meetup.com/find/?location=ch--zurich"
+  },
+  {
+    "city": "ch-2659994",
+    "name": "Songkick",
+    "kind": "music",
+    "format": "schema",
+    "url": "https://www.songkick.com/metro-areas/27454-switzerland-lausanne",
+    "home": "https://www.songkick.com/metro-areas/27454-switzerland-lausanne"
+  },
+  {
+    "city": "ch-2659994",
+    "name": "Eventbrite",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.eventbrite.ch/d/switzerland--lausanne/events/",
+    "home": "https://www.eventbrite.ch/d/switzerland--lausanne/events/"
+  },
+  {
+    "city": "ch-2659994",
+    "name": "Meetup",
+    "kind": "culture",
+    "format": "schema",
+    "url": "https://www.meetup.com/find/?location=ch--lausanne",
+    "home": "https://www.meetup.com/find/?location=ch--lausanne"
+  },
+  {
+    "city": "de-2911298",
+    "name": "Uebel & Gefährlich",
+    "kind": "music",
+    "format": "venue",
+    "home": "https://www.uebelundgefaehrlich.com/",
+    "url": "https://www.uebelundgefaehrlich.com/"
+  },
+  {
+    "city": "de-2925533",
+    "name": "Brotfabrik",
+    "kind": "music",
+    "format": "venue",
+    "home": "https://www.brotfabrik.de/",
+    "url": "https://www.brotfabrik.de/"
+  },
+  {
+    "city": "de-2867543",
+    "name": "Gleis 22",
+    "kind": "music",
+    "format": "venue",
+    "home": "https://www.gleis22.de/",
+    "url": "https://www.gleis22.de/"
+  },
+  {
+    "city": "de-2944388",
+    "name": "Uni Bremen",
+    "kind": "campus",
+    "format": "bremen",
+    "home": "https://www.uni-bremen.de/universitaet/campus/veranstaltungskalender",
+    "url": "https://www.uni-bremen.de/universitaet/campus/veranstaltungskalender"
+  }
+]

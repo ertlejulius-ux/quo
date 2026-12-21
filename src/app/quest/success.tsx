@@ -1,3 +1,4 @@
+import { QuestStamp } from '@/components/QuestStamp';
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Share2 } from 'lucide-react-native';
@@ -19,8 +20,6 @@ import { useMyProfile } from '@/hooks/queries';
 import { formatNumber } from '@/i18n/format';
 import { FOG_DEFAULTS } from '@/lib/fog';
 import { cityCenters } from '@/lib/geo';
-import { requestNotificationPermission } from '@/lib/notifications';
-import { registerForPush } from '@/lib/push';
 import { queryKeys } from '@/lib/queryClient';
 import { cellKeys, newCellsLayout } from '@/lib/reveal';
 import { shareViewAsImage } from '@/lib/share';
@@ -42,7 +41,6 @@ export default function SuccessScreen() {
   const profile = useMyProfile();
   const shareEnabled = useFlag('share_cards');
   const invitesEnabled = useFlag('invites');
-  const pushEnabled = useFlag('push_notifications');
   const cellSizeM = useConfig('map.cell_size_m', FOG_DEFAULTS.cellSizeM);
   const radiusCells = useConfig('map.reveal_radius_cells', FOG_DEFAULTS.radiusCells);
   const before = useRevealStore((s) => s.before);
@@ -70,6 +68,8 @@ export default function SuccessScreen() {
     };
   }, [before, cellSizeM, radiusCells, cityId, queryClient]);
 
+  const [details, setDetails] = useState(false);
+
   // The result is read out once, when it is confirmed.
   useEffect(() => {
     AccessibilityInfo.announceForAccessibility(
@@ -78,14 +78,6 @@ export default function SuccessScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // After the first quest is a good moment to ask for push permission.
-  useEffect(() => {
-    if (!pushEnabled) return;
-    requestNotificationPermission()
-      .then((granted) => (granted ? registerForPush() : undefined))
-      .catch(() => {});
-  }, [pushEnabled]);
-
   const close = () => router.dismissAll();
   const badges = result.achievements ?? [];
   const milestone = result.milestone ?? null;
@@ -93,16 +85,9 @@ export default function SuccessScreen() {
   const gains = STATS.filter((s) => (result.stat_gains?.[s] ?? 0) > 0);
   const firstReveal = !!before && before.size === 0;
 
-  // One meaningful change leads. A level beats everything, then a milestone, then the map.
   const lead = result.level_up
     ? t('success.levelUp', { level: result.level })
-    : milestone
-      ? t('success.milestoneLead', { count: milestone.days })
-      : reveal
-        ? firstReveal
-          ? t('success.firstReveal')
-          : t('success.newCells', { count: reveal.cells.length })
-        : null;
+    : t('success.streakLine', { count: result.streak ?? 0 });
 
   // Everything else is one breakdown. Rows without a value for the person are left out.
   const rows: Row[] = [];
@@ -155,77 +140,80 @@ export default function SuccessScreen() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.lead}>
+          {result.completion_id ? <QuestStamp level={result.level_up} /> : null}
           <AppText variant="label" accessibilityRole="header">
             {t('success.title')}
           </AppText>
           <AppText variant="display" style={styles.xp}>+{formatNumber(result.xp_awarded ?? 0)} XP</AppText>
-          {lead ? (
-            <AppText variant="heading" accessibilityLiveRegion="polite">
-              {lead}
-            </AppText>
-          ) : null}
-          <AppText variant="secondary">{t('success.dry')}</AppText>
+          <View style={styles.line}>
+            <FlameIcon size={20} color={colors.warm} filled />
+            <AppText variant="heading" style={styles.center}>{lead}</AppText>
+          </View>
+          {result.quest_title ? <AppText variant="secondary" style={styles.center}>{result.quest_title}</AppText> : null}
         </View>
 
         {result.together ? <ParticipationInbox proof={result.completion_id} /> : null}
-        {reveal ? (
-          <View style={styles.reveal}>
-            <RevealGrid cells={reveal.cells} cols={reveal.cols} rows={reveal.rows} />
-            <AppText variant="secondary" style={styles.flex}>
-              {firstReveal ? t('success.firstReveal') : t('success.newCellsLong', { count: reveal.cells.length })}
-            </AppText>
-          </View>
-        ) : null}
-
-        <View style={styles.block}>
-          {rows.map((r) => (
-            <View key={r.key} style={styles.line}>
-              <AppText variant="body" style={styles.flex}>
-                {r.label}
-              </AppText>
-              {r.value ? <AppText variant="bodyStrong" style={styles.tabular}>{r.value}</AppText> : null}
-            </View>
-          ))}
-          <View style={styles.line}>
-            <FlameIcon size={20} color={colors.warm} filled />
-            <AppText variant="bodyStrong" style={styles.flex}>
-              {t('success.streakLine', { count: result.streak ?? 0 })}
-            </AppText>
-          </View>
-          {result.freeze_used ? (
-            <View style={styles.line}>
-              <FrozenDayIcon size={20} color={colors.muted} />
-              <AppText variant="body" style={styles.flex}>
-                {t('success.freezeUsed')}
+        <Button variant="ghost" title={t(details ? 'success.less' : shareEnabled ? 'success.details' : 'success.detailsOnly')} onPress={() => setDetails(!details)} />
+        {details && <>
+          {reveal ? (
+            <View style={styles.reveal}>
+              <RevealGrid cells={reveal.cells} cols={reveal.cols} rows={reveal.rows} />
+              <AppText variant="secondary" style={styles.flex}>
+                {firstReveal ? t('success.firstReveal') : t('success.newCellsLong', { count: reveal.cells.length })}
               </AppText>
             </View>
           ) : null}
-          {gains.length > 0 ? (
-            <View style={styles.line}>
-              <AppText variant="body" style={styles.flex}>
-                {gains.map((s) => `${t(`stats.${s}`)} +${result.stat_gains[s]}`).join(', ')}
-              </AppText>
-            </View>
-          ) : null}
-        </View>
 
-        {badges.length > 0 ? (
           <View style={styles.block}>
-            <AppText variant="label">{t('success.badgesTitle', { count: badges.length })}</AppText>
-            {badges.map((b) => (
-              <View key={b.id} style={styles.line}>
-                <Badge icon={b.icon} earned size={44} />
-                <View style={styles.flex}>
-                  <AppText variant="bodyStrong">{b.title}</AppText>
-                  <AppText variant="secondary">{b.description}</AppText>
-                </View>
-                {b.reward_xp > 0 ? <AppText variant="bodyStrong" style={styles.tabular}>+{b.reward_xp}</AppText> : null}
+            {rows.map((r) => (
+              <View key={r.key} style={styles.line}>
+                <AppText variant="body" style={styles.flex}>
+                  {r.label}
+                </AppText>
+                {r.value ? <AppText variant="bodyStrong" style={styles.tabular}>{r.value}</AppText> : null}
               </View>
             ))}
+            {result.level_up && <View style={styles.line}>
+              <FlameIcon size={20} color={colors.warm} filled />
+              <AppText variant="bodyStrong" style={styles.flex}>
+                {t('success.streakLine', { count: result.streak ?? 0 })}
+              </AppText>
+            </View>}
+            {result.freeze_used ? (
+              <View style={styles.line}>
+                <FrozenDayIcon size={20} color={colors.muted} />
+                <AppText variant="body" style={styles.flex}>
+                  {t('success.freezeUsed')}
+                </AppText>
+              </View>
+            ) : null}
+            {gains.length > 0 ? (
+              <View style={styles.line}>
+                <AppText variant="body" style={styles.flex}>
+                  {gains.map((s) => `${t(`stats.${s}`)} +${result.stat_gains[s]}`).join(', ')}
+                </AppText>
+              </View>
+            ) : null}
           </View>
-        ) : null}
 
-        {shareEnabled ? (
+          {badges.length > 0 ? (
+            <View style={styles.block}>
+              <AppText variant="label">{t('success.badgesTitle', { count: badges.length })}</AppText>
+              {badges.map((b) => (
+                <View key={b.id} style={styles.line}>
+                  <Badge icon={b.icon} earned size={44} />
+                  <View style={styles.flex}>
+                    <AppText variant="bodyStrong">{b.title}</AppText>
+                    <AppText variant="secondary">{b.description}</AppText>
+                  </View>
+                  {b.reward_xp > 0 ? <AppText variant="bodyStrong" style={styles.tabular}>+{b.reward_xp}</AppText> : null}
+                </View>
+              ))}
+            </View>
+          ) : null}
+
+        </>}
+        {shareEnabled && details ? (
           <View style={styles.block}>
             <AppText variant="label">{t('share.title')}</AppText>
             <AppText variant="secondary">{t('share.previewNote')}</AppText>
@@ -271,10 +259,14 @@ export default function SuccessScreen() {
 const useStyles = makeStyles((colors) => ({
   safe: { flex: 1, backgroundColor: colors.bg },
   content: {
+    width: '100%', maxWidth: 560, alignSelf: 'center',
+    flexGrow: 1,
+    justifyContent: 'center',
     padding: layout.screenPadding,
     gap: spacing.xxl,
   },
-  lead: { gap: spacing.sm, paddingTop: spacing.xxl },
+  lead: { gap: spacing.sm, alignItems: 'center', paddingTop: spacing.lg },
+  center: { textAlign: 'center', flexShrink: 1 },
   xp: { color: colors.accent, fontVariant: ['tabular-nums'] },
   reveal: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   block: {
@@ -287,6 +279,7 @@ const useStyles = makeStyles((colors) => ({
   flex: { flex: 1 },
   tabular: { fontFamily: fonts.bodySemiBold, fontVariant: ['tabular-nums'] },
   footer: {
+    width: '100%', maxWidth: 560, alignSelf: 'center',
     paddingHorizontal: layout.screenPadding,
     paddingTop: spacing.md,
     paddingBottom: spacing.lg,

@@ -2,8 +2,9 @@
 // Never write a hex code directly in a screen: read colors with `useColors()`
 // (inside a component) or `makeStyles((colors) => ({ ... }))` (for StyleSheets).
 //
-// Palette "Moos": warm paper tones, deep moss green, one warm earth accent.
+// Ink, chalk and forest green.
 export type Colors = {
+  brand: string;
   bg: string; // app background
   surface: string; // cards, tab bar, inputs
   line: string; // borders, dividers
@@ -20,35 +21,37 @@ export type Colors = {
 };
 
 export const lightColors: Colors = {
-  bg: '#F4F1EA',
-  surface: '#FBF9F4',
-  line: '#DDD8CB',
-  text: '#1E2A22',
-  muted: '#5C6A60',
-  accent: '#3F6B4F',
+  brand: '#13513C',
+  bg: '#FAF9F6',
+  surface: '#FFFFFF',
+  line: '#DEDFDA',
+  text: '#161615',
+  muted: '#60605C',
+  accent: '#13513C',
   onAccent: '#FFFFFF',
-  accentDeep: '#1F3A2B',
-  onDeep: '#F1EFE7',
-  onDeepMuted: '#C9D2C8',
-  canvas: '#121A15',
-  warm: '#A5532F',
-  tint: '#E7E3D5',
+  accentDeep: '#102D24',
+  onDeep: '#FFFFFA',
+  onDeepMuted: '#D1D1CB',
+  canvas: '#080808',
+  warm: '#B93215',
+  tint: '#E7EFEA',
 };
 
 export const darkColors: Colors = {
-  bg: '#121A15',
-  surface: '#1A241D',
-  line: '#2B3A2F',
-  text: '#E8EDE4',
-  muted: '#9AAA9F',
-  accent: '#86B898',
-  onAccent: '#0D1510',
-  accentDeep: '#223F2F',
-  onDeep: '#EEF1EA',
-  onDeepMuted: '#AEBDB2',
-  canvas: '#070B09',
-  warm: '#E0845C',
-  tint: '#25302A',
+  brand: '#13513C',
+  bg: '#121212',
+  surface: '#1A1A19',
+  line: '#353533',
+  text: '#FAF9F6',
+  muted: '#AEAEA7',
+  accent: '#92BBAA',
+  onAccent: '#151412',
+  accentDeep: '#112D24',
+  onDeep: '#FFFFFA',
+  onDeepMuted: '#C9C9C4',
+  canvas: '#080808',
+  warm: '#FF856C',
+  tint: '#20342C',
 };
 
 export type ColorScheme = 'light' | 'dark';

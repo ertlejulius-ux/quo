@@ -1,3 +1,6 @@
+import { feedback } from '@/lib/haptics';
+import { useGlassEnabled } from '@/lib/glass';
+import { GlassSurface } from './GlassSurface';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
@@ -7,14 +10,16 @@ type Props = {
   icon: ReactNode;
   onPress: () => void;
   accessibilityLabel: string;
+  plain?: boolean;
   disabled?: boolean;
 };
 
 // Icon-only button with a 44x44 touch area and a screen reader label.
-export function IconButton({ icon, onPress, accessibilityLabel, disabled }: Props) {
+export function IconButton({ icon, onPress, accessibilityLabel, disabled, plain }: Props) {
+  const glass = useGlassEnabled();
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => { feedback('tick'); onPress(); }}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
@@ -22,6 +27,7 @@ export function IconButton({ icon, onPress, accessibilityLabel, disabled }: Prop
       hitSlop={4}
       style={({ pressed }) => [styles.button, (pressed || disabled) && styles.pressed]}
     >
+      {glass && !plain && <GlassSurface radius={22} />}
       {icon}
     </Pressable>
   );

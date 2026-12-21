@@ -32,7 +32,7 @@ export default function AgeScreen() {
   const yearRef = useRef<TextInputInstance>(null);
 
   // Birthdate already confirmed earlier: continue with the next step.
-  if (profile.data?.birthdate) return <Redirect href="/courage" />;
+  if (profile.data?.birthdate) return <Redirect href="/city" />;
 
   const iso = toIsoDate(day, month, year);
 

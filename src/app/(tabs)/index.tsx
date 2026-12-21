@@ -1,4 +1,7 @@
-import { useQueryClient } from '@tanstack/react-query';
+import { usePersonal } from '@/store/style';
+import { feedback } from '@/lib/haptics';
+import { SuggestQuest } from '@/components/SuggestQuest';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -12,33 +15,52 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { ChallengeCard } from '@/components/ChallengeCard';
 import { NotificationBell } from '@/components/NotificationBell';
-import { Outings } from '@/components/Outings';
+
+import { DailyPuzzle } from '@/components/DailyPuzzle';
+import { ProofPhoto } from '@/components/ProofPhoto';
+import { WeekLine } from '@/components/WeekLine';
+import { supabase } from '@/lib/supabase';
+import { useUserId } from '@/store/session';
 import { QuestCard } from '@/components/QuestCard';
 import { Screen } from '@/components/Screen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { StreakPill } from '@/components/StreakPill';
-import { WeekLine } from '@/components/WeekLine';
 import { useChallenges, useLanguage, useProgress, useToday } from '@/hooks/queries';
 import { useReminderSync } from '@/hooks/useReminderSync';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
 import { useAnnouncements, useFlag, useRemoteStore } from '@/store/remote';
-import { spacing, useColors } from '@/theme';
-import { FrozenDayIcon } from '@/components/marks';
+import { spacing } from '@/theme';
 
 export default function TodayScreen() {
-  const colors = useColors();
   const { t } = useTranslation();
+  const showWeek = usePersonal('week');
   const lang = useLanguage();
   const queryClient = useQueryClient();
   const today = useToday();
   const progress = useProgress();
+  const user = useUserId();
+  const day = today.data?.date;
+  const slot = today.data?.completed_slot;
+  const photo = useQuery({
+    queryKey: ['daily-photo', user, day, slot],
+    enabled: !!user && !!day && !!slot,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('quest_completions')
+        .select('photo_back_path,photo_front_path').eq('user_id', user!)
+        .eq('quest_date', day!).eq('slot', slot!).eq('participant', false)
+        .eq('moderation_status', 'visible').maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
   const challenges = useChallenges();
   const announcements = useAnnouncements();
   const updateAvailable = useRemoteStore((s) => s.bootstrap?.update_available ?? false);
   const storeUrl = useRemoteStore((s) => s.bootstrap?.store_url ?? null);
   const rerollEnabled = useFlag('quest_reroll');
   const inboxEnabled = useFlag('notifications_inbox');
+  const [switching, setSwitching] = useState(false);
   const [rerolling, setRerolling] = useState(false);
   const [claiming, setClaiming] = useState<string | null>(null);
   useReminderSync(progress.data);
@@ -86,6 +108,8 @@ export default function TodayScreen() {
           setRerolling(true);
           try {
             const next = await rerollQuest(lang);
+            setSwitching(false);
+            feedback('reaction');
             queryClient.setQueryData(queryKeys.today(lang), next);
           } catch (e) {
             Alert.alert(errorMessage(e));
@@ -101,6 +125,7 @@ export default function TodayScreen() {
     setClaiming(challengeId);
     try {
       const xp = await claimChallengeReward(challengeId);
+      feedback('success');
       Alert.alert(t('challenges.claimedTitle'), t('challenges.claimedText', { xp }));
       challenges.refetch();
       progress.refetch();
@@ -111,77 +136,23 @@ export default function TodayScreen() {
     }
   }
 
-  const openChallenges = (challenges.data ?? []).filter((c) => !c.ended || (c.progress >= c.target && !c.claimed));
-
-  return (
-    <Screen brand title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
-      {updateAvailable && storeUrl ? (
-        <Card>
-          <AppText variant="bodyStrong">{t('gate.softUpdateTitle')}</AppText>
-          <Button title={t('gate.updateButton')} variant="secondary" onPress={() => Linking.openURL(storeUrl)} />
-        </Card>
-      ) : null}
-
-      {announcements.map((a, i) => (
-        <AnnouncementBanner key={a.id} announcement={a} index={i} />
-      ))}
-
-      {p ? (
-        <View style={styles.weekBlock}>
-          <WeekLine week={p.week} today={d.date} />
-          {p.max_freezes ? (
-            <View style={styles.freezeRow}>
-              <FrozenDayIcon size={18} color={colors.muted} />
-              <AppText variant="secondary" style={styles.flex}>
-                {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
-              </AppText>
-            </View>
-          ) : null}
-        </View>
-      ) : null}
-
+  const mainQuest = (
       <QuestCard
         index={0}
-        quest={d.main}
+        quest={d.completed_slot === 'easy' ? d.easy : d.main}
         day={d.date}
+        week={p?.week}
         variant="main"
-        done={d.completed_slot === 'main'}
+        done={dailyDone}
         disabled={dailyDone}
         onStart={() => open(d.main.id)}
       />
+  );
+  const openChallenges = (challenges.data ?? []).filter((c) => !c.ended || (c.progress >= c.target && !c.claimed));
 
-      {dailyDone ? (
-        <AppText variant="bodyStrong" accessibilityLiveRegion="polite">
-          {t('today.allDone')}
-        </AppText>
-      ) : p?.streak_at_risk ? (
-        <AppText variant="secondary">{t('today.streakAtRisk', { count: p.current_streak })}</AppText>
-      ) : null}
-
-      {!dailyDone && rerollEnabled ? (
-        canReroll ? (
-          <View style={styles.rerollRow}>
-            <Button title={t('today.reroll')} variant="ghost" onPress={onReroll} loading={rerolling} style={styles.rerollButton} />
-            <AppText variant="secondary">{t('today.rerollsLeft', { count: d.rerolls_left ?? 0 })}</AppText>
-          </View>
-        ) : (
-          <AppText variant="secondary">{t('today.rerollNone')}</AppText>
-        )
-      ) : null}
-
-      {d.completed_slot !== 'main' ? (
-        <QuestCard
-          index={1}
-          quest={d.easy}
-          variant="easy"
-          done={d.completed_slot === 'easy'}
-          disabled={dailyDone}
-          onStart={() => open(d.easy.id)}
-        />
-      ) : null}
-
-      <Outings day={d.date} dailyDone={dailyDone} />
-
+  const more = (
+    <>
+      <SuggestQuest />
       {d.boss ? (
         <QuestCard index={2} quest={d.boss} variant="boss" done={d.boss_completed} onStart={() => open(d.boss!.id)} />
       ) : null}
@@ -202,6 +173,57 @@ export default function TodayScreen() {
           ))}
         </View>
       ) : null}
+      {announcements.map((a, i) => (
+        <AnnouncementBanner key={a.id} announcement={a} index={i} />
+      ))}
+
+    </>
+  );
+
+  return (
+    <Screen key={d.date + d.main.id} detail={{ title: lang === 'de' ? 'mehr' : 'more', content: more }} brand title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
+      {updateAvailable && storeUrl ? (
+        <Card>
+          <AppText variant="bodyStrong">{t('gate.softUpdateTitle')}</AppText>
+          <Button title={t('gate.updateButton')} variant="secondary" onPress={() => Linking.openURL(storeUrl)} />
+        </Card>
+      ) : null}
+
+      {dailyDone ? (
+        <>
+          {photo.data ? (
+            <>
+              {showWeek && p?.week && <WeekLine compact week={p.week} today={d.date} />}
+              <View style={{ width: '100%', maxWidth: 315, alignSelf: 'center', gap: spacing.sm }}>
+                <ProofPhoto backPath={photo.data.photo_back_path} frontPath={photo.data.photo_front_path}
+                  questTitle={slot === 'easy' ? d.easy.title : d.main.title} />
+                <AppText variant="bodyStrong" style={{textAlign: 'center'}}>
+                  ✓ {slot === 'easy' ? d.easy.title : d.main.title}
+                </AppText>
+              </View>
+            </>
+          ) : mainQuest}
+          <Button title={lang === 'de' ? 'zum feed' : 'open feed'} onPress={() => router.navigate('/friends')} />
+        </>
+      ) : switching ? (
+        <DailyPuzzle day={d.date} onBack={() => setSwitching(false)}>
+          <QuestCard quest={d.easy} variant="easy" onStart={() => open(d.easy.id)} />
+          {rerollEnabled && (canReroll ? (
+            <View style={styles.rerollRow}>
+              <Button title={t('today.reroll')} variant="ghost" onPress={onReroll} loading={rerolling} style={styles.rerollButton} />
+              <AppText variant="secondary">{t('today.rerollsLeft', { count: d.rerolls_left ?? 0 })}</AppText>
+            </View>
+          ) : (
+            <AppText variant="secondary">{t('today.rerollNone')}</AppText>
+          ))}
+        </DailyPuzzle>
+      ) : (
+        <>
+          {mainQuest}
+          <Button variant="ghost" title={lang === 'de' ? 'wechseln' : 'switch quest'} onPress={() => setSwitching(true)} />
+        </>
+      )}
+
     </Screen>
   );
 }
@@ -212,17 +234,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.xs,
   },
-  weekBlock: {
-    gap: spacing.md,
-  },
   section: {
     gap: spacing.md,
-  },
-  flex: { flex: 1 },
-  freezeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
   },
   rerollRow: {
     flexDirection: 'row',

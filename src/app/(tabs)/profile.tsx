@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Settings } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { StatName } from '@/api/types';
@@ -9,7 +9,6 @@ import { AchievementGrid } from '@/components/AchievementGrid';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
-import { CityPrint } from '@/components/CityPrint';
 import { IconButton } from '@/components/IconButton';
 import { InviteCard } from '@/components/InviteCard';
 import { MemoryJournal } from '@/components/MemoryJournal';
@@ -34,7 +33,7 @@ const statList = (colors: Colors): { key: StatName; color: string }[] => [
 export default function ProfileScreen() {
   const styles = useStyles();
   const colors = useColors();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const profile = useMyProfile();
   const progress = useProgress();
   const achievementsEnabled = useFlag('achievements');
@@ -70,57 +69,8 @@ export default function ProfileScreen() {
   const todayKey = p.today ?? p.week.find((d) => !d.done && !d.frozen)?.date ?? '';
   const monthName = formatDate(new Date(`${p.month.start}T12:00:00Z`), { month: 'long' });
 
-  return (
-    <Screen
-      title={t('profile.title')}
-      headerRight={settingsButton}
-      onRefresh={() => progress.refetch()}
-    >
-      <View style={styles.print}>
-        <CityPrint city={me.city_id ?? 'vienna'} />
-        <View style={styles.identity}>
-        <Avatar name={me.display_name ?? '?'} path={me.avatar_path} size={64} />
-        <View style={styles.flex}>
-          <AppText variant="heading">{me.display_name}</AppText>
-          <AppText variant="secondary">@{me.username}</AppText>
-          <AppText variant="label">
-            {t(`cities.${me.city_id ?? 'vienna'}`)} · {t('profile.memberSince', { date: formatDate(new Date(me.created_at), { month: 'long', year: 'numeric' }) })}
-          </AppText>
-        </View>
-        </View>
-      </View>
-
-      <View style={styles.levelBlock}>
-        <View style={styles.between}>
-          <AppText style={styles.levelNumber}>{t('progress.level', { level: p.level })}</AppText>
-          <AppText variant="secondary" style={styles.tabular}>
-            {formatNumber(p.xp_total)} / {formatNumber(p.level_xp_next)} XP
-          </AppText>
-        </View>
-        <ProgressBar value={levelValue} accessibilityLabel={t('progress.levelA11y', { level: p.level })} />
-      </View>
-
-      <Section title={t('profile.weekTitle')}>
-        <WeekLine week={p.week} today={todayKey} />
-        <View style={styles.streakRow}>
-          <FlameIcon size={20} color={colors.warm} filled={p.current_streak > 0} />
-          <AppText variant="bodyStrong" style={styles.tabular}>
-            {t('profile.streakDays', { count: p.current_streak })}
-          </AppText>
-          <AppText variant="secondary" style={styles.flexEnd}>
-            {t('profile.longestStreak', { count: p.longest_streak })}
-          </AppText>
-        </View>
-        {p.max_freezes ? (
-          <View style={styles.streakRow}>
-            <FrozenDayIcon size={20} color={colors.muted} />
-            <AppText variant="secondary" style={styles.flex}>
-              {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
-            </AppText>
-          </View>
-        ) : null}
-      </Section>
-
+  const stats = (
+    <>
       <Section title={t('profile.statsTitle')}>
         {statList(colors).map((s) => (
           <StatBar key={s.key} label={t(`stats.${s.key}`)} value={p.stats[s.key]} max={maxStat} color={s.color} />
@@ -151,6 +101,7 @@ export default function ProfileScreen() {
             {formatNumber(p.places_count)}
           </AppText>
         </View>
+        {p.districts_total > 0 && <>
         <View style={styles.between}>
           <AppText variant="body">{t('profile.districts')}</AppText>
           <AppText variant="bodyStrong" style={styles.tabular}>
@@ -162,6 +113,7 @@ export default function ProfileScreen() {
           color={colors.accent}
           accessibilityLabel={t('profile.districtsA11y', { count: p.districts_discovered, total: p.districts_total })}
         />
+        </>}
       </Section>
 
       <Section title={t('profile.monthTitle', { month: monthName })}>
@@ -169,12 +121,69 @@ export default function ProfileScreen() {
           <MonthStat label={t('profile.monthQuests')} value={p.month.quests} />
           <MonthStat label={t('profile.monthXp')} value={p.month.xp} />
           <MonthStat label={t('profile.monthDays')} value={p.month.active_days} />
-          <MonthStat label={t('profile.monthDistricts')} value={p.month.new_districts} />
+          {p.districts_total > 0 && <MonthStat label={t('profile.monthDistricts')} value={p.month.new_districts} />}
         </View>
       </Section>
 
-      <MemoryJournal current={p.month.start} joined={me.created_at} />
       <InviteCard index={4} />
+    </>
+  );
+  return (
+    <Screen
+      detail={{ title: t('profile.statsTitle'), content: stats }}
+      title={t('profile.title')}
+      headerRight={settingsButton}
+      onRefresh={() => progress.refetch()}
+    >
+      <View style={styles.identity}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('settings.editProfile')} onPress={() => router.push('/settings/edit-profile')}>
+          <Avatar name={me.display_name ?? '?'} path={me.avatar_path} size={64} />
+        </Pressable>
+        <View style={styles.flex}>
+          <AppText variant="title">{me.display_name}</AppText>
+          <AppText variant="secondary">@{me.username}</AppText>
+          <AppText variant="label">
+            {t(`cities.${me.city_id ?? 'vienna'}`)} · {t('profile.memberSince', { date: formatDate(new Date(me.created_at), { month: 'long', year: 'numeric' }) })}
+          </AppText>
+        </View>
+      </View>
+
+      <View style={styles.levelBlock}>
+        <View style={styles.between}>
+          <AppText style={styles.levelNumber}>{t('progress.level', { level: p.level })}</AppText>
+          <AppText variant="secondary" style={styles.tabular}>
+            {formatNumber(p.xp_total)} / {formatNumber(p.level_xp_next)} XP
+          </AppText>
+        </View>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/settings/shop')} style={{minHeight:44,justifyContent:'center'}}>
+          <AppText variant="bodyStrong" style={{color:colors.accent}}>{i18n.language==='de'?'XP-Shop ›':'XP shop ›'}</AppText>
+        </Pressable>
+        <ProgressBar value={levelValue} accessibilityLabel={t('progress.levelA11y', { level: p.level })} />
+      </View>
+
+      <Section title={t('profile.weekTitle')}>
+        <WeekLine week={p.week} today={todayKey} />
+        <View style={styles.streakRow}>
+          <FlameIcon size={20} color={colors.warm} filled={p.current_streak > 0} />
+          <AppText variant="bodyStrong" style={styles.tabular}>
+            {t('profile.streakDays', { count: p.current_streak })}
+          </AppText>
+          <AppText variant="secondary" style={styles.flexEnd}>
+            {t('profile.longestStreak', { count: p.longest_streak })}
+          </AppText>
+        </View>
+        {p.max_freezes ? (
+          <View style={styles.streakRow}>
+            <FrozenDayIcon size={20} color={colors.muted} />
+            <AppText variant="secondary" style={styles.flex}>
+              {t('today.freezes', { count: p.streak_freezes ?? 0, max: p.max_freezes })}
+            </AppText>
+          </View>
+        ) : null}
+      </Section>
+
+      <MemoryJournal current={p.month.start} joined={me.created_at} />
+
     </Screen>
   );
 }
@@ -206,9 +215,8 @@ function MonthStat({ label, value }: { label: string; value: number }) {
 }
 
 const useStyles = makeStyles((colors) => ({
-  print: { overflow: 'hidden', borderRadius: 20, backgroundColor: colors.surface },
   identity: {
-    padding: spacing.lg,
+    paddingVertical: spacing.sm,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.lg,

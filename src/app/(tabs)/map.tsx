@@ -1,13 +1,18 @@
+import { campuses } from '@/lib/campus';
+import { walkingRoute } from '@/lib/directions';
+import { GlassView } from 'expo-glass-effect';
+import { useGlassEnabled } from '@/lib/glass';
 import { useFocusEffect } from 'expo-router';
 import { ChevronDown, ChevronUp } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import MapView, { Marker, Polygon } from 'react-native-maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
 import { Chip } from '@/components/Chip';
+import { MapPermission } from '@/components/MapPermission';
 import { ProgressBar } from '@/components/ProgressBar';
 import { ErrorView } from '@/components/StateViews';
 import { useMyMap, useMyProfile } from '@/hooks/queries';
@@ -30,10 +35,12 @@ export default function MapScreen() {
   const styles = useStyles();
   const colors = useColors();
   const scheme = useScheme();
+  const glass = useGlassEnabled();
   const { t } = useTranslation();
   const profile = useMyProfile();
   const map = useMyMap();
   const cityId = profile.data?.city_id ?? 'vienna';
+  const campus = campuses[cityId];
   const [showDistricts, setShowDistricts] = useState(false);
 
   const cellSizeM = useConfig('map.cell_size_m', FOG_DEFAULTS.cellSizeM);
@@ -47,8 +54,11 @@ export default function MapScreen() {
     }, [refetch]),
   );
 
-  const center = cityCenters[cityId];
-  const places = useMemo(() => map.data?.places ?? [], [map.data?.places]);
+  const center = cityCenters[cityId] ?? cityCenters.vienna;
+  // The account map contains all trips. Only cut fog holes inside this city's polygon.
+  const places = useMemo(() => (map.data?.places ?? []).filter(p =>
+    Math.abs(p.latitude - center.latitude) < 1.15 && Math.abs(p.longitude - center.longitude) < 1.15
+  ), [map.data?.places, center]);
 
   const fog = useMemo(() => {
     const opts = { cellSizeM, radiusCells, refLatitude: center.latitude };
@@ -57,7 +67,7 @@ export default function MapScreen() {
     return { holes: holesFromCells(rows, opts), cells, km2: areaKm2(cells, opts) };
   }, [places, cellSizeM, radiusCells, center.latitude]);
 
-  const districts = districtsByCity[cityId];
+  const districts = districtsByCity[cityId] ?? [];
   const discovered = useMemo(
     () => new Set(map.data?.discovered_district_ids ?? []),
     [map.data?.discovered_district_ids],
@@ -65,7 +75,7 @@ export default function MapScreen() {
   const discoveredCount = districts.filter((d) => discovered.has(d.properties.id)).length;
 
   // Start where the last quest was, or in the middle of the city.
-  const last = places[0];
+  const last = places.find(p => Math.abs(p.latitude - center.latitude) < 0.1 && Math.abs(p.longitude - center.longitude) < 0.14);
   const initialRegion = {
     latitude: last?.latitude ?? center.latitude,
     longitude: last?.longitude ?? center.longitude,
@@ -75,7 +85,7 @@ export default function MapScreen() {
 
   return (
     <View style={styles.container}>
-      <MapView
+      <MapView key={cityId}
         style={StyleSheet.absoluteFill}
         initialRegion={initialRegion}
         showsPointsOfInterests={false}
@@ -87,10 +97,13 @@ export default function MapScreen() {
         <Polygon
           coordinates={fogOuterRing(center)}
           holes={fog.holes}
-          fillColor={`${colors.bg}F2`}
+          fillColor={`${colors.bg}${places.length ? 'E0' : '66'}`}
           strokeColor="transparent"
           strokeWidth={0}
         />
+        {campus && <Marker coordinate={{latitude:campus.latitude,longitude:campus.longitude}}
+          title={campus.target} description={t('directions.start')} pinColor={colors.brand}
+          onCalloutPress={()=>Linking.openURL(walkingRoute(campus.latitude+','+campus.longitude,Platform.OS==='ios')).catch(()=>Alert.alert(t('directions.failed')))} />}
         {places.map((p) => (
           <Marker
             key={p.completion_id}
@@ -102,10 +115,24 @@ export default function MapScreen() {
       </MapView>
 
       <SafeAreaView edges={['top']} style={styles.overlay} pointerEvents="box-none">
-        <View style={styles.panel}>
-          <AppText variant="title" accessibilityRole="header">
-            {t('map.title')}
-          </AppText>
+        <View style={[styles.panel, glass && { backgroundColor: 'transparent', borderWidth: 0 }]}>
+          {glass && <GlassView pointerEvents="none" colorScheme={scheme} glassEffectStyle="regular"
+            style={{ position: 'absolute', inset: 0, borderRadius: 24 }} />}
+          <Pressable
+            onPress={() => setShowDistricts((v) => !v)}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: showDistricts }}
+            style={styles.toggle}
+          >
+            <AppText variant="label">{showDistricts ? t('map.hideDistricts') : !districts.length ? t(`cities.${cityId}`) : t('map.districts', { count: discoveredCount, total: districts.length })}</AppText>
+            {showDistricts ? (
+              <ChevronUp size={16} color={colors.muted} />
+            ) : (
+              <ChevronDown size={16} color={colors.muted} />
+            )}
+          </Pressable>
+          {showDistricts ? (
+            <ScrollView style={{ maxHeight: 300 }} contentContainerStyle={{ gap: spacing.sm }}>
           {places.length > 0 ? (
             <AppText variant="secondary">
               {t('map.stats', { cells: formatNumber(fog.cells), km: formatNumber(fog.km2, { maximumFractionDigits: 1 }) })}
@@ -113,6 +140,7 @@ export default function MapScreen() {
           ) : (
             <AppText variant="secondary">{t('map.fogHint')}</AppText>
           )}
+          {districts.length > 0 && <>
           <View style={styles.progressRow}>
             <View style={styles.flex}>
               <ProgressBar
@@ -123,20 +151,6 @@ export default function MapScreen() {
             </View>
             <AppText variant="label">{t('map.districts', { count: discoveredCount, total: districts.length })}</AppText>
           </View>
-          <Pressable
-            onPress={() => setShowDistricts((v) => !v)}
-            accessibilityRole="button"
-            accessibilityState={{ expanded: showDistricts }}
-            style={styles.toggle}
-          >
-            <AppText variant="label">{showDistricts ? t('map.hideDistricts') : t('map.showDistricts')}</AppText>
-            {showDistricts ? (
-              <ChevronUp size={16} color={colors.muted} />
-            ) : (
-              <ChevronDown size={16} color={colors.muted} />
-            )}
-          </Pressable>
-          {showDistricts ? (
             <View style={styles.chips}>
               {districts.map((d) => (
                 <Chip
@@ -146,8 +160,12 @@ export default function MapScreen() {
                 />
               ))}
             </View>
+            </>}
+            <AppText variant="label">{t('map.approx')}</AppText>
+            <AppText variant="label">{t('map.privateHint')}</AppText>
+            <MapPermission />
+            </ScrollView>
           ) : null}
-          <AppText variant="label">{t('map.privateHint')}</AppText>
         </View>
         {map.isError ? (
           <View style={styles.panel}>
@@ -175,7 +193,8 @@ const useStyles = makeStyles((colors) => ({
     borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.line,
-    padding: spacing.lg,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.xs,
     gap: spacing.sm,
   },
   progressRow: {
@@ -187,7 +206,8 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    minHeight: layout.minTouchSize / 2,
+    justifyContent: 'space-between',
+    minHeight: layout.minTouchSize,
   },
   chips: {
     flexDirection: 'row',

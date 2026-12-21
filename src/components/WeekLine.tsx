@@ -12,6 +12,7 @@ import { AppText } from './AppText';
 type Props = {
   week: WeekDay[]; // Monday..Sunday
   today: string;
+  compact?: boolean;
 };
 
 const SIZE = 28;
@@ -19,7 +20,7 @@ const SIZE = 28;
 // The week line: seven evenly spaced days, each with its own shape.
 // complete = filled cell with a check, today = open cell with a dot,
 // missed = open cell with a dash, frozen = diamond, future = small dot.
-export function WeekLine({ week, today }: Props) {
+export function WeekLine({ week, today, compact }: Props) {
   const styles = useStyles();
   const { t } = useTranslation();
   return (
@@ -31,15 +32,20 @@ export function WeekLine({ week, today }: Props) {
         return (
           <View
             key={day.date}
-            style={styles.day}
+            style={[styles.day, compact && styles.compact, compact && isToday && styles.selected]}
             accessible
             accessibilityRole="text"
             accessibilityLabel={`${formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}: ${t(`week.status.${status}`)}`}
           >
-            <DayShape status={status} />
-            <AppText variant="label" style={isToday ? styles.todayLabel : undefined}>
+            {!compact && <DayShape status={status} />}
+            <AppText variant="label" style={[isToday && styles.todayLabel, compact && isToday && styles.white]}>
               {formatDate(date, { weekday: 'narrow' })}
             </AppText>
+            {compact && (status === 'complete' || status === 'frozen' ? (
+              <DayShape status={status} size={19} />
+            ) : (
+              <AppText variant="secondary" style={isToday && styles.white}>{date.getUTCDate()}</AppText>
+            ))}
           </View>
         );
       })}
@@ -103,6 +109,9 @@ const useStyles = makeStyles((colors) => ({
     gap: spacing.xs,
     minWidth: 36,
   },
+  compact: { borderRadius: 22, paddingVertical: 7, flex: 1, minWidth: 0, maxWidth: 40 },
+  selected: { backgroundColor: colors.brand },
+  white: { color: colors.onDeep },
   todayLabel: {
     color: colors.text,
   },

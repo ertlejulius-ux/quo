@@ -7,10 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Logo } from '@/components/Logo';
-import { SunHills } from '@/components/SunHills';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
-// Welcome screen: dark olive, big type, sun and hills.
 export default function WelcomeScreen() {
   const styles = useStyles();
   const colors = useColors();
@@ -20,11 +18,8 @@ export default function WelcomeScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <StatusBar style="light" />
-      <View style={styles.top}>
-        <Logo color={colors.onDeep} />
-      </View>
-      <View style={styles.illustration}>
-        <SunHills width={Math.min(width - layout.screenPadding * 2, 380)} />
+      <View style={styles.wordmark}>
+        <Logo size={Math.min(width * 0.55, 215)} color={colors.onDeep} />
       </View>
       <View style={styles.bottom}>
         <AppText variant="display" accessibilityRole="header" style={styles.headline}>
@@ -50,12 +45,9 @@ const useStyles = makeStyles((colors) => ({
     backgroundColor: colors.accentDeep,
     paddingHorizontal: layout.screenPadding,
   },
-  top: {
-    paddingTop: spacing.lg,
-  },
-  illustration: {
+  wordmark: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'center',
   },
   bottom: {

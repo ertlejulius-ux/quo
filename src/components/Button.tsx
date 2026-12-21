@@ -1,3 +1,6 @@
+import { feedback } from '@/lib/haptics';
+import { useGlassEnabled } from '@/lib/glass';
+import { GlassSurface } from './GlassSurface';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
@@ -9,6 +12,7 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'ghostLight' | 'light' | 'dan
 
 type Props = {
   title: string;
+  cue?: 'start' | 'tap' | 'tick' | 'none';
   onPress: () => void;
   variant?: Variant;
   icon?: ReactNode;
@@ -19,7 +23,7 @@ type Props = {
 };
 
 const getVariantStyles = (colors: Colors): Record<Variant, { bg: string; fg: string; border: string }> => ({
-  primary: { bg: colors.accent, fg: colors.onAccent, border: colors.accent },
+  primary: { bg: colors.brand, fg: colors.onDeep, border: colors.brand },
   secondary: { bg: colors.surface, fg: colors.text, border: colors.line },
   ghost: { bg: 'transparent', fg: colors.text, border: 'transparent' },
   ghostLight: { bg: 'transparent', fg: colors.onDeep, border: 'transparent' }, // on dark cards
@@ -29,6 +33,7 @@ const getVariantStyles = (colors: Colors): Record<Variant, { bg: string; fg: str
 
 export function Button({
   title,
+  cue,
   onPress,
   variant = 'primary',
   icon,
@@ -39,11 +44,17 @@ export function Button({
 }: Props) {
   const colors = useColors();
   const v = getVariantStyles(colors)[variant];
+  const glass = useGlassEnabled() && variant !== 'ghost' && variant !== 'ghostLight';
+  const tinted = variant === 'primary' || variant === 'light';
   const inactive = disabled || loading;
 
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => {
+        const sound = cue ?? (variant === 'primary' || variant === 'light' ? 'tap' : 'tick');
+        if (sound !== 'none') feedback(sound);
+        onPress();
+      }}
       disabled={inactive}
       accessibilityRole="button"
       accessibilityLabel={title}
@@ -55,14 +66,16 @@ export function Button({
         (variant === 'ghost' || variant === 'ghostLight') && styles.ghost,
         (pressed || inactive) && styles.dimmed,
         style,
+        glass && { backgroundColor: 'transparent', borderWidth: 0, borderRadius: 25 },
       ]}
     >
+      {glass && <GlassSurface radius={25} tint={tinted ? v.bg : undefined} />}
       {loading ? (
         <ActivityIndicator color={v.fg} />
       ) : (
         <View style={styles.row}>
           {icon}
-          <AppText variant="bodyStrong" style={{ color: v.fg }}>
+          <AppText variant="bodyStrong" style={{ color: v.fg, flexShrink: 1, textAlign: "center" }}>
             {title}
           </AppText>
         </View>
@@ -76,7 +89,8 @@ const styles = StyleSheet.create({
     minHeight: layout.buttonHeight,
     borderRadius: radius.button,
     borderWidth: 1,
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },

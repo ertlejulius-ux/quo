@@ -9,6 +9,7 @@ import type { CityId, CourageLevel, MyProfile } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
+import { CityPicker } from '@/components/CityPicker';
 import { ChoiceCard } from '@/components/ChoiceCard';
 import { LoadingView } from '@/components/StateViews';
 import { SubScreen } from '@/components/SubScreen';
@@ -62,6 +63,10 @@ function EditProfileForm({ me }: { me: MyProfile }) {
         city_id: city,
       });
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
+      if (city !== me.city_id) {
+        await Promise.all(['map', 'outings', 'challenges', 'today'].map(key =>
+          queryClient.invalidateQueries({ queryKey: [key] })));
+      }
       // A new city/courage level applies from tomorrow's quest on.
       queryClient.invalidateQueries({ queryKey: ['progress'] });
       router.back();
@@ -105,11 +110,7 @@ function EditProfileForm({ me }: { me: MyProfile }) {
       <AppText variant="heading" accessibilityRole="header">
         {t('city.title')}
       </AppText>
-      <View style={styles.choices}>
-        {(['vienna', 'graz'] as CityId[]).map((c) => (
-          <ChoiceCard key={c} title={t(`cities.${c}`)} selected={city === c} onPress={() => setCity(c)} />
-        ))}
-      </View>
+      <CityPicker value={city} onChange={setCity} />
       <AppText variant="secondary">{t('settings.changesFromTomorrow')}</AppText>
 
       {error ? (

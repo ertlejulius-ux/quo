@@ -1,16 +1,18 @@
-import { Check, MapPin, Zap } from 'lucide-react-native';
-import { View } from 'react-native';
+import { usePersonal } from '@/store/style';
+import { ArrowUpRight, Check, ChevronRight, MapPin, Zap } from 'lucide-react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import type { Quest } from '@/api/types';
+import { feedback } from '@/lib/haptics';
+import { WeekLine } from './WeekLine';
+import type { Quest, WeekDay } from '@/api/types';
 import { useMyProfile } from '@/hooks/queries';
 import { formatDate } from '@/i18n/format';
 import { makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
-import { Card } from './Card';
-import { CityPrint } from './CityPrint';
+
 
 type Props = {
   quest: Quest;
@@ -20,19 +22,20 @@ type Props = {
   onStart: () => void;
   index?: number;
   day?: string;
+  week?: WeekDay[];
 };
 
 // "5 Minuten · 120 XP" with the boost next to the reward it changes.
-function QuestFacts({ quest }: { quest: Quest }) {
+function QuestFacts({ quest, centered }: { quest: Quest; centered?: boolean }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
   const boosted = (quest.boost_multiplier ?? 1) > 1 && !!quest.boosted_xp;
   return (
-    <View style={styles.facts}>
+    <View style={[styles.facts, centered && styles.centerFacts]}>
       <AppText variant="secondary">
         {[
-          t(`tiers.${quest.tier}`),
+          !centered && t(`tiers.${quest.tier}`),
           quest.duration_minutes ? t('quest.minutes', { count: quest.duration_minutes }) : null,
         ]
           .filter(Boolean)
@@ -56,41 +59,38 @@ function Where({ quest }: { quest: Quest }) {
     <View style={styles.where}>
       <MapPin size={14} color={colors.muted} />
       <AppText variant="secondary" style={styles.flex}>
-        {quest.district_name ?? (quest.latitude ? t('quest.fixedPlace') : t('quest.anywhere'))}
+        {quest.district_name ?? (quest.latitude != null ? t('quest.fixedPlace') : t('quest.anywhere'))}
       </AppText>
     </View>
   );
 }
 
-export function QuestCard({ quest, variant, done = false, disabled = false, onStart, index = 0, day }: Props) {
+export function QuestCard({ quest, variant, done = false, disabled = false, onStart, day, week }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
 
+  const showWeek = usePersonal('week');
+  const { height } = useWindowDimensions();
   const city = useMyProfile().data?.city_id ?? 'vienna';
   if (variant === 'main') {
     return (
-      <Card index={index} style={styles.main}>
-        <View style={styles.print}>
-          <CityPrint city={city} />
-          <View style={styles.imprint}>
-            <AppText variant="bodyStrong" style={styles.ink}>{t(`cities.${city}`)}</AppText>
-            {day ? <AppText variant="secondary" style={styles.ink}>{formatDate(new Date(day), { weekday: 'short', day: 'numeric', month: 'long' })}</AppText> : null}
-          </View>
-        </View>
-        <View style={styles.mainTop}>
-          <AppText variant="label" style={styles.eyebrow}>
-            {quest.featured ? t('quest.featured') : t('today.questOfTheDay')}
+      <View style={[styles.main, { minHeight: Math.max(300, Math.min(620, height - 343)) }]}>
+        {showWeek && day && week?.length ? <WeekLine compact week={week} today={day} /> : null}
+        <View style={styles.center}>
+          <AppText variant="secondary" style={styles.date}>
+            {t(`cities.${city}`)}
+            {day ? '  ·  ' + formatDate(new Date(day + 'T12:00:00Z'), { day: 'numeric', month: 'long' }) : ''}
+            {quest.featured ? '  ·  ' + t('quest.featured') : ''}
           </AppText>
-          <AppText variant="bodyStrong" style={styles.eyebrow}>+{quest.boosted_xp ?? quest.xp} XP</AppText>
-        </View>
-        <AppText variant="title" style={styles.headline} accessibilityRole="header">
-          {quest.title}
-        </AppText>
-        <AppText variant="body">{quest.description}</AppText>
-        <View style={styles.facts}>
-          <Where quest={quest} />
-          {quest.duration_minutes ? <AppText variant="secondary">{t('quest.minutes', { count: quest.duration_minutes })}</AppText> : null}
+          <AppText style={styles.headline} variant="display" accessibilityRole="header">
+            {quest.title}
+          </AppText>
+          <AppText variant="body" style={styles.description}>{quest.description}</AppText>
+          <View style={styles.meta}>
+            <Where quest={quest} />
+            <QuestFacts quest={quest} centered />
+          </View>
         </View>
         {done ? (
           <View style={styles.doneRow}>
@@ -100,46 +100,43 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
             </AppText>
           </View>
         ) : (
-          <Button title={t('today.startQuest')} disabled={disabled} onPress={onStart} accessibilityHint={quest.title} />
+          <Button cue="start" icon={<ArrowUpRight size={20} color={colors.onDeep} />} title={t('today.startQuest').toLowerCase()} disabled={disabled} onPress={onStart} accessibilityHint={quest.title} />
         )}
-      </Card>
+      </View>
     );
   }
 
   // Easy alternative and weekly boss: flat rows under a hairline, not another card.
   return (
-    <View style={styles.row} accessible={false}>
-      <AppText variant="label" style={styles.eyebrow}>
-        {variant === 'easy' ? t('today.easyAlternative') : t('today.bossTitle')}
-      </AppText>
+    <Pressable
+      disabled={disabled || done}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: disabled || done }}
+      accessibilityHint={t('today.startThisQuest')}
+      onPress={() => { feedback('start'); onStart(); }}
+      style={({ pressed }) => [styles.row, (pressed || (disabled && !done)) && { opacity: 0.55 }]}
+    >
+      <View style={styles.mainTop}>
+        <AppText variant="label" style={styles.eyebrow}>
+          {variant === 'easy' ? t('today.easyAlternative') : t('today.bossTitle')}
+        </AppText>
+        {done ? <AppText variant="bodyStrong">{t('today.done')} ✓</AppText> : <ChevronRight size={18} color={colors.text} />}
+      </View>
       <AppText variant="heading">{quest.title}</AppText>
-      {variant === 'boss' ? <AppText variant="secondary">{quest.description}</AppText> : null}
+      <AppText variant="secondary">{quest.description}</AppText>
       <QuestFacts quest={quest} />
-      {done ? (
-        <View style={styles.doneRow}>
-          <Check size={18} color={colors.accent} strokeWidth={2.5} />
-          <AppText variant="bodyStrong" style={styles.doneText}>
-            {t('today.done')}
-          </AppText>
-        </View>
-      ) : (
-        <Button title={t('today.startThisQuest')} variant="secondary" disabled={disabled} onPress={onStart} accessibilityHint={quest.title} />
-      )}
-    </View>
+    </Pressable>
   );
 }
 
 const useStyles = makeStyles((colors) => ({
-  print: { marginHorizontal: -spacing.xl, marginTop: -spacing.xl, backgroundColor: colors.accentDeep },
-  imprint: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: spacing.xl, paddingVertical: spacing.md },
-  ink: { color: colors.onDeep },
-  headline: { fontSize: 32, lineHeight: 36, letterSpacing: -0.8 },
-  main: {
-    overflow: 'hidden',
-    borderWidth: 0,
-    gap: spacing.md,
-    padding: spacing.xl,
-  },
+  center: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md },
+  date: { textAlign: 'center', textTransform: 'lowercase', color: colors.accent },
+  headline: { textAlign: 'center', textTransform: 'lowercase', fontSize: 31, lineHeight: 35, letterSpacing: -1, maxWidth: 350 },
+  description: { textAlign: 'center', color: colors.muted, fontSize: 16, lineHeight: 23, maxWidth: 320 },
+  meta: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm },
+  centerFacts: { justifyContent: 'center', gap: spacing.md },
+  main: { gap: spacing.md, paddingVertical: spacing.sm },
   mainTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -161,17 +158,18 @@ const useStyles = makeStyles((colors) => ({
     gap: spacing.xs,
   },
   xpText: {
-    color: colors.text,
+    color: colors.accent,
     fontVariant: ['tabular-nums'],
   },
   where: {
-    flex: 1,
+    justifyContent: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
   },
-  flex: { flex: 1 },
+  flex: { flexShrink: 1, textAlign: 'center' },
   doneRow: {
+    justifyContent: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,

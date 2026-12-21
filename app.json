@@ -48,6 +48,7 @@
       "en": "./src/i18n/native/en.json"
     },
     "plugins": [
+      "expo-video",
       "expo-router",
       "expo-font",
       [

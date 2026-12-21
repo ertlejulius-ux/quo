@@ -1,3 +1,5 @@
+import { GlassView } from 'expo-glass-effect';
+import { useGlassEnabled } from '@/lib/glass';
 import { Image } from 'expo-image';
 import { X } from 'lucide-react-native';
 import { useState } from 'react';
@@ -10,6 +12,7 @@ import { layout, makeStyles, spacing, useColors } from '@/theme';
 import { IconButton } from './IconButton';
 
 type Props = {
+  onLongPress?: () => void;
   backUri?: string | null;
   frontUri?: string | null;
   label: string; // what the screen reader hears, e.g. the quest title
@@ -19,9 +22,10 @@ type Props = {
 // trailing edge. Tap the selfie to swap which one is large; tap the large one to open
 // it full screen. Both have labelled buttons, so nothing depends on the gesture.
 // Never fall back to another photo while one is loading: an empty tint stays empty.
-export function PhotoPair({ backUri, frontUri, label }: Props) {
+export function PhotoPair({ onLongPress, backUri, frontUri, label }: Props) {
   const styles = useStyles();
   const colors = useColors();
+  const glass = useGlassEnabled();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const [swapped, setSwapped] = useState(false);
@@ -37,6 +41,7 @@ export function PhotoPair({ backUri, frontUri, label }: Props) {
       <View style={styles.frame}>
         <Pressable
           style={StyleSheet.absoluteFill}
+          onLongPress={onLongPress}
           onPress={() => main && setViewer(true)}
           accessibilityRole="imagebutton"
           accessibilityLabel={`${label}. ${mainName}. ${t('photo.open')}`}
@@ -55,16 +60,20 @@ export function PhotoPair({ backUri, frontUri, label }: Props) {
       </View>
       <Modal visible={viewer} transparent animationType="fade" onRequestClose={() => setViewer(false)} statusBarTranslucent>
         <View style={[styles.viewer, { paddingTop: insets.top + spacing.sm, paddingBottom: insets.bottom + spacing.sm }]}>
-          <View style={styles.viewerBar}>
-            <IconButton
+          {main ? (
+            <Image source={{ uri: main }} style={glass ? StyleSheet.absoluteFill : styles.viewerImage} contentFit="contain" accessibilityLabel={`${label}. ${mainName}`} />
+          ) : null}
+          <View style={[styles.viewerBar, !glass && { position: 'absolute', top: insets.top + spacing.sm, right: layout.screenPadding }]}>
+            <View>
+              {glass && <GlassView pointerEvents="none" glassEffectStyle="clear" colorScheme="dark" tintColor={colors.canvas + '75'}
+                style={{ position: 'absolute', inset: 0, borderRadius: 22 }} />}
+            <IconButton plain
               icon={<X size={24} color={colors.onDeep} />}
               onPress={() => setViewer(false)}
               accessibilityLabel={t('photo.close')}
             />
+            </View>
           </View>
-          {main ? (
-            <Image source={{ uri: main }} style={styles.viewerImage} contentFit="contain" accessibilityLabel={`${label}. ${mainName}`} />
-          ) : null}
         </View>
       </Modal>
     </>

@@ -1,3 +1,4 @@
+import { feedback } from '@/lib/haptics';
 import { Check } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
@@ -19,7 +20,7 @@ export function ChoiceCard({ title, description, badge, selected, onPress }: Pro
   const colors = useColors();
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => { if (!selected) feedback('tick'); onPress(); }}
       accessibilityRole="radio"
       accessibilityState={{ checked: selected }}
       accessibilityLabel={[badge, title, description].filter(Boolean).join(', ')}

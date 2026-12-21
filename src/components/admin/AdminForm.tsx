@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { makeStyles, radius, spacing, useColors } from '@/theme';
 
+import { CityPicker } from '../CityPicker';
 import { AppText } from '../AppText';
 import { TextField } from '../TextField';
 import { type Draft, type Field, LANGS } from './form';
@@ -61,6 +62,13 @@ export function AdminForm({ fields, draft, onChange, readOnlyKeys = [] }: Props)
             );
           }
           case 'select': {
+            if (f.key === 'city_id') return (
+              <View key={f.key} style={styles.group}>
+                <AppText variant="bodyStrong">{f.label}</AppText>
+                <CityPicker value={String(draft[f.key] ?? '')} disabled={readOnly}
+                  clearable={f.allowEmpty} onChange={id => set(f.key, id)} />
+              </View>
+            );
             const options = f.allowEmpty ? [{ value: '', label: t('admin.form.none') }, ...f.options] : f.options;
             return (
               <View key={f.key} style={styles.group}>

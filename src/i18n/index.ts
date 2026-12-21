@@ -2,6 +2,7 @@ import { getLocales } from 'expo-localization';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import { cities } from '@/lib/cities';
 import de from './locales/de.json';
 import en from './locales/en.json';
 
@@ -35,6 +36,7 @@ i18n.use(initReactI18next).init({
   resources,
   lng: getDeviceLanguage(),
   fallbackLng: fallbackLanguage,
+  parseMissingKeyHandler: key => key.startsWith('cities.') ? cities.get(key.slice(7))?.name ?? key : key,
   supportedLngs: supportedLanguages,
   interpolation: { escapeValue: false }, // React already protects against XSS
   initAsync: false, // texts are bundled, so we can start synchronously

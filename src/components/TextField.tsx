@@ -1,3 +1,5 @@
+import { useGlassEnabled } from '@/lib/glass';
+import { GlassSurface } from './GlassSurface';
 import { forwardRef } from 'react';
 import { TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
@@ -16,10 +18,13 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
   ref,
 ) {
   const styles = useStyles();
+  const glass = useGlassEnabled();
   const colors = useColors();
   return (
     <View style={styles.wrapper}>
       <AppText variant="label">{label}</AppText>
+      <View>
+        {glass && <GlassSurface radius={radius.button} />}
       <TextInput
         ref={ref}
         accessibilityLabel={label}
@@ -27,8 +32,9 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
         placeholderTextColor={colors.muted}
         maxFontSizeMultiplier={1.8}
         {...rest}
-        style={[styles.input, error ? styles.inputError : null, style]}
+        style={[styles.input, glass && { backgroundColor: 'transparent', borderColor: 'transparent' }, error ? styles.inputError : null, style]}
       />
+      </View>
       {error ? (
         <AppText variant="secondary" style={styles.error} accessibilityLiveRegion="polite">
           {error}

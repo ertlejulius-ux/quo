@@ -1,5 +1,8 @@
+import { usePersonal } from '@/store/style';
+import { useState } from 'react';
+import { EmojiSheet } from './EmojiSheet';
 import { router } from 'expo-router';
-import { MessageCircle, MoreHorizontal } from 'lucide-react-native';
+import { Heart, SmilePlus, MessageCircle, MoreHorizontal } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -8,20 +11,33 @@ import { formatPostTime } from '@/i18n/format';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
-import { Avatar } from './Avatar';
+
 import { IconButton } from './IconButton';
-import { FlameIcon } from './marks';
+import { SelfieReply } from './SelfieReply';
 import { ProofPhoto } from './ProofPhoto';
 
 type Props = {
   item: FeedItem;
+  hasReply: boolean;
   index?: number;
-  onToggleFlame: () => void;
+  onReact: (glyph: string | null) => Promise<void>;
   onOpenComments: () => void;
   onOpenMenu: () => void;
 };
 
-export function FeedCard({ item, onToggleFlame, onOpenComments, onOpenMenu }: Props) {
+export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }: Props) {
+  const [picking, setPicking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const quick = usePersonal('quick');
+  const mine = item.reactions?.find(r => r.mine)?.glyph ?? (item.i_reacted ? '❤️' : undefined);
+  const shown = mine;
+  async function react(glyph: string | null) {
+    if (busy) return;
+    setBusy(true);
+    try { await onReact(glyph === mine ? null : glyph); }
+    finally { setBusy(false); }
+  }
+  const compact = usePersonal('compact');
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -35,9 +51,9 @@ export function FeedCard({ item, onToggleFlame, onOpenComments, onOpenMenu }: Pr
           accessibilityLabel={t('feed.openProfileA11y', { name: item.display_name })}
           style={({ pressed }) => [styles.headerPerson, pressed && styles.pressed]}
         >
-          <Avatar name={item.display_name} path={item.avatar_path} size={36} />
+
           <View style={styles.headerText}>
-            <AppText variant="bodyStrong" numberOfLines={1}>
+            <AppText variant="bodyStrong" numberOfLines={1} style={{flexShrink: 1}}>
               {item.is_own ? t('feed.you') : item.display_name}
             </AppText>
             <AppText variant="label">
@@ -53,8 +69,8 @@ export function FeedCard({ item, onToggleFlame, onOpenComments, onOpenMenu }: Pr
         />
       </View>
 
-      <View style={styles.print}>
-        <ProofPhoto backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+      <View style={[styles.print, compact && {maxWidth:270}]}>
+        <ProofPhoto onLongPress={() => setPicking(true)} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
       </View>
 
       <View style={styles.footer}>
@@ -67,18 +83,21 @@ export function FeedCard({ item, onToggleFlame, onOpenComments, onOpenMenu }: Pr
           ) : null}
         </View>
         <View style={styles.actions}>
-          <Pressable
-            onPress={onToggleFlame}
-            accessibilityRole="button"
-            accessibilityState={{ selected: item.i_reacted }}
-            accessibilityLabel={t('feed.flameA11y', { count: item.flame_count })}
-            style={({ pressed }) => [styles.action, pressed && styles.pressed]}
-          >
-            <FlameIcon size={24} color={item.i_reacted ? colors.warm : colors.text} filled={item.i_reacted} />
-            <AppText variant="bodyStrong" style={[styles.count, item.i_reacted && { color: colors.warm }]}>
-              {item.flame_count}
-            </AppText>
+          <Pressable disabled={busy} onLongPress={() => setPicking(true)}
+            onPress={() => react(mine ? null : quick)}
+            accessibilityRole="button" accessibilityState={{ selected: !!mine }}
+            accessibilityLabel={(mine ?? quick) + ' · ' + item.flame_count}
+            style={({ pressed }) => [styles.action, pressed && styles.pressed]}>
+            {shown ? <AppText style={{fontSize:20}}>{shown}</AppText> :
+              quick === '❤️' ? <Heart size={22} strokeWidth={1.8} color={colors.text}/> : <AppText>{quick}</AppText>}
+            {item.flame_count > 0 && <AppText variant="bodyStrong" style={styles.count}>
+              {item.reactions?.filter(r=>r.glyph!==(mine ?? quick)).slice(0,2).map(r=>r.glyph).join('')}{' '}{item.flame_count}
+            </AppText>}
           </Pressable>
+          <IconButton plain icon={<SmilePlus size={21} color={colors.text} />} onPress={() => setPicking(true)} accessibilityLabel="Emoji" />
+          {picking && <EmojiSheet reactions={item.reactions ?? []} selected={mine}
+            close={() => setPicking(false)} onSelect={react} />}
+          <SelfieReply item={item} marked={hasReply} />
           <Pressable
             onPress={onOpenComments}
             accessibilityRole="button"
@@ -97,13 +116,9 @@ export function FeedCard({ item, onToggleFlame, onOpenComments, onOpenMenu }: Pr
 }
 
 const useStyles = makeStyles((colors) => ({
-  // One post: no card around it. The space and a hairline under it do the separating.
-  print: { marginHorizontal: -spacing.md },
+  print: { alignSelf: 'center', width: '100%' },
   post: {
     gap: spacing.md,
-    paddingBottom: spacing.xl,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.line,
   },
   header: {
     flexDirection: 'row',
@@ -117,15 +132,17 @@ const useStyles = makeStyles((colors) => ({
     gap: spacing.md,
   },
   headerText: {
+    flexDirection: 'row', alignItems: 'center', gap: spacing.sm,
     flex: 1,
   },
   footer: {
-    flexDirection: 'row',
+    flexDirection: 'row', flexWrap: 'wrap',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     gap: spacing.md,
   },
   titleBlock: {
+    minWidth: 94,
     flex: 1,
     paddingTop: spacing.sm,
   },
@@ -138,7 +155,7 @@ const useStyles = makeStyles((colors) => ({
     gap: spacing.xs,
     minHeight: layout.minTouchSize,
     minWidth: layout.minTouchSize,
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: spacing.xs,
     justifyContent: 'center',
   },
   count: {

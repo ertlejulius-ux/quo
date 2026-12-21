@@ -70,7 +70,7 @@ export function OnboardingLayout({ step, title, subtitle, children, footer }: Pr
 
 const useStyles = makeStyles((colors) => ({
   safe: { flex: 1, backgroundColor: colors.bg },
-  flex: { flex: 1 },
+  flex: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

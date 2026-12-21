@@ -1,3 +1,5 @@
+import { campuses } from './campus';
+import { cities } from './cities';
 import type { CityId } from '@/api/types';
 import graz from '../../assets/geo/graz-districts.json';
 import vienna from '../../assets/geo/vienna-districts.json';
@@ -19,14 +21,15 @@ export type DistrictFeature = {
 type FeatureCollection = { type: 'FeatureCollection'; features: DistrictFeature[] };
 
 export const districtsByCity: Record<CityId, DistrictFeature[]> = {
+  ...Object.fromEntries(Object.entries(campuses).map(([id,c]) => [id, c.areas.map(([name,lat,lng],i):DistrictFeature => ({
+    type:'Feature', properties:{name, number:i+1, id:id+'-'+String(i+1).padStart(2,'0')},
+    geometry:{type:'Point', coordinates:[lng,lat]},
+  }))])),
   vienna: (vienna as unknown as FeatureCollection).features,
   graz: (graz as unknown as FeatureCollection).features,
 };
 
-export const cityCenters: Record<CityId, { latitude: number; longitude: number }> = {
-  vienna: { latitude: 48.2082, longitude: 16.3738 },
-  graz: { latitude: 47.0707, longitude: 15.4395 },
-};
+export const cityCenters = Object.fromEntries(cities);
 
 // ---------- Math ----------
 
@@ -69,7 +72,7 @@ const MAX_NEAREST_DISTANCE_M = 8000; // farther away = not in this city
 // Finds the district of a point. Uses real polygons if the GeoJSON has them,
 // otherwise the nearest district center (placeholder data).
 export function findDistrict(cityId: CityId, latitude: number, longitude: number): string | null {
-  const features = districtsByCity[cityId];
+  const features = districtsByCity[cityId] ?? [];
 
   for (const f of features) {
     const g = f.geometry;
@@ -92,7 +95,7 @@ export function findDistrict(cityId: CityId, latitude: number, longitude: number
 }
 
 export function districtCenter(cityId: CityId, districtId: string) {
-  const f = districtsByCity[cityId].find((d) => d.properties.id === districtId);
+  const f = districtsByCity[cityId]?.find((d) => d.properties.id === districtId);
   if (!f) return null;
   const [longitude, latitude] = centerOf(f.geometry);
   return { latitude, longitude };

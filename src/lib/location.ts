@@ -7,7 +7,9 @@ export type CheckInLocation = { latitude: number; longitude: number; accuracy: n
 // Gets the current position ONCE for the check-in. We never track the user.
 // required = the quest has a place, so we can't continue without location.
 export async function getCheckInLocation(required: boolean): Promise<CheckInLocation | null> {
-  const permission = await Location.requestForegroundPermissionsAsync();
+  const permission = required
+    ? await Location.requestForegroundPermissionsAsync()
+    : await Location.getForegroundPermissionsAsync();
   if (!permission.granted) {
     if (required) throw new AppError('LOCATION_DENIED');
     return null;

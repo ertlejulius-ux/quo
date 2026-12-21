@@ -1,4 +1,9 @@
-import { useQueryClient } from '@tanstack/react-query';
+import { usePersonal } from '@/store/style';
+import { feedback } from '@/lib/haptics';
+import { Stories } from '@/components/Stories';
+import { useParticipations } from '@/api/discovery';
+import { supabase } from '@/lib/supabase';
+import { useQueries, useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
 import { ChevronRight, Hand, Trophy, UserPlus } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
@@ -6,7 +11,7 @@ import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { nudgeFriend } from '@/api/growth';
-import { respondDuel, respondFriendRequest, setFlame } from '@/api/social';
+import { respondDuel, respondFriendRequest, setReaction } from '@/api/social';
 import type { FeedItem, Friend } from '@/api/types';
 import { ActionSheet } from '@/components/ActionSheet';
 import { AppText } from '@/components/AppText';
@@ -28,6 +33,7 @@ import { useUserId } from '@/store/session';
 import { spacing, useColors } from '@/theme';
 
 export default function FriendsScreen() {
+  const showStories = usePersonal('stories');
   const colors = useColors();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -54,14 +60,30 @@ export default function FriendsScreen() {
   // The duel of this week (not finished) comes first, otherwise last week's result.
   const duel = (duels.data ?? []).find((d) => !d.finished) ?? (duels.data ?? [])[0] ?? null;
   const items = feed.data?.pages.flat() ?? [];
-
+  // Only fetch the badges here. Private thumbnails are loaded inside the opened sheet.
+  const markers = useQueries({ queries: (feed.data?.pages ?? []).map(page => {
+    const ids = page.map(item => item.completion_id);
+    return {
+      queryKey: ['selfie-markers', userId, ids],
+      enabled: !!userId && ids.length > 0,
+      queryFn: async () => {
+        const { data, error } = await supabase.from('selfie_replies').select('completion_id').in('completion_id', ids);
+        if (error) throw error;
+        return data.map(r => r.completion_id as string);
+      },
+    };
+  }) });
+  const marked = new Set(markers.flatMap(r => r.data ?? []));
+  const pending = received.length + (useParticipations().data?.length ?? 0);
   useFocusEffect(useCallback(() => {
+    void queryClient.invalidateQueries({ queryKey: ['selfie-markers'] });
     void queryClient.invalidateQueries({ queryKey: ['together'] });
   }, [queryClient]));
 
   const onRefresh = () => {
+    void queryClient.invalidateQueries({ queryKey: ['selfie-markers'] });
     void queryClient.invalidateQueries({ queryKey: ['together'] });
-    return Promise.all([feed.refetch(), friends.refetch(), duels.refetch(), leaderboard.refetch()]);
+    return Promise.all([queryClient.invalidateQueries({queryKey: ['stories']}), feed.refetch(), friends.refetch(), duels.refetch(), leaderboard.refetch()]);
   };
 
   async function onNudge(friend: Friend) {
@@ -99,11 +121,12 @@ export default function FriendsScreen() {
     }
   }
 
-  async function onToggleFlame(item: FeedItem) {
+  async function onReact(item: FeedItem, glyph: string | null) {
     if (!userId) return;
     try {
-      await setFlame(item.completion_id, userId, !item.i_reacted);
-      queryClient.invalidateQueries({ queryKey: ['feed'] });
+      await setReaction(item.completion_id, glyph);
+      feedback(glyph ? 'reaction' : 'tick');
+      await queryClient.invalidateQueries({ queryKey: ['feed'] });
     } catch (e) {
       Alert.alert(errorMessage(e));
     }
@@ -128,18 +151,8 @@ export default function FriendsScreen() {
     router.push({ pathname: '/completion/[id]', params: { id: item.completion_id } });
   }
 
-  return (
-    <Screen
-      title={t('friends.title')}
-      onRefresh={onRefresh}
-      headerRight={
-        <IconButton
-          icon={<UserPlus size={24} color={colors.text} />}
-          onPress={() => router.push('/friends/add')}
-          accessibilityLabel={t('friends.addA11y')}
-        />
-      }
-    >
+  const people = (
+    <>
       <ParticipationInbox />
       {received.length > 0 ? (
         <Card>
@@ -200,6 +213,7 @@ export default function FriendsScreen() {
         </View>
       ) : null}
 
+      {friendCount === 0 && <InviteCard />}
       <DuelCard
         duel={duel}
         myName={profile.data?.display_name ?? ''}
@@ -223,9 +237,28 @@ export default function FriendsScreen() {
         </Pressable>
       ) : null}
 
+    </>
+  );
+  return (
+    <Screen
+      detail={{ title: t('friends.title') + (pending ? ' (' + pending + ')' : ''), content: people }}
+      title={t('tabs.friends')}
+      onRefresh={onRefresh}
+      headerRight={
+        <IconButton
+          icon={<UserPlus size={24} color={colors.text} />}
+          onPress={() => router.push('/friends/add')}
+          accessibilityLabel={t('friends.addA11y')}
+        />
+      }
+    >
+      {showStories && <Stories />}
+      {feed.isRefetchError && items.length > 0 && (
+        <Button title={t('feed.retry')} variant="ghost" onPress={() => feed.refetch()} />
+      )}
       {feed.isPending ? (
         <LoadingView />
-      ) : feed.isError ? (
+      ) : feed.isError && !items.length ? (
         <ErrorView error={feed.error} onRetry={() => feed.refetch()} />
       ) : items.length === 0 ? (
         <View>
@@ -236,7 +269,7 @@ export default function FriendsScreen() {
           {friendCount === 0 ? (
             <View style={styles.emptyActions}>
               <Button title={t('friends.find')} variant="secondary" onPress={() => router.push('/friends/add')} />
-              <InviteCard />
+
             </View>
           ) : null}
         </View>
@@ -246,19 +279,14 @@ export default function FriendsScreen() {
             <FeedCard
               key={item.completion_id}
               item={item}
-              onToggleFlame={() => onToggleFlame(item)}
+              hasReply={marked.has(item.completion_id)}
+              onReact={glyph => onReact(item, glyph)}
               onOpenComments={() => openComments(item)}
               onOpenMenu={() => onOpenMenu(item)}
             />
           ))}
-          {feed.hasNextPage ? (
-            <Button
-              title={t('feed.loadMore')}
-              variant="secondary"
-              loading={feed.isFetchingNextPage}
-              onPress={() => feed.fetchNextPage()}
-            />
-          ) : null}
+          {feed.hasNextPage && <Button title={t('feed.loadMore')} variant="ghost" loading={feed.isFetchingNextPage} onPress={() => feed.fetchNextPage()} />}
+          {feed.isFetchNextPageError && <ErrorView error={feed.error} onRetry={() => feed.fetchNextPage()} />}
         </>
       )}
 

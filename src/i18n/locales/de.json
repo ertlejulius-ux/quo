@@ -41,7 +41,7 @@
     "tomorrow": "Für heute hast du deine Tagesquest schon erledigt.",
     "start": "Als Tagesquest starten",
     "details": "Zum Veranstalter",
-    "club": "Clubs entdecken",
+    "club": "Zum Campus",
     "progress": "{{done}} von {{total}}"
   },
   "memories": {
@@ -67,7 +67,9 @@
   },
   "tabs": {
     "today": "Heute",
-    "friends": "Freunde",
+    "friends": "feed",
+    "events": "events",
+    "emptyEvents": "zurzeit keine events",
     "map": "Karte",
     "profile": "Profil"
   },
@@ -264,8 +266,8 @@
     "cameraText": "Für den Beweis brauchst du ein Live-Foto. Fotos aus der Galerie zählen nicht.",
     "cameraAllow": "Kamera erlauben",
     "openSettings": "Einstellungen öffnen",
-    "hintPlace": "Zeig, was du gefunden hast.",
-    "hintSelfie": "Jetzt du.",
+    "hintPlace": "Zeig deinen Fund.",
+    "hintSelfie": "Jetzt dein Selfie.",
     "stepPlace": "Foto vom Ort",
     "stepSelfie": "Selfie",
     "stepCheckIn": "Standort-Check-in",
@@ -273,7 +275,7 @@
     "shutterPlace": "Foto vom Ort aufnehmen",
     "shutterSelfie": "Selfie aufnehmen",
     "retake": "Nochmal aufnehmen",
-    "send": "Beweis senden",
+    "send": "Abschließen",
     "statusLocation": "Standort wird geprüft …",
     "statusUpload": "Fotos werden hochgeladen …",
     "statusSaving": "Wird gespeichert …",
@@ -295,6 +297,9 @@
     "backToToday": "Zurück zu Heute"
   },
   "success": {
+    "detailsOnly": "Details",
+    "details": "Details & Teilen",
+    "less": "Weniger anzeigen",
     "title": "Quest geschafft",
     "levelUp": "Level {{level}} erreicht",
     "streakDays_one": "Tag in Folge",
@@ -369,19 +374,20 @@
     "todaySummary_other": "{{done}} von {{count}} Freunden waren heute draußen."
   },
   "feed": {
+    "retry": "Feed aktualisieren",
     "title": "Feed",
     "you": "Du",
     "placeReached": "Ort erreicht",
     "photoA11y": "Beweisfoto für {{quest}}",
     "moreA11y": "Mehr Optionen",
-    "flameA11y_one": "Flamme geben, {{count}} Flamme",
-    "flameA11y_other": "Flamme geben, {{count}} Flammen",
+    "flameA11y_one": "Herz geben, {{count}} Herz",
+    "flameA11y_other": "Herz geben, {{count}} Herzen",
     "commentsA11y_one": "{{count}} Kommentar",
     "commentsA11y_other": "{{count}} Kommentare",
     "openComments": "Kommentare ansehen",
     "loadMore": "Mehr laden",
-    "emptyTitle": "Heute hat noch niemand etwas geteilt.",
-    "emptyText": "Sobald du oder deine Freunde eine Quest erledigen, siehst du es hier.",
+    "emptyTitle": "Du bist heute zuerst da.",
+    "emptyText": "Hier erscheinen die Fotos deiner Freunde.",
     "emptyNoFriendsTitle": "Noch niemand hier",
     "emptyNoFriendsText": "Such nach einem Benutzernamen oder teile deinen Einladungslink.",
     "openProfileA11y": "Profil von {{name}} öffnen",
@@ -441,6 +447,7 @@
     "unblock": "Freigeben"
   },
   "map": {
+    "approx": "Erkundungsgebiete nach dem nächsten Mittelpunkt · GeoNames CC BY 4.0",
     "title": "Karte",
     "stats": "{{cells}} Felder · {{km}} km² aufgedeckt",
     "districts": "{{count}} von {{total}} Bezirken",
@@ -474,12 +481,15 @@
     "streakDays_other": "{{count}} Tage in Folge"
   },
   "settings": {
+    "previewStamp": "Questabschluss testen",
+    "haptics": "Haptik",
+    "feedback": {"off":"Aus","soft":"Sanft","strong":"Stark"},
     "title": "Einstellungen",
     "profileSection": "Profil",
     "editProfile": "Profil bearbeiten",
     "changeAvatar": "Profilbild ändern",
     "usernameFixed": "Der Benutzername kann nicht geändert werden.",
-    "changesFromTomorrow": "Änderungen an Mut-Level und Stadt gelten ab der Quest von morgen.",
+    "changesFromTomorrow": "Die Stadt wechselt sofort. Das neue Mut-Level gilt ab morgen.",
     "blockedUsers": "Blockierte Personen",
     "blockedText": "Blockierte Personen können dich nicht finden und nichts von dir sehen.",
     "blockedEmpty": "Du hast niemanden blockiert.",
@@ -505,7 +515,7 @@
     "pushCategories": "Push-Nachrichten",
     "pushCategoriesText": "Wähle, worüber wir dich benachrichtigen.",
     "push": {
-      "social": "Flammen und Kommentare",
+      "social": "Reaktionen und Kommentare",
       "socialText": "Wenn jemand auf deine Quest reagiert.",
       "friends": "Freunde",
       "friendsText": "Anfragen, Einladungen, Markierungen.",
@@ -681,11 +691,11 @@
     "bellUnread_one": "Benachrichtigungen, {{count}} neu",
     "bellUnread_other": "Benachrichtigungen, {{count}} neu",
     "emptyTitle": "Noch nichts los",
-    "emptyText": "Hier siehst du Flammen, Kommentare, Anfragen und News.",
+    "emptyText": "Hier siehst du Reaktionen, Kommentare, Anfragen und News.",
     "types": {
       "friend_request": "{{name}} möchte mit dir befreundet sein",
       "friend_accepted": "{{name}} hat deine Anfrage angenommen",
-      "flame": "{{name}} hat deiner Quest eine Flamme gegeben",
+      "flame": "{{name}} hat auf deine Quest reagiert",
       "comment": "{{name}} hat deine Quest kommentiert",
       "duel_challenge": "{{name}} fordert dich zum Duell heraus",
       "duel_accepted": "{{name}} hat dein Duell angenommen",

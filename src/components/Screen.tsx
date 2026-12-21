@@ -1,6 +1,7 @@
+import { nativeGlass } from '@/lib/glass';
 import { useState, type ReactNode } from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
@@ -10,6 +11,7 @@ import { Logo } from './Logo';
 type Props = {
   title: string;
   subtitle?: string;
+  detail?: { title: string; content: ReactNode };
   brand?: boolean; // show the quo wordmark instead of the title (Today only)
   headerRight?: ReactNode; // e.g. the streak pill
   children?: ReactNode;
@@ -17,16 +19,23 @@ type Props = {
 };
 
 // Base layout for every tab screen: sand background, safe area, side margin 20, big title.
-export function Screen({ title, subtitle, brand, headerRight, children, onRefresh }: Props) {
+export function Screen({ title, detail, subtitle, brand, headerRight, children, onRefresh }: Props) {
   const styles = useStyles();
+  const { width } = useWindowDimensions();
+  const column = { maxWidth: width >= 1024 ? 560 : 520 };
+  const insets = useSafeAreaInsets();
+  const [expanded, setExpanded] = useState(false);
+  const showing = expanded && !!detail;
   const [pulling, setPulling] = useState(false);
   const colors = useColors();
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={nativeGlass ? [] : ['top']}>
       <ScrollView
+        style={showing ? { display: 'none' } : undefined}
         overScrollMode="never"
         alwaysBounceHorizontal={false}
-        contentContainerStyle={styles.content}
+        contentInsetAdjustmentBehavior={nativeGlass ? 'automatic' : 'never'}
+        contentContainerStyle={[styles.content, column]}
         keyboardShouldPersistTaps="handled"
         refreshControl={
           onRefresh ? (
@@ -44,17 +53,37 @@ export function Screen({ title, subtitle, brand, headerRight, children, onRefres
       >
         <View style={styles.header}>
           {brand ? (
-            <Logo size={30} />
+            <Logo size={40} />
           ) : (
             <AppText variant="title" accessibilityRole="header" style={styles.title}>
               {title}
             </AppText>
           )}
-          {headerRight}
+          <View style={styles.actions}>
+            {detail && <Pressable accessibilityRole="button" accessibilityState={{ expanded: showing }}
+              style={styles.switcher} onPress={() => setExpanded(!showing)}>
+              <AppText variant="secondary" style={{ color: colors.accent }}>{detail.title + ' ›'}</AppText>
+            </Pressable>}
+            {headerRight}
+          </View>
         </View>
         {subtitle ? <AppText variant="secondary">{subtitle}</AppText> : null}
         {children}
       </ScrollView>
+      {showing && (
+        <View style={{ flex: 1, paddingTop: nativeGlass ? insets.top : 0 }}>
+          <View style={[styles.header, { paddingHorizontal: layout.screenPadding }]}>
+            <AppText variant="title" accessibilityRole="header" style={styles.title}>{detail.title}</AppText>
+            <Pressable accessibilityRole="button" style={styles.switcher} onPress={() => setExpanded(false)}>
+              <AppText style={{ color: colors.accent }}>{'‹ ' + title}</AppText>
+            </Pressable>
+          </View>
+          <ScrollView contentInsetAdjustmentBehavior="never" keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[styles.content, column, nativeGlass && { paddingBottom: insets.bottom + 90 }]}>
+            {detail.content}
+          </ScrollView>
+        </View>
+      )}
     </SafeAreaView>
   );
 }
@@ -65,8 +94,10 @@ const useStyles = makeStyles((colors) => ({
     backgroundColor: colors.bg,
   },
   content: {
+    width: '100%',
+    alignSelf: 'center',
     paddingHorizontal: layout.screenPadding,
-    paddingTop: spacing.lg,
+    paddingTop: spacing.sm,
     paddingBottom: spacing.xxxl,
     gap: spacing.lg,
   },
@@ -77,6 +108,8 @@ const useStyles = makeStyles((colors) => ({
     gap: spacing.md,
     minHeight: 44,
   },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  switcher: { minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.xs },
   title: {
     flexShrink: 1,
   },

@@ -41,7 +41,7 @@
     "tomorrow": "You’ve already finished today’s quest.",
     "start": "Start as daily quest",
     "details": "Event details",
-    "club": "Explore clubs",
+    "club": "Visit campus",
     "progress": "{{done}} of {{total}}"
   },
   "memories": {
@@ -67,7 +67,9 @@
   },
   "tabs": {
     "today": "Today",
-    "friends": "Friends",
+    "friends": "feed",
+    "events": "events",
+    "emptyEvents": "no events yet",
     "map": "Map",
     "profile": "Profile"
   },
@@ -264,8 +266,8 @@
     "cameraText": "Your proof needs a live photo. Photos from your gallery don't count.",
     "cameraAllow": "Allow camera",
     "openSettings": "Open settings",
-    "hintPlace": "Show what you found.",
-    "hintSelfie": "Your turn.",
+    "hintPlace": "Show your find.",
+    "hintSelfie": "Now your selfie.",
     "stepPlace": "Photo of the place",
     "stepSelfie": "Selfie",
     "stepCheckIn": "Location check-in",
@@ -273,7 +275,7 @@
     "shutterPlace": "Take photo of the place",
     "shutterSelfie": "Take selfie",
     "retake": "Retake",
-    "send": "Send proof",
+    "send": "Finish quest",
     "statusLocation": "Checking location …",
     "statusUpload": "Uploading photos …",
     "statusSaving": "Saving …",
@@ -295,6 +297,9 @@
     "backToToday": "Back to Today"
   },
   "success": {
+    "detailsOnly": "Details",
+    "details": "Details & sharing",
+    "less": "Show less",
     "title": "Quest done",
     "levelUp": "Level {{level}} reached",
     "streakDays_one": "day in a row",
@@ -369,19 +374,20 @@
     "todaySummary_other": "{{done}} of {{count}} friends were out today."
   },
   "feed": {
+    "retry": "Refresh feed",
     "title": "Feed",
     "you": "You",
     "placeReached": "Place reached",
     "photoA11y": "Proof photo for {{quest}}",
     "moreA11y": "More options",
-    "flameA11y_one": "Give a flame, {{count}} flame",
-    "flameA11y_other": "Give a flame, {{count}} flames",
+    "flameA11y_one": "Like, {{count}} heart",
+    "flameA11y_other": "Like, {{count}} hearts",
     "commentsA11y_one": "{{count}} comment",
     "commentsA11y_other": "{{count}} comments",
     "openComments": "View comments",
     "loadMore": "Load more",
-    "emptyTitle": "No one's posted today yet.",
-    "emptyText": "As soon as you or your friends finish a quest, it shows up here.",
+    "emptyTitle": "You’re first today.",
+    "emptyText": "Your friends’ photos will appear here.",
     "emptyNoFriendsTitle": "No one here yet",
     "emptyNoFriendsText": "Search for a username or share your invite link.",
     "openProfileA11y": "Open {{name}}'s profile",
@@ -441,6 +447,7 @@
     "unblock": "Unblock"
   },
   "map": {
+    "approx": "Exploration areas by nearest centre · GeoNames CC BY 4.0",
     "title": "Map",
     "stats": "{{cells}} cells · {{km}} km² uncovered",
     "districts": "{{count}} of {{total}} districts",
@@ -474,12 +481,15 @@
     "streakDays_other": "{{count}} days in a row"
   },
   "settings": {
+    "previewStamp": "Preview quest completion",
+    "haptics": "Haptics",
+    "feedback": {"off":"Off","soft":"Soft","strong":"Strong"},
     "title": "Settings",
     "profileSection": "Profile",
     "editProfile": "Edit profile",
     "changeAvatar": "Change profile picture",
     "usernameFixed": "The username can't be changed.",
-    "changesFromTomorrow": "Changes to courage level and city apply from tomorrow's quest.",
+    "changesFromTomorrow": "Your city changes now. Your courage level changes tomorrow.",
     "blockedUsers": "Blocked people",
     "blockedText": "Blocked people can't find you or see anything from you.",
     "blockedEmpty": "You haven't blocked anyone.",
@@ -505,7 +515,7 @@
     "pushCategories": "Push messages",
     "pushCategoriesText": "Choose what we notify you about.",
     "push": {
-      "social": "Flames and comments",
+      "social": "Reactions and comments",
       "socialText": "When someone reacts to your quest.",
       "friends": "Friends",
       "friendsText": "Requests, invites, tags.",
@@ -681,11 +691,11 @@
     "bellUnread_one": "Notifications, {{count}} new",
     "bellUnread_other": "Notifications, {{count}} new",
     "emptyTitle": "Nothing here yet",
-    "emptyText": "Flames, comments, requests and news show up here.",
+    "emptyText": "Reactions, comments, requests and news show up here.",
     "types": {
       "friend_request": "{{name}} wants to be your friend",
       "friend_accepted": "{{name}} accepted your request",
-      "flame": "{{name}} gave your quest a flame",
+      "flame": "{{name}} reacted to your quest",
       "comment": "{{name}} commented on your quest",
       "duel_challenge": "{{name}} challenges you to a duel",
       "duel_accepted": "{{name}} accepted your duel",

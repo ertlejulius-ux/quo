@@ -1,7 +1,12 @@
+import { EmojiSheet } from '@/components/EmojiSheet';
+import { useEditStyle, usePersonal } from '@/store/style';
+import { QuestStamp } from '@/components/QuestStamp';
+import { stopHaptics } from '@/lib/haptics';
+import { SegmentedControl } from '@/components/SegmentedControl';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { Alert, Linking, View } from 'react-native';
+import { Alert, Linking, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { deleteMyAccount, updateMyProfile } from '@/api/profile';
@@ -30,6 +35,15 @@ export default function SettingsScreen() {
   const userId = useUserId();
   const language = useSettingsStore((s) => s.language);
   const setLanguage = useSettingsStore((s) => s.setLanguage);
+  const edit = useEditStyle();
+  const quick = usePersonal('quick');
+  const [picking, setPicking] = useState(false);
+  const de = i18n.language === 'de';
+  const flags = { stories: usePersonal('stories'), week: usePersonal('week'), compact: usePersonal('compact'), muted: usePersonal('muted') };
+  const labels = de ? ['Stories im Feed','Woche auf Heute','Kleinere Feed-Fotos','Videos stumm starten'] :
+    ['Stories in feed','Week on Today','Smaller feed photos','Start videos muted'];
+  const [preview, setPreview] = useState(0);
+  const haptics = useSettingsStore(s => s.haptics);
   const themeMode = useSettingsStore((s) => s.themeMode);
   const setThemeMode = useSettingsStore((s) => s.setThemeMode);
   const remindersEnabled = useSettingsStore((s) => s.remindersEnabled);
@@ -90,6 +104,7 @@ export default function SettingsScreen() {
         <AppText variant="heading" accessibilityRole="header">
           {t('settings.profileSection')}
         </AppText>
+        <SettingsRow label={de?'XP-Shop':'XP shop'} onPress={() => router.push('/settings/shop')} />
         <SettingsRow label={t('settings.editProfile')} onPress={() => router.push('/settings/edit-profile')} />
         <SettingsRow label={t('settings.blockedUsers')} onPress={() => router.push('/settings/blocked')} />
         {invitesEnabled ? (
@@ -111,6 +126,26 @@ export default function SettingsScreen() {
             />
           ))}
         </View>
+        <SettingsRow label={(de?'Schnellreaktion  ':'Quick reaction  ') + quick} onPress={()=>setPicking(true)} />
+        {picking && <EmojiSheet selected={quick} close={()=>setPicking(false)} onSelect={glyph=>edit({quick:glyph})} />}
+        {(Object.keys(flags) as (keyof typeof flags)[]).map((key,i) => (
+          <View key={key} style={{flexDirection:'row',alignItems:'center',gap:12,minHeight:44}}>
+            <AppText style={{flex:1}}>{labels[i]}</AppText>
+            <Switch accessibilityLabel={labels[i]} value={flags[key]} onValueChange={v=>edit({[key]:v})} />
+          </View>
+        ))}
+        <AppText variant="heading">{t('settings.haptics')}</AppText>
+        <SegmentedControl
+          options={(['off', 'soft', 'strong'] as const).map(value => ({ value, label: t(`settings.feedback.${value}`) }))}
+          value={haptics}
+          onChange={value => {
+            stopHaptics();
+            useSettingsStore.getState().setHaptics(value);
+            setPreview(n => n + 1);
+          }}
+        />
+        {preview > 0 && <View style={{ alignItems: 'center' }}><QuestStamp key={preview} /></View>}
+        <Button cue="none" variant="ghost" title={t('settings.previewStamp')} onPress={() => setPreview(n => n + 1)} />
       </Card>
 
       <Card>

@@ -2,7 +2,7 @@
 // (Keep in sync with supabase/migrations. Tip for later: `npx supabase gen types`
 // can generate the table types automatically.)
 
-export type CityId = 'vienna' | 'graz';
+export type CityId = string;
 export type CourageLevel = 1 | 2 | 3;
 export type QuestTier = 'easy' | 'explore' | 'social_light' | 'brave' | 'boss';
 export type StatName = 'courage' | 'curiosity' | 'social' | 'explorer';
@@ -153,7 +153,9 @@ export type UserSearchResult = {
 
 export type BlockedUser = { user_id: string; username: string; display_name: string };
 
+export type FeedEmoji = { post: string; glyph: string; total: number; mine: boolean };
 export type FeedItem = {
+  reactions?: FeedEmoji[];
   completion_id: string;
   user_id: string;
   username: string;

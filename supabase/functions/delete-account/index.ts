@@ -19,7 +19,7 @@ function json(body: unknown, status = 200) {
   });
 }
 
-const BUCKETS = ['proofs', 'avatars'];
+const BUCKETS = ['proofs', 'avatars', 'stories'];
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });

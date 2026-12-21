@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
-import type { CityId, QuestTier } from '@/api/types';
+import type { QuestTier } from '@/api/types';
 import { queryKeys } from '@/lib/queryClient';
 import { refreshRemote } from '@/store/remote';
 
@@ -25,12 +25,11 @@ export function useAdminRefresh() {
   };
 }
 
-export const CITIES: CityId[] = ['vienna', 'graz'];
 export const TIERS: QuestTier[] = ['easy', 'explore', 'social_light', 'brave', 'boss'];
 
 export function useOptions() {
   const { t } = useTranslation();
-  const cityOptions: SelectOption[] = CITIES.map((c) => ({ value: c, label: t(`cities.${c}`) }));
+  const cityOptions: SelectOption[] = []; // CityPicker renders the searchable catalogue.
   const tierOptions: SelectOption[] = TIERS.map((x) => ({ value: x, label: t(`tiers.${x}`) }));
   return { cityOptions, tierOptions };
 }

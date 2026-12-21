@@ -1,3 +1,5 @@
+import { useGlassEnabled } from '@/lib/glass';
+import { GlassSurface } from './GlassSurface';
 import { Modal, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -22,18 +24,23 @@ type Props = {
 // A simple menu that slides up from the bottom (works the same on iOS and Android).
 export function ActionSheet({ visible, title, options, onClose }: Props) {
   const styles = useStyles();
+  const glass = useGlassEnabled();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable
-        style={styles.backdrop}
+        style={[styles.backdrop, glass && { backgroundColor: 'transparent' }]}
         onPress={onClose}
         accessibilityRole="button"
         accessibilityLabel={t('common.close')}
       />
-      <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]}>
+      <View style={[styles.sheet, glass ? {
+        marginHorizontal: spacing.md, marginBottom: Math.max(spacing.md, insets.bottom),
+        paddingBottom: spacing.md, backgroundColor: 'transparent',
+      } : { paddingBottom: insets.bottom + spacing.lg }]}>
+        {glass && <GlassSurface radius={30} />}
         {title ? (
           <AppText variant="label" style={styles.title} accessibilityRole="header">
             {title}

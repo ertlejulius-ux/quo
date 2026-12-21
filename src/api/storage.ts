@@ -2,6 +2,8 @@ import * as Crypto from 'expo-crypto';
 import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
+import { Platform } from 'react-native';
+
 import { supabase } from '@/lib/supabase';
 
 export type Bucket = 'proofs' | 'avatars';
@@ -15,10 +17,27 @@ export async function resizeImage(uri: string, maxWidth: number, quality = 0.7):
   return result.uri;
 }
 
+export async function mediaBytes(uri: string) {
+  if (Platform.OS === 'web') {
+    if (!/^(blob:|data:)/i.test(uri)) throw new Error('Expected local media');
+    return (await fetch(uri)).arrayBuffer();
+  }
+  return new File(uri).arrayBuffer();
+}
+
+export async function selfieThumbnail(uri: string, width: number) {
+  const context = ImageManipulator.manipulate(uri);
+  context.resize({ width });
+  const image = await context.renderAsync();
+  const result = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.6, base64: true });
+  if (!result.base64) throw new Error('Missing image');
+  return result.base64;
+}
+
 // Uploads a local JPEG to <bucket>/<userId>/<random>.jpg and returns the path.
 export async function uploadJpeg(bucket: Bucket, userId: string, localUri: string): Promise<string> {
   const path = `${userId}/${Crypto.randomUUID()}.jpg`;
-  const body = await new File(localUri).arrayBuffer();
+  const body = await mediaBytes(localUri);
   const { error } = await supabase.storage.from(bucket).upload(path, body, {
     contentType: 'image/jpeg',
     upsert: false,

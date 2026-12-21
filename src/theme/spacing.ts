@@ -10,14 +10,14 @@ export const spacing = {
 } as const;
 
 export const radius = {
-  button: 16,
-  card: 20,
-  cardLarge: 24,
+  button: 14,
+  card: 12,
+  cardLarge: 14,
   pill: 999,
 } as const;
 
 export const layout = {
   screenPadding: 20, // left/right margin of every screen
   minTouchSize: 44, // minimum size of anything tappable
-  buttonHeight: 54, // primary button height (52-56)
+  buttonHeight: 50, // primary button height (52-56)
 } as const;

@@ -1,9 +1,12 @@
+import { feedback } from '@/lib/haptics';
+import { GlassView } from 'expo-glass-effect';
+import { useGlassEnabled } from '@/lib/glass';
 import { useQueryClient } from '@tanstack/react-query';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router, useLocalSearchParams } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { useRef, useState } from 'react';
-import { Alert, Linking, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +22,7 @@ import { RevealMark } from '@/components/marks';
 import { PhotoPair } from '@/components/PhotoPair';
 import { LoadingView } from '@/components/StateViews';
 import { useFriends, useLanguage, useMyProfile, useToday } from '@/hooks/queries';
+import { cities } from '@/lib/cities';
 import { walkingRoute } from '@/lib/directions';
 import { AppError, errorMessage, getErrorCode } from '@/lib/errors';
 import { cityCenters, distanceMeters, findDistrict } from '@/lib/geo';
@@ -71,8 +75,9 @@ export default function ProofScreen() {
     );
   }
 
-  // First explain what is asked of the person. Permissions come after that.
-  if (!startMode) return <Intro quest={quest} venue={extra?.kind === 'city_events' ? extra.place : undefined} onStart={setStartMode} />;
+  // A returning user can shoot immediately on a portable quest. Group mode stays in review.
+  if (!startMode && !permission && quest.latitude == null && !extra) return <LoadingView />;
+  if (!startMode && (quest.latitude != null || extra || !permission?.granted)) return <Intro quest={quest} venue={extra?.kind === 'city_events' ? extra.place : undefined} onStart={setStartMode} />;
 
   if (!permission) return <LoadingView />;
   if (!permission.granted) {
@@ -109,7 +114,7 @@ function Intro({ quest, venue, onStart }: { quest: Quest; venue?: string; onStar
   const city = useMyProfile().data?.city_id;
   const destination = needsLocation
     ? `${quest.latitude},${quest.longitude}`
-    : venue && city ? `${venue.split(' · ')[0]}, ${t(`cities.${city}`)}, Austria` : null;
+    : venue && city ? `${venue.split(' · ')[0]}, ${t(`cities.${city}`)}, ${cities.get(city)?.country ?? ''}` : null;
   const [routeMode, setRouteMode] = useState<'solo' | 'group' | null>(null);
 
   async function navigate(mode: 'solo' | 'group') {
@@ -129,10 +134,10 @@ function Intro({ quest, venue, onStart }: { quest: Quest; venue?: string; onStar
       </View>
       <ScrollView contentContainerStyle={styles.introContent}>
         <RevealMark size={40} />
-        <AppText variant="title" accessibilityRole="header">
+        <AppText variant="title" style={{textAlign: 'center'}} accessibilityRole="header">
           {quest.title}
         </AppText>
-        <AppText variant="body">{quest.description}</AppText>
+        <AppText variant="body" style={{textAlign: 'center', color: colors.muted}}>{quest.description}</AppText>
         <View style={styles.notes}>
           <AppText variant="secondary">{t('proof.introPhotos')}</AppText>
           {needsLocation ? <AppText variant="secondary">{t('proof.locationNote')}</AppText> : null}
@@ -165,10 +170,13 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
   const userId = useUserId();
   const profile = useMyProfile();
   const lang = useLanguage();
+  const glass = useGlassEnabled();
   const camera = useRef<CameraView>(null);
   const friends = useFriends();
   const tagsEnabled = useFlag('coop_tags');
   const canGroup = useFlag('together') && quest.tier !== 'boss';
+  const { height } = useWindowDimensions();
+  const [showFriends, setShowFriends] = useState(startTogether);
   const [group, setGroup] = useState(startTogether);
   const maxTags = useConfig<number>('coop.max_tags', 3);
   const maxDistanceBonus = useConfig<number>('location.max_accuracy_bonus_m', 50);
@@ -200,6 +208,7 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
     setCapturing(true);
     try {
       const photo = await camera.current.takePictureAsync({ quality: 0.85 });
+      feedback('tap');
       if (step === 'back') {
         setBackUri(photo.uri);
         uploaded.current = null;
@@ -329,6 +338,7 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
         setStatus(t('proof.checking'));
         const arrived = await reconcile();
         if (arrived) {
+          feedback('success');
           uploaded.current = null;
           refreshAfterCompletion();
           router.dismissAll();
@@ -378,10 +388,12 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
           <IconButton icon={<X size={24} color={colors.text} />} onPress={() => router.back()} accessibilityLabel={t('common.close')} />
         </View>
         <ScrollView contentContainerStyle={styles.reviewContent} keyboardShouldPersistTaps="handled">
-          <AppText variant="heading" accessibilityRole="header">
+          <AppText variant="heading" style={{textAlign: 'center'}} accessibilityRole="header">
             {quest.title}
           </AppText>
-          <PhotoPair backUri={backUri} frontUri={frontUri} label={quest.title} />
+          <View style={{ alignSelf: 'center', width: '100%', maxWidth: Math.max(184, (height - 430) * 0.8) }}>
+            <PhotoPair backUri={backUri} frontUri={frontUri} label={quest.title} />
+          </View>
           <View style={styles.retakeRow}>
             <Button title={t('proof.retakePlace')} variant="ghost" onPress={() => retake('back')} disabled={submitting} style={styles.flex} />
             <Button title={t('proof.retakeSelfie')} variant="ghost" onPress={() => retake('front')} disabled={submitting} style={styles.flex} />
@@ -389,7 +401,11 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
 
           {group || ((tagsEnabled || canGroup) && maxTags > 0 && friendList.length > 0) ? (
             <View style={styles.tagBlock}>
-              {group || canGroup ? (
+              {!group && !tagged.length && (
+                <Button variant="ghost" title={showFriends ? t('common.close') : t('friends.title') + ' +'}
+                  disabled={submitting} onPress={() => setShowFriends(!showFriends)} />
+              )}
+              {showFriends && (group || canGroup) ? (
                 <Button
                   title={group ? t('together.solo') : t('together.start')}
                   variant="secondary"
@@ -397,7 +413,7 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
                   onPress={() => { setGroup(!group); setTagged([]); }}
                 />
               ) : null}
-              {group || tagsEnabled ? (
+              {showFriends && (group || tagsEnabled) ? (
                 <>
                   <FriendTagPicker friends={friendList} selected={tagged} max={group ? Math.min(3, maxTags) : maxTags} onChange={setTagged} />
                   <AppText variant="secondary">{group ? t('together.explain') : t('proof.coopExplain')}</AppText>
@@ -441,10 +457,9 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
   }
 
   const isFront = step === 'front';
-  return (
-    <SafeAreaView style={styles.canvas} edges={['top', 'bottom']}>
-      <View style={styles.cameraTop}>
-        <IconButton icon={<X size={24} color={colors.onDeep} />} onPress={() => router.back()} accessibilityLabel={t('common.close')} />
+  const cameraControls = (
+    <View style={styles.cameraTop}>
+        <IconButton plain icon={<X size={24} color={colors.onDeep} />} onPress={() => router.back()} accessibilityLabel={t('common.close')} />
         <View
           style={styles.progress}
           accessible
@@ -459,7 +474,10 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
           {t('proof.progress', { step: isFront ? 2 : 1 })}
         </AppText>
       </View>
-
+  );
+  return (
+    <SafeAreaView style={styles.canvas} edges={['top', 'bottom']}>
+      {!glass && cameraControls}
       <View style={styles.previewWrap}>
         <View style={styles.preview}>
           <CameraView
@@ -471,6 +489,12 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
             onCameraReady={() => setCameraReady(true)}
             accessibilityLabel={isFront ? t('proof.a11yFrontCamera') : t('proof.a11yBackCamera')}
           />
+          {glass && (
+            <GlassView glassEffectStyle="clear" colorScheme="dark" tintColor={colors.canvas + '70'}
+              style={{ position: 'absolute', top: spacing.sm, left: spacing.sm, right: spacing.sm, borderRadius: 24, paddingHorizontal: spacing.md }}>
+              {cameraControls}
+            </GlassView>
+          )}
         </View>
       </View>
 
@@ -524,6 +548,8 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: 'row',
   },
   introContent: {
+    flexGrow: 1, justifyContent: 'center', alignItems: 'center',
+    width: '100%', maxWidth: 560, alignSelf: 'center',
     padding: layout.screenPadding,
     gap: spacing.lg,
   },
@@ -534,8 +560,10 @@ const useStyles = makeStyles((colors) => ({
     borderTopColor: colors.line,
   },
   reviewContent: {
-    padding: layout.screenPadding,
-    gap: spacing.lg,
+    width: '100%', maxWidth: 480, alignSelf: 'center',
+    paddingHorizontal: layout.screenPadding,
+    paddingBottom: spacing.md,
+    gap: spacing.sm,
   },
   retakeRow: {
     flexDirection: 'row',
@@ -546,6 +574,7 @@ const useStyles = makeStyles((colors) => ({
     gap: spacing.sm,
   },
   footer: {
+    width: '100%', maxWidth: 560, alignSelf: 'center',
     paddingHorizontal: layout.screenPadding,
     paddingTop: spacing.md,
     paddingBottom: spacing.lg,

@@ -8,7 +8,11 @@ import { changeLanguage, getDeviceLanguage, type LanguageCode } from '@/i18n';
 export type LanguageSetting = 'system' | LanguageCode;
 export type ThemeMode = 'system' | 'light' | 'dark';
 
+export type HapticMode = 'strong' | 'soft' | 'off';
+
 type SettingsState = {
+  haptics: HapticMode;
+  setHaptics: (haptics: HapticMode) => void;
   language: LanguageSetting;
   themeMode: ThemeMode;
   remindersEnabled: boolean;
@@ -21,9 +25,11 @@ type SettingsState = {
 export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
+      haptics: 'strong',
+      setHaptics: (haptics) => set({ haptics }),
       language: 'system',
-      themeMode: 'system',
-      remindersEnabled: true,
+      themeMode: 'dark',
+      remindersEnabled: false,
       setLanguage: (language) => {
         set({ language });
         applyLanguage(language);
@@ -37,7 +43,7 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: 'quo-settings',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled }),
+      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled }),
       onRehydrateStorage: () => (state) => {
         if (state) {
           applyLanguage(state.language);

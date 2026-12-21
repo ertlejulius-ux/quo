@@ -1,3 +1,5 @@
+import { useGlassEnabled } from '@/lib/glass';
+import { GlassSurface } from './GlassSurface';
 import { Pressable, View } from 'react-native';
 
 import { makeStyles, radius, spacing } from '@/theme';
@@ -12,8 +14,10 @@ type Props<T extends string> = {
 
 export function SegmentedControl<T extends string>({ options, value, onChange }: Props<T>) {
   const styles = useStyles();
+  const glass = useGlassEnabled();
   return (
-    <View style={styles.row} accessibilityRole="tablist">
+    <View style={[styles.row, glass && { backgroundColor: 'transparent', borderColor: 'transparent' }]} accessibilityRole="tablist">
+      {glass && <GlassSurface radius={23} />}
       {options.map((o) => {
         const selected = o.value === value;
         return (

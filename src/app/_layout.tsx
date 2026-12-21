@@ -1,7 +1,7 @@
 import '@/i18n'; // starts the translations before any screen renders
 
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useFonts } from 'expo-font';
+
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -19,13 +19,13 @@ import { queryClient } from '@/lib/queryClient';
 import { useStaffRole } from '@/store/remote';
 import { startSessionListener, useSessionStore } from '@/store/session';
 import '@/store/settings'; // loads the saved language setting
-import { fontAssets, layout, makeStyles, useColors } from '@/theme';
+import { layout, makeStyles, useColors } from '@/theme';
 
-// Keep the splash screen visible until fonts, login and profile are loaded.
+// Keep the splash screen visible until login and profile are loaded.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts(fontAssets);
+
 
   useEffect(() => startSessionListener(), []);
 
@@ -33,13 +33,13 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <StatusBar style="auto" />
       <RemoteGate>
-        <RootNavigator fontsReady={fontsLoaded || !!fontError} />
+        <RootNavigator />
       </RemoteGate>
     </QueryClientProvider>
   );
 }
 
-function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
+function RootNavigator() {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -50,7 +50,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
 
   const loggedIn = !!session;
   const profileReady = !loggedIn || profile.isSuccess || profile.isError;
-  const ready = fontsReady && sessionReady && profileReady;
+  const ready = sessionReady && profileReady;
 
   const ageBlocked = !!profile.data?.age_blocked;
   const onboarded = !!profile.data?.onboarding_completed_at;
@@ -114,6 +114,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="friends/add" options={{ presentation: 'modal' }} />
           <Stack.Screen name="duel/new" options={{ presentation: 'modal' }} />
           <Stack.Screen name="settings/index" />
+          <Stack.Screen name="settings/shop" />
           <Stack.Screen name="settings/edit-profile" />
           <Stack.Screen name="settings/blocked" />
           <Stack.Screen name="settings/notifications" />

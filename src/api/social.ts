@@ -4,7 +4,7 @@ import type {
   BlockedUser,
   Comment,
   Duel,
-  FeedItem,
+  FeedItem, FeedEmoji,
   Friend,
   FriendshipStatus,
   ReportReason,
@@ -70,25 +70,17 @@ export async function fetchFeed(lang: string, before?: string): Promise<FeedItem
     p_limit: 20,
   });
   if (error) throw error;
-  return (data ?? []) as FeedItem[];
+  const items = (data ?? []) as FeedItem[];
+  if (!items.length) return items;
+  const result = await supabase.rpc('feed_emojis', { p_ids: items.map(p => p.completion_id) });
+  if (result.error) return items;
+  const counts = (result.data ?? []) as FeedEmoji[];
+  return items.map(item => ({ ...item, reactions: counts.filter(r => r.post === item.completion_id) }));
 }
 
-export async function setFlame(completionId: string, userId: string, on: boolean) {
-  if (on) {
-    const { error } = await supabase
-      .from('reactions')
-      .upsert(
-        { completion_id: completionId, user_id: userId, kind: 'flame' },
-        { onConflict: 'completion_id,user_id,kind', ignoreDuplicates: true },
-      );
-    if (error) throw error;
-  } else {
-    const { error } = await supabase
-      .from('reactions')
-      .delete()
-      .match({ completion_id: completionId, user_id: userId, kind: 'flame' });
-    if (error) throw error;
-  }
+export async function setReaction(completionId: string, emoji: string | null) {
+  const { error } = await supabase.rpc('react_to_post', { p_completion: completionId, p_emoji: emoji });
+  if (error) throw error;
 }
 
 export async function fetchComments(completionId: string): Promise<Comment[]> {

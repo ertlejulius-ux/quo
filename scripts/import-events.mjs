@@ -3,7 +3,26 @@
 import { createClient } from '@supabase/supabase-js';
 import { pathToFileURL } from 'node:url';
 
-const cities = new Map([['wien', 'vienna'], ['vienna', 'vienna'], ['graz', 'graz']]);
+import { readFileSync } from 'node:fs';
+
+const places = JSON.parse(readFileSync(new URL('../src/lib/dach.json', import.meta.url), 'utf8'));
+const cities = new Map();
+for (const [id, name, country, , lat, lng] of places) {
+  const key = country + ':' + name.toLowerCase();
+  if (!cities.has(key)) cities.set(key, []);
+  cities.get(key).push({ id, lat, lng });
+}
+function venueCity(venue) {
+  const name = venue?.city?.name?.trim().toLowerCase();
+  const aliases = { vienna: 'wien', munich: 'münchen', cologne: 'köln', nuremberg: 'nürnberg', zurich: 'zürich', geneva: 'genève' };
+  const options = cities.get(venue?.country?.countryCode + ':' + (aliases[name] ?? name));
+  if (!options?.length) return null;
+  if (options.length === 1) return options[0].id;
+  // Never guess which of several towns with the same name is meant.
+  const nearby = options.filter(p => Math.abs(p.lat - venue.location?.latitude) < 0.15 &&
+    Math.abs(p.lng - venue.location?.longitude) < 0.2);
+  return nearby.length === 1 ? nearby[0].id : null;
+}
 
 export function normalizeEvent(event) {
   const venue = event._embedded?.venues?.[0];
@@ -13,10 +32,10 @@ export function normalizeEvent(event) {
   if (['cancelled', 'canceled', 'postponed', 'rescheduled'].includes(status)) {
     return { external_id, status: 'cancelled' };
   }
-  const city_id = cities.get(venue?.city?.name?.trim().toLowerCase());
+  const city_id = venueCity(venue);
   const start = Date.parse(event.dates?.start?.dateTime);
   const end = Date.parse(event.dates?.end?.dateTime);
-  if (!city_id || venue.country?.countryCode !== 'AT' || !Number.isFinite(start)
+  if (!city_id || !Number.isFinite(start)
     || !event.name || !event.url?.startsWith('https://') || !venue.name) return null;
   return {
     external_id, city_id, title: event.name, place: venue.name, source_url: event.url,
@@ -28,11 +47,11 @@ export function normalizeEvent(event) {
 
 async function loadEvents(key) {
   const items = new Map();
-  for (const city of ['Wien', 'Vienna', 'Graz']) {
-    for (let page = 0; page < 5; page++) {
+  for (const countryCode of ['AT', 'CH', 'DE']) {
+    for (let page = 0; page < 10; page++) {
       const url = new URL('https://app.ticketmaster.com/discovery/v2/events.json');
       url.search = new URLSearchParams({
-        countryCode: 'AT', city, apikey: key, size: '100', page: String(page), sort: 'date,asc',
+        countryCode, apikey: key, size: '100', page: String(page), sort: 'date,asc',
       }).toString();
       const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
       if (!response.ok) throw new Error('Ticketmaster HTTP ' + response.status);
