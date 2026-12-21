@@ -63,7 +63,7 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
       paddingTop: spacing.sm + (nativeGlass ? insets.top : 0),
       // bleed: ends just above the tab bar with a small gap (Apple's bar is about 49pt above the safe area).
       paddingBottom: bleed
-        ? (nativeGlass ? insets.bottom + 49 : barHeight + Math.max(10, insets.bottom)) + spacing.sm
+        ? (nativeGlass ? insets.bottom + 40 : barHeight + Math.max(10, insets.bottom)) + 6
         : nativeGlass ? insets.bottom + 72 : tabSpace,
     }]}>
       {header}

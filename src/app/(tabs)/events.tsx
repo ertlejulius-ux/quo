@@ -1,8 +1,7 @@
-import { CalendarRange, Library, Plus } from 'lucide-react-native';
+import { CalendarRange, ChevronLeft, ChevronRight, Library, Plus } from 'lucide-react-native';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, View } from 'react-native';
-import { Pressable } from '@/components/Pressable';
+import { ActivityIndicator, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Listing } from '@/api/calendars';
@@ -10,17 +9,16 @@ import { fetchSubmittedEvents } from '@/api/eventSubmissions';
 import type { CityId } from '@/api/types';
 import { dayKey, plusDays } from '@/api/vienna';
 import { AppText } from '@/components/AppText';
-import { Button } from '@/components/Button';
-import { SourcesSheet, useCityEvents } from '@/components/CityCalendar';
+import { type EventFilter, EventFilters, SourcesSheet, useCityEvents } from '@/components/CityCalendar';
+import { feedback } from '@/lib/haptics';
 import { CityPicker } from '@/components/CityPicker';
 import {
-  AllEventsSheet, DayStrip, EventDetails, EventRow, Highlight, type Item, toItem,
+  DayStrip, EventDetails, Highlight, type Item, toItem,
 } from '@/components/EventPlanner';
 import { AddEventSheet, WeekSheet } from '@/components/EventForms';
 import { IconButton } from '@/components/IconButton';
-import { Outings } from '@/components/Outings';
 import { Screen } from '@/components/Screen';
-import { useMyProfile, useToday } from '@/hooks/queries';
+import { useMyProfile } from '@/hooks/queries';
 import { usePersonalEvents } from '@/store/personalEvents';
 import { useSavedEvents } from '@/store/savedEvents';
 import { makeStyles, spacing, useColors } from '@/theme';
@@ -49,10 +47,11 @@ export default function EventsScreen() {
     }));
     return [...listed, ...own, ...sent].sort((a, b) => a.time - b.time);
   }, [listed, personal, submitted.data, city, t]);
-  const quests = useToday();
   const [day, setDay] = useState(today);
+  const [filter, setFilter] = useState<EventFilter>('all');
+  const [index, setIndex] = useState(0);
   const [open, setOpen] = useState<Item | null>(null);
-  const [sheet, setSheet] = useState<'all' | 'week' | 'add' | 'sources' | null>(null);
+  const [sheet, setSheet] = useState<'week' | 'add' | 'sources' | null>(null);
   const saved = useSavedEvents((s) => s.saved);
   const prune = useSavedEvents((s) => s.prune);
   useEffect(() => { prune(); prunePersonal(); }, [prune, prunePersonal]);
@@ -69,10 +68,13 @@ export default function EventsScreen() {
     for (const e of events) { const k = dayKey(e.time); out[k] = (out[k] ?? 0) + 1; }
     return out;
   }, [events]);
-  const ofDay = useMemo(() => events.filter((e) => dayKey(e.time) === day).map(toItem), [events, day]);
-  // Campus first (that is who the app is for), then the next event with a real start time.
-  const main = ofDay.find((e) => e.kind === 'campus') ?? ofDay.find((e) => !e.dayOnly) ?? ofDay[0];
-  const more = ofDay.filter((e) => e !== main);
+  // The chosen day in the chosen category, campus first (that is who the app is for), then by time.
+  const ofDay = useMemo(() => events
+    .filter((e) => dayKey(e.time) === day && (filter === 'all' || (e.kind ?? e.source.kind) === filter))
+    .map(toItem)
+    .sort((a, b) => Number(b.kind === 'campus') - Number(a.kind === 'campus') || a.time - b.time), [events, day, filter]);
+  const current = ofDay[Math.min(index, ofDay.length - 1)];
+  const step = (by: number) => { feedback('tick'); setIndex((i) => Math.max(0, Math.min(ofDay.length - 1, i + by))); };
   const showOpen = (e: Item) => { setSheet(null); setOpen(e); };
 
   return (
@@ -95,42 +97,36 @@ export default function EventsScreen() {
       }
     >
       <View style={styles.page}>
-        <DayStrip today={today} value={day} onChange={setDay} counts={counts} />
+        <DayStrip today={today} value={day} onChange={(d) => { setDay(d); setIndex(0); }} counts={counts} />
+        <View style={styles.filterRow}>
+          <View style={styles.grow}><EventFilters value={filter} onChange={(f) => { setFilter(f); setIndex(0); }} /></View>
+          <IconButton icon={<Library size={20} color={colors.muted} />} accessibilityLabel={t('calendar.sourcesTitle')} onPress={() => setSheet('sources')} />
+        </View>
         {loading && !events.length ? (
           <View style={styles.center}><ActivityIndicator color={colors.accent} /></View>
-        ) : main ? (
+        ) : current ? (
           <>
-            <Highlight event={main} today={today} onOpen={setOpen} />
-            <View style={styles.listHead}>
-              <AppText variant="label" style={styles.muted}>
-                {more.length ? t('events.moreThatDay', { count: more.length }) : t('events.onlyThatDay')}
+            <Highlight event={current} today={today} onOpen={setOpen} />
+            {/* Tap to go through the day, one big card at a time. */}
+            <View style={styles.pager}>
+              <IconButton icon={<ChevronLeft size={24} color={index > 0 ? colors.text : colors.line} />}
+                accessibilityLabel={t('events.previous')} disabled={index === 0} onPress={() => step(-1)} />
+              <AppText variant="bodyStrong" style={styles.counter} accessibilityLiveRegion="polite">
+                {t('events.position', { index: index + 1, count: ofDay.length })}
               </AppText>
-              <Pressable accessibilityRole="button" hitSlop={10} onPress={() => setSheet('all')}>
-                <AppText variant="label" style={{ color: colors.accent }}>{t('events.allDays')}</AppText>
-              </Pressable>
+              <IconButton icon={<ChevronRight size={24} color={index < ofDay.length - 1 ? colors.text : colors.line} />}
+                accessibilityLabel={t('events.next')} disabled={index >= ofDay.length - 1} onPress={() => step(1)} />
             </View>
-            {/* The rest of the day is a list, so it may scroll; the page around it does not. */}
-            <FlatList
-              style={styles.list}
-              data={more}
-              keyExtractor={(e) => e.key}
-              renderItem={({ item }) => <EventRow event={item} today={today} onOpen={setOpen} />}
-              ListFooterComponent={quests.data ? <Outings day={quests.data.date} dailyDone={quests.data.completed_slot !== null} /> : undefined}
-              showsVerticalScrollIndicator={false}
-            />
           </>
         ) : (
           <View style={styles.center}>
             <AppText variant="secondary" style={styles.centerText}>
               {failed.length && !events.length ? t('calendar.unavailable') : t('events.nothingDay')}
             </AppText>
-            <Button variant="secondary" title={t('events.allCount', { count: events.length })} onPress={() => setSheet('all')} />
           </View>
         )}
       </View>
 
-      <AllEventsSheet visible={sheet === 'all'} onClose={() => setSheet(null)} events={events} today={today} onOpen={showOpen}
-        top={<Button variant="ghost" title={t('calendar.sourcesTitle')} icon={<Library size={18} color={colors.text} />} onPress={() => setSheet('sources')} />} />
       <WeekSheet visible={sheet === 'week'} onClose={() => setSheet(null)} today={today} items={week} onOpen={showOpen} />
       <AddEventSheet key={day} visible={sheet === 'add'} onClose={() => { setSheet(null); void submitted.refetch(); }} city={city} today={today} day={day} />
       <SourcesSheet city={city} visible={sheet === 'sources'} onClose={() => setSheet(null)} />
@@ -141,8 +137,10 @@ export default function EventsScreen() {
 
 const useStyles = makeStyles((c) => ({
   page: { flex: 1, gap: spacing.md },
-  listHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  list: { flex: 1, marginHorizontal: -4 },
+  filterRow: { flexDirection: 'row', alignItems: 'center' },
+  grow: { flex: 1 },
+  pager: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  counter: { fontVariant: ['tabular-nums'] },
   actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   badge: { position: 'absolute', top: 2, right: 2, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4,
     backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' },

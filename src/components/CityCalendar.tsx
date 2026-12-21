@@ -47,7 +47,7 @@ const guides: Record<string, string[][]> = {
     ['culture','Graz Tourismus','www.graztourismus.at/de/veranstaltungen'],
   ],
 };
-export const filters = ['all','campus','music','film','culture','market'] as const;
+export const filters = ['all','campus','music','film','culture','market','personal'] as const;
 export type EventFilter = typeof filters[number];
 
 // Upcoming events of a city from its live calendars, newest first, without doubles.

@@ -1368,6 +1368,9 @@
     "exportNoCalendar": "Wir haben keinen Kalender gefunden, in den wir schreiben dürfen.",
     "exportDenied": "Ohne Zugriff auf den Kalender geht das nicht. Du kannst es in den Einstellungen erlauben.",
     "exportHint": "Die Datei kannst du in Google Kalender, Outlook oder Apple Kalender importieren.",
-    "community": "Aus der Community"
+    "community": "Aus der Community",
+    "previous": "Vorheriges Event",
+    "next": "Nächstes Event",
+    "position": "{{index}} von {{count}}"
   }
 }
