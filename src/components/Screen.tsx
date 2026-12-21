@@ -1,7 +1,6 @@
-import { nativeGlass } from '@/lib/glass';
 import { useState, type ReactNode } from 'react';
 import { Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
@@ -23,18 +22,17 @@ export function Screen({ title, detail, subtitle, brand, headerRight, children, 
   const styles = useStyles();
   const { width } = useWindowDimensions();
   const column = { maxWidth: width >= 1024 ? 560 : 520 };
-  const insets = useSafeAreaInsets();
   const [expanded, setExpanded] = useState(false);
   const showing = expanded && !!detail;
   const [pulling, setPulling] = useState(false);
   const colors = useColors();
   return (
-    <SafeAreaView style={styles.safeArea} edges={nativeGlass ? [] : ['top']}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView
         style={showing ? { display: 'none' } : undefined}
         overScrollMode="never"
         alwaysBounceHorizontal={false}
-        contentInsetAdjustmentBehavior={nativeGlass ? 'automatic' : 'never'}
+        contentInsetAdjustmentBehavior="never"
         contentContainerStyle={[styles.content, column]}
         keyboardShouldPersistTaps="handled"
         refreshControl={
@@ -71,7 +69,7 @@ export function Screen({ title, detail, subtitle, brand, headerRight, children, 
         {children}
       </ScrollView>
       {showing && (
-        <View style={{ flex: 1, paddingTop: nativeGlass ? insets.top : 0 }}>
+        <View style={{ flex: 1, paddingTop: 0 }}>
           <View style={[styles.header, { paddingHorizontal: layout.screenPadding }]}>
             <AppText variant="title" accessibilityRole="header" style={styles.title}>{detail.title}</AppText>
             <Pressable accessibilityRole="button" style={styles.switcher} onPress={() => setExpanded(false)}>
@@ -79,7 +77,7 @@ export function Screen({ title, detail, subtitle, brand, headerRight, children, 
             </Pressable>
           </View>
           <ScrollView contentInsetAdjustmentBehavior="never" keyboardShouldPersistTaps="handled"
-            contentContainerStyle={[styles.content, column, nativeGlass && { paddingBottom: insets.bottom + 90 }]}>
+            contentContainerStyle={[styles.content, column]}>
             {detail.content}
           </ScrollView>
         </View>
@@ -95,6 +93,7 @@ const useStyles = makeStyles((colors) => ({
   },
   content: {
     width: '100%',
+    flexGrow: 1,
     alignSelf: 'center',
     paddingHorizontal: layout.screenPadding,
     paddingTop: spacing.sm,

@@ -69,7 +69,7 @@
     "today": "Heute",
     "friends": "feed",
     "events": "events",
-    "emptyEvents": "zurzeit keine events",
+    "emptyEvents": "Für diese Auswahl haben wir keine Termine gefunden. Schau später nochmal vorbei.",
     "map": "Karte",
     "profile": "Profil"
   },
@@ -1148,7 +1148,7 @@
     "linkUnavailable": "Link nicht verfügbar",
     "noLive": "Noch kein Live-Kalender. Such lokal im Web.",
     "showEvents": "‹ Termine",
-    "showGuides": "Quests & Programme ›",
+    "showGuides": "Quellen und Programme ›",
     "unavailable": "Kalender nicht erreichbar",
     "changeCity": "Für lokale Quests die Profilstadt ändern",
     "university": "Hochschule",
@@ -1176,7 +1176,8 @@
       "allDay": "ganztägig",
       "more": "Mehr anzeigen",
       "a11y": "{{title}}, {{when}}"
-    }
+    },
+    "emptyTitle": "Gerade ist hier nichts los."
   },
   "stories": {
     "failed": "Story konnte nicht verarbeitet werden. Bitte versuch es erneut.",

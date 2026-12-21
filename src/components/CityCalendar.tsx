@@ -5,13 +5,12 @@ import { cities } from '@/lib/cities';
 import { feedback } from '@/lib/haptics';
 import { dayKey } from '@/api/vienna';
 import { EventList } from './EventList';
-import { useGlassEnabled } from '@/lib/glass';
-import { GlassSurface } from './GlassSurface';
+import { kindColors } from '@/lib/tierColors';
 import { useQueries } from '@tanstack/react-query';
 import { ArrowUpRight } from 'lucide-react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Pressable, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { calendars, fetchCalendar } from '@/api/calendars';
@@ -54,7 +53,6 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const colors = useColors();
   const styles = useStyles();
-  const glass = useGlassEnabled();
   const profile = useMyProfile().data;
   const [focused, setFocused] = useState(true);
   useFocusEffect(useCallback(()=>{setFocused(true);return ()=>setFocused(false);}, []));
@@ -110,30 +108,39 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
     </View>;
   }
   return <View style={styles.container}>
-    <View style={styles.wrap}>
-      {picker}
-      <Pressable accessibilityRole="button" style={[styles.tab, { marginLeft: 'auto', paddingRight: 0 }]}
-        onPress={() => setDirectory(!directory)}>
-        <AppText variant="secondary">{t(directory ? 'calendar.showEvents' : 'calendar.showGuides')}</AppText>
+    {directory ? (
+      <Pressable accessibilityRole="button" style={styles.back} onPress={() => setDirectory(false)}>
+        <AppText variant="secondary" style={{ color: colors.accent }}>{t('calendar.showEvents')}</AppText>
       </Pressable>
-    </View>
-    <View style={styles.wrap}>
-      {filters.map(f => <Pressable key={f} accessibilityRole="button" accessibilityState={{ selected: filter === f }}
-        style={[styles.chip, filter === f && styles.active, glass && { backgroundColor: 'transparent', borderColor: 'transparent' }]} onPress={() => { if (f !== filter) feedback('tick'); select(f); }}>
-        {glass && <GlassSurface radius={22} tint={filter === f ? colors.brand : undefined} />}
-        <AppText variant="label" style={{ color: filter === f ? colors.onDeep : colors.text }}>{t(`calendar.filter.${f}`)}</AppText>
-      </Pressable>)}
-    </View>
+    ) : null}
+    <View style={styles.top}>{picker}</View>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filterScroll} contentContainerStyle={styles.filters}>
+      {filters.map(f => {
+        const selected = filter === f;
+        return <Pressable key={f} accessibilityRole="button" accessibilityState={{ selected }}
+          style={styles.filter} onPress={() => { if (!selected) feedback('tick'); select(f); }}>
+          {f !== 'all' ? <View style={[styles.dot, { backgroundColor: kindColors[f] }]} /> : null}
+          <AppText variant="bodyStrong" style={{ color: selected ? colors.text : colors.muted }}>{t(`calendar.filter.${f}`)}</AppText>
+          <View style={[styles.underline, selected && { backgroundColor: colors.text }]} />
+        </Pressable>;
+      })}
+    </ScrollView>
     {!directory ? <>
     {city === profile?.city_id ? children : null}
     {results.some(r => r.isFetching && !r.data) ? <ActivityIndicator color={colors.accent} /> : null}
     {results.some(r => r.isError) ? <AppText variant="secondary">{t('calendar.unavailable')} · {sources.filter((_,i) => results[i].isError).map(c => c.name).join(', ')}</AppText> : null}
     {results.every(r => !r.isFetching) && !events.length ? <>
-      <AppText variant="secondary">{t('tabs.emptyEvents')}</AppText>
+      <View style={styles.empty}>
+        <AppText variant="heading" style={styles.center}>{t('calendar.emptyTitle')}</AppText>
+        <AppText variant="secondary" style={styles.center}>{t('tabs.emptyEvents')}</AppText>
+      </View>
       {filter === 'campus' && campus && link(campus.uni, campus.agenda)}
       {filter !== 'all' && localGuides.filter(([kind])=>matches(kind)).map(([,name,path])=>link(name,'https://'+path))}
     </> : null}
     <EventList events={events} today={today} />
+    <Pressable accessibilityRole="button" style={styles.more} onPress={() => setDirectory(true)}>
+      <AppText variant="secondary" style={{ color: colors.accent }}>{t('calendar.showGuides')}</AppText>
+    </Pressable>
     </> : <>
     {city !== profile?.city_id ? (
       <Pressable accessibilityRole="button" onPress={()=>router.push('/settings/edit-profile')} style={styles.row}>
@@ -155,11 +162,17 @@ export function CityCalendar({ children }: { children: React.ReactNode }) {
 }
 
 const useStyles = makeStyles(c => ({
-  container: { gap: spacing.md },
+  container: { gap: spacing.md, flexGrow: 1 },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, borderTopColor: c.line, borderTopWidth: 1 },
   grow: { flex: 1, gap: spacing.xs },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  chip: { paddingHorizontal: spacing.md, minHeight: 44, justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: c.line },
-  tab: { justifyContent: 'center', minHeight: 44, paddingRight: spacing.md },
-  active: { backgroundColor: c.brand, borderColor: c.brand },
+  top: { flexDirection: 'row', alignItems: 'center' },
+  back: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  more: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  filterScroll: { flexGrow: 0, marginHorizontal: -spacing.xl },
+  filters: { gap: spacing.xl, paddingHorizontal: spacing.xl },
+  filter: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  underline: { position: 'absolute', left: 0, right: 0, bottom: 4, height: 2, borderRadius: 1, backgroundColor: 'transparent' },
+  empty: { flex: 1, minHeight: 220, alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
+  center: { textAlign: 'center' },
 }));

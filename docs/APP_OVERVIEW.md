@@ -327,3 +327,10 @@ The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for
 - Bis zu 3 Würfe pro Tag (`quests.rolls_per_day`). Ist das Flag `quest_reroll` aus, gibt es genau einen Wurf. Das Ergebnis bleibt für den Tag gespeichert.
 - Der Fortschrittsbalken der Woche zeigt keine Zahl mehr. Antippen klappt Tage und Daten auf.
 - Zurück-Wege: Unterseiten, Modals und Admin-Seiten fallen auf den Start zurück, wenn es keinen Verlauf gibt (App per Link oder Mitteilung geöffnet). Auf Android führt Zurück von jedem Tab zuerst zu Heute.
+
+## Update: Wischen wie bei Instagram, Events ruhiger
+
+- Die fünf Tabs liegen jetzt in einem Pager (`expo-router/js-top-tabs`). Die Seiten folgen dem Finger, die nächste Seite schiebt sich ein und die Pille unten läuft mit. Auf der Karte ist Wischen ausgeschaltet, weil dort der Finger die Karte verschiebt. Von Feed oder Heute aus kann man auf die Karte wischen, zurück geht es über die Leiste.
+- Dafür entfällt die native Liquid-Glass-Leiste von iOS 26. Die eigene Pillen-Leiste gilt auf allen Geräten.
+- Events: keine Chip-Leiste mehr. Kategorien sind eine ruhige Textzeile mit Farbpunkt, "Quellen und Programme" steht am Ende der Liste.
+- Leere und Lade-Zustände sitzen in der Mitte der freien Fläche. Das Quest-Plakat ist niedriger und der Inhalt steht mittig.

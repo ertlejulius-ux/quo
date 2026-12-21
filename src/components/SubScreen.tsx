@@ -45,6 +45,7 @@ const useStyles = makeStyles((colors) => ({
   },
   title: { flex: 1 },
   content: {
+    flexGrow: 1,
     paddingHorizontal: layout.screenPadding,
     paddingBottom: spacing.xxxl,
     gap: spacing.lg,

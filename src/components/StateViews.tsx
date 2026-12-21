@@ -54,9 +54,12 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
   },
   empty: {
+    flex: 1,
+    minHeight: 260,
     alignItems: 'center',
+    justifyContent: 'center',
     gap: spacing.sm,
-    paddingVertical: spacing.xxxl,
+    paddingVertical: spacing.xxl,
   },
   text: {
     textAlign: 'center',

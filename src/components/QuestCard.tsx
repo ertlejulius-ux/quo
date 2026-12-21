@@ -75,7 +75,7 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
     return (
       <View style={styles.main}>
         {showWeek && day && week?.length ? <WeekBar week={week} today={day} /> : null}
-        <View style={[styles.poster, { backgroundColor: tierColors[quest.tier], minHeight: Math.max(380, Math.min(600, height - 340)) }]}>
+        <View style={[styles.poster, { backgroundColor: tierColors[quest.tier], minHeight: Math.max(340, Math.min(520, height - 420)) }]}>
           <View style={styles.mark} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <RevealMark size={260} color={posterText.strong} simple={false} />
           </View>
@@ -149,8 +149,8 @@ const useStyles = makeStyles((colors) => ({
   poster: {
     borderRadius: 28,
     padding: spacing.xl,
-    gap: spacing.xl,
-    justifyContent: 'space-between',
+    gap: spacing.xxl,
+    justifyContent: 'center',
     overflow: 'hidden',
   },
   mark: { position: 'absolute', top: -40, right: -56, opacity: 0.1 },

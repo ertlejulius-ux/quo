@@ -69,7 +69,7 @@
     "today": "Today",
     "friends": "feed",
     "events": "events",
-    "emptyEvents": "no events yet",
+    "emptyEvents": "We found no events for this selection. Check back later.",
     "map": "Map",
     "profile": "Profile"
   },
@@ -1148,7 +1148,7 @@
     "linkUnavailable": "Link unavailable",
     "noLive": "No live calendar yet. Search the web nearby.",
     "showEvents": "‹ Events",
-    "showGuides": "Quests & guides ›",
+    "showGuides": "Sources and programmes ›",
     "unavailable": "Calendars unavailable",
     "changeCity": "Change your profile city for local quests",
     "university": "University",
@@ -1176,7 +1176,8 @@
       "allDay": "all day",
       "more": "Show more",
       "a11y": "{{title}}, {{when}}"
-    }
+    },
+    "emptyTitle": "Nothing going on here right now."
   },
   "stories": {
     "failed": "Story unavailable. Please try again.",
