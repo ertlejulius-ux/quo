@@ -4,7 +4,7 @@ import { publicEvents } from './publicEvents';
 import { readProgramme, dayKey, plusDays } from './vienna';
 import type { CityId } from './types';
 
-export type Calendar = { city: CityId; name: string; url: string; kind: 'campus' | 'music' | 'culture' | 'market' | 'film'; format?: 'venue' | 'bremen' | 'schema' | 'tribe' | 'film' | 'ics' | 'market' | 'jazz' | 'club' | 'sass'; home: string };
+export type Calendar = { city: CityId; name: string; url: string; kind: 'campus' | 'music' | 'culture' | 'market' | 'film' | 'personal'; format?: 'venue' | 'bremen' | 'schema' | 'tribe' | 'film' | 'ics' | 'market' | 'jazz' | 'club' | 'sass'; home: string };
 const tribe = '/wp-json/tribe/events/v1/events';
 export const calendars: Calendar[] = [
   ...(feeds as Calendar[]),
@@ -28,7 +28,7 @@ export const calendars: Calendar[] = [
   { city: 'vienna', name: 'ESN Uni Wien', kind: 'campus', home: 'https://tickets.esnuniwien.com/uw/', url: 'https://tickets.esnuniwien.com/uw/events/ical/' },
 ];
 
-export type Listing = { saved?: boolean; venue?: string; kind?: Calendar['kind']; title: string; time: number; url: string; source: Calendar; dayOnly?: boolean };
+export type Listing = { personalId?: string; pending?: boolean; saved?: boolean; venue?: string; kind?: Calendar['kind']; title: string; time: number; url: string; source: Calendar; dayOnly?: boolean };
 const vienna = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vienna', hourCycle: 'h23', hour: '2-digit' });
 function start(raw: string) {
   const match = /^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)(Z?)$/.exec(raw);

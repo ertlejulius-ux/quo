@@ -20,4 +20,5 @@ export const kindColors = {
   film: '#7A1D38',
   culture: '#8A4B12',
   market: '#17583C',
+  personal: '#3B3A33',
 } as const;

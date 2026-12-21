@@ -4,7 +4,7 @@ import { GestureDetector } from 'react-native-gesture-handler';
 import { Pressable } from '@/components/Pressable';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { nativeGlass, useTabBarSpace } from '@/lib/glass';
+import { barHeight, nativeGlass, useTabBarSpace } from '@/lib/glass';
 import { useTabSwipe } from '@/lib/tabSwipe';
 
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
@@ -20,7 +20,7 @@ type Props = {
   children?: ReactNode;
   onRefresh?: () => Promise<unknown>; // pull down to reload
   scroll?: boolean; // false: a fixed page that does not scroll
-  bleed?: boolean; // fixed page whose content runs down under the floating tab bar (map)
+  bleed?: boolean; // fixed page whose content goes down to just above the tab bar (map)
   swipeTabs?: boolean; // false: sideways swipes belong to the page (event cards); edges still switch tabs
 };
 
@@ -61,7 +61,10 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
   const fixed = (
     <View style={[styles.content, column, styles.fixed, {
       paddingTop: spacing.sm + (nativeGlass ? insets.top : 0),
-      paddingBottom: bleed ? Math.max(spacing.sm, insets.bottom) : nativeGlass ? insets.bottom + 72 : tabSpace,
+      // bleed: ends just above the tab bar with a small gap (Apple's bar is about 49pt above the safe area).
+      paddingBottom: bleed
+        ? (nativeGlass ? insets.bottom + 49 : barHeight + Math.max(10, insets.bottom)) + spacing.sm
+        : nativeGlass ? insets.bottom + 72 : tabSpace,
     }]}>
       {header}
       {subtitle ? <AppText variant="secondary">{subtitle}</AppText> : null}

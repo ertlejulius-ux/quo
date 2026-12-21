@@ -495,7 +495,8 @@
     "glanceStreak": "Tage Streak",
     "glanceMonth": "Quests im {{month}}",
     "toNextLevel": "Noch {{xp}} XP bis Level {{level}}",
-    "freezesShort": "{{count}}/{{max}} Streak-Schutz"
+    "freezesShort": "{{count}}/{{max}} Streak-Schutz",
+    "lastWeek": "Letzte 7 Tage"
   },
   "settings": {
     "previewStamp": "Questabschluss testen",
@@ -626,7 +627,9 @@
     "QUEST_NOT_FOUND": "Diese Quest gibt es nicht.",
     "LOCATION_DENIED": "Der Standortzugriff ist aus. Erlaube ihn in den Einstellungen, dann prüfen wir kurz, ob du vor Ort bist.",
     "LOCATION_UNAVAILABLE": "Wir kommen gerade nicht an deinen Standort. Prüf, ob die Ortungsdienste an sind, und versuch es nochmal.",
-    "LOCATION_INACCURATE": "Dein Standort ist noch zu ungenau. Versuch's unter freiem Himmel."
+    "LOCATION_INACCURATE": "Dein Standort ist noch zu ungenau. Versuch's unter freiem Himmel.",
+    "EVENT_DATE": "Das Datum passt nicht. Es muss in den nächsten 120 Tagen liegen.",
+    "EVENT_LIMIT": "Du hast schon fünf Events eingereicht, die noch geprüft werden. Warte, bis das Team sie angeschaut hat."
   },
   "boost": {
     "title": "{{multiplier}}× XP",
@@ -802,7 +805,9 @@
       "audit": "Protokoll",
       "auditText": "Wer hat wann was geändert",
       "growth": "Zahlen",
-      "growthText": "Aktive, Wiederkehr, Einladungen und Meldungen im Blick"
+      "growthText": "Aktive, Wiederkehr, Einladungen und Meldungen im Blick",
+      "events": "Events freigeben",
+      "eventsText": "Vorgeschlagene Events prüfen"
     },
     "kpi": {
       "activeToday": "aktiv heute",
@@ -1113,6 +1118,11 @@
         "title": "Meldungen pro 100 Beiträge",
         "text": "Gemeldete Beiträge in 30 Tagen. Niedriger ist besser."
       }
+    },
+    "events": {
+      "empty": "Nichts zu prüfen.",
+      "approve": "Freigeben",
+      "reject": "Ablehnen"
     }
   },
   "week": {
@@ -1168,7 +1178,8 @@
       "music": "Nightlife",
       "film": "Kino",
       "culture": "Kultur",
-      "market": "Märkte"
+      "market": "Märkte",
+      "personal": "Meins"
     },
     "search": {
       "today": "Veranstaltungen heute",
@@ -1327,6 +1338,36 @@
     "moreThatDay_one": "1 weiteres an dem Tag",
     "moreThatDay_other": "{{count}} weitere an dem Tag",
     "onlyThatDay": "Sonst nichts an dem Tag",
-    "allDays": "Alle Tage"
+    "allDays": "Alle Tage",
+    "add": "Event hinzufügen",
+    "addTitle": "Neues Event",
+    "fieldTitle": "Was",
+    "fieldDay": "Tag",
+    "fieldTime": "Uhrzeit (z. B. 19:30)",
+    "fieldPlace": "Wo (optional)",
+    "fieldUrl": "Link (optional, mit https://)",
+    "fieldKind": "Art",
+    "modeMine": "Nur für mich",
+    "modeSubmit": "Für alle vorschlagen",
+    "modeMineText": "Bleibt auf deinem Handy, niemand sonst sieht es.",
+    "modeSubmitText": "Das Team schaut es sich an. Erst nach der Freigabe sehen es alle in deiner Stadt.",
+    "saveMine": "Speichern",
+    "submit": "Einreichen",
+    "submitted": "Danke! Wir schauen es uns an.",
+    "badTime": "Bitte die Uhrzeit so eingeben: 19:30",
+    "badTitle": "Bitte einen Namen mit mindestens 3 Zeichen.",
+    "badUrl": "Der Link muss mit https:// anfangen.",
+    "pending": "Wird geprüft",
+    "deleteMine": "Löschen",
+    "week": "Meine Woche",
+    "weekEmpty": "Diese Woche ist noch leer. Merk dir Events mit dem Lesezeichen oder füg eigene hinzu.",
+    "exportCalendar": "In meinen Kalender eintragen",
+    "exportFile": "Als Kalender-Datei teilen",
+    "exportDone_one": "1 Event eingetragen.",
+    "exportDone_other": "{{count}} Events eingetragen.",
+    "exportNoCalendar": "Wir haben keinen Kalender gefunden, in den wir schreiben dürfen.",
+    "exportDenied": "Ohne Zugriff auf den Kalender geht das nicht. Du kannst es in den Einstellungen erlauben.",
+    "exportHint": "Die Datei kannst du in Google Kalender, Outlook oder Apple Kalender importieren.",
+    "community": "Aus der Community"
   }
 }

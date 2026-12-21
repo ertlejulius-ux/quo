@@ -2,6 +2,7 @@ import { type Href, router } from 'expo-router';
 import {
   Award,
   CalendarDays,
+  CalendarPlus,
   ChartColumn,
   TrendingUp,
   Flag,
@@ -42,6 +43,7 @@ export default function AdminHome() {
 
   const menu: MenuItem[] = [
     { href: '/admin/growth', icon: TrendingUp, label: t('admin.menu.growth'), text: t('admin.menu.growthText') },
+    { href: '/admin/events', icon: CalendarPlus, label: t('admin.menu.events'), text: t('admin.menu.eventsText') },
     { href: '/admin/reports', icon: ShieldCheck, label: t('admin.menu.reports'), text: t('admin.menu.reportsText') },
     { href: '/admin/users', icon: Users, label: t('admin.menu.users'), text: t('admin.menu.usersText') },
     { href: '/admin/quests', icon: Target, label: t('admin.menu.quests'), text: t('admin.menu.questsText'), adminOnly: true },

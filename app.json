@@ -96,6 +96,12 @@
           "icon": "./assets/notification-icon.png",
           "color": "#3F6B4F"
         }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Die App trägt Events, die du dir gemerkt hast, auf Wunsch in deinen Kalender ein."
+        }
       ]
     ],
     "experiments": {

@@ -495,7 +495,8 @@
     "glanceStreak": "day streak",
     "glanceMonth": "quests in {{month}}",
     "toNextLevel": "{{xp}} XP to level {{level}}",
-    "freezesShort": "{{count}}/{{max}} streak protection"
+    "freezesShort": "{{count}}/{{max}} streak protection",
+    "lastWeek": "Last 7 days"
   },
   "settings": {
     "previewStamp": "Preview quest completion",
@@ -626,7 +627,9 @@
     "QUEST_NOT_FOUND": "This quest doesn't exist.",
     "LOCATION_DENIED": "Location access is off. Allow it in settings and we'll quickly check that you're at the place.",
     "LOCATION_UNAVAILABLE": "We can't reach your location right now. Check that location services are on and try again.",
-    "LOCATION_INACCURATE": "We can't get a precise location yet. Try again outdoors."
+    "LOCATION_INACCURATE": "We can't get a precise location yet. Try again outdoors.",
+    "EVENT_DATE": "That date does not work. It has to be within the next 120 days.",
+    "EVENT_LIMIT": "You already have five suggestions waiting for review. Wait until the team has looked at them."
   },
   "boost": {
     "title": "{{multiplier}}× XP",
@@ -802,7 +805,9 @@
       "audit": "Log",
       "auditText": "Who changed what and when",
       "growth": "Numbers",
-      "growthText": "Active people, return rate, invites and reports at a glance"
+      "growthText": "Active people, return rate, invites and reports at a glance",
+      "events": "Approve events",
+      "eventsText": "Review suggested events"
     },
     "kpi": {
       "activeToday": "active today",
@@ -1113,6 +1118,11 @@
         "title": "Reports per 100 posts",
         "text": "Reported posts in 30 days. Lower is better."
       }
+    },
+    "events": {
+      "empty": "Nothing to review.",
+      "approve": "Approve",
+      "reject": "Reject"
     }
   },
   "week": {
@@ -1168,7 +1178,8 @@
       "music": "Nightlife",
       "film": "Film",
       "culture": "Culture",
-      "market": "Markets"
+      "market": "Markets",
+      "personal": "Mine"
     },
     "search": {
       "today": "Events today",
@@ -1327,6 +1338,36 @@
     "moreThatDay_one": "1 more that day",
     "moreThatDay_other": "{{count}} more that day",
     "onlyThatDay": "Nothing else that day",
-    "allDays": "All days"
+    "allDays": "All days",
+    "add": "Add event",
+    "addTitle": "New event",
+    "fieldTitle": "What",
+    "fieldDay": "Day",
+    "fieldTime": "Time (e.g. 19:30)",
+    "fieldPlace": "Where (optional)",
+    "fieldUrl": "Link (optional, with https://)",
+    "fieldKind": "Type",
+    "modeMine": "Just for me",
+    "modeSubmit": "Suggest for everyone",
+    "modeMineText": "Stays on your phone, nobody else sees it.",
+    "modeSubmitText": "The team takes a look. Only after approval does everyone in your city see it.",
+    "saveMine": "Save",
+    "submit": "Submit",
+    "submitted": "Thanks! We will take a look.",
+    "badTime": "Please enter the time like this: 19:30",
+    "badTitle": "Please use a name with at least 3 characters.",
+    "badUrl": "The link has to start with https://.",
+    "pending": "In review",
+    "deleteMine": "Delete",
+    "week": "My week",
+    "weekEmpty": "This week is still empty. Keep events with the bookmark or add your own.",
+    "exportCalendar": "Add to my calendar",
+    "exportFile": "Share as calendar file",
+    "exportDone_one": "1 event added.",
+    "exportDone_other": "{{count}} events added.",
+    "exportNoCalendar": "We could not find a calendar we may write to.",
+    "exportDenied": "This needs access to your calendar. You can allow it in Settings.",
+    "exportHint": "You can import the file into Google Calendar, Outlook or Apple Calendar.",
+    "community": "From the community"
   }
 }

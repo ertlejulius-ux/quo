@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Settings } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { View, ScrollView } from 'react-native';
+import { View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
@@ -12,7 +12,7 @@ import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
 import { InviteCard } from '@/components/InviteCard';
-import { MemoryJournal } from '@/components/MemoryJournal';
+import { RecentWeek } from '@/components/RecentWeek';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { FlameIcon, RevealIcon } from '@/components/marks';
@@ -163,10 +163,8 @@ export default function ProfileScreen() {
         </AppText>
       </Section>
 
-      {/* The photo journal is a list, so only it scrolls. */}
-      <ScrollView style={styles.journal} showsVerticalScrollIndicator={false}>
-        <MemoryJournal current={p.month.start} joined={me.created_at} />
-      </ScrollView>
+      <View style={styles.journal} />
+      <RecentWeek today={todayKey} />
 
     </Screen>
   );

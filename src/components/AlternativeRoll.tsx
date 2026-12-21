@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Alert, Animated, Easing, View } from 'react-native';
+import { AccessibilityInfo, Alert, Animated, Easing, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { rollAlternative } from '@/api/growth';
@@ -36,6 +36,9 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
+  const { height } = useWindowDimensions();
+  // Same size as the quest poster on Today, so rolling feels like the same card.
+  const posterHeight = Math.min(460, Math.max(260, height * 0.42));
   const rolled = (today.alt_rolls ?? 0) > 0;
   const left = today.alt_rolls_left ?? 0;
   const [spinning, setSpinning] = useState(false);
@@ -113,32 +116,39 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
   // the die turns, the name of the face drops in.
   const stage = (
     <View
-      style={[styles.stage, { backgroundColor: spinning ? tierColors[FACES[face]] : colors.accentDeep }]}
+      style={[styles.stage, { minHeight: posterHeight, backgroundColor: spinning ? tierColors[FACES[face]] : colors.accentDeep }]}
       accessibilityRole={spinning ? 'image' : undefined}
       accessibilityLabel={spinning ? t('roll.rolling') : undefined}
     >
       <View style={styles.markLayer} pointerEvents="none">
         <RevealMark size={300} color={posterText.strong} />
       </View>
-      <Animated.View style={{ transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}>
-        <Dices size={spinning ? 64 : 72} color={posterText.strong} strokeWidth={1.6} />
-      </Animated.View>
-      {spinning ? (
-        <Animated.View style={{ opacity: slide, transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [-18, 0] }) }] }}>
-          <AppText variant="display" style={styles.stageTitle}>{t(`tiers.${FACES[face]}`)}</AppText>
+      {/* Laid out like the quest poster: chip and die on top, big title at the bottom. */}
+      <View style={styles.stageTop}>
+        <View style={styles.chip}>
+          <AppText variant="label" style={styles.chipText}>{t('roll.eyebrow')}</AppText>
+        </View>
+        <Animated.View style={{ transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}>
+          <Dices size={44} color={posterText.strong} strokeWidth={1.6} />
         </Animated.View>
-      ) : (
-        <>
-          <AppText variant="label" style={styles.stageEyebrow}>{t('roll.eyebrow')}</AppText>
-          <AppText variant="display" style={styles.stageTitle}>{t('roll.title')}</AppText>
-          <AppText variant="body" style={styles.stageText}>{t('roll.text')}</AppText>
-          <View style={styles.faces}>
-            {FACES.map((tier) => (
-              <View key={tier} style={[styles.dot, { backgroundColor: tierColors[tier] }]} />
-            ))}
-          </View>
-        </>
-      )}
+      </View>
+      <View style={styles.stageBottom}>
+        {spinning ? (
+          <Animated.View style={{ opacity: slide, transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [-18, 0] }) }] }}>
+            <AppText variant="display" style={styles.stageTitle}>{t(`tiers.${FACES[face]}`)}</AppText>
+          </Animated.View>
+        ) : (
+          <>
+            <AppText variant="display" style={styles.stageTitle}>{t('roll.title')}</AppText>
+            <AppText variant="body" style={styles.stageText}>{t('roll.text')}</AppText>
+          </>
+        )}
+        <View style={styles.faces}>
+          {FACES.map((tier, i) => (
+            <View key={tier} style={[styles.dot, { backgroundColor: tierColors[tier] }, spinning && i === face && styles.dotOn]} />
+          ))}
+        </View>
+      </View>
     </View>
   );
 
@@ -159,7 +169,7 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
 
   return (
     <View style={styles.wrap}>
-      <Animated.View style={{ opacity: landed, transform: [{ scale: landed.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }}>
+      <Animated.View style={{ flex: 1, opacity: landed, transform: [{ scale: landed.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }}>
         <QuestCard quest={today.easy} variant="main" onStart={() => onOpen(today.easy.id)} />
       </Animated.View>
       {left > 0 ? (
@@ -175,19 +185,20 @@ const useStyles = makeStyles((colors) => ({
   wrap: { flex: 1, gap: spacing.md, justifyContent: 'center' },
   stage: {
     flex: 1,
-    minHeight: 260,
-    maxHeight: 520,
+    maxHeight: 560,
     borderRadius: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     overflow: 'hidden',
-    padding: spacing.xxl,
-    gap: spacing.md,
+    padding: spacing.xl,
   },
+  stageTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  stageBottom: { gap: spacing.sm },
+  chip: { backgroundColor: posterText.strong, borderRadius: 8, paddingHorizontal: spacing.md, minHeight: 24, justifyContent: 'center' },
+  chipText: { color: posterText.ink },
+  dotOn: { transform: [{ scale: 1.5 }], borderColor: posterText.strong },
   markLayer: { position: 'absolute', top: -60, right: -80, opacity: 0.08 },
-  stageEyebrow: { color: posterText.soft, textTransform: 'lowercase', marginTop: spacing.sm },
-  stageTitle: { color: posterText.strong, textAlign: 'center', textTransform: 'lowercase', fontSize: 34, lineHeight: 38 },
-  stageText: { color: posterText.soft, textAlign: 'center', maxWidth: 280 },
+  stageTitle: { color: posterText.strong, fontSize: 34, lineHeight: 38, letterSpacing: -0.6 },
+  stageText: { color: posterText.soft, maxWidth: 300 },
   faces: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
   dot: { width: 12, height: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: posterText.soft },
   center: { textAlign: 'center', color: colors.muted },

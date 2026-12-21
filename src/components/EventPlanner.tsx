@@ -10,7 +10,8 @@ import { Pressable } from '@/components/Pressable';
 import { formatDate } from '@/i18n/format';
 import { feedback } from '@/lib/haptics';
 import { kindColors, posterText } from '@/lib/tierColors';
-import { eventKey, type SavedEvent, useSavedEvents } from '@/store/savedEvents';
+import { usePersonalEvents } from '@/store/personalEvents';
+import { eventKey, useSavedEvents } from '@/store/savedEvents';
 import { fonts, layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
@@ -22,12 +23,13 @@ import { IconButton } from './IconButton';
 // below, keep what you like. Nothing on the page leaves the app; links open only from the
 // details sheet. The page does not scroll; the full list lives in a sheet.
 
-type Item = { key: string; title: string; url: string; time: number; dayOnly?: boolean; kind: Listing['source']['kind']; place: string };
+type Item = { key: string; title: string; url: string; time: number; dayOnly?: boolean; kind: Listing['source']['kind']; place: string; personalId?: string; pending?: boolean };
 
 const toItem = (e: Listing): Item => ({
   key: eventKey(e), title: e.title, url: e.url, time: e.time, dayOnly: e.dayOnly,
   kind: e.kind ?? e.source.kind,
   place: e.venue && !e.title.includes(e.venue) ? e.venue : e.source.name,
+  personalId: e.personalId, pending: e.pending,
 });
 
 function useWhen() {
@@ -96,10 +98,12 @@ export function Highlight({ event, today, onOpen }: { event: Item; today: string
           <AppText variant="label" style={styles.kindText}>{t(`calendar.filter.${event.kind}`)}</AppText>
         </View>
         <View style={styles.grow} />
-        <Pressable accessibilityRole="button" accessibilityLabel={saved ? t('events.unsave') : t('events.save')}
-          accessibilityState={{ selected: saved }} hitSlop={12} onPress={toggle} style={styles.posterMark}>
-          <Mark size={22} color={posterText.strong} />
-        </Pressable>
+        {event.personalId ? null : (
+          <Pressable accessibilityRole="button" accessibilityLabel={saved ? t('events.unsave') : t('events.save')}
+            accessibilityState={{ selected: saved }} hitSlop={12} onPress={toggle} style={styles.posterMark}>
+            <Mark size={22} color={posterText.strong} />
+          </Pressable>
+        )}
       </View>
       <View style={styles.posterBottom}>
         <AppText style={styles.time}>{w.time}</AppText>
@@ -128,18 +132,22 @@ export function EventRow({ event, today, onOpen, showDate }: { event: Item; toda
         <AppText variant="bodyStrong" style={styles.rowTime}>{w.time}</AppText>
         <View style={styles.grow}>
           <AppText variant="bodyStrong" numberOfLines={1}>{event.title}</AppText>
-          <AppText variant="label" style={{ color: colors.muted }} numberOfLines={1}>{showDate ? `${w.date} · ${event.place}` : event.place}</AppText>
+          <AppText variant="label" style={{ color: colors.muted }} numberOfLines={1}>
+            {[showDate ? w.date : null, event.pending ? t('events.pending') : null, event.place].filter(Boolean).join(' · ')}
+          </AppText>
         </View>
       </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel={saved ? t('events.unsave') : t('events.save')}
-        accessibilityState={{ selected: saved }} hitSlop={10} onPress={toggle} style={styles.rowMark}>
-        <Mark size={20} color={saved ? colors.accent : colors.muted} />
-      </Pressable>
+      {event.personalId ? <View style={styles.rowMark} /> : (
+        <Pressable accessibilityRole="button" accessibilityLabel={saved ? t('events.unsave') : t('events.save')}
+          accessibilityState={{ selected: saved }} hitSlop={10} onPress={toggle} style={styles.rowMark}>
+          <Mark size={20} color={saved ? colors.accent : colors.muted} />
+        </Pressable>
+      )}
     </View>
   );
 }
 
-function Sheet({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: ReactNode }) {
+export function Sheet({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: ReactNode }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -165,6 +173,7 @@ export function EventDetails({ event, today, onClose }: { event: Item | null; to
   const saved = useSavedEvents((s) => !!event && s.saved.some((x) => x.key === event.key));
   const remove = useSavedEvents((s) => s.remove);
   const add = useSavedEvents((s) => s.saveItem);
+  const removeMine = usePersonalEvents((s) => s.remove);
   return (
     <Sheet visible={!!event} title="" onClose={onClose}>
       {event ? (
@@ -181,12 +190,18 @@ export function EventDetails({ event, today, onClose }: { event: Item | null; to
               <AppText variant="label" style={styles.soft}>{event.place}</AppText>
             </View>
           </View>
+          {event.pending ? <AppText variant="secondary" style={styles.center}>{t('events.pending')}</AppText> : null}
           <View style={styles.detailButtons}>
-            <Button title={t('events.openLink')} icon={<ExternalLink size={18} color={colors.onDeep} />}
-              onPress={() => Linking.openURL(event.url).catch(() => Alert.alert(t('calendar.linkUnavailable')))} />
-            <Button variant="secondary" title={saved ? t('events.unsave') : t('events.save')}
+            {event.url ? (
+              <Button title={t('events.openLink')} icon={<ExternalLink size={18} color={colors.onDeep} />}
+                onPress={() => Linking.openURL(event.url).catch(() => Alert.alert(t('calendar.linkUnavailable')))} />
+            ) : null}
+            {event.personalId ? (
+              <Button variant="ghost" title={t('events.deleteMine')} onPress={() => { removeMine(event.personalId!); onClose(); }} />
+            ) : null}
+            {event.personalId ? null : <Button variant="secondary" title={saved ? t('events.unsave') : t('events.save')}
               icon={saved ? <BookmarkCheck size={18} color={colors.text} /> : <Bookmark size={18} color={colors.text} />}
-              onPress={() => (saved ? remove(event.key) : add(event))} />
+              onPress={() => (saved ? remove(event.key) : add(event))} />}
           </View>
         </View>
       ) : null}
@@ -224,21 +239,6 @@ export function AllEventsSheet({ visible, onClose, events, today, onOpen, top }:
             {items.map((e) => <EventRow key={e.key} event={e} today={today} onOpen={onOpen} />)}
           </View>
         )) : <AppText variant="secondary" style={styles.center}>{t('events.nothingDay')}</AppText>}
-      </ScrollView>
-    </Sheet>
-  );
-}
-
-export function SavedSheet({ visible, onClose, today, onOpen }: { visible: boolean; onClose: () => void; today: string; onOpen: (e: Item) => void }) {
-  const styles = useStyles();
-  const { t } = useTranslation();
-  const saved = useSavedEvents((s) => s.saved);
-  return (
-    <Sheet visible={visible} title={t('events.savedSheet')} onClose={onClose}>
-      <ScrollView contentContainerStyle={styles.sheetList}>
-        {saved.length
-          ? saved.map((e: SavedEvent) => <EventRow key={e.key} event={e} today={today} onOpen={onOpen} showDate />)
-          : <AppText variant="secondary" style={styles.center}>{t('events.savedEmpty')}</AppText>}
       </ScrollView>
     </Sheet>
   );
