@@ -1323,6 +1323,10 @@
     "savedSheet": "Gemerkt",
     "savedEmpty": "Noch nichts gemerkt. Tipp auf das Lesezeichen bei einem Event.",
     "save": "Merken",
-    "unsave": "Nicht mehr merken"
+    "unsave": "Nicht mehr merken",
+    "moreThatDay_one": "1 weiteres an dem Tag",
+    "moreThatDay_other": "{{count}} weitere an dem Tag",
+    "onlyThatDay": "Sonst nichts an dem Tag",
+    "allDays": "Alle Tage"
   }
 }

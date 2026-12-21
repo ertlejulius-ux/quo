@@ -1323,6 +1323,10 @@
     "savedSheet": "Saved",
     "savedEmpty": "Nothing saved yet. Tap the bookmark on an event.",
     "save": "Save",
-    "unsave": "Remove"
+    "unsave": "Remove",
+    "moreThatDay_one": "1 more that day",
+    "moreThatDay_other": "{{count}} more that day",
+    "onlyThatDay": "Nothing else that day",
+    "allDays": "All days"
   }
 }

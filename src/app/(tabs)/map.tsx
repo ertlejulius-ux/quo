@@ -29,7 +29,7 @@ export default function MapScreen() {
   const openFull = () => router.push({ pathname: '/map-full', params: { layer } });
 
   return (
-    <Screen scroll={false} title={t('tabs.map')}>
+    <Screen scroll={false} bleed title={t('tabs.map')}>
       <View style={styles.frame}>
         <Pressable
           accessibilityRole="button"

@@ -5,7 +5,10 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, Modal, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ChevronRight, X } from 'lucide-react-native';
+import { IconButton } from '@/components/IconButton';
 import { useTranslation } from 'react-i18next';
 
 import { adminResetMyDay, claimChallengeReward } from '@/api/growth';
@@ -31,7 +34,7 @@ import { useReminderSync } from '@/hooks/useReminderSync';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
 import { useAnnouncements, useFlag, useRemoteStore } from '@/store/remote';
-import { spacing } from '@/theme';
+import { layout, spacing, useColors } from '@/theme';
 
 export default function TodayScreen() {
   const { t } = useTranslation();
@@ -65,6 +68,8 @@ export default function TodayScreen() {
   const [switching, setSwitching] = useState(false);
   const [claiming, setClaiming] = useState<string | null>(null);
   const [resetting, setResetting] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const colors = useColors();
   useReminderSync(progress.data);
 
   const onRefresh = () => {
@@ -97,7 +102,7 @@ export default function TodayScreen() {
 
   const d = today.data;
   const dailyDone = d.completed_slot !== null;
-  const open = (questId: string) => router.push({ pathname: '/quest/[id]', params: { id: questId } });
+  const open = (questId: string) => { setMoreOpen(false); router.push({ pathname: '/quest/[id]', params: { id: questId } }); };
 
   async function onTestReset() {
     setResetting(true);
@@ -187,7 +192,8 @@ export default function TodayScreen() {
   );
 
   return (
-    <Screen key={d.date + d.main.id} title={t('today.title')} headerRight={header} onRefresh={onRefresh}>
+    <Screen key={d.date + d.main.id} title={t('today.title')} headerRight={header} scroll={false}>
+      <View style={styles.stage}>
       {updateAvailable && storeUrl ? (
         <Card>
           <AppText variant="bodyStrong">{t('gate.softUpdateTitle')}</AppText>
@@ -229,11 +235,20 @@ export default function TodayScreen() {
       )}
 
       {hasMore ? (
-        <View style={styles.section}>
-          <AppText variant="label" accessibilityRole="header">{t('today.more')}</AppText>
-          {more}
-        </View>
+        <Button variant="ghost" title={t('today.more')} icon={<ChevronRight size={18} color={colors.text} />} onPress={() => setMoreOpen(true)} />
       ) : null}
+      </View>
+
+      {/* Boss, challenges and news live in a sheet, so the page itself never scrolls. */}
+      <Modal visible={moreOpen} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setMoreOpen(false)}>
+        <SafeAreaView style={[styles.sheet, { backgroundColor: colors.bg }]} edges={['top', 'bottom']}>
+          <View style={styles.sheetHeader}>
+            <AppText variant="title" accessibilityRole="header">{t('today.more')}</AppText>
+            <IconButton icon={<X size={22} color={colors.text} />} accessibilityLabel={t('common.close')} onPress={() => setMoreOpen(false)} />
+          </View>
+          <ScrollView contentContainerStyle={styles.sheetList}>{more}</ScrollView>
+        </SafeAreaView>
+      </Modal>
     </Screen>
   );
 }
@@ -247,4 +262,9 @@ const styles = StyleSheet.create({
   section: {
     gap: spacing.md,
   },
+  // Quest and buttons sit together in the middle of the free space.
+  stage: { flex: 1, gap: spacing.md, justifyContent: 'center' },
+  sheet: { flex: 1 },
+  sheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: layout.screenPadding, paddingVertical: spacing.md },
+  sheetList: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xxxl, gap: spacing.lg },
 });

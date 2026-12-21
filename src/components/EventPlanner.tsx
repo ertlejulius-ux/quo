@@ -103,7 +103,7 @@ export function Highlight({ event, today, onOpen }: { event: Item; today: string
       </View>
       <View style={styles.posterBottom}>
         <AppText style={styles.time}>{w.time}</AppText>
-        <AppText style={styles.title} numberOfLines={3}>{event.title}</AppText>
+        <AppText style={styles.title} numberOfLines={2}>{event.title}</AppText>
         <View style={styles.placeRow}>
           <MapPin size={14} color={posterText.soft} />
           <AppText variant="label" style={styles.soft} numberOfLines={1}>{event.place}</AppText>
@@ -254,14 +254,14 @@ const useStyles = makeStyles((c) => ({
   dayNumber: { fontFamily: fonts.headingBold, fontSize: 20, lineHeight: 24, fontVariant: ['tabular-nums'] },
   dots: { flexDirection: 'row', gap: 3, height: 5 },
   countDot: { width: 4, height: 4, borderRadius: 2, opacity: 0.7 },
-  poster: { flex: 1, minHeight: 200, borderRadius: 28, padding: spacing.xl, justifyContent: 'space-between', overflow: 'hidden' },
+  poster: { height: 210, borderRadius: 28, padding: spacing.xl, justifyContent: 'space-between', overflow: 'hidden' },
   posterTop: { flexDirection: 'row', alignItems: 'center' },
   posterMark: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: posterText.line },
   posterBottom: { gap: spacing.xs },
   kindChip: { alignSelf: 'flex-start', backgroundColor: posterText.strong, borderRadius: 8, paddingHorizontal: spacing.md, minHeight: 24, justifyContent: 'center' },
   kindText: { color: posterText.ink },
   soft: { color: posterText.soft, flexShrink: 1 },
-  time: { fontFamily: fonts.headingBold, fontSize: 40, lineHeight: 44, color: posterText.strong, fontVariant: ['tabular-nums'] },
+  time: { fontFamily: fonts.headingBold, fontSize: 34, lineHeight: 38, color: posterText.strong, fontVariant: ['tabular-nums'] },
   title: { fontFamily: fonts.headingBold, fontSize: 24, lineHeight: 28, color: posterText.strong, letterSpacing: -0.4 },
   placeRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 52 },

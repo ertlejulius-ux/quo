@@ -20,12 +20,13 @@ type Props = {
   children?: ReactNode;
   onRefresh?: () => Promise<unknown>; // pull down to reload
   scroll?: boolean; // false: a fixed page that does not scroll
+  bleed?: boolean; // fixed page whose content runs down under the floating tab bar (map)
   swipeTabs?: boolean; // false: sideways swipes belong to the page (event cards); edges still switch tabs
 };
 
 // Base layout for every tab screen: the same top everywhere (mark left, actions right),
 // side margin 20, room for the floating tab bar at the bottom.
-export function Screen({ title, detail, subtitle, headerRight, children, onRefresh, scroll = true, swipeTabs = true }: Props) {
+export function Screen({ title, detail, subtitle, headerRight, children, onRefresh, scroll = true, swipeTabs = true, bleed = false }: Props) {
   const styles = useStyles();
   const { width } = useWindowDimensions();
   const column = { maxWidth: width >= 1024 ? 560 : 520 };
@@ -60,7 +61,7 @@ export function Screen({ title, detail, subtitle, headerRight, children, onRefre
   const fixed = (
     <View style={[styles.content, column, styles.fixed, {
       paddingTop: spacing.sm + (nativeGlass ? insets.top : 0),
-      paddingBottom: nativeGlass ? insets.bottom + 72 : tabSpace,
+      paddingBottom: bleed ? Math.max(spacing.sm, insets.bottom) : nativeGlass ? insets.bottom + 72 : tabSpace,
     }]}>
       {header}
       {subtitle ? <AppText variant="secondary">{subtitle}</AppText> : null}

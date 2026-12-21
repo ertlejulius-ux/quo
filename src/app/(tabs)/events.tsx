@@ -1,6 +1,7 @@
 import { Bookmark, Library } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, FlatList, View } from 'react-native';
+import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import type { CityId } from '@/api/types';
@@ -20,7 +21,7 @@ import { useSavedEvents } from '@/store/savedEvents';
 import { makeStyles, spacing, useColors } from '@/theme';
 
 // Events as a small planner: seven days on top, the chosen day's best event as a poster,
-// two more below, everything else in a sheet. Bookmarks keep events on this phone.
+// the rest of the day as a short list below, all days in a sheet. Bookmarks keep events on this phone.
 // The page does not scroll and has no sideways gestures, so swiping always changes the tab.
 export default function EventsScreen() {
   const { t } = useTranslation();
@@ -46,7 +47,7 @@ export default function EventsScreen() {
   const ofDay = useMemo(() => events.filter((e) => dayKey(e.time) === day).map(toItem), [events, day]);
   // Campus first (that is who the app is for), then the next event with a real start time.
   const main = ofDay.find((e) => e.kind === 'campus') ?? ofDay.find((e) => !e.dayOnly) ?? ofDay[0];
-  const more = ofDay.filter((e) => e !== main).slice(0, 2);
+  const more = ofDay.filter((e) => e !== main);
   const showOpen = (e: Item) => { setSheet(null); setOpen(e); };
 
   return (
@@ -75,22 +76,32 @@ export default function EventsScreen() {
         ) : main ? (
           <>
             <Highlight event={main} today={today} onOpen={setOpen} />
-            {more.length ? (
-              <View>
-                <AppText variant="label" style={styles.muted}>{t('events.alsoThatDay')}</AppText>
-                {more.map((e) => <EventRow key={e.key} event={e} today={today} onOpen={setOpen} />)}
-              </View>
-            ) : null}
+            <View style={styles.listHead}>
+              <AppText variant="label" style={styles.muted}>
+                {more.length ? t('events.moreThatDay', { count: more.length }) : t('events.onlyThatDay')}
+              </AppText>
+              <Pressable accessibilityRole="button" hitSlop={10} onPress={() => setSheet('all')}>
+                <AppText variant="label" style={{ color: colors.accent }}>{t('events.allDays')}</AppText>
+              </Pressable>
+            </View>
+            {/* The rest of the day is a list, so it may scroll; the page around it does not. */}
+            <FlatList
+              style={styles.list}
+              data={more}
+              keyExtractor={(e) => e.key}
+              renderItem={({ item }) => <EventRow event={item} today={today} onOpen={setOpen} />}
+              ListFooterComponent={quests.data ? <Outings day={quests.data.date} dailyDone={quests.data.completed_slot !== null} /> : undefined}
+              showsVerticalScrollIndicator={false}
+            />
           </>
         ) : (
           <View style={styles.center}>
             <AppText variant="secondary" style={styles.centerText}>
               {failed.length && !events.length ? t('calendar.unavailable') : t('events.nothingDay')}
             </AppText>
+            <Button variant="secondary" title={t('events.allCount', { count: events.length })} onPress={() => setSheet('all')} />
           </View>
         )}
-        {quests.data ? <Outings day={quests.data.date} dailyDone={quests.data.completed_slot !== null} /> : null}
-        <Button variant="secondary" title={t('events.allCount', { count: events.length })} onPress={() => setSheet('all')} />
       </View>
 
       <AllEventsSheet visible={sheet === 'all'} onClose={() => setSheet(null)} events={events} today={today} onOpen={showOpen}
@@ -103,12 +114,14 @@ export default function EventsScreen() {
 }
 
 const useStyles = makeStyles((c) => ({
-  page: { flex: 1, gap: spacing.lg },
+  page: { flex: 1, gap: spacing.md },
+  listHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  list: { flex: 1, marginHorizontal: -4 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   badge: { position: 'absolute', top: 2, right: 2, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4,
     backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' },
   badgeText: { color: c.onDeep, fontSize: 11, lineHeight: 14 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
   centerText: { textAlign: 'center' },
   muted: { color: c.muted },
 }));

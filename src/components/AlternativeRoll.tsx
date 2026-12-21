@@ -172,9 +172,11 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
 }
 
 const useStyles = makeStyles((colors) => ({
-  wrap: { gap: spacing.lg, flexGrow: 1, justifyContent: 'center' },
+  wrap: { flex: 1, gap: spacing.md, justifyContent: 'center' },
   stage: {
-    minHeight: 380,
+    flex: 1,
+    minHeight: 260,
+    maxHeight: 520,
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',

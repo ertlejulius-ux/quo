@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Settings } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
@@ -121,7 +121,7 @@ export default function ProfileScreen() {
       detail={{ title: t('profile.statsTitle'), content: stats }}
       title={t('profile.title')}
       headerRight={settingsButton}
-      onRefresh={() => progress.refetch()}
+      scroll={false}
     >
       <View style={styles.identity}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('settings.editProfile')} onPress={() => router.push('/settings/edit-profile')}>
@@ -163,7 +163,10 @@ export default function ProfileScreen() {
         </AppText>
       </Section>
 
-      <MemoryJournal current={p.month.start} joined={me.created_at} />
+      {/* The photo journal is a list, so only it scrolls. */}
+      <ScrollView style={styles.journal} showsVerticalScrollIndicator={false}>
+        <MemoryJournal current={p.month.start} joined={me.created_at} />
+      </ScrollView>
 
     </Screen>
   );
@@ -209,6 +212,7 @@ function MonthStat({ label, value }: { label: string; value: number }) {
 }
 
 const useStyles = makeStyles((colors) => ({
+  journal: { flex: 1 },
   identity: {
     paddingTop: spacing.md,
     alignItems: 'center',
