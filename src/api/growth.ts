@@ -25,6 +25,12 @@ export async function rollAlternative(lang: string): Promise<Today> {
   return data as Today;
 }
 
+// Admins only: opens today again (and this week's boss) for testing.
+export async function adminResetMyDay(): Promise<void> {
+  const { error } = await supabase.rpc('admin_reset_my_day');
+  if (error) throw error;
+}
+
 // ---------- Invites ----------
 
 export async function fetchInviteInfo(): Promise<InviteInfo> {

@@ -59,6 +59,7 @@ export type Today = {
   rerolls_left?: number;
   alt_rolls?: number;
   alt_rolls_left?: number;
+  test_mode?: boolean; // admins: no limits, no location proof
   boost?: ActiveBoost | null;
 };
 

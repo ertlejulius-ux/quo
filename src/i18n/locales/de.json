@@ -265,7 +265,8 @@
     "requested": "Angefragt",
     "findFriends": "Freunde suchen",
     "openProfile": "Profil öffnen",
-    "close": "Schließen"
+    "close": "Schließen",
+    "testReset": "Test: Tag zurücksetzen"
   },
   "progress": {
     "level": "Level {{level}}",
@@ -1296,7 +1297,8 @@
     "rolling": "Der Wurf läuft",
     "landed": "Gelandet bei: {{title}}",
     "againLeft_one": "Nochmal würfeln · noch {{count}}",
-    "againLeft_other": "Nochmal würfeln · noch {{count}}"
+    "againLeft_other": "Nochmal würfeln · noch {{count}}",
+    "againTest": "Nochmal würfeln · unbegrenzt (Test)"
   },
   "events": {
     "keep": "Merken",

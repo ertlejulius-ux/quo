@@ -290,15 +290,11 @@ declare
   r jsonb;
 begin
   t1 := public.get_today('de');
-  assert (t1 ->> 'rerolls_left')::int = 1;
+  -- frank is an admin: test mode swaps without limit (the limit for others: 12_admin_test_mode)
+  assert (t1 ->> 'rerolls_left')::int = 999;
   t2 := public.reroll_quest('de');
-  assert (t2 ->> 'rerolls_left')::int = 0;
   assert t2 -> 'main' ->> 'id' <> t1 -> 'main' ->> 'id', 'new main quest';
-  begin
-    perform public.reroll_quest('de');
-    assert false, 'only one reroll';
-  exception when others then assert sqlerrm = 'NO_REROLLS_LEFT', sqlerrm;
-  end;
+  perform public.reroll_quest('de');
 
   -- Quest of the day for Vienna, also for people who already have today's quest
   perform public.admin_schedule_quest((now() at time zone 'Europe/Vienna')::date, 'main', tram,

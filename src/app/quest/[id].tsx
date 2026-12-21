@@ -28,7 +28,7 @@ import { AppError, errorMessage, getErrorCode } from '@/lib/errors';
 import { distanceMeters, findDistrict } from '@/lib/geo';
 import { getCheckInLocation } from '@/lib/location';
 import { queryKeys } from '@/lib/queryClient';
-import { useConfig, useFlag } from '@/store/remote';
+import { useConfig, useFlag, useStaffRole } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 import { goBack } from '@/lib/nav';
@@ -197,7 +197,9 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
   // does not upload twice and so a completion that did arrive keeps its photos.
   const uploaded = useRef<{ back: string; front: string } | null>(null);
 
-  const needsLocation = quest.latitude !== null && quest.longitude !== null;
+  // Admins test without a location proof: the server counts them as being at the place.
+  const testMode = useStaffRole() === 'admin';
+  const needsLocation = !testMode && quest.latitude !== null && quest.longitude !== null;
 
   async function onShutter() {
     if (!camera.current || !cameraReady || capturing || switching) return;

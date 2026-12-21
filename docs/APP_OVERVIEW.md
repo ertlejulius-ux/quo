@@ -358,3 +358,9 @@ The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for
 - Events: Karten-Stapel. Rechts wischen = merken, links = weiter, Knöpfe dafür auch da. Gemerkte Events stehen klein darunter (nur auf dem Handy gespeichert). Stadt und Quellen oben rechts. Campus-Quests wanderten auf Heute.
 - Einstellungen: "Farbe der App" mit sieben Farben, ohne XP-Sperre.
 - Migration `20261228000000_admin_julius.sql`: das bestehende Konto @julius wird Admin.
+
+## Update: Test-Modus für Admins
+
+- Migration `20261229000000_admin_test_mode.sql`: Admins (nur Rolle `admin`) würfeln und tauschen unbegrenzt, machen Quests ohne Standortnachweis (der Server zählt sie als vor Ort) und können mit `admin_reset_my_day()` den eigenen Tag zurücksetzen.
+- In der App: Auf Heute erscheint nach einer erledigten Quest "Test: Tag zurücksetzen". Die Standortprüfung wird für Admins übersprungen. `get_today` liefert `test_mode`.
+- XP aus Test-Quests bleiben stehen.

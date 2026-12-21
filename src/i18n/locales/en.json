@@ -265,7 +265,8 @@
     "requested": "Requested",
     "findFriends": "Find friends",
     "openProfile": "Open profile",
-    "close": "Close"
+    "close": "Close",
+    "testReset": "Test: reset today"
   },
   "progress": {
     "level": "Level {{level}}",
@@ -1296,7 +1297,8 @@
     "rolling": "Rolling",
     "landed": "Landed on: {{title}}",
     "againLeft_one": "Roll again · {{count}} left",
-    "againLeft_other": "Roll again · {{count}} left"
+    "againLeft_other": "Roll again · {{count}} left",
+    "againTest": "Roll again · unlimited (test)"
   },
   "events": {
     "keep": "Keep",

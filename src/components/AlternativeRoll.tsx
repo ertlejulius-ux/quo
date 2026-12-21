@@ -163,7 +163,7 @@ export function AlternativeRoll({ today, lang, onRolled, onOpen }: Props) {
         <QuestCard quest={today.easy} variant="main" onStart={() => onOpen(today.easy.id)} />
       </Animated.View>
       {left > 0 ? (
-        <Button title={t('roll.againLeft', { count: left })} variant="ghost" icon={<Dices size={18} color={colors.text} />} onPress={roll} />
+        <Button title={today.test_mode ? t('roll.againTest') : t('roll.againLeft', { count: left })} variant="ghost" icon={<Dices size={18} color={colors.text} />} onPress={roll} />
       ) : (
         <AppText variant="secondary" style={styles.center}>{t('roll.none')}</AppText>
       )}

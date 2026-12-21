@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { claimChallengeReward } from '@/api/growth';
+import { adminResetMyDay, claimChallengeReward } from '@/api/growth';
 import { AlternativeRoll } from '@/components/AlternativeRoll';
 import { Outings } from '@/components/Outings';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
@@ -65,6 +65,7 @@ export default function TodayScreen() {
   const puzzleEnabled = useFlag('daily_puzzle');
   const [switching, setSwitching] = useState(false);
   const [claiming, setClaiming] = useState<string | null>(null);
+  const [resetting, setResetting] = useState(false);
   useReminderSync(progress.data);
 
   const onRefresh = () => {
@@ -98,6 +99,23 @@ export default function TodayScreen() {
   const d = today.data;
   const dailyDone = d.completed_slot !== null;
   const open = (questId: string) => router.push({ pathname: '/quest/[id]', params: { id: questId } });
+
+  async function onTestReset() {
+    setResetting(true);
+    try {
+      await adminResetMyDay();
+      feedback('tick');
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.today(lang) }),
+        progress.refetch(),
+        queryClient.invalidateQueries({ queryKey: ['feed'] }),
+      ]);
+    } catch (e) {
+      Alert.alert(errorMessage(e));
+    } finally {
+      setResetting(false);
+    }
+  }
 
   async function onClaim(challengeId: string) {
     setClaiming(challengeId);
@@ -193,6 +211,9 @@ export default function TodayScreen() {
             </>
           ) : mainQuest}
           <Button title={t('today.openFeed')} onPress={() => router.navigate('/friends')} />
+          {d.test_mode ? (
+            <Button variant="ghost" title={t('today.testReset')} loading={resetting} onPress={onTestReset} />
+          ) : null}
         </>
       ) : switching ? (
         puzzleEnabled ? <DailyPuzzle day={d.date} onBack={() => setSwitching(false)}>{easyBlock}</DailyPuzzle> : (
