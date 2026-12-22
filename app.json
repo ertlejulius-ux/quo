@@ -26,7 +26,11 @@
           "de",
           "en"
         ],
-        "CFBundleDevelopmentRegion": "de"
+        "CFBundleDevelopmentRegion": "de",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Die App nutzt deinen Standort nur, während du sie verwendest, um zu prüfen, ob du am Quest-Ort bist.",
+        "NSLocationAlwaysUsageDescription": "Die App nutzt deinen Standort nur, während du sie verwendest, um zu prüfen, ob du am Quest-Ort bist.",
+        "NSRemindersUsageDescription": "Die App liest und ändert deine Erinnerungen nicht. Sie trägt nur Events in deinen Kalender ein, wenn du es willst.",
+        "NSRemindersFullAccessUsageDescription": "Die App liest und ändert deine Erinnerungen nicht. Sie trägt nur Events in deinen Kalender ein, wenn du es willst."
       }
     },
     "android": {
@@ -79,7 +83,9 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Die App prüft beim Abschluss einer Quest, ob du am Quest-Ort bist. Freunde sehen deinen Ort nur, wenn du das in den Einstellungen erlaubst."
+          "locationWhenInUsePermission": "Die App prüft beim Abschluss einer Quest, ob du am Quest-Ort bist. Freunde sehen deinen Ort nur, wenn du das in den Einstellungen erlaubst.",
+          "locationFullAccuracyPermission": "Die App braucht kurz deinen genauen Standort, um zu prüfen, ob du am Quest-Ort bist.",
+          "motionUsagePermission": false
         }
       ],
       [

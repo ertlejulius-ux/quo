@@ -5,6 +5,10 @@
     "NSLocationWhenInUseUsageDescription": "The app checks whether you are at the quest place when you complete a quest. Friends only see your place if you allow it in the settings.",
     "NSPhotoLibraryUsageDescription": "The app lets you pick a profile picture from your photos. Quest photos always come live from the camera.",
     "NSCalendarsUsageDescription": "The app adds events you saved to your calendar when you ask it to.",
-    "NSCalendarsFullAccessUsageDescription": "The app adds events you saved to your calendar when you ask it to."
+    "NSCalendarsFullAccessUsageDescription": "The app adds events you saved to your calendar when you ask it to.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "The app only uses your location while you are using it, to check whether you are at the quest place.",
+    "NSLocationAlwaysUsageDescription": "The app only uses your location while you are using it, to check whether you are at the quest place.",
+    "NSRemindersUsageDescription": "The app does not read or change your reminders. It only adds events to your calendar when you ask it to.",
+    "NSRemindersFullAccessUsageDescription": "The app does not read or change your reminders. It only adds events to your calendar when you ask it to."
   }
 }
