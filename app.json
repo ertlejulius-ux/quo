@@ -71,7 +71,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Quo needs the camera for the live photo that proves your quest.",
+          "cameraPermission": "Die App braucht die Kamera für das Live-Foto, mit dem du eine Quest abschließt.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -79,13 +79,13 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Quo checks once whether you are at the quest place. Your location is never shown to others."
+          "locationWhenInUsePermission": "Die App prüft beim Abschluss einer Quest, ob du am Quest-Ort bist. Freunde sehen deinen Ort nur, wenn du das in den Einstellungen erlaubst."
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Quo lets you pick a profile picture. Quest proofs always use the live camera.",
+          "photosPermission": "Die App lässt dich ein Profilbild aus deinen Fotos wählen. Quest-Fotos kommen immer live von der Kamera.",
           "cameraPermission": false,
           "microphonePermission": false
         }
@@ -100,7 +100,7 @@
       [
         "expo-calendar",
         {
-          "calendarPermission": "Die App trägt Events, die du dir gemerkt hast, auf Wunsch in deinen Kalender ein."
+          "calendarPermission": "Die App trägt Events, die du dir gemerkt hast, auf deinen Wunsch in deinen Kalender ein."
         }
       ]
     ],
