@@ -17,10 +17,12 @@ type SettingsState = {
   themeMode: ThemeMode;
   remindersEnabled: boolean;
   remindersAsked: boolean; // offered once, after the first quest
+  tourSeenBy: string | null; // account that has seen the tour on this phone
   setLanguage: (language: LanguageSetting) => void;
   setThemeMode: (mode: ThemeMode) => void;
   setRemindersEnabled: (enabled: boolean) => void;
   setRemindersAsked: () => void;
+  setTourSeen: (userId: string) => void;
 };
 
 // Small settings saved on the phone (survive app restarts).
@@ -33,6 +35,7 @@ export const useSettingsStore = create<SettingsState>()(
       themeMode: 'dark',
       remindersEnabled: false,
       remindersAsked: false,
+      tourSeenBy: null,
       setLanguage: (language) => {
         set({ language });
         applyLanguage(language);
@@ -43,11 +46,12 @@ export const useSettingsStore = create<SettingsState>()(
       },
       setRemindersEnabled: (remindersEnabled) => set({ remindersEnabled }),
       setRemindersAsked: () => set({ remindersAsked: true }),
+      setTourSeen: (tourSeenBy) => set({ tourSeenBy }),
     }),
     {
       name: 'quo-settings',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked }),
+      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked, tourSeenBy: s.tourSeenBy }),
       onRehydrateStorage: () => (state) => {
         if (state) {
           applyLanguage(state.language);
@@ -65,5 +69,7 @@ export function applyLanguage(language: LanguageSetting) {
 // Tells React Native which scheme to use; `useColorScheme()` (and with it every
 // themed component) follows. `null` hands control back to the phone.
 export function applyThemeMode(mode: ThemeMode) {
+  // Missing in the browser. Without the check, loading the saved settings fails there.
+  if (typeof Appearance.setColorScheme !== 'function') return;
   Appearance.setColorScheme(mode === 'system' ? 'unspecified' : mode);
 }

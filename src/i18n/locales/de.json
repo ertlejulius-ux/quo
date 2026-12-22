@@ -523,6 +523,7 @@
     "reminders": "Erinnerungen",
     "remindersText": "Um 10 Uhr, und abends nochmal, wenn dein Streak sonst weg ist.",
     "remindersDenied": "Du hast Mitteilungen in den Handy-Einstellungen ausgeschaltet.",
+    "helpAndLegal": "Hilfe und Rechtliches",
     "legal": "Rechtliches",
     "terms": "AGB",
     "privacy": "Datenschutzerklärung",
@@ -1380,5 +1381,40 @@
     "title": "Hier ist was kaputt",
     "text": "Lad neu. Wenn es nochmal passiert, mach die App zu und wieder auf.",
     "reload": "Neu laden"
+  },
+  "tour": {
+    "skip": "Erklärung schließen",
+    "done": "Los geht's",
+    "again": "So funktioniert die App",
+    "stepA11y": "Seite {{step}} von {{total}}",
+    "example": {
+      "quest": "Such eine rote Tür",
+      "start": "Quest starten",
+      "flea": "Flohmarkt",
+      "concert": "Konzert im Park",
+      "film": "Filmabend",
+      "you": "Du",
+      "level": "Level 3"
+    },
+    "today": {
+      "title": "Heute",
+      "text": "Hier steht jeden Tag deine Quest. Du machst sie draußen und schickst ein Foto und ein Selfie ab. Gefällt sie dir nicht, würfel dir unten eine andere."
+    },
+    "feed": {
+      "title": "Feed",
+      "text": "Hier siehst du die Fotos deiner Freunde. Nach {{hours}} Stunden sind sie wieder weg. Neue Freunde fügst du oben rechts hinzu."
+    },
+    "map": {
+      "title": "Karte",
+      "text": "Hier siehst du, wo du deine Quests gemacht hast. Orte von Freunden siehst du, wenn sie das Teilen eingeschaltet haben, und erst nach {{hours}} Stunden."
+    },
+    "events": {
+      "title": "Events",
+      "text": "Hier steht, was in deiner Stadt los ist. Was dich interessiert, kannst du dir merken und in deinen Kalender eintragen."
+    },
+    "profile": {
+      "title": "Profil",
+      "text": "Hier sind deine Fotos, dein Level und dein Streak. Der zählt, wie viele Tage du in Folge eine Quest gemacht hast. Zu den Einstellungen kommst du oben rechts."
+    }
   }
 }

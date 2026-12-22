@@ -523,6 +523,7 @@
     "reminders": "Reminders",
     "remindersText": "At 10 am, and again in the evening if you're about to lose your streak.",
     "remindersDenied": "Notifications are turned off in your phone settings.",
+    "helpAndLegal": "Help and legal",
     "legal": "Legal",
     "terms": "Terms",
     "privacy": "Privacy policy",
@@ -1380,5 +1381,40 @@
     "title": "Something broke",
     "text": "Reload. If it happens again, close the app and open it again.",
     "reload": "Reload"
+  },
+  "tour": {
+    "skip": "Close the tour",
+    "done": "Let's go",
+    "again": "How the app works",
+    "stepA11y": "Page {{step}} of {{total}}",
+    "example": {
+      "quest": "Find a red door",
+      "start": "Start quest",
+      "flea": "Flea market",
+      "concert": "Concert in the park",
+      "film": "Film night",
+      "you": "You",
+      "level": "Level 3"
+    },
+    "today": {
+      "title": "Today",
+      "text": "This is where you find your quest every day. You do it outside and send a photo and a selfie. If you don't like it, roll a different one below."
+    },
+    "feed": {
+      "title": "Feed",
+      "text": "This is where you see your friends' photos. They disappear after {{hours}} hours. Add new friends at the top right."
+    },
+    "map": {
+      "title": "Map",
+      "text": "This shows where you did your quests. You see places from friends if they turned on sharing, and only after {{hours}} hours."
+    },
+    "events": {
+      "title": "Events",
+      "text": "This shows what's on in your city. You can save events you like and add them to your calendar."
+    },
+    "profile": {
+      "title": "Profile",
+      "text": "Your photos, your level and your streak are here. The streak counts how many days in a row you did a quest. Settings are at the top right."
+    }
   }
 }

@@ -117,6 +117,7 @@ function RootNavigator() {
           <Stack.Screen name="quest/[id]" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="quest/success" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
           <Stack.Screen name="completion/[id]" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="tour" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="map-full" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="friends/add" options={{ presentation: 'modal' }} />
           <Stack.Screen name="duel/new" options={{ presentation: 'modal' }} />

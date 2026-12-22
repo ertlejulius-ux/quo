@@ -233,10 +233,11 @@ export default function SettingsScreen() {
 
       <Card>
         <AppText variant="heading" accessibilityRole="header">
-          {t('settings.legal')}
+          {t('settings.helpAndLegal')}
         </AppText>
         <SettingsRow label={t('settings.terms')} onPress={() => WebBrowser.openBrowserAsync(links.terms)} />
         <SettingsRow label={t('settings.privacy')} onPress={() => WebBrowser.openBrowserAsync(links.privacy)} />
+        <SettingsRow label={t('tour.again')} onPress={() => router.push('/tour')} />
         <SettingsRow label={t('settings.support')} onPress={() => Linking.openURL(links.support)} />
       </Card>
 

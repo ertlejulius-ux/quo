@@ -12,9 +12,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
+import { useEventsTab } from '@/hooks/useEventsTab';
+import { useTour } from '@/hooks/useTour';
 import { useTravelCity } from '@/hooks/useTravelCity';
 import { swipeEnded, swipeStarted } from '@/lib/swipeGuard';
-import { useFlag } from '@/store/remote';
 import { useColors } from '@/theme';
 
 // Left to right: feed, map, Today, events, profile. Today sits in the middle.
@@ -230,9 +231,7 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
 
 export default function TabsLayout() {
   useTravelCity();
-  const campus = useFlag('campus');
-  const cityEvents = useFlag('city_events');
-  const weekend = useFlag('weekend');
-  return <TabNavigator showEvents={campus || cityEvents || weekend} />;
+  useTour();
+  return <TabNavigator showEvents={useEventsTab()} />;
 }
 
