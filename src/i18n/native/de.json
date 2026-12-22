@@ -1,14 +1,14 @@
 {
   "ios": {
     "CFBundleDisplayName": "App",
-    "NSCameraUsageDescription": "Die App braucht die Kamera für das Live-Foto, mit dem du eine Quest abschließt.",
-    "NSLocationWhenInUseUsageDescription": "Die App prüft beim Abschluss einer Quest, ob du am Quest-Ort bist. Freunde sehen deinen Ort nur, wenn du das in den Einstellungen erlaubst.",
-    "NSPhotoLibraryUsageDescription": "Die App lässt dich ein Profilbild aus deinen Fotos wählen. Quest-Fotos kommen immer live von der Kamera.",
-    "NSCalendarsUsageDescription": "Die App trägt Events, die du dir gemerkt hast, auf deinen Wunsch in deinen Kalender ein.",
-    "NSCalendarsFullAccessUsageDescription": "Die App trägt Events, die du dir gemerkt hast, auf deinen Wunsch in deinen Kalender ein.",
-    "NSLocationAlwaysAndWhenInUseUsageDescription": "Die App nutzt deinen Standort nur, während du sie verwendest, um zu prüfen, ob du am Quest-Ort bist.",
-    "NSLocationAlwaysUsageDescription": "Die App nutzt deinen Standort nur, während du sie verwendest, um zu prüfen, ob du am Quest-Ort bist.",
-    "NSRemindersUsageDescription": "Die App liest und ändert deine Erinnerungen nicht. Sie trägt nur Events in deinen Kalender ein, wenn du es willst.",
-    "NSRemindersFullAccessUsageDescription": "Die App liest und ändert deine Erinnerungen nicht. Sie trägt nur Events in deinen Kalender ein, wenn du es willst."
+    "NSCameraUsageDescription": "Damit fotografierst du deine Quests.",
+    "NSLocationWhenInUseUsageDescription": "Damit wird geprüft, ob du am Ort der Quest bist. Deine Freunde sehen ungefähr, wo du warst, wenn du das in der App einschaltest.",
+    "NSPhotoLibraryUsageDescription": "Damit du ein Profilbild aussuchen kannst.",
+    "NSCalendarsUsageDescription": "Damit du gemerkte Events in deinen Kalender eintragen kannst.",
+    "NSCalendarsFullAccessUsageDescription": "Damit du gemerkte Events in deinen Kalender eintragen kannst.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Damit wird geprüft, ob du am Ort der Quest bist, solange du die App offen hast.",
+    "NSLocationAlwaysUsageDescription": "Damit wird geprüft, ob du am Ort der Quest bist, solange du die App offen hast.",
+    "NSRemindersUsageDescription": "Die App trägt nur Events in deinen Kalender ein. Deine Erinnerungen liest sie nicht.",
+    "NSRemindersFullAccessUsageDescription": "Die App trägt nur Events in deinen Kalender ein. Deine Erinnerungen liest sie nicht."
   }
 }

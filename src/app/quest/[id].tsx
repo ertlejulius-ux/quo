@@ -141,7 +141,6 @@ function Intro({ quest, venue, onStart }: { quest: Quest; venue?: string; onStar
         <View style={styles.notes}>
           <AppText variant="secondary">{t('proof.introPhotos')}</AppText>
           {needsLocation ? <AppText variant="secondary">{t('proof.locationNote')}</AppText> : null}
-          <AppText variant="secondary">{t('proof.audience', { hours: feedHours() })}</AppText>
         </View>
       </ScrollView>
       <View style={styles.footer}>
@@ -496,7 +495,7 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
           {quest.title}
         </AppText>
         {/* People the user does not know may only be in the background (privacy, house rules). */}
-        <AppText variant="label" style={styles.lightSoft}>{t('proof.hintStrangers')}</AppText>
+        {isFront ? null : <AppText variant="label" style={styles.lightSoft}>{t('proof.hintStrangers')}</AppText>}
         {problem ? (
           <AppText variant="secondary" style={styles.lightSoft} accessibilityLiveRegion="assertive">
             {problem.message}

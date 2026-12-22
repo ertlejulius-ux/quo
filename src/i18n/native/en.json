@@ -1,14 +1,14 @@
 {
   "ios": {
     "CFBundleDisplayName": "App",
-    "NSCameraUsageDescription": "The app needs the camera for the live photo that completes a quest.",
-    "NSLocationWhenInUseUsageDescription": "The app checks whether you are at the quest place when you complete a quest. Friends only see your place if you allow it in the settings.",
-    "NSPhotoLibraryUsageDescription": "The app lets you pick a profile picture from your photos. Quest photos always come live from the camera.",
-    "NSCalendarsUsageDescription": "The app adds events you saved to your calendar when you ask it to.",
-    "NSCalendarsFullAccessUsageDescription": "The app adds events you saved to your calendar when you ask it to.",
-    "NSLocationAlwaysAndWhenInUseUsageDescription": "The app only uses your location while you are using it, to check whether you are at the quest place.",
-    "NSLocationAlwaysUsageDescription": "The app only uses your location while you are using it, to check whether you are at the quest place.",
-    "NSRemindersUsageDescription": "The app does not read or change your reminders. It only adds events to your calendar when you ask it to.",
-    "NSRemindersFullAccessUsageDescription": "The app does not read or change your reminders. It only adds events to your calendar when you ask it to."
+    "NSCameraUsageDescription": "You use it to photograph your quests.",
+    "NSLocationWhenInUseUsageDescription": "Used to check that you're at the quest location. Your friends see roughly where you were if you turn that on in the app.",
+    "NSPhotoLibraryUsageDescription": "So you can pick a profile picture.",
+    "NSCalendarsUsageDescription": "So you can add saved events to your calendar.",
+    "NSCalendarsFullAccessUsageDescription": "So you can add saved events to your calendar.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Used to check that you're at the quest location while the app is open.",
+    "NSLocationAlwaysUsageDescription": "Used to check that you're at the quest location while the app is open.",
+    "NSRemindersUsageDescription": "The app only adds events to your calendar. It doesn't read your reminders.",
+    "NSRemindersFullAccessUsageDescription": "The app only adds events to your calendar. It doesn't read your reminders."
   }
 }

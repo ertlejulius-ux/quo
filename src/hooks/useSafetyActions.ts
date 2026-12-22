@@ -46,7 +46,7 @@ export function useSafetyActions() {
   }
 
   function confirmBlock(userId: string, name: string) {
-    Alert.alert(t('block.confirmTitle', { name }), t('block.confirmText'), [
+    Alert.alert(t('block.confirmTitle', { name }), t('block.confirmText', { name }), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('block.confirm'),
