@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Redirect } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
+import { Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { completeOnboarding } from '@/api/profile';
@@ -57,8 +58,11 @@ export default function TermsScreen() {
         language: i18n.language,
         acceptTerms: acceptedTerms,
       });
-      // Recorded after the profile exists. If it fails the person can set it in the settings.
-      await setPlaceSharing(sharePlaces === true).catch(() => {});
+      // Recorded after the profile exists. Sharing is off until the server confirms it,
+      // so only a lost "yes" needs a word (after one more try).
+      const share = sharePlaces === true;
+      const saved = await setPlaceSharing(share).catch(() => setPlaceSharing(share)).then(() => true, () => false);
+      if (share && !saved) Alert.alert(t('places.notSaved'));
       // The root layout sees the finished onboarding and opens the app.
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
     } catch (e) {

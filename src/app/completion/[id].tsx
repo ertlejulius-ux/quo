@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import { MoreHorizontal, Send } from 'lucide-react-native';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +17,7 @@ import { ErrorView, LoadingView } from '@/components/StateViews';
 import { TextField } from '@/components/TextField';
 import { useCompletion } from '@/api/photos';
 import { useComments } from '@/hooks/queries';
+import { postClosesAt, useOpenPosts } from '@/hooks/useOpenPosts';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { formatPostTime } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
@@ -39,7 +40,10 @@ export default function CompletionScreen() {
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
 
-  const item = post.data;
+  // A friend's post closes while you look at it: photos and comments go away.
+  const posts = useMemo(() => (post.data && !post.data.is_own ? [post.data] : []), [post.data]);
+  const closed = useOpenPosts(posts).length < posts.length;
+  const item = closed ? undefined : post.data;
 
   async function onSend() {
     if (!userId || !text.trim()) return;
@@ -95,15 +99,17 @@ export default function CompletionScreen() {
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <ModalHeader title={item?.title ?? t('comments.title')} />
           {item ? (
-            <ProofPhoto backPath={item.back} frontPath={item.front} questTitle={item.title} />
+            <ProofPhoto closesAt={item.is_own ? undefined : postClosesAt(item.created_at)} backPath={item.back} frontPath={item.front} questTitle={item.title} />
           ) : null}
 
-          {post.isError ? null : (
+          {post.isError || closed ? null : (
             <AppText variant="heading" accessibilityRole="header">
               {t('comments.title')}
             </AppText>
           )}
-          {post.isError ? (
+          {closed ? (
+            <AppText variant="body">{t('errors.NOT_FOUND')}</AppText>
+          ) : post.isError ? (
             <ErrorView error={post.error} onRetry={() => post.refetch()} />
           ) : comments.isPending ? (
             <LoadingView />

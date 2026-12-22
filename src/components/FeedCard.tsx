@@ -9,6 +9,7 @@ import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import type { FeedItem } from '@/api/types';
+import { postClosesAt } from '@/hooks/useOpenPosts';
 import { formatPostTime } from '@/i18n/format';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
@@ -88,7 +89,7 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
       </View>
 
       <View style={styles.print}>
-        <ProofPhoto onDoubleTap={likeByTap} onLongPress={emojiEnabled ? () => setPicking(true) : undefined} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+        <ProofPhoto closesAt={item.is_own ? undefined : postClosesAt(item.created_at)} onDoubleTap={likeByTap} onLongPress={emojiEnabled ? () => setPicking(true) : undefined} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
         <Animated.View pointerEvents="none" style={[styles.burst, { opacity: burst, transform: [{ scale: burst.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1.1] }) }] }]}>
           <Heart size={88} color={posterText.strong} fill={posterText.strong} strokeWidth={1.5} />
         </Animated.View>

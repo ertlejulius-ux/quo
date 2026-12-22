@@ -64,7 +64,7 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
   const city = useMyProfile().data?.city_id ?? 'vienna';
   if (variant === 'main') {
     const boosted = (quest.boost_multiplier ?? 1) > 1 && !!quest.boosted_xp;
-    const place = quest.district_name ?? (quest.latitude != null ? t('quest.fixedPlace') : t('quest.anywhere'));
+    const place = quest.place ?? quest.district_name ?? (quest.latitude != null ? t('quest.fixedPlace') : t('quest.anywhere'));
     const facts = [
       { key: 'place', text: place, icon: <MapPin size={13} color={posterText.soft} /> },
       quest.duration_minutes ? { key: 'time', text: t('quest.minutes', { count: quest.duration_minutes }) } : null,

@@ -4,6 +4,7 @@ import { View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { feedHours } from '@/api/places';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Logo } from '@/components/Logo';
@@ -26,7 +27,7 @@ export default function WelcomeScreen() {
           {t('welcome.headline')}
         </AppText>
         <AppText variant="body" style={styles.text}>
-          {t('welcome.text')}
+          {t('welcome.text', { hours: feedHours() })}
         </AppText>
         <Button
           title={t('welcome.start')}

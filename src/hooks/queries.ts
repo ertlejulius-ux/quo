@@ -98,10 +98,14 @@ export function useDuels() {
 }
 
 // Temporary image link for private photos. Cached for 50 minutes (links live 60).
-export function useSignedUrl(bucket: Bucket, path: string | null | undefined) {
+// A friend's photo passes the time its post closes, so its link never outlives the post.
+export function useSignedUrl(bucket: Bucket, path: string | null | undefined, closesAt?: number) {
   return useQuery({
     queryKey: queryKeys.signedUrl(bucket, path ?? ''),
-    queryFn: () => getSignedUrl(bucket, path!),
+    queryFn: () => {
+      const left = closesAt === undefined ? Infinity : Math.floor((closesAt - Date.now()) / 1000);
+      return getSignedUrl(bucket, path!, Math.max(1, Math.min(60 * 60, left)));
+    },
     enabled: !!path,
     staleTime: 50 * 60 * 1000,
     gcTime: 50 * 60 * 1000,

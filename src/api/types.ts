@@ -31,6 +31,7 @@ export type Quest = {
   duration_minutes: number | null;
   district_id: string | null;
   district_name: string | null;
+  place?: string | null; // named place without a location check
   latitude: number | null;
   longitude: number | null;
   radius_m: number | null;

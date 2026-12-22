@@ -74,7 +74,7 @@
   },
   "welcome": {
     "headline": "One quest a day",
-    "text": "Every day you get one small thing to do in your city and take a photo of it. Your friends are in on it too.",
+    "text": "Every day you take a photo and a selfie to go with it. Your friends can see both for {{hours}} hours.",
     "start": "Let's go"
   },
   "signIn": {
@@ -1286,7 +1286,8 @@
     "off": "Turn it off and your places disappear from their map right away.",
     "yes": "Yes, share",
     "no": "No",
-    "note": "Even if you say no, you can see places from friends who share."
+    "note": "Even if you say no, you can see places from friends who share.",
+    "notSaved": "Your choice to share places wasn't saved. Turn it on again in the settings."
   },
   "roll": {
     "eyebrow": "Different quest",

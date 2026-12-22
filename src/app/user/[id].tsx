@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Lock, MoreHorizontal } from 'lucide-react-native';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +20,7 @@ import { StatBar } from '@/components/StatBar';
 import { SubScreen } from '@/components/SubScreen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { useProfile, useSignedUrl } from '@/hooks/queries';
+import { postClosesAt, useOpenPosts } from '@/hooks/useOpenPosts';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { formatDate, formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
@@ -46,6 +47,10 @@ export default function UserProfileScreen() {
   const profile = useProfile(id);
   const safety = useSafetyActions();
   const [busy, setBusy] = useState(false);
+  const own = profile.data?.relationship === 'self';
+  const recent = useMemo(() => profile.data?.recent ?? [], [profile.data]);
+  const openPosts = useOpenPosts(recent);
+  const shownPosts = own ? recent : openPosts;
 
   if (profile.isPending) {
     return (
@@ -201,14 +206,15 @@ export default function UserProfileScreen() {
             </View>
           ) : null}
 
-          {p.recent?.length ? (
+          {shownPosts.length ? (
             <View style={styles.section}>
               <AppText variant="heading" accessibilityRole="header">
                 {t('userProfile.recent')}
               </AppText>
               <View style={styles.grid}>
-                {p.recent.map((r) => (
+                {shownPosts.map((r) => (
                   <PhotoTile
+                    closesAt={own ? undefined : postClosesAt(r.created_at)}
                     key={r.completion_id}
                     path={r.photo_back_path}
                     label={r.quest_title}
@@ -231,9 +237,9 @@ export default function UserProfileScreen() {
   );
 }
 
-function PhotoTile({ path, label, onPress }: { path: string; label: string; onPress: () => void }) {
+function PhotoTile({ path, closesAt, label, onPress }: { path: string; closesAt?: number; label: string; onPress: () => void }) {
   const styles = useStyles();
-  const { data: url } = useSignedUrl('proofs', path);
+  const { data: url } = useSignedUrl('proofs', path, closesAt);
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={styles.tile}>
       {url ? <Image source={{ uri: url }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}

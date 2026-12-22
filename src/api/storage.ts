@@ -51,9 +51,9 @@ export async function deleteFiles(bucket: Bucket, paths: string[]) {
   await supabase.storage.from(bucket).remove(paths);
 }
 
-// Private buckets: we get a temporary link (valid 1 hour) to show an image.
-export async function getSignedUrl(bucket: Bucket, path: string): Promise<string> {
-  const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, 60 * 60);
+// Private buckets: we get a temporary link (valid 1 hour at most) to show an image.
+export async function getSignedUrl(bucket: Bucket, path: string, seconds = 60 * 60): Promise<string> {
+  const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, seconds);
   if (error) throw error;
   return data.signedUrl;
 }

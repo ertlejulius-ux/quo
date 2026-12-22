@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { useQueries, useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
 import { ChevronRight, Hand, Trophy, UserPlus } from 'lucide-react-native';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +28,7 @@ import { ParticipationInbox } from '@/components/ParticipationInbox';
 import { Screen } from '@/components/Screen';
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
 import { useDuels, useFeed, useFriends, useLeaderboard, useMyProfile } from '@/hooks/queries';
+import { useOpenPosts } from '@/hooks/useOpenPosts';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { errorMessage } from '@/lib/errors';
 import { useFlag } from '@/store/remote';
@@ -63,7 +64,8 @@ export default function FriendsScreen() {
     : [];
   // The duel of this week (not finished) comes first, otherwise last week's result.
   const duel = (duels.data ?? []).find((d) => !d.finished) ?? (duels.data ?? [])[0] ?? null;
-  const items = feed.data?.pages.flat() ?? [];
+  const posts = useMemo(() => feed.data?.pages.flat() ?? [], [feed.data]);
+  const items = useOpenPosts(posts);
   // Only fetch the badges here. Private thumbnails are loaded inside the opened sheet.
   const markers = useQueries({ queries: (feed.data?.pages ?? []).map(page => {
     const ids = page.map(item => item.completion_id);

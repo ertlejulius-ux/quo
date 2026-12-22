@@ -74,7 +74,7 @@
   },
   "welcome": {
     "headline": "Jeden Tag eine Quest",
-    "text": "Du kriegst jeden Tag eine kleine Aufgabe in deiner Stadt und machst ein Foto davon. Deine Freunde machen auch mit.",
+    "text": "Du machst jeden Tag ein Foto und ein Selfie dazu. Deine Freunde sehen beides {{hours}} Stunden lang.",
     "start": "Los geht's"
   },
   "signIn": {
@@ -1286,7 +1286,8 @@
     "off": "Dann schaltest du es aus und deine Orte verschwinden sofort von ihrer Karte.",
     "yes": "Ja, teilen",
     "no": "Nein",
-    "note": "Auch wenn du Nein sagst, siehst du die Orte von Freunden, die teilen."
+    "note": "Auch wenn du Nein sagst, siehst du die Orte von Freunden, die teilen.",
+    "notSaved": "Deine Auswahl zum Teilen von Orten wurde nicht gespeichert. Schalte es in den Einstellungen nochmal ein."
   },
   "roll": {
     "eyebrow": "Andere Quest",

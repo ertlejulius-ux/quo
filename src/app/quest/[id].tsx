@@ -76,8 +76,8 @@ export default function ProofScreen() {
   }
 
   // A returning user can shoot immediately on a portable quest. Group mode stays in review.
-  if (!startMode && !permission && quest.latitude == null && !extra) return <LoadingView />;
-  if (!startMode && (quest.latitude != null || extra || !permission?.granted)) return <Intro quest={quest} venue={extra?.kind === 'city_events' ? extra.place : undefined} onStart={setStartMode} />;
+  if (!startMode && !permission && quest.latitude == null && !quest.place && !extra) return <LoadingView />;
+  if (!startMode && (quest.latitude != null || quest.place || extra || !permission?.granted)) return <Intro quest={quest} venue={extra?.kind === 'city_events' ? extra.place : quest.place ?? undefined} onStart={setStartMode} />;
 
   if (!permission) return <LoadingView />;
   if (!permission.granted) {
