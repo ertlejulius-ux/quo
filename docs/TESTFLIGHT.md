@@ -85,6 +85,6 @@ Noch zu entscheiden oder zu klären:
 
 ## Rechtliche Seiten
 
-Die Texte liegen in `docs/legal` (Deutsch und Englisch). `python3 scripts/build-pages.py` baut daraus `website/pages`. Nur diesen Ordner online stellen.
+Online: https://ertlejulius-ux.github.io/obliko/ (Repository `ertlejulius-ux.github.io`, Ordner `obliko`).
 
-Vorher: DPA mit Supabase abschließen (der Text sagt, dass es ihn gibt), Backup-Dauer prüfen (im Text 7 Tage), Texte prüfen lassen. Danach die Adressen im Admin unter Konfiguration > `links` eintragen.
+Die Texte liegen in `docs/legal` (Deutsch und Englisch). Nach einer Änderung `python3 scripts/build-pages.py` ausführen und die Dateien aus `website/pages` in den Ordner `obliko` kopieren. Der DPA mit Supabase muss abgeschlossen sein, weil der Text ihn nennt.

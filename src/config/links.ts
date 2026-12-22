@@ -1,6 +1,8 @@
-// Placeholders: replace with your real pages before the store release.
+// Built from docs/legal by scripts/build-pages.py. Admins can override these in the remote config.
+const site = 'https://ertlejulius-ux.github.io/obliko';
+
 export const links = {
-  terms: 'https://example.com/agb',
-  privacy: 'https://example.com/datenschutz',
-  support: 'mailto:support@example.com',
+  terms: `${site}/agb.html`,
+  privacy: `${site}/datenschutz.html`,
+  support: `${site}/support.html`,
 };
