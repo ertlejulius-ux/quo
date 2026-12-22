@@ -1,0 +1,812 @@
+# city id and name, then one line per kind: q square, s street, c church, p park, w water, b bridge,
+# t tower or gate, v viewpoint, u campus, n culture, h historic building, z station, d statue or fountain, k neighbourhood
+## de-2950159 Berlin
+q Alexanderplatz; Gendarmenmarkt
+s Oranienstraße; Bergmannstraße
+c Berliner Dom
+p Tiergarten; Volkspark Friedrichshain; Tempelhofer Feld
+w Landwehrkanal am Maybachufer; Schlachtensee
+b Oberbaumbrücke; Admiralbrücke
+t Brandenburger Tor; Siegessäule
+v Viktoriapark am Kreuzberg
+u Humboldt-Universität, Hauptgebäude; TU Berlin, Hauptgebäude
+n Volksbühne; Hamburger Bahnhof
+h Rotes Rathaus; Schloss Charlottenburg
+z Berlin Hauptbahnhof
+d Neptunbrunnen
+k Hackesche Höfe; Graefekiez
+## de-2867714 München
+q Marienplatz; Gärtnerplatz; Odeonsplatz
+s Sendlinger Straße; Türkenstraße
+c Frauenkirche; Theatinerkirche
+p Englischer Garten; Hofgarten
+w Isar an den Flaucherinseln
+b Reichenbachbrücke; Hackerbrücke
+t Isartor; Siegestor
+v Olympiaberg; Friedensengel
+u LMU am Geschwister-Scholl-Platz; TU München, Stammgelände
+n Pinakothek der Moderne; Museum Brandhorst
+h Schloss Nymphenburg; Neues Rathaus
+z München Hauptbahnhof
+d Fischbrunnen
+k Glockenbachviertel
+## de-2911298 Hamburg
+q Rathausmarkt; Großneumarkt
+s Lange Reihe; Deichstraße
+c Hauptkirche St. Michaelis; Hauptkirche St. Petri
+p Planten un Blomen; Stadtpark Hamburg; Altonaer Volkspark
+w Binnenalster; Außenalster; Elbstrand Övelgönne
+b Lombardsbrücke; Poggenmühlenbrücke
+t Fernsehturm am Messegelände
+v Altonaer Balkon
+u Universität Hamburg, Hauptgebäude; HafenCity Universität
+n Deutsches Schauspielhaus; Hamburger Kunsthalle
+h Hamburger Rathaus; Chilehaus
+z Hamburg Hauptbahnhof
+k Karolinenviertel; Portugiesenviertel
+## de-2886242 Köln
+q Alter Markt; Heumarkt; Brüsseler Platz
+s Ehrenstraße; Severinstraße
+c Kölner Dom; Groß St. Martin
+p Volksgarten; Stadtgarten; Rheinpark
+w Rheinauhafen; Aachener Weiher
+b Hohenzollernbrücke; Deutzer Brücke
+t Eigelsteintorburg; Hahnentorburg; Colonius
+v Rheinboulevard in Deutz
+u Universität zu Köln, Hauptgebäude; TH Köln in Deutz
+n Museum Ludwig
+h Historisches Rathaus
+z Köln Hauptbahnhof
+d Heinzelmännchenbrunnen
+k Belgisches Viertel
+## de-2925533 Frankfurt am Main
+q Römerberg; Opernplatz; Konstablerwache
+s Berger Straße; Schweizer Straße
+c Kaiserdom St. Bartholomäus; Paulskirche
+p Grüneburgpark; Günthersburgpark; Bethmannpark
+w Mainufer am Museumsufer
+b Eiserner Steg; Holbeinsteg
+t Eschenheimer Turm
+v Lohrberg
+u Campus Westend; Campus Bockenheim
+n Städel Museum; Schirn Kunsthalle; Alte Oper
+h Römer; Hauptwache
+z Frankfurt Hauptbahnhof
+d Gerechtigkeitsbrunnen
+k Alt-Sachsenhausen
+## de-2867543 Münster
+q Prinzipalmarkt; Domplatz; Hafenplatz
+s Bogenstraße; Hammer Straße
+c St.-Paulus-Dom; St. Lamberti; Überwasserkirche
+p Schlossgarten; Südpark; Wienburgpark
+w Aasee; Kreativkai am Stadthafen
+b Torminbrücke
+t Buddenturm
+u Schloss Münster; Leonardo-Campus
+n LWL-Museum für Kunst und Kultur; Theater Münster
+h Historisches Rathaus; Erbdrostenhof
+z Münster Hauptbahnhof
+d Kiepenkerl-Denkmal
+k Kuhviertel; Kreuzviertel
+## de-2879139 Leipzig
+q Marktplatz; Augustusplatz; Nikolaikirchhof
+s Karl-Liebknecht-Straße; Karl-Heine-Straße
+c Thomaskirche; Nikolaikirche
+p Clara-Zetkin-Park; Johannapark; Rosental
+w Karl-Heine-Kanal; Elsterflutbett
+b Sachsenbrücke; Klingerbrücke
+t City-Hochhaus
+v Fockeberg
+u Universität Leipzig, Campus Augustusplatz; HTWK Leipzig
+n Gewandhaus; Oper Leipzig; Baumwollspinnerei
+h Altes Rathaus
+z Leipzig Hauptbahnhof
+d Mendebrunnen
+k Plagwitz
+## de-2825297 Stuttgart
+q Schlossplatz; Marienplatz; Schillerplatz
+s Königstraße; Calwer Straße
+c Stiftskirche; Johanneskirche am Feuersee
+p Oberer Schlossgarten; Höhenpark Killesberg; Rosensteinpark
+w Max-Eyth-See; Eckensee
+t Fernsehturm Stuttgart; Tagblattturm
+v Karlshöhe; Eugensplatz
+u Universität Stuttgart, Campus Stadtmitte; Hochschule der Medien
+n Staatsgalerie; Kunstmuseum Stuttgart; Stadtbibliothek am Mailänder Platz
+h Altes Schloss; Neues Schloss
+d Galateabrunnen
+k Bohnenviertel
+## de-3247449 Aachen
+q Markt; Münsterplatz; Katschhof
+s Pontstraße; Krämerstraße
+c Aachener Dom; St. Jakob; St. Foillan
+p Stadtgarten; Westpark; Kaiser-Friedrich-Park; Frankenberger Park
+w Hangeweiher
+t Ponttor; Marschiertor
+v Lousberg
+u RWTH Aachen, Hauptgebäude; Super C
+n Ludwig Forum; Theater Aachen
+h Aachener Rathaus; Elisenbrunnen
+z Aachen Hauptbahnhof
+d Puppenbrunnen; Karlsbrunnen
+## de-2947416 Bochum
+q Dr.-Ruer-Platz; Konrad-Adenauer-Platz; Springerplatz
+s Kortumstraße
+c Propsteikirche St. Peter und Paul; Christuskirche; Pauluskirche
+p Stadtpark Bochum; Westpark; Wiesental
+w Kemnader See; Ruhrufer in Dahlhausen
+b Erzbahnschwinge
+t Bismarckturm; Förderturm am Bergbau-Museum
+v Tippelsberg
+u Ruhr-Universität Bochum, Forum; Hochschule Bochum
+n Schauspielhaus Bochum; Jahrhunderthalle; Anneliese Brost Musikforum Ruhr
+h Bochumer Rathaus
+z Bochum Hauptbahnhof
+d Kuhhirten-Denkmal
+k Bermuda3Eck
+## de-2935022 Dresden
+q Altmarkt; Neumarkt; Theaterplatz
+s Louisenstraße; Hauptstraße
+c Frauenkirche; Hofkirche; Kreuzkirche
+p Großer Garten; Alaunpark; Rosengarten
+w Elbwiesen am Königsufer
+b Augustusbrücke; Blaues Wunder
+t Rathausturm
+v Brühlsche Terrasse
+u TU Dresden, Hörsaalzentrum; HTW Dresden
+n Semperoper; Albertinum
+h Zwinger; Residenzschloss
+z Dresden Hauptbahnhof
+d Goldener Reiter
+k Kunsthofpassage
+## de-2910831 Hannover
+q Kröpcke; Opernplatz; Lindener Marktplatz
+s Limmerstraße; Kramerstraße
+c Marktkirche; Neustädter Kirche
+p Eilenriede; Georgengarten; Maschpark
+w Maschsee; Leineufer am Hohen Ufer
+b Dornröschenbrücke
+t Beginenturm
+v Lindener Berg
+u Leibniz Universität, Welfenschloss; Conti-Campus
+n Sprengel Museum; Staatsoper Hannover
+h Neues Rathaus; Altes Rathaus; Leineschloss
+z Hannover Hauptbahnhof
+d Nanas am Leineufer
+k Linden-Nord
+## de-2892794 Karlsruhe
+q Marktplatz; Ludwigsplatz; Gutenbergplatz
+s Kaiserstraße; Waldstraße
+c Evangelische Stadtkirche; St. Stephan
+p Schlossgarten; Günther-Klotz-Anlage; Nymphengarten
+w Rheinhafen; Alb in der Günther-Klotz-Anlage
+t Schlossturm; Basler-Tor-Turm in Durlach
+v Turmberg
+u KIT, Ehrenhof; Hochschule Karlsruhe; Hochschule für Gestaltung
+n ZKM; Staatliche Kunsthalle; Badisches Staatstheater
+h Schloss Karlsruhe; Karlsburg in Durlach
+z Karlsruhe Hauptbahnhof
+d Pyramide am Marktplatz
+## de-2934246 Düsseldorf
+q Burgplatz; Marktplatz; Carlsplatz
+s Königsallee; Ratinger Straße
+c St. Lambertus; Johanneskirche
+p Hofgarten; Nordpark; Volksgarten
+w Rheinuferpromenade; Medienhafen
+b Oberkasseler Brücke; Rheinkniebrücke
+t Schlossturm; Rheinturm
+u Heinrich-Heine-Universität; Hochschule Düsseldorf
+n K20; Schauspielhaus; Tonhalle
+h Schloss Benrath
+z Düsseldorf Hauptbahnhof
+d Radschlägerbrunnen
+k Flingern
+## de-2935517 Dortmund
+q Alter Markt; Friedensplatz; Hansaplatz
+s Kaiserstraße; Westenhellweg
+c Reinoldikirche; Petrikirche; Marienkirche
+p Westfalenpark; Westpark; Rombergpark; Fredenbaumpark
+w Phoenix-See; Dortmunder Hafen
+t Florianturm; Dortmunder U; Adlerturm
+v Hohensyburg
+u TU Dortmund, Campus Nord; Fachhochschule Dortmund
+n Konzerthaus Dortmund; Theater Dortmund
+h Zeche Zollern
+z Dortmund Hauptbahnhof
+k Kreuzviertel
+## de-2946447 Bonn
+q Münsterplatz; Marktplatz; Friedensplatz
+s Heerstraße; Friedrichstraße
+c Bonner Münster; Namen-Jesu-Kirche
+p Hofgarten; Rheinaue; Baumschulwäldchen
+w Rheinufer am Alten Zoll; Poppelsdorfer Weiher; Beueler Rheinufer
+b Kennedybrücke
+t Sterntor; Post Tower
+u Kurfürstliches Schloss; Poppelsdorfer Schloss
+n Bundeskunsthalle; Kunstmuseum Bonn; Oper Bonn
+h Altes Rathaus
+z Bonn Hauptbahnhof
+d Beethoven-Denkmal
+k Bonner Altstadt
+## de-2938913 Darmstadt
+q Luisenplatz; Marktplatz; Riegerplatz
+s Wilhelminenstraße; Dieburger Straße
+c Stadtkirche; St. Ludwig; Pauluskirche
+p Herrngarten; Prinz-Georgs-Garten; Orangeriegarten; Rosenhöhe
+w Großer Woog
+t Hochzeitsturm; Weißer Turm
+v Mathildenhöhe
+u TU Darmstadt, Karolinenplatz; Hochschule Darmstadt
+n Hessisches Landesmuseum; Staatstheater Darmstadt; Centralstation
+h Residenzschloss; Waldspirale
+z Darmstadt Hauptbahnhof
+k Martinsviertel
+## de-2944388 Bremen
+q Marktplatz; Domshof; Sielwallkreuzung
+s Böttcherstraße; Ostertorsteinweg
+c St.-Petri-Dom; Unser Lieben Frauen; St. Martini
+p Bürgerpark; Wallanlagen
+w Schlachte; Osterdeich; Werdersee; Europahafen
+b Teerhofbrücke; Wilhelm-Kaisen-Brücke
+u Universität Bremen, Boulevard; Hochschule Bremen
+n Kunsthalle Bremen; Theater am Goetheplatz
+h Bremer Rathaus; Schütting
+z Bremen Hauptbahnhof
+d Bremer Stadtmusikanten
+k Schnoorviertel
+## de-2918632 Göttingen
+q Marktplatz; Wilhelmsplatz; Albaniplatz
+s Weender Straße; Barfüßerstraße; Goetheallee
+c St. Jacobi; St. Johannis; St. Albani
+p Cheltenhampark; Schillerwiesen
+w Kiessee; Leinekanal
+t Bismarckturm
+v Hainberg
+u Zentralcampus Göttingen; Nordcampus; Alte Aula am Wilhelmsplatz
+n Deutsches Theater; Forum Wissen; Kunsthaus Göttingen
+h Altes Rathaus; Junkernschänke
+z Göttingen Bahnhof
+d Gänseliesel
+## de-2874225 Mainz
+q Marktplatz; Schillerplatz; Gutenbergplatz
+s Augustinerstraße; Gaustraße; Kaiserstraße
+c Mainzer Dom; St. Stephan; Christuskirche
+p Volkspark; Stadtpark
+w Rheinufer; Winterhafen
+b Theodor-Heuss-Brücke
+t Holzturm; Eisenturm
+v Zitadelle Mainz
+u Johannes Gutenberg-Universität, Forum; Hochschule Mainz
+n Gutenberg-Museum; Staatstheater Mainz
+h Kurfürstliches Schloss
+z Mainz Hauptbahnhof
+d Fastnachtsbrunnen
+k Mainzer Neustadt
+## de-2928810 Essen
+q Kennedyplatz; Burgplatz; Rüttenscheider Stern
+s Rüttenscheider Straße; Kettwiger Straße
+c Essener Dom; Kreuzeskirche; Marktkirche
+p Grugapark; Stadtgarten
+w Baldeneysee; Ruhrufer in Kettwig; Niederfeldsee
+t Förderturm Zollverein Schacht XII; Rathaus Essen
+v Schurenbachhalde
+u Universität Duisburg-Essen, Campus Essen; Folkwang Universität in Werden
+n Museum Folkwang; Aalto-Theater; Lichtburg; Philharmonie Essen
+h Villa Hügel
+z Essen Hauptbahnhof
+k Margarethenhöhe
+## de-2920512 Gießen
+q Marktplatz; Kirchenplatz; Brandplatz; Berliner Platz
+s Seltersweg; Ludwigstraße
+c Johanneskirche; St. Bonifatius
+p Botanischer Garten; Theaterpark; Wieseckaue
+w Schwanenteich; Lahnufer
+t Stadtkirchenturm
+u Universität Gießen, Hauptgebäude; Technische Hochschule Mittelhessen; Philosophikum
+n Stadttheater Gießen; Mathematikum; Liebig-Museum
+h Altes Schloss; Neues Schloss; Zeughaus
+z Gießen Bahnhof
+d Drei Schwätzer
+## de-2805615 Würzburg
+q Marktplatz; Residenzplatz
+s Domstraße; Sanderstraße; Juliuspromenade
+c Würzburger Dom; Neumünster; Marienkapelle; Käppele
+p Ringpark; Hofgarten der Residenz
+w Mainufer; Alter Hafen
+b Alte Mainbrücke; Löwenbrücke
+t Alter Kranen; Grafeneckart
+v Festung Marienberg
+u Alte Universität; Campus Hubland; Neue Universität am Sanderring
+n Museum im Kulturspeicher
+h Würzburger Residenz; Juliusspital
+z Würzburg Hauptbahnhof
+## de-2907911 Heidelberg
+q Marktplatz; Kornmarkt; Universitätsplatz
+s Hauptstraße; Untere Straße; Steingasse
+c Heiliggeistkirche; Peterskirche; Jesuitenkirche
+p Neckarwiese
+w Neckarufer in Neuenheim; Neckarstaden
+b Alte Brücke; Theodor-Heuss-Brücke
+t Brückentor; Hexenturm
+v Philosophenweg; Heiligenberg; Königstuhl
+u Neue Universität; Campus Im Neuenheimer Feld
+n Theater Heidelberg
+h Heidelberger Schloss; Universitätsbibliothek
+z Heidelberg Hauptbahnhof
+## de-2925177 Freiburg
+q Münsterplatz; Augustinerplatz; Rathausplatz
+s Kaiser-Joseph-Straße; Konviktstraße; Gerberau
+c Freiburger Münster; Herz-Jesu-Kirche
+p Stadtgarten; Seepark; Colombipark
+w Dreisamufer; Flückigersee; Gewerbekanal in der Fischerau
+b Wiwilíbrücke
+t Schwabentor; Martinstor
+v Schlossberg
+u Kollegiengebäude I; Universitätsbibliothek
+n Theater Freiburg; Augustinermuseum
+h Historisches Kaufhaus
+z Freiburg Hauptbahnhof
+d Bertoldsbrunnen
+## de-2949186 Bielefeld
+q Alter Markt; Siegfriedplatz; Kesselbrink; Jahnplatz
+s Obernstraße; Arndtstraße
+c Altstädter Nicolaikirche; Neustädter Marienkirche
+p Bürgerpark; Nordpark; Ravensberger Park; Japanischer Garten
+w Obersee; Lutter an der Ravensberger Straße
+t Turm der Sparrenburg
+v Johannisberg
+u Universität Bielefeld, Hauptgebäude; Hochschule Bielefeld
+n Kunsthalle Bielefeld; Stadttheater; Rudolf-Oetker-Halle
+h Altes Rathaus; Crüwell-Haus
+z Bielefeld Hauptbahnhof
+d Leineweber-Denkmal
+## de-2891122 Kiel
+q Alter Markt; Rathausplatz; Blücherplatz
+s Holstenstraße; Holtenauer Straße; Dänische Straße
+c St. Nikolai; Petruskirche in der Wik
+p Schrevenpark; Hiroshimapark; Forstbaumschule; Schützenpark
+w Kiellinie; Kleiner Kiel; Bootshafen; Falckensteiner Strand
+b Hörnbrücke
+t Rathausturm
+u Universität Kiel, Audimax; Fachhochschule Kiel in Dietrichsdorf
+n Kunsthalle zu Kiel; Opernhaus Kiel; Schifffahrtsmuseum
+z Kiel Hauptbahnhof
+d Geistkämpfer
+## de-2849483 Regensburg
+q Haidplatz; Neupfarrplatz; Bismarckplatz; Domplatz
+s Goldene-Bären-Straße; Gesandtenstraße; Wahlenstraße
+c Regensburger Dom; Alte Kapelle; Schottenkirche St. Jakob
+p Stadtpark; Dörnbergpark
+w Jahninsel; Marc-Aurel-Ufer
+b Steinerne Brücke; Eiserner Steg
+t Goldener Turm; Brückturm
+u Universität Regensburg, Forum; OTH Regensburg
+n Haus der Bayerischen Geschichte; Theater am Bismarckplatz
+h Altes Rathaus; Schloss Thurn und Taxis
+z Regensburg Hauptbahnhof
+## de-2873891 Mannheim
+q Paradeplatz; Marktplatz; Alter Meßplatz; Friedrichsplatz
+s Planken; Seckenheimer Straße
+c Jesuitenkirche; Christuskirche
+p Luisenpark; Herzogenriedpark; Waldpark
+w Neckarwiese; Rheinpromenade
+b Kurpfalzbrücke
+t Wasserturm; Fernmeldeturm
+u Universität Mannheim, Ehrenhof; Technische Hochschule Mannheim
+n Kunsthalle Mannheim; Technoseum; Popakademie
+h Schloss Mannheim; Altes Rathaus am Marktplatz
+z Mannheim Hauptbahnhof
+k Jungbusch
+## de-2929567 Erlangen
+q Schlossplatz; Hugenottenplatz; Rathausplatz
+s Hauptstraße; Schiffstraße; Nürnberger Straße
+c Hugenottenkirche; Neustädter Kirche; Altstädter Kirche
+p Schlossgarten; Botanischer Garten; Röthelheimpark
+w Dechsendorfer Weiher; Regnitzwiesen; Schwabach-Ufer
+t Nürnberger Tor; Burgberg mit Skulpturengarten
+u Kollegienhaus; Südgelände der FAU; Universitätsbibliothek
+n Markgrafentheater; Kunstpalais; Stadtmuseum
+h Markgräfliches Schloss
+z Erlangen Bahnhof
+## de-2861650 Nürnberg
+q Hauptmarkt; Tiergärtnertorplatz; Aufseßplatz
+s Weißgerbergasse; Königstraße; Fürther Straße
+c Frauenkirche; St. Lorenz; St. Sebald
+p Stadtpark; Marienbergpark; Rosenau
+w Wöhrder See
+b Henkersteg; Kettensteg
+t Sinwellturm; Weißer Turm; Spittlertor
+u Technische Hochschule Nürnberg
+n Neues Museum; Germanisches Nationalmuseum; Staatstheater Nürnberg
+h Kaiserburg; Heilig-Geist-Spital
+z Nürnberg Hauptbahnhof
+## de-2954172 Augsburg
+q Rathausplatz; Königsplatz
+s Maximilianstraße; Annastraße; Bäckergasse
+c Augsburger Dom; St. Ulrich und Afra; St. Anna
+p Wittelsbacher Park; Hofgarten; Siebentischwald
+w Kuhsee; Hochablass
+t Perlachturm; Rotes Tor; Vogeltor
+u Universität Augsburg, Campus; Technische Hochschule Augsburg
+n Textil- und Industriemuseum; Schaezlerpalais
+h Augsburger Rathaus; Fuggerei
+z Augsburg Hauptbahnhof
+d Herkulesbrunnen
+k Lechviertel
+## de-2820860 Tübingen
+q Marktplatz; Holzmarkt; Haagtorplatz; Am Lustnauer Tor
+s Neckargasse; Lange Gasse; Wilhelmstraße
+c Stiftskirche St. Georg; Johanneskirche
+p Alter Botanischer Garten; Neuer Botanischer Garten; Anlagenpark
+w Neckarinsel; Neckarufer; Ammerkanal
+b Neckarbrücke; Alleenbrücke
+t Hölderlinturm
+v Österberg
+u Neue Aula; Universitätsbibliothek
+n Kunsthalle Tübingen; Landestheater Tübingen
+h Schloss Hohentübingen; Tübinger Rathaus
+## de-2873759 Marburg
+q Marktplatz; Rudolphsplatz
+s Wettergasse; Barfüßerstraße; Steinweg; Ketzerbach
+c Elisabethkirche; Lutherische Pfarrkirche St. Marien
+p Alter Botanischer Garten; Schlosspark; Northampton-Park
+w Lahnufer; Lahnterrassen
+b Weidenhäuser Brücke
+t Spiegelslustturm; Hexenturm; Oberstadtaufzug
+u Alte Universität; Universitätsbibliothek
+n Kunstmuseum Marburg; Erwin-Piscator-Haus
+h Marburger Schloss; Historisches Rathaus
+z Marburg Hauptbahnhof
+k Weidenhausen
+## de-2892518 Kassel
+q Königsplatz; Friedrichsplatz; Bebelplatz
+s Friedrich-Ebert-Straße; Treppenstraße; Goethestraße
+c Martinskirche; Karlskirche
+p Karlsaue; Bergpark Wilhelmshöhe; Goetheanlage
+w Fuldaufer
+b Drahtbrücke; Fuldabrücke
+t Druselturm
+v Weinberg; Herkules
+u Universität Kassel, Holländischer Platz
+n Fridericianum; documenta-Halle; Grimmwelt
+h Orangerie; Schloss Wilhelmshöhe
+z Kassel-Wilhelmshöhe
+d Himmelsstürmer
+## de-2852458 Potsdam
+q Alter Markt; Luisenplatz
+s Brandenburger Straße; Mittelstraße
+c Nikolaikirche; St. Peter und Paul; Friedenskirche
+p Park Sanssouci; Neuer Garten; Park Babelsberg; Freundschaftsinsel
+w Heiliger See; Havelufer an der Schiffbauergasse
+b Glienicker Brücke; Lange Brücke
+t Nauener Tor; Jägertor; Brandenburger Tor
+v Belvedere auf dem Pfingstberg
+u Universität Potsdam, Campus Am Neuen Palais; Fachhochschule Potsdam
+n Museum Barberini; Hans Otto Theater
+h Schloss Cecilienhof
+z Potsdam Hauptbahnhof
+## de-2934691 Duisburg
+q König-Heinrich-Platz; Burgplatz; Dellplatz
+s Königstraße; Münzstraße
+c Salvatorkirche; Marienkirche
+p Landschaftspark Duisburg-Nord; Kantpark; Botanischer Garten Kaiserberg
+w Innenhafen; Sechs-Seen-Platte; Rheinorange an der Ruhrmündung
+b Buckelbrücke am Innenhafen; Schwanentorbrücke
+t Stadtwerketurm; Wasserturm Ruhrort
+v Tiger and Turtle
+u Universität Duisburg-Essen, Campus Duisburg
+n Lehmbruck Museum; Museum Küppersmühle; Theater Duisburg
+h Duisburger Rathaus
+d Lifesaver-Brunnen
+k Ruhrort
+## de-2911522 Halle (Saale)
+q Marktplatz; Hallmarkt; Universitätsplatz; Domplatz
+s Große Ulrichstraße; Kleine Ulrichstraße; Leipziger Straße
+c Marktkirche; Dom zu Halle
+p Peißnitzinsel; Stadtpark; Reichardts Garten
+w Saaleufer am Riveufer
+b Giebichensteinbrücke; Peißnitzbrücke
+t Roter Turm; Leipziger Turm
+u Löwengebäude; Steintor-Campus; Burg Giebichenstein Kunsthochschule
+n Oper Halle; Kunstmuseum Moritzburg
+h Franckesche Stiftungen; Burg Giebichenstein
+z Halle (Saale) Hauptbahnhof
+## de-2805753 Wuppertal
+q Laurentiusplatz; Neumarkt; Geschwister-Scholl-Platz
+s Luisenstraße; Friedrich-Ebert-Straße
+c Laurentiuskirche; Gemarker Kirche; Friedhofskirche
+p Hardt; Barmer Anlagen; Nordpark; Skulpturenpark Waldfrieden
+w Wupperufer in Elberfeld
+b Nordbahntrasse am Viadukt
+t Elisenturm; Toelleturm
+v Königshöhe
+u Bergische Universität, Campus Grifflenberg; Campus Haspel
+n Von der Heydt-Museum; Historische Stadthalle; Opernhaus Wuppertal
+h Engels-Haus
+z Wuppertal Hauptbahnhof
+k Luisenviertel
+## de-2895044 Jena
+q Marktplatz; Eichplatz; Ernst-Abbe-Platz; Johannisplatz
+s Wagnergasse; Johannisstraße; Saalstraße
+c Stadtkirche St. Michael; Friedenskirche
+p Paradies; Botanischer Garten
+w Saaleufer im Paradies; Schleichersee
+b Camsdorfer Brücke; Paradiesbrücke
+t JenTower; Johannistor
+v Landgrafen
+u Universitätshauptgebäude; Ernst-Abbe-Hochschule
+n Zeiss-Planetarium; Romantikerhaus
+h Historisches Rathaus
+z Jena Paradies
+d Hanfried
+## de-2855745 Paderborn
+q Marktplatz; Rathausplatz; Domplatz; Neuer Platz
+s Westernstraße; Kamp; Grube
+c Paderborner Dom; Marktkirche; Busdorfkirche; Abdinghofkirche
+p Paderquellgebiet; Riemekepark; Schloss- und Auenpark; Fischteiche
+w Paderufer; Padersee
+u Universität Paderborn, Campus
+n Heinz Nixdorf MuseumsForum; Theater Paderborn; Diözesanmuseum
+h Paderborner Rathaus; Schloss Neuhaus; Adam-und-Eva-Haus
+z Paderborn Hauptbahnhof
+## de-2842647 Saarbrücken
+q St. Johanner Markt; Ludwigsplatz
+s Bahnhofstraße; Mainzer Straße; Nauwieserstraße
+c Ludwigskirche; Basilika St. Johann; Stiftskirche St. Arnual; Johanneskirche
+p Deutsch-Französischer Garten; Bürgerpark; Staden
+w Saarufer am Staden; Osthafen
+b Alte Brücke; Wilhelm-Heinrich-Brücke
+v Winterberg
+u Universität des Saarlandes, Campus; htw saar
+n Saarländisches Staatstheater; Moderne Galerie
+h Saarbrücker Schloss; Rathaus St. Johann
+z Saarbrücken Hauptbahnhof
+k Nauwieser Viertel
+## de-2945024 Braunschweig
+q Burgplatz; Altstadtmarkt; Kohlmarkt; Hagenmarkt
+s Friedrich-Wilhelm-Straße; Kastanienallee
+c Braunschweiger Dom; St. Martini; St. Katharinen; St. Andreas
+p Bürgerpark; Prinz-Albrecht-Park; Theaterpark
+w Südsee; Heidbergsee; Oker am Löwenwall
+v Nussberg
+u TU Braunschweig, Altgebäude; Hochschule für Bildende Künste
+n Staatstheater Braunschweig; Herzog Anton Ulrich-Museum; Happy Rizzi House
+h Burg Dankwarderode; Braunschweiger Schloss
+z Braunschweig Hauptbahnhof
+## de-2874545 Magdeburg
+q Alter Markt; Domplatz; Hasselbachplatz
+s Hegelstraße; Breiter Weg; Sternstraße
+c Magdeburger Dom; Johanniskirche; St. Sebastian
+p Rotehornpark; Elbauenpark; Herrenkrugpark
+w Elbufer; Adolf-Mittag-See
+b Hubbrücke; Sternbrücke
+t Albinmüller-Turm; Jahrtausendturm
+u Otto-von-Guericke-Universität; Hochschule Magdeburg-Stendal
+n Opernhaus Magdeburg; Kunstmuseum Kloster Unser Lieben Frauen
+h Grüne Zitadelle; Altes Rathaus
+z Magdeburg Hauptbahnhof
+## de-2856883 Osnabrück
+q Marktplatz; Theodor-Heuss-Platz; Domhof; Nikolaiort
+s Krahnstraße; Große Straße; Bierstraße; Lotter Straße
+c Dom St. Peter; Marienkirche; St. Katharinen; Johanniskirche
+p Schlossgarten; Bürgerpark; Botanischer Garten
+w Rubbenbruchsee; Haseufer
+t Heger Tor
+v Piesberg
+u Universität Osnabrück im Schloss; Hochschule Osnabrück, Campus Westerberg
+n Felix-Nussbaum-Haus; Theater am Domhof
+h Rathaus des Westfälischen Friedens
+z Osnabrück Hauptbahnhof
+## de-2857458 Oldenburg
+q Rathausmarkt; Schlossplatz; Pferdemarkt; Julius-Mosen-Platz
+s Achternstraße; Lange Straße; Haarenstraße
+c Lambertikirche; Garnisonkirche; St. Peter
+p Schlossgarten; Eversten Holz; Botanischer Garten
+w Stadthafen; Hunteufer
+b Cäcilienbrücke
+t Lappan; Pulverturm
+u Universität Oldenburg, Campus Haarentor; Jade Hochschule
+n Oldenburgisches Staatstheater; Landesmuseum Natur und Mensch
+h Oldenburger Schloss; Altes Rathaus
+z Oldenburg Hauptbahnhof
+## de-2821164 Trier
+q Hauptmarkt; Kornmarkt; Domfreihof
+s Simeonstraße; Neustraße; Brotstraße
+c Trierer Dom; Liebfrauenkirche; Konstantin-Basilika; St. Paulin
+p Palastgarten; Nells Park
+w Moselufer; Zurlaubener Ufer
+b Römerbrücke; Kaiser-Wilhelm-Brücke
+t Porta Nigra; Frankenturm
+v Petrisberg; Mariensäule
+u Universität Trier, Campus I; Hochschule Trier
+n Theater Trier; Rheinisches Landesmuseum
+z Trier Hauptbahnhof
+## de-2832495 Siegen
+q Marktplatz; Kornmarkt; Jakob-Scheiner-Platz; Schlossplatz
+s Kölner Straße; Löhrstraße; Alte Poststraße
+c Nikolaikirche; Martinikirche; Marienkirche
+p Schlosspark am Oberen Schloss; Park am Unteren Schloss; Tiergarten Weidenau
+w Siegufer an den Treppen
+t Dicker Turm
+v Lindenberg; Fischbacherberg; Giersberg
+u Universität Siegen, Adolf-Reichwein-Campus; Campus Unteres Schloss
+n Apollo-Theater; Museum für Gegenwartskunst
+h Oberes Schloss; Rathaus Siegen
+z Siegen Hauptbahnhof
+## de-2844588 Rostock
+q Neuer Markt; Universitätsplatz; Doberaner Platz
+s Kröpeliner Straße; Barnstorfer Weg
+c Marienkirche; Petrikirche
+p Rosengarten; Barnstorfer Wald; IGA-Park
+w Stadthafen; Strand Warnemünde; Alter Strom
+t Kröpeliner Tor; Steintor; Leuchtturm Warnemünde
+u Universität Rostock, Hauptgebäude; Campus Südstadt
+n Kunsthalle Rostock; Volkstheater Rostock; Kulturhistorisches Museum
+h Rostocker Rathaus; Kloster zum Heiligen Kreuz
+z Rostock Hauptbahnhof
+d Brunnen der Lebensfreude
+## de-2885679 Konstanz
+q Marktstätte; Münsterplatz; Augustinerplatz
+s Wessenbergstraße; Hussenstraße
+c Konstanzer Münster; St. Stephan
+p Stadtgarten; Herosé-Park
+w Seestraße; Hörnle; Konstanzer Hafen; Seerhein
+b Alte Rheinbrücke; Fahrradbrücke
+t Schnetztor; Rheintorturm
+u Universität Konstanz; HTWG Konstanz
+n Stadttheater Konstanz; Rosgartenmuseum
+h Konstanzer Rathaus; Konzil
+z Konstanz Bahnhof
+d Imperia
+## vienna Wien
+q Karlsplatz; Maria-Theresien-Platz
+s Neubaugasse; Josefstädter Straße
+c Stephansdom; Votivkirche; Karlskirche
+p Augarten; Türkenschanzpark; Burggarten; Volksgarten
+w Donaukanal; Alte Donau
+b Zollamtssteg; Reichsbrücke
+t Wasserturm Favoriten
+v Kahlenberg; Gloriette
+u Universität Wien am Ring; Campus WU
+n Secession; Volkstheater
+h Wiener Rathaus
+z Wien Hauptbahnhof
+d Donnerbrunnen
+## graz Graz
+q Hauptplatz; Lendplatz; Kaiser-Josef-Platz; Jakominiplatz
+s Sporgasse; Herrengasse; Annenstraße
+c Grazer Dom; Herz-Jesu-Kirche; Mariahilferkirche
+p Stadtpark; Augarten
+w Murpromenade; Hilmteich
+b Erzherzog-Johann-Brücke; Tegetthoffbrücke
+t Uhrturm; Paulustor
+u Karl-Franzens-Universität, Hauptgebäude; TU Graz, Alte Technik
+n Kunsthaus Graz; Oper Graz
+h Schloss Eggenberg; Landhaus
+z Graz Hauptbahnhof
+## at-2775220 Innsbruck
+q Marktplatz; Sparkassenplatz; Wiltener Platzl
+s Maria-Theresien-Straße; Herzog-Friedrich-Straße; Anichstraße
+c Dom St. Jakob; Hofkirche; Wiltener Basilika
+p Hofgarten; Rapoldipark; Waltherpark
+w Innpromenade; Baggersee Roßau
+b Innbrücke; Innsteg
+t Stadtturm; Triumphpforte
+v Hungerburg; Bergisel
+u Universität Innsbruck, Hauptgebäude; Campus Technik
+n Tiroler Landestheater
+h Hofburg
+z Innsbruck Hauptbahnhof
+## at-2772400 Linz
+q Hauptplatz; Pfarrplatz; Schillerpark; Südbahnhofmarkt
+s Landstraße; Herrenstraße
+c Mariendom; Alter Dom; Stadtpfarrkirche
+p Volksgarten; Donaupark; Botanischer Garten
+w Donaulände; Pleschinger See
+b Nibelungenbrücke; Eisenbahnbrücke
+v Pöstlingberg
+u JKU Linz, Campus; Kunstuniversität am Hauptplatz
+n Lentos; Ars Electronica Center; Musiktheater
+h Linzer Schloss; Landhaus
+z Linz Hauptbahnhof
+## at-2766824 Salzburg
+q Residenzplatz; Mozartplatz; Alter Markt; Kapitelplatz
+s Getreidegasse; Linzer Gasse; Steingasse
+c Salzburger Dom; Franziskanerkirche; Kollegienkirche
+p Mirabellgarten; Volksgarten
+w Salzachkai; Leopoldskroner Weiher
+b Makartsteg; Mozartsteg
+v Mönchsberg; Kapuzinerberg
+u Universität Salzburg, Unipark Nonntal
+n Museum der Moderne auf dem Mönchsberg; Haus für Mozart
+h Festung Hohensalzburg; Schloss Mirabell
+z Salzburg Hauptbahnhof
+d Pferdeschwemme
+## at-2774326 Klagenfurt am Wörthersee
+q Neuer Platz; Alter Platz; Heiligengeistplatz; Benediktinerplatz
+s Kramergasse; Bahnhofstraße; Burggasse; Wiener Gasse
+c Klagenfurter Dom; Stadtpfarrkirche St. Egid; Marienkirche
+p Europapark; Goethepark; Schillerpark
+w Lendkanal; Metnitzstrand; Lendhafen
+v Kreuzbergl
+u Universität Klagenfurt, Hauptgebäude; Lakeside Park
+n Stadttheater Klagenfurt; Museum Moderner Kunst Kärnten
+h Landhaus Klagenfurt
+z Klagenfurt Hauptbahnhof
+d Lindwurmbrunnen
+## ch-2657896 Zürich
+q Sechseläutenplatz; Paradeplatz; Lindenhof; Münsterhof
+s Niederdorfstrasse; Langstrasse; Augustinergasse
+c Grossmünster; Fraumünster; St. Peter
+p Platzspitz; Bäckeranlage; Rieterpark; Josefwiese
+w Zürichsee am Utoquai; Limmatquai; Letten
+b Quaibrücke; Münsterbrücke
+v Uetliberg; Polyterrasse
+u Universität Zürich, Hauptgebäude; ETH Zürich, Hauptgebäude
+n Kunsthaus Zürich
+z Zürich Hauptbahnhof
+## ch-2661552 Bern
+q Bundesplatz; Bärenplatz; Waisenhausplatz; Münsterplatz
+s Kramgasse; Marktgasse; Länggassstrasse; Lorrainestrasse
+c Berner Münster; Heiliggeistkirche; Nydeggkirche
+p Rosengarten; Kleine Schanze; Elfenau
+w Aareufer im Marzili; Egelsee
+b Untertorbrücke
+t Zytglogge; Käfigturm
+v Gurten
+u Universität Bern, Hauptgebäude; vonRoll-Areal
+n Zentrum Paul Klee; Bühnen Bern
+z Bern Bahnhof
+## ch-2661604 Basel
+q Marktplatz; Barfüsserplatz; Münsterplatz; Petersplatz
+s Spalenberg; Freie Strasse; Rheingasse
+c Basler Münster; Elisabethenkirche; Martinskirche
+p Schützenmattpark; Kannenfeldpark
+w Rheinufer im Kleinbasel; Dreiländereck
+b Mittlere Brücke; Wettsteinbrücke
+t Spalentor; St. Alban-Tor
+v Pfalz am Münster
+u Universität Basel, Kollienhaus
+n Kunstmuseum Basel; Theater Basel
+h Basler Rathaus
+z Basel SBB
+d Tinguely-Brunnen
+## ch-2659994 Lausanne
+q Place de la Palud; Place de la Riponne; Place Saint-François
+s Rue de Bourg; Rue Centrale; Escaliers du Marché
+c Cathédrale de Lausanne; Église Saint-François; Église Saint-Laurent
+p Parc de Mon-Repos; Parc de Milan; Parc de l'Hermitage
+w Ouchy; Plage de Vidy; Lac de Sauvabelin
+b Grand-Pont
+t Tour Bel-Air; Tour de Sauvabelin
+v Esplanade de Montbenon
+u EPFL
+n Plateforme 10; Opéra de Lausanne
+h Palais de Rumine; Château Saint-Maire
+z Gare de Lausanne
+## ch-2660646 Genève
+q Place du Bourg-de-Four; Place Neuve; Plaine de Plainpalais; Place du Molard
+s Grand-Rue; Rue du Rhône; Rue de Carouge
+c Cathédrale Saint-Pierre; Temple de la Madeleine
+p Parc des Bastions; Parc La Grange; Jardin Anglais; Parc Mon Repos
+w Bains des Pâquis; Quai du Mont-Blanc; Jonction
+b Pont du Mont-Blanc; Pont des Bergues
+t Tour du Molard
+u Uni Bastions; Uni Mail
+n Grand Théâtre
+z Gare Cornavin
+d Broken Chair
+k Carouge
+## ch-2659811 Luzern
+q Kornmarkt; Weinmarkt; Kapellplatz; Mühlenplatz
+s Pfistergasse; Hertensteinstrasse; Baselstrasse
+c Hofkirche; Jesuitenkirche
+p Vögeligärtli; Inseli; Ufschötti
+w Nationalquai; Reussufer; Rotsee
+b Kapellbrücke; Spreuerbrücke
+t Wasserturm
+v Gütsch
+u Universität Luzern; Hochschule Luzern, Campus Horw
+n KKL Luzern; Neubad
+h Luzerner Rathaus
+z Luzern Bahnhof

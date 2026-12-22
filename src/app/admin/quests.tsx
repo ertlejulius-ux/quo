@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Alert, Switch } from 'react-native';
+import { Alert, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { type AdminQuest, fetchQuests, publishOuting, setQuestActive, upsertQuest } from '@/api/admin';
+import { type AdminQuest, fetchQuests, publishOuting, QUEST_LIMIT, setQuestActive, upsertQuest } from '@/api/admin';
+import type { CityId } from '@/api/types';
 import { AppText } from '@/components/AppText';
+import { CityPicker } from '@/components/CityPicker';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { TextField } from '@/components/TextField';
@@ -13,9 +15,10 @@ import { EditorModal } from '@/components/admin/EditorModal';
 import type { Field } from '@/components/admin/form';
 import { useAdminQuery, useAdminRefresh, useOptions } from '@/components/admin/useAdmin';
 import { useLanguage } from '@/hooks/queries';
+import { useDebounced } from '@/hooks/useDebounced';
 import { formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
-import { useColors } from '@/theme';
+import { spacing, useColors } from '@/theme';
 
 type TierFilter = 'all' | 'main' | 'easy' | 'boss' | 'off';
 
@@ -25,12 +28,14 @@ export default function AdminQuestsScreen() {
   const colors = useColors();
   const { t } = useTranslation();
   const lang = useLanguage();
-  const quests = useAdminQuery(['quests', lang], () => fetchQuests(lang));
   const refresh = useAdminRefresh();
   const { cityOptions, tierOptions } = useOptions();
   const [editing, setEditing] = useState<AdminQuest | 'new' | null>(null);
   const [filter, setFilter] = useState<TierFilter>('all');
   const [query, setQuery] = useState('');
+  const [city, setCity] = useState<CityId | ''>('');
+  const search = useDebounced(query.trim());
+  const quests = useAdminQuery(['quests', lang, filter, search, city], () => fetchQuests(lang, { query: search, filter, city }));
 
   const fields: Field[] = [
     { key: 'slug', label: t('admin.quests.slug'), type: 'text', required: true, hint: t('admin.quests.slugHint') },
@@ -70,14 +75,7 @@ export default function AdminQuestsScreen() {
     }
   }
 
-  const q = query.trim().toLowerCase();
-  const list = (quests.data ?? []).filter((x) => {
-    if (filter === 'off' && x.active) return false;
-    if (filter === 'easy' && x.tier !== 'easy') return false;
-    if (filter === 'boss' && x.tier !== 'boss') return false;
-    if (filter === 'main' && (x.tier === 'easy' || x.tier === 'boss')) return false;
-    return !q || x.slug.includes(q) || (x.title ?? '').toLowerCase().includes(q);
-  });
+  const list = quests.data ?? [];
 
   const current = editing && editing !== 'new' ? editing : null;
   const initial = current
@@ -102,7 +100,11 @@ export default function AdminQuestsScreen() {
         ]}
       />
       <TextField label={t('admin.filter')} value={query} onChangeText={setQuery} autoCapitalize="none" />
-      <AppText variant="label">{t('admin.quests.count', { count: list.length })}</AppText>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+        <AppText variant="secondary">{t('admin.city')}</AppText>
+        <CityPicker compact clearable value={city} onChange={setCity} />
+      </View>
+      <AppText variant="label">{list.length >= QUEST_LIMIT ? t('admin.quests.limited', { count: QUEST_LIMIT }) : t('admin.quests.count', { count: list.length })}</AppText>
       {quests.isPending ? (
         <LoadingView />
       ) : quests.isError ? (
@@ -117,6 +119,7 @@ export default function AdminQuestsScreen() {
               t(`tiers.${x.tier}`),
               `${x.xp} XP`,
               x.city_id ? t(`cities.${x.city_id}`) : t('challenges.everyone'),
+              x.place,
               x.latitude ? t('quest.fixedPlace') : null,
               x.starts_on || x.ends_on ? `${x.starts_on ?? '…'} → ${x.ends_on ?? '…'}` : null,
             ]

@@ -6,12 +6,14 @@ import { deleteSchedule, fetchQuests, fetchSchedule, scheduleQuest, type Schedul
 import type { CityId } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
+import { TextField } from '@/components/TextField';
 import { AdminRow } from '@/components/admin/AdminRow';
 import { AdminScreen } from '@/components/admin/AdminScreen';
 import { EditorModal } from '@/components/admin/EditorModal';
 import { type Field, todayString } from '@/components/admin/form';
 import { useAdminQuery, useAdminRefresh, useOptions } from '@/components/admin/useAdmin';
 import { useLanguage } from '@/hooks/queries';
+import { useDebounced } from '@/hooks/useDebounced';
 import { formatDate } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
 
@@ -21,12 +23,16 @@ export default function AdminScheduleScreen() {
   const { t } = useTranslation();
   const lang = useLanguage();
   const schedule = useAdminQuery(['schedule'], () => fetchSchedule(todayString(-1)));
-  const quests = useAdminQuery(['quests', lang], () => fetchQuests(lang));
+  const [query, setQuery] = useState('');
+  const search = useDebounced(query.trim());
+  const planned = (schedule.data ?? []).map((row) => row.quest_id);
+  const plannedQuests = useAdminQuery(['quests', lang, 'planned', ...planned], () => fetchQuests(lang, { ids: planned }), planned.length > 0);
+  const quests = useAdminQuery(['quests', lang, 'all', search, ''], () => fetchQuests(lang, { query: search }));
   const refresh = useAdminRefresh();
   const { cityOptions } = useOptions();
   const [adding, setAdding] = useState(false);
 
-  const questTitle = (id: string) => quests.data?.find((q) => q.id === id)?.title ?? id.slice(0, 8);
+  const questTitle = (id: string) => plannedQuests.data?.find((q) => q.id === id)?.title ?? id.slice(0, 8);
   const slotOptions = (['main', 'easy', 'boss'] as const).map((s) => ({ value: s, label: t(`admin.schedule.slots.${s}`) }));
 
   const fields: Field[] = [
@@ -36,7 +42,7 @@ export default function AdminScheduleScreen() {
       key: 'quest_id',
       label: t('admin.schedule.quest'),
       type: 'select',
-      options: (quests.data ?? []).filter((q) => q.active && !q.kind).map((q) => ({ value: q.id, label: `${q.title} (${t(`tiers.${q.tier}`)})` })),
+      options: (quests.data ?? []).filter((q) => q.active && !q.kind).map((q) => ({ value: q.id, label: [q.title, q.place, t(`tiers.${q.tier}`)].filter(Boolean).join(' · ') })),
     },
     { key: 'city_id', label: t('admin.city'), type: 'select', options: cityOptions, allowEmpty: true },
     { key: 'note', label: t('admin.schedule.note'), type: 'text' },
@@ -57,6 +63,7 @@ export default function AdminScheduleScreen() {
   return (
     <AdminScreen title={t('admin.menu.schedule')} onAdd={() => setAdding(true)} refreshing={schedule.isRefetching} onRefresh={() => schedule.refetch()}>
       <AppText variant="secondary">{t('admin.schedule.intro')}</AppText>
+      <TextField label={t('admin.schedule.search')} value={query} onChangeText={setQuery} autoCapitalize="none" />
       {schedule.isPending ? (
         <LoadingView />
       ) : schedule.isError ? (

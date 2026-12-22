@@ -965,6 +965,7 @@
       "recipients_other": "{{count}} recipients"
     },
     "quests": {
+      "limited": "Showing the first {{count}} only. Search by title, place or city.",
       "new": "New quest",
       "note": "New and changed quests are handed out from the next day. For a fixed day, use planning.",
       "slug": "Short name",
@@ -994,6 +995,7 @@
       "stats": "{{week}} in 7 days · {{total}} total · weight {{weight}}"
     },
     "schedule": {
+      "search": "Search a quest to choose from",
       "intro": "Planned quests go to everyone (or one city) on that day. Tap to delete.",
       "new": "Plan a quest",
       "date": "Date",

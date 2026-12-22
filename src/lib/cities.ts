@@ -1,6 +1,7 @@
 import type { CityId } from '@/api/types';
 import data from './dach.json';
-import featured from './campus.json';
+import campus from './campus.json';
+import questCities from './questCities.json';
 
 // GeoNames cities500, CC BY 4.0. Filtered to populated places and seats in DE, AT and CH.
 // Original names adapted for local spelling. Keep this file and the SQL migration in sync.
@@ -26,14 +27,16 @@ function indexCities() {
   return rows.map(([id, name]) => ({ id, key: normalize(name), alias: normalize(aliases[name] ?? '') }));
 }
 let index: ReturnType<typeof indexCities> | undefined;
-// `onlyFeatured` limits the search to the cities with campus content.
+// Cities with campus content or their own quests.
+const featured = new Set<CityId>([...Object.keys(campus), ...questCities]);
+// `onlyFeatured` limits the search to those.
 export function searchCities(text: string, onlyFeatured = false) {
   index ??= indexCities();
   const term = normalize(text.trim());
-  if (!term) return Object.keys(featured).sort((a,b) => cities.get(a)!.name.localeCompare(cities.get(b)!.name, 'de'));
+  if (!term) return [...featured].sort((a,b) => cities.get(a)!.name.localeCompare(cities.get(b)!.name, 'de'));
   const exact: CityId[] = [], start: CityId[] = [], partial: CityId[] = [];
   for (const { id, key, alias } of index) {
-    if (onlyFeatured && !(id in featured)) continue;
+    if (onlyFeatured && !featured.has(id)) continue;
     if (key === term || alias === term) exact.push(id);
     else if (key.startsWith(term) || alias.startsWith(term)) start.push(id);
     else if (key.includes(term) || alias.includes(term)) partial.push(id);

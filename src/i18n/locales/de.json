@@ -965,6 +965,7 @@
       "recipients_other": "{{count}} Empfänger"
     },
     "quests": {
+      "limited": "Hier stehen nur die ersten {{count}}. Such nach Titel, Ort oder Stadt.",
       "new": "Neue Quest",
       "note": "Neue und geänderte Quests werden ab dem nächsten Tag verteilt. Für einen festen Tag nutze die Planung.",
       "slug": "Kurzname",
@@ -994,6 +995,7 @@
       "stats": "{{week}} in 7 Tagen · {{total}} gesamt · Gewicht {{weight}}"
     },
     "schedule": {
+      "search": "Quest für die Auswahl suchen",
       "intro": "Geplante Quests bekommen alle (oder eine Stadt) an diesem Tag. Tippen zum Löschen.",
       "new": "Quest planen",
       "date": "Datum",

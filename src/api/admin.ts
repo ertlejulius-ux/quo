@@ -285,6 +285,7 @@ export type AdminQuest = Partial<OutingFields> & {
   tier: QuestTier;
   xp: number;
   city_id: CityId | null;
+  place?: string | null;
   latitude: number | null;
   longitude: number | null;
   radius_m: number | null;
@@ -300,9 +301,14 @@ export type AdminQuest = Partial<OutingFields> & {
   completions_total: number;
 };
 
-export async function fetchQuests(lang: string) {
+export const QUEST_LIMIT = 100;
+type QuestSearch = { query?: string; filter?: string; city?: string; ids?: string[] };
+// The catalogue has thousands of quests, so the server searches and limits.
+export async function fetchQuests(lang: string, { query, filter, city, ids }: QuestSearch = {}) {
   const [quests, outings] = await Promise.all([
-    rpc<AdminQuest[]>('admin_list_quests', { p_lang: lang }),
+    rpc<AdminQuest[]>('admin_list_quests', {
+      p_lang: lang, p_query: query || null, p_filter: filter ?? 'all', p_city: city || null, p_ids: ids ?? null, p_limit: QUEST_LIMIT,
+    }),
     supabase.rpc('admin_outings'),
   ]);
   if (outings.error && outings.error.code !== 'PGRST202') throw outings.error;
