@@ -2,7 +2,7 @@
 
 > Entwurf, keine Rechtsberatung. Vor Veröffentlichung prüfen lassen. Alles in [eckigen Klammern] ausfüllen.
 
-Anbieter: Julius Ertle, [Anschrift], ertlejulius@gmail.com
+Anbieter: Julius Ertle, Richard-Wagner-Straße 12, 9500 Villach, Österreich, ertlejulius@gmail.com
 
 1. **Mindestalter.** Die App ist nur für Personen ab 18 Jahren.
 2. **Testphase.** Die App ist eine kostenlose Testversion. Funktionen können sich ändern, ausfallen oder wegfallen. Es gibt keinen Anspruch auf Verfügbarkeit.

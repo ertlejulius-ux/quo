@@ -5,7 +5,8 @@
 ## 1. Wer verantwortlich ist
 
 Julius Ertle
-[Anschrift: Straße, Hausnummer, PLZ Ort, Österreich]
+Richard-Wagner-Straße 12
+9500 Villach, Österreich
 E-Mail: ertlejulius@gmail.com
 
 Einen Datenschutzbeauftragten müssen wir nicht bestellen.
@@ -77,10 +78,10 @@ Beim Zugriff auf unsere Server fallen technisch nötige Daten an (IP-Adresse, Ze
 - **Supabase Inc.** (Datenbank, Anmeldung, Datei-Speicher, Server-Funktionen). Serverregion: EU (Frankfurt am Main, Deutschland). Mit Supabase besteht ein Auftragsverarbeitungsvertrag.
 - **Expo / 650 Industries, Inc.** (Zustellung von Push-Nachrichten an Apple und Google), USA.
 - **Apple** und **Google**, wenn du dich mit ihnen anmeldest, sowie für die Zustellung von Push-Nachrichten.
-- **E-Mail-Versand** der Anmelde-Codes: [Anbieter eintragen, z. B. den SMTP-Dienst, der in Supabase eingestellt ist].
+- **E-Mail-Versand** der Anmelde-Codes: Google (Gmail). Google erhält dafür deine E-Mail-Adresse und den Inhalt der Code-Mail.
 - **Kartendienst** des Betriebssystems (Apple Karten auf dem iPhone, Google Maps auf Android) zur Anzeige der Karte.
 
-Für Übermittlungen in die USA stützen wir uns auf das EU-US Data Privacy Framework bzw. Standardvertragsklauseln. [Prüfen und je Anbieter bestätigen.]
+Die App richtet sich an Menschen in Europa, und unsere Datenbank liegt in der EU. Einige der genannten Anbieter sitzen aber in den USA und können Daten auch dort verarbeiten. Grundlage dafür sind das EU-US Data Privacy Framework bzw. Standardvertragsklauseln.
 
 ## 5. Wie lange wir Daten speichern
 
