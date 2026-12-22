@@ -82,3 +82,9 @@ Noch zu entscheiden oder zu klären:
 - [ ] Quest-Fotos nach 30 Tagen automatisch löschen? (ja oder nein)
 - [ ] Admin-Testmodus für @julius ging nicht, Ergebnis der SQL-Abfrage fehlt noch
 - [ ] Vor dem öffentlichen Start: Gesperrte können sich nach dem Löschen des Kontos neu anmelden
+
+## Rechtliche Seiten
+
+Die Texte liegen in `docs/legal` (Deutsch und Englisch). `python3 scripts/build-pages.py` baut daraus `website/pages`. Nur diesen Ordner online stellen.
+
+Vorher: DPA mit Supabase abschließen (der Text sagt, dass es ihn gibt), Backup-Dauer prüfen (im Text 7 Tage), Texte prüfen lassen. Danach die Adressen im Admin unter Konfiguration > `links` eintragen.

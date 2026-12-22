@@ -1,0 +1,32 @@
+# Hilfe
+
+Schreib an ertlejulius@gmail.com. Am meisten hilft uns, wenn du dazuschreibst, welches Handy du hast und was du gerade machen wolltest. Schick gern einen Screenshot mit.
+
+## Häufige Fragen
+
+### Ich bekomme keinen Code per E-Mail
+Schau im Spam-Ordner nach und prüf, ob du die Adresse richtig geschrieben hast. Du kannst dich auch mit Apple oder Google anmelden. Damit kann aber ein neues Konto entstehen, wenn du dich vorher mit einer anderen Adresse angemeldet hast.
+
+### Ich kann eine Quest nicht abschließen
+Die App braucht dafür die Kamera. Bei manchen Quests prüft sie auch, ob du am richtigen Ort bist. Schau in den Einstellungen deines Handys nach, ob Kamera und Standort für die App erlaubt sind.
+
+### Wer sieht meine Fotos?
+Deine Freunde in der App, 24 Stunden lang. Danach siehst nur noch du sie.
+
+### Sehen Freunde, wo ich bin?
+Nur, wenn du „Orte mit Freunden teilen“ einschaltest. Auch dann sehen sie den Ort erst 24 Stunden später und nur ungefähr. In den Einstellungen kannst du es jederzeit ausschalten.
+
+### Wie melde oder blockiere ich jemanden?
+Tipp beim Beitrag, beim Kommentar oder im Profil auf die drei Punkte. Gemeldete Beiträge und Kommentare sehen andere nicht mehr, bis wir sie geprüft haben. Wenn jemand in Gefahr ist, ruf die 112 an.
+
+### Wie lösche ich mein Konto?
+Geh ins Profil, dann auf Einstellungen und ganz unten auf „Konto löschen“. Deine Fotos und Daten sind dann weg. Kommst du nicht mehr in die App, schreib uns von der E-Mail-Adresse, mit der du angemeldet bist.
+
+## Impressum
+
+Julius Ertle
+Richard-Wagner-Straße 12
+9500 Villach, Österreich
+E-Mail: ertlejulius@gmail.com
+
+Diese Adresse ist auch die Kontaktstelle für Nutzer und Behörden nach dem Gesetz über digitale Dienste (Art. 11 und 12 DSA). Du kannst uns auf Deutsch oder Englisch schreiben.

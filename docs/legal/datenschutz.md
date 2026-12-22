@@ -1,6 +1,6 @@
 # Datenschutzerklärung (ENTWURF)
 
-> Entwurf auf Basis dessen, was die App technisch tut (Stand Dezember 2026). Keine Rechtsberatung. Vor Veröffentlichung prüfen lassen. Alles in [eckigen Klammern] ausfüllen. Wenn sich die App ändert, muss dieser Text mitgehen.
+> Entwurf auf Basis dessen, was die App technisch tut (Stand Dezember 2026). Keine Rechtsberatung. Vor Veröffentlichung prüfen lassen. Wenn sich die App ändert, muss dieser Text mitgehen.
 
 ## 1. Wer verantwortlich ist
 
@@ -9,13 +9,13 @@ Richard-Wagner-Straße 12
 9500 Villach, Österreich
 E-Mail: ertlejulius@gmail.com
 
-Einen Datenschutzbeauftragten müssen wir nicht bestellen.
+Einen Datenschutzbeauftragten haben wir nicht bestellt.
 
 ## 2. Kurz gesagt
 
 - Wir verarbeiten nur, was die App zum Funktionieren braucht.
-- Deine Quest-Fotos sehen nur deine Freunde.
-- Deinen Standort prüfen wir nur beim Abschluss einer Quest. Freunde sehen deine Orte nur, wenn du es ausdrücklich erlaubst.
+- Deine Quest-Fotos sehen nur deine Freunde, und das 24 Stunden lang.
+- Deinen Standort fragen wir nur ab, wenn du eine Quest abschließt, und nur mit deiner Erlaubnis. Freunde sehen deine Orte nur, wenn du es ausdrücklich erlaubst.
 - Keine Werbung, kein Verkauf von Daten, keine Tracking- oder Analyse-Dienste.
 - Du kannst dein Konto und deine Daten jederzeit in der App löschen.
 
@@ -44,17 +44,18 @@ Einen Datenschutzbeauftragten müssen wir nicht bestellen.
 - **Bitte beachte:** Auf Fotos dürfen fremde Menschen höchstens im Hintergrund zu sehen sein (siehe Nutzungsbedingungen).
 
 ### 3.5 Standort
-- **Wann:** nur in dem Moment, in dem du eine Quest mit festem Ort abschließt, und nur mit deiner Erlaubnis in den iPhone- bzw. Android-Einstellungen. Kein Tracking im Hintergrund.
-- **Was wir speichern:** den Ort deines Quest-Fotos, auf etwa 100 Meter gerundet, und den Bezirk. Freunden zeigen wir davon höchstens einen gröberen Punkt, auf etwa 500 Meter genau.
-- **Wer es sieht:** du auf deiner eigenen Karte. Deine Freunde nur, wenn du „Orte mit Freunden teilen“ einschaltest. Dann erscheinen deine Orte frühestens 24 Stunden später, nie live. Ausschalten blendet sie sofort wieder aus.
-- **Rechtsgrundlage:** Prüfung am Quest-Ort: Vertrag (lit. b). Teilen mit Freunden: deine Einwilligung (lit. a), jederzeit widerrufbar.
+- **Wann:** in dem Moment, in dem du eine Quest abschließt, und nur, wenn du den Standort in den Einstellungen deines Handys erlaubt hast. Hast du ihn einmal erlaubt, gilt das für jede Quest, auch für Quests ohne festen Ort. Im Hintergrund fragen wir den Standort nie ab.
+- **Wozu:** Bei Quests mit Ortsprüfung prüfen wir, ob du dort bist. Außerdem erscheint der Ort auf deiner eigenen Karte.
+- **Was wir speichern:** bei Quests mit Ortsprüfung den Ort der Quest. Bei allen anderen den Ort, an dem du die Quest abschließt, auf etwa 100 Meter gerundet. Dazu, soweit bekannt, den Bezirk. Das kann auch die Gegend sein, in der du wohnst, wenn du eine Quest zu Hause abschließt.
+- **Wer es sieht:** du auf deiner eigenen Karte. Deine Freunde nur, wenn du „Orte mit Freunden teilen“ einschaltest. Sie sehen dann einen Punkt, der auf etwa 500 Meter gerundet ist, den Tag und die Schwierigkeit der Quest. Orte erscheinen frühestens 24 Stunden nach der Quest und höchstens 90 Tage lang. Ausschalten blendet sie sofort wieder aus.
+- **Rechtsgrundlage:** Ortsprüfung: Vertrag (lit. b). Eigene Karte und Teilen mit Freunden: deine Einwilligung (lit. a). Du kannst sie jederzeit widerrufen, indem du den Standort in den Handy-Einstellungen oder das Teilen in der App ausschaltest.
 
 ### 3.6 Freunde und Einladungen
 - **Daten:** wer mit wem befreundet ist, offene Anfragen, Blockierungen, Einladungscodes.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 
 ### 3.7 Events
-- **Gemerkte Events** speichern wir nicht: Sie bleiben nur auf deinem Gerät.
+- **Gemerkte Events** bleiben auf deinem Gerät. Wir speichern sie nicht auf unseren Servern.
 - **Event-Kalender von Dritten:** Die App lädt öffentliche Veranstaltungskalender direkt von den Webseiten der Veranstalter. Dabei sieht der jeweilige Anbieter deine IP-Adresse, wie bei jedem Website-Besuch.
 - **Kalender auf deinem Gerät:** Nur wenn du es willst, trägt die App gemerkte Events in deinen Kalender ein. Wir lesen deinen Kalender nicht aus.
 - **Rechtsgrundlage:** Vertrag (lit. b).
@@ -72,10 +73,21 @@ Einen Datenschutzbeauftragten müssen wir nicht bestellen.
 ### 3.10 Technische Daten
 Beim Zugriff auf unsere Server fallen technisch nötige Daten an (IP-Adresse, Zeitpunkt, Gerät und App-Version). Wir nutzen sie nur für Betrieb und Sicherheit. Rechtsgrundlage: berechtigtes Interesse (lit. f).
 
+Beim Start fragt die App bei Expo nach, ob es ein Update gibt. Expo sieht dabei deine IP-Adresse und technische Angaben zur App.
+
+### 3.11 Testphase mit TestFlight
+Wenn du die App über TestFlight von Apple testest, bekommen wir von Apple Absturzberichte, Angaben zu Gerät und Nutzung der Testversion und das Feedback, das du abschickst, samt Screenshots. Bei einer Einladung per E-Mail sehen wir auch deine E-Mail-Adresse. Wir nutzen das nur, um die App zu verbessern. Rechtsgrundlage: berechtigtes Interesse (lit. f).
+
+### 3.12 Wenn du uns schreibst
+Schreibst du uns eine E-Mail, verarbeiten wir deine Adresse und deine Nachricht, um dir zu antworten. Unser Postfach liegt bei Google (Gmail). Rechtsgrundlage: Vertrag (lit. b) oder berechtigtes Interesse an der Antwort (lit. f).
+
+### 3.13 Diese Webseite
+Die Seite setzt keine Cookies und lädt nichts von anderen Anbietern nach. Beim Aufruf verarbeitet der Hosting-Anbieter technisch nötige Daten wie deine IP-Adresse. Rechtsgrundlage: berechtigtes Interesse (lit. f).
+
 ## 4. Empfänger und Auftragsverarbeiter
 
 - **Supabase Inc.** (Datenbank, Anmeldung, Datei-Speicher, Server-Funktionen). Serverregion: EU (Frankfurt am Main, Deutschland). Mit Supabase besteht ein Auftragsverarbeitungsvertrag.
-- **Expo / 650 Industries, Inc.** (Zustellung von Push-Nachrichten an Apple und Google), USA.
+- **Expo / 650 Industries, Inc.** (App-Updates und Zustellung von Push-Nachrichten an Apple und Google), USA.
 - **Apple** und **Google**, wenn du dich mit ihnen anmeldest, sowie für die Zustellung von Push-Nachrichten.
 - **E-Mail-Versand** der Anmelde-Codes: Google (Gmail). Google erhält dafür deine E-Mail-Adresse und den Inhalt der Code-Mail.
 - **Kartendienst** des Betriebssystems (Apple Karten auf dem iPhone, Google Maps auf Android) zur Anzeige der Karte.
