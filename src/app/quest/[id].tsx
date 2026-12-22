@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { useOutings } from '@/api/discovery';
+import { feedHours } from '@/api/places';
 import { completeQuest, fetchToday } from '@/api/quests';
 import { deleteFiles, resizeImage, uploadJpeg } from '@/api/storage';
 import type { Quest, Today } from '@/api/types';
@@ -140,7 +141,7 @@ function Intro({ quest, venue, onStart }: { quest: Quest; venue?: string; onStar
         <View style={styles.notes}>
           <AppText variant="secondary">{t('proof.introPhotos')}</AppText>
           {needsLocation ? <AppText variant="secondary">{t('proof.locationNote')}</AppText> : null}
-          <AppText variant="secondary">{t('proof.audience')}</AppText>
+          <AppText variant="secondary">{t('proof.audience', { hours: feedHours() })}</AppText>
         </View>
       </ScrollView>
       <View style={styles.footer}>
@@ -240,7 +241,7 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
   }
 
   function refreshAfterCompletion() {
-    for (const key of ['outings', 'memories', 'together', 'challenges', 'achievements', 'invite', 'leaderboard', 'notifications', 'profile', 'today', 'progress', 'feed', 'map', 'duels']) {
+    for (const key of ['outings', 'memories', 'together', 'challenges', 'achievements', 'invite', 'leaderboard', 'notifications', 'profile', 'today', 'progress', 'feed', 'map', 'duels', 'recentPhotos', 'myPhotos']) {
       queryClient.invalidateQueries({ queryKey: [key] });
     }
   }
@@ -411,7 +412,7 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
             </View>
           ) : null}
 
-          <AppText variant="secondary">{t('proof.audience')}</AppText>
+          <AppText variant="secondary">{t('proof.audience', { hours: feedHours() })}</AppText>
           {needsLocation ? <AppText variant="secondary">{t('proof.locationNote')}</AppText> : null}
         </ScrollView>
 

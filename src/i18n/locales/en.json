@@ -74,7 +74,7 @@
   },
   "welcome": {
     "headline": "Get out. Every day.",
-    "text": "One small quest a day in your city. Prove it with a photo, keep your streak, battle your friends.",
+    "text": "One small quest a day in your city. Take the photo, keep your streak, bring your friends.",
     "start": "Let's go"
   },
   "signIn": {
@@ -112,12 +112,6 @@
       "title": "Pick a username",
       "subtitle": "So friends can find you. You can't change it later, so skip anything you'll find embarrassing next month."
     },
-    "photo": {
-      "title": "A photo of you?",
-      "subtitle": "Your friends will spot you faster. Totally optional.",
-      "choose": "Choose photo",
-      "change": "Different photo"
-    },
     "invite": {
       "title": "Did someone invite you?",
       "subtitle": "Then enter their code. You both get bonus XP.",
@@ -127,7 +121,8 @@
     "reminders": {
       "title": "Want a reminder?",
       "subtitle": "Once a day at 10 am, and in the evening if your streak is wobbling. That's it.",
-      "allow": "Allow reminders"
+      "allow": "Allow reminders",
+      "notNow": "Not now"
     },
     "terms": {
       "title": "Almost there",
@@ -297,7 +292,7 @@
     "introCta": "Open camera",
     "introPhotos": "You'll take a live photo of the place and a selfie. Photos from your gallery don't count. Photograph the place, not strangers.",
     "locationNote": "We'll check that you're at the quest location.",
-    "audience": "Only your friends can see this post.",
+    "audience": "Only your friends can see this post, and only for {{hours}} hours. After that it's just for you.",
     "progress": "{{step}} of 2",
     "retakePlace": "Retake place",
     "retakeSelfie": "Retake selfie",
@@ -395,8 +390,8 @@
     "commentsA11y_other": "{{count}} comments",
     "openComments": "View comments",
     "loadMore": "Load more",
-    "emptyTitle": "You’re first today.",
-    "emptyText": "Your friends’ photos will appear here.",
+    "emptyTitle": "It's quiet here right now.",
+    "emptyText": "This is where you see your friends' quests from the last {{hours}} hours.",
     "emptyNoFriendsTitle": "No one here yet",
     "emptyNoFriendsText": "Search for a username or share your invite link.",
     "openProfileA11y": "Open {{name}}'s profile",
@@ -471,7 +466,8 @@
     "emptyFriends": "No places from friends yet. They show up when friends share.",
     "settings": "Settings",
     "open": "Open map",
-    "openHint": "Opens the map full screen to pan and zoom."
+    "openHint": "Opens the map full screen to pan and zoom.",
+    "approx": "approximate place"
   },
   "profile": {
     "title": "Profile",
@@ -496,16 +492,18 @@
     "glanceMonth": "quests in {{month}}",
     "toNextLevel": "{{xp}} XP to level {{level}}",
     "freezesShort": "{{count}}/{{max}} streak protection",
-    "lastWeek": "Last 7 days"
+    "week": "Your last 7 days",
+    "todayOpen": "Still open today",
+    "photosTitle": "All your photos",
+    "photosNote": "Only you can see them. Friends see a post for {{hours}} hours.",
+    "photosEmpty": "Your photos show up here after your first quest.",
+    "detailsTitle": "Details",
+    "streakLabel_one": "{{count}} day streak",
+    "streakLabel_other": "{{count}} day streak",
+    "dayA11yOpen": "{{day}}: no quest"
   },
   "settings": {
-    "previewStamp": "Preview quest completion",
-    "haptics": "Haptics",
-    "feedback": {
-      "off": "Off",
-      "soft": "Soft",
-      "strong": "Strong"
-    },
+    "haptics": "Vibration",
     "title": "Settings",
     "profileSection": "Profile",
     "editProfile": "Edit profile",
@@ -517,7 +515,7 @@
     "blockedEmpty": "You haven't blocked anyone.",
     "language": "Language",
     "languages": {
-      "system": "Same as device",
+      "system": "Automatic",
       "de": "Deutsch",
       "en": "English"
     },
@@ -550,22 +548,17 @@
     },
     "appearance": "Appearance",
     "themes": {
-      "system": "Same as device",
+      "system": "Automatic",
       "light": "Light",
       "dark": "Dark"
     },
     "shop": "XP shop",
     "quickReaction": "Quick reaction",
-    "personal": {
-      "stories": "Stories in feed",
-      "week": "Week on Today",
-      "compact": "Smaller feed photos",
-      "muted": "Start videos muted"
-    },
     "sharePlaces": "Share places with friends",
-    "sharePlacesText": "Friends see where you did quests. Rounded to about 100 m and only after {{hours}} hours. Accepted friends only.",
+    "sharePlacesText": "Friends see roughly where you did quests: to within about 500 m and only after {{hours}} hours. Accepted friends only.",
     "sharePlacesFailed": "That didn’t work. Please try again later.",
-    "colorTitle": "App colour"
+    "colorTitle": "App colour",
+    "stories": "Stories in the feed"
   },
   "notifications": {
     "channelName": "Reminders",
@@ -1284,7 +1277,7 @@
     "title": "Share places with friends?",
     "subtitle": "This is an important choice. You can change it at any time in the settings.",
     "whatTitle": "What is shared",
-    "what": "The place where you finish a quest, rounded to about 100 metres, with the date and the quest’s difficulty.",
+    "what": "Roughly where you finished a quest, to within about 500 metres, with the date and the quest’s difficulty.",
     "whoTitle": "Who sees it",
     "who": "Only friends you have accepted. No one else, and never in public.",
     "whenTitle": "When",
@@ -1360,7 +1353,7 @@
     "pending": "In review",
     "deleteMine": "Delete",
     "week": "My week",
-    "weekEmpty": "This week is still empty. Keep events with the bookmark or add your own.",
+    "weekEmpty": "This week is still empty. Keep events with the bookmark.",
     "exportCalendar": "Add to my calendar",
     "exportFile": "Share as calendar file",
     "exportDone_one": "1 event added.",
@@ -1374,5 +1367,10 @@
     "position": "{{index}} of {{count}}",
     "category": "Category",
     "details": "Details"
+  },
+  "crash": {
+    "title": "Something went wrong.",
+    "text": "Reload the page. If it happens again, close the app and open it once more.",
+    "reload": "Reload"
   }
 }

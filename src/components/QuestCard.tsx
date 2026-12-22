@@ -1,4 +1,3 @@
-import { usePersonal } from '@/store/style';
 import { ArrowUpRight, Check, ChevronRight, MapPin, Zap } from 'lucide-react-native';
 import { useWindowDimensions, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
@@ -61,7 +60,6 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
   const colors = useColors();
   const { t } = useTranslation();
 
-  const showWeek = usePersonal('week');
   const { height } = useWindowDimensions();
   const city = useMyProfile().data?.city_id ?? 'vienna';
   if (variant === 'main') {
@@ -76,7 +74,7 @@ export function QuestCard({ quest, variant, done = false, disabled = false, onSt
     ].filter(Boolean) as { key: string; text: string; icon?: React.ReactNode }[];
     return (
       <View style={styles.main}>
-        {showWeek && day && week?.length ? <WeekBar week={week} today={day} /> : null}
+        {day && week?.length ? <WeekBar week={week} today={day} /> : null}
         <PosterFrame color={tierColors[quest.tier]} minHeight={posterMinHeight(height)}>
           <View style={styles.posterText}>
             <View style={poster.top}>

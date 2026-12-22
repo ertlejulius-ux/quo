@@ -16,9 +16,11 @@ type SettingsState = {
   language: LanguageSetting;
   themeMode: ThemeMode;
   remindersEnabled: boolean;
+  remindersAsked: boolean; // offered once, after the first quest
   setLanguage: (language: LanguageSetting) => void;
   setThemeMode: (mode: ThemeMode) => void;
   setRemindersEnabled: (enabled: boolean) => void;
+  setRemindersAsked: () => void;
 };
 
 // Small settings saved on the phone (survive app restarts).
@@ -30,6 +32,7 @@ export const useSettingsStore = create<SettingsState>()(
       language: 'system',
       themeMode: 'dark',
       remindersEnabled: false,
+      remindersAsked: false,
       setLanguage: (language) => {
         set({ language });
         applyLanguage(language);
@@ -39,11 +42,12 @@ export const useSettingsStore = create<SettingsState>()(
         applyThemeMode(themeMode);
       },
       setRemindersEnabled: (remindersEnabled) => set({ remindersEnabled }),
+      setRemindersAsked: () => set({ remindersAsked: true }),
     }),
     {
       name: 'quo-settings',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled }),
+      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked }),
       onRehydrateStorage: () => (state) => {
         if (state) {
           applyLanguage(state.language);

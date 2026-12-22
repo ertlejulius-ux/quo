@@ -19,6 +19,7 @@ import { AddEventSheet, WeekSheet } from '@/components/EventForms';
 import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
 import { useMyProfile } from '@/hooks/queries';
+import { useFlag } from '@/store/remote';
 import { usePersonalEvents } from '@/store/personalEvents';
 import { useSavedEvents } from '@/store/savedEvents';
 import { makeStyles, spacing, useColors } from '@/theme';
@@ -29,6 +30,7 @@ import { makeStyles, spacing, useColors } from '@/theme';
 export default function EventsScreen() {
   const { t } = useTranslation();
   const colors = useColors();
+  const ownEvents = useFlag('own_events');
   const styles = useStyles();
   const profile = useMyProfile().data;
   const [picked, pick] = useState<CityId>();
@@ -87,7 +89,9 @@ export default function EventsScreen() {
       headerRight={
         <View style={styles.actions}>
           <CityPicker compact value={city} onChange={pick} />
-          <IconButton icon={<Plus size={24} color={colors.text} />} accessibilityLabel={t('events.add')} onPress={() => setSheet('add')} />
+          {ownEvents ? (
+            <IconButton icon={<Plus size={24} color={colors.text} />} accessibilityLabel={t('events.add')} onPress={() => setSheet('add')} />
+          ) : null}
           <View>
             <IconButton icon={<CalendarRange size={24} color={colors.text} />} accessibilityLabel={t('events.week')} onPress={() => setSheet('week')} />
             {savedCount ? (
@@ -123,7 +127,7 @@ export default function EventsScreen() {
       </View>
 
       <WeekSheet visible={sheet === 'week'} onClose={() => setSheet(null)} today={today} items={week} onOpen={showOpen} />
-      <AddEventSheet key={day} visible={sheet === 'add'} onClose={() => { setSheet(null); void submitted.refetch(); }} city={city} today={today} day={day} />
+      {ownEvents ? <AddEventSheet key={day} visible={sheet === 'add'} onClose={() => { setSheet(null); void submitted.refetch(); }} city={city} today={today} day={day} /> : null}
       <SourcesSheet city={city} visible={sheet === 'sources'} onClose={() => setSheet(null)} />
       <EventDetails event={open} today={today} onClose={() => setOpen(null)} />
     </Screen>

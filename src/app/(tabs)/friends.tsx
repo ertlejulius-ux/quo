@@ -12,6 +12,7 @@ import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { nudgeFriend } from '@/api/growth';
+import { feedHours } from '@/api/places';
 import { respondDuel, respondFriendRequest, setReaction } from '@/api/social';
 import type { FeedItem, Friend } from '@/api/types';
 import { ActionSheet } from '@/components/ActionSheet';
@@ -42,6 +43,7 @@ export default function FriendsScreen() {
   const userId = useUserId();
   const profile = useMyProfile();
   const friends = useFriends();
+  const duelsEnabled = useFlag('duels');
   const duels = useDuels();
   const feed = useFeed();
   const safety = useSafetyActions();
@@ -216,14 +218,14 @@ export default function FriendsScreen() {
       ) : null}
 
       {friendCount === 0 && <InviteCard />}
-      <DuelCard
+      {duelsEnabled ? <DuelCard
         duel={duel}
         myName={profile.data?.display_name ?? ''}
         myAvatarPath={profile.data?.avatar_path}
         busy={duelBusy}
         onChallenge={() => (friendCount > 0 ? router.push('/duel/new') : router.push('/friends/add'))}
         onRespond={onRespondDuel}
-      />
+      /> : null}
 
       {leaderboardEnabled && (leaderboard.data?.length ?? 0) > 1 ? (
         <Pressable
@@ -266,7 +268,7 @@ export default function FriendsScreen() {
         <View>
           <EmptyView
             title={friendCount === 0 ? t('feed.emptyNoFriendsTitle') : t('feed.emptyTitle')}
-            text={friendCount === 0 ? t('feed.emptyNoFriendsText') : t('feed.emptyText')}
+            text={friendCount === 0 ? t('feed.emptyNoFriendsText') : t('feed.emptyText', { hours: feedHours() })}
           />
           {friendCount === 0 ? (
             <View style={styles.emptyActions}>

@@ -56,7 +56,6 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
     ]).start();
     if (!mine) void react(quick);
   }
-  const compact = usePersonal('compact');
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -88,7 +87,7 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
         />
       </View>
 
-      <View style={[styles.print, compact && {maxWidth:270}]}>
+      <View style={styles.print}>
         <ProofPhoto onDoubleTap={likeByTap} onLongPress={emojiEnabled ? () => setPicking(true) : undefined} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
         <Animated.View pointerEvents="none" style={[styles.burst, { opacity: burst, transform: [{ scale: burst.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1.1] }) }] }]}>
           <Heart size={88} color={posterText.strong} fill={posterText.strong} strokeWidth={1.5} />

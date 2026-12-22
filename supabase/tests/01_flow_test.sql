@@ -11,6 +11,7 @@ insert into auth.users (id, email) values
 -- Badges give extra XP; this test checks the exact quest XP, so switch them off
 -- here (02_growth_admin_test.sql tests them).
 update public.feature_flags set enabled = false where key = 'achievements';
+update public.feature_flags set enabled = true where key in ('duels', 'own_events', 'community_challenges');
 
 do $$ begin
   assert (select count(*) from public.profiles) = 3, 'profiles created by trigger';

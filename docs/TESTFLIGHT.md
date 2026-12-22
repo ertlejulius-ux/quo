@@ -53,8 +53,10 @@ Regel bis zum Test: keine neuen Funktionen, nur Fehler beheben.
 4. Freund hinzufügen, Beitrag im Feed sehen, kommentieren, melden, blockieren.
 5. Push-Erinnerung kommt an.
 6. Wischen zwischen allen Tabs, Apple-Leiste auf iOS 26.
-7. Events: merken, eigenes Event, Vorschlag, Freigabe im Admin, Export in den Kalender.
-8. Konto löschen und neu anmelden.
+7. Events: Tag und Kategorie wechseln, merken, Export in den Kalender.
+8. Nach der ersten Quest: Frage nach Erinnerungen erscheint genau einmal.
+9. Beitrag eines Freundes nach 24 Stunden: weg aus Feed und Profil, beim Besitzer noch da.
+10. Konto löschen und neu anmelden.
 
 Bisher wurde die App nie auf einem echten Gerät außerhalb von Expo Go getestet. Die erste TestFlight-Version ist genau dafür da.
 

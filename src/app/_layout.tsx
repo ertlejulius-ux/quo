@@ -22,6 +22,9 @@ import { startSessionListener, useSessionStore } from '@/store/session';
 import '@/store/settings'; // loads the saved language setting
 import { layout, makeStyles, useColors } from '@/theme';
 
+// Expo Router shows this instead of a blank screen when a screen crashes.
+export { CrashScreen as ErrorBoundary } from '@/components/CrashScreen';
+
 // Keep the splash screen visible until login and profile are loaded.
 SplashScreen.preventAutoHideAsync();
 

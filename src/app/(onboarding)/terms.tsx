@@ -10,7 +10,6 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
 import { OnboardingLayout } from '@/components/OnboardingLayout';
-import { saveAvatar } from '@/lib/avatar';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
 import { useInviteStore } from '@/store/invite';
@@ -19,6 +18,9 @@ import { useFlag, useLinks } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { makeStyles, spacing } from '@/theme';
 import i18n from '@/i18n';
+
+// Everyone starts in the middle; the level can be changed under "edit profile".
+const START_LEVEL = 2;
 
 // Last step: accept the terms, then everything is sent in one go.
 export default function TermsScreen() {
@@ -29,36 +31,28 @@ export default function TermsScreen() {
   const links = useLinks();
   const invitesEnabled = useFlag('invites');
   const setPendingCode = useInviteStore((s) => s.setPendingCode);
-  const { courageLevel, cityId, displayName, username, avatarUri, inviteCode, acceptedTerms, setAcceptedTerms, sharePlaces } =
+  const { cityId, displayName, username, inviteCode, acceptedTerms, setAcceptedTerms, sharePlaces } =
     useOnboardingStore();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Someone opened this step directly (e.g. after restarting the app): go back to what is missing.
-  if (!courageLevel) return <Redirect href="/courage" />;
   if (!cityId) return <Redirect href="/city" />;
   if (!displayName.trim()) return <Redirect href="/name" />;
   if (!username) return <Redirect href="/username" />;
   if (sharePlaces === null) return <Redirect href="/places" />;
 
   async function onFinish() {
-    if (!userId || !courageLevel || !cityId) return;
+    if (!userId || !cityId) return;
     setBusy(true);
     setError(null);
     try {
-      if (avatarUri) {
-        try {
-          await saveAvatar(userId, avatarUri, null);
-        } catch {
-          // The avatar is optional: continue without it.
-        }
-      }
       // Redeemed automatically as soon as the app opens (see AppEffects).
       if (invitesEnabled && inviteCode.trim()) setPendingCode(inviteCode);
       await completeOnboarding({
         username: username.trim().toLowerCase(),
         displayName: displayName.trim(),
-        courageLevel,
+        courageLevel: START_LEVEL,
         cityId,
         language: i18n.language,
         acceptTerms: acceptedTerms,

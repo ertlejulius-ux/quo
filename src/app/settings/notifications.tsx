@@ -13,6 +13,7 @@ import { errorMessage } from '@/lib/errors';
 import { requestNotificationPermission } from '@/lib/notifications';
 import { registerForPush } from '@/lib/push';
 import { queryKeys } from '@/lib/queryClient';
+import { useFlag } from '@/store/remote';
 
 const CATEGORIES: NotificationCategory[] = ['social', 'friends', 'duels', 'nudges', 'news'];
 
@@ -21,6 +22,7 @@ export default function NotificationSettingsScreen() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const prefs = useNotificationPrefs();
+  const duelsEnabled = useFlag('duels');
 
   async function onToggle(category: NotificationCategory, value: boolean) {
     const previous = prefs.data;
@@ -48,7 +50,7 @@ export default function NotificationSettingsScreen() {
         <ErrorView error={prefs.error} onRetry={() => prefs.refetch()} />
       ) : (
         <Card>
-          {CATEGORIES.map((c) => (
+          {CATEGORIES.filter((c) => c !== 'duels' || duelsEnabled).map((c) => (
             <SettingsRow
               key={c}
               label={t(`settings.push.${c}`)}

@@ -14,6 +14,7 @@ import { campuses } from '@/lib/campus';
 import { cities } from '@/lib/cities';
 import { feedback } from '@/lib/haptics';
 import { kindColors } from '@/lib/tierColors';
+import { useFlag } from '@/store/remote';
 import { layout, makeStyles, spacing, useColors, radius } from '@/theme';
 
 import { AppText } from './AppText';
@@ -87,8 +88,10 @@ export function CategoryDial({ value, onChange }: { value: EventFilter; onChange
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
-  const at = filters.indexOf(value);
-  const turn = (by: number) => { feedback('tick'); onChange(filters[(at + by + filters.length) % filters.length]); };
+  const ownEvents = useFlag('own_events');
+  const shown = filters.filter((f) => f !== 'personal' || ownEvents);
+  const at = shown.indexOf(value);
+  const turn = (by: number) => { feedback('tick'); onChange(shown[(at + by + shown.length) % shown.length]); };
   return (
     <View style={styles.dial} accessible accessibilityRole="adjustable" accessibilityLabel={t('events.category')}
       accessibilityValue={{ text: t(`calendar.filter.${value}`) }}

@@ -15,7 +15,8 @@ import { ModalHeader } from '@/components/ModalHeader';
 import { ProofPhoto } from '@/components/ProofPhoto';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { TextField } from '@/components/TextField';
-import { useComments, useFeed } from '@/hooks/queries';
+import { useCompletion } from '@/api/photos';
+import { useComments } from '@/hooks/queries';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { formatPostTime } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
@@ -32,13 +33,13 @@ export default function CompletionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const userId = useUserId();
   const queryClient = useQueryClient();
-  const feed = useFeed();
+  const post = useCompletion(id);
   const comments = useComments(id);
   const safety = useSafetyActions();
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
 
-  const item = feed.data?.pages.flat().find((f) => f.completion_id === id);
+  const item = post.data;
 
   async function onSend() {
     if (!userId || !text.trim()) return;
@@ -92,15 +93,19 @@ export default function CompletionScreen() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <ModalHeader title={item?.quest_title ?? t('comments.title')} />
+          <ModalHeader title={item?.title ?? t('comments.title')} />
           {item ? (
-            <ProofPhoto backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+            <ProofPhoto backPath={item.back} frontPath={item.front} questTitle={item.title} />
           ) : null}
 
-          <AppText variant="heading" accessibilityRole="header">
-            {t('comments.title')}
-          </AppText>
-          {comments.isPending ? (
+          {post.isError ? null : (
+            <AppText variant="heading" accessibilityRole="header">
+              {t('comments.title')}
+            </AppText>
+          )}
+          {post.isError ? (
+            <ErrorView error={post.error} onRetry={() => post.refetch()} />
+          ) : comments.isPending ? (
             <LoadingView />
           ) : comments.isError ? (
             <ErrorView error={comments.error} onRetry={() => comments.refetch()} />
@@ -126,7 +131,7 @@ export default function CompletionScreen() {
           )}
         </ScrollView>
 
-        <View style={styles.inputRow}>
+        {item ? <View style={styles.inputRow}>
           <View style={styles.flex}>
             <TextField
               label={t('comments.inputLabel')}
@@ -145,7 +150,7 @@ export default function CompletionScreen() {
               accessibilityLabel={t('comments.send')}
             />
           </View>
-        </View>
+        </View> : null}
       </KeyboardAvoidingView>
       <ActionSheet
         visible={!!safety.sheet}

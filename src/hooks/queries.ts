@@ -93,7 +93,8 @@ export function useComments(completionId: string) {
 }
 
 export function useDuels() {
-  return useQuery({ queryKey: queryKeys.duels, queryFn: fetchDuels });
+  const enabled = useFlag('duels');
+  return useQuery({ queryKey: queryKeys.duels, queryFn: fetchDuels, enabled });
 }
 
 // Temporary image link for private photos. Cached for 50 minutes (links live 60).

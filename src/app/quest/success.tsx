@@ -1,4 +1,5 @@
 import { QuestStamp } from '@/components/QuestStamp';
+import { ReminderOffer } from '@/components/ReminderOffer';
 import { useLocalSearchParams } from 'expo-router';
 import { Share2 } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -119,6 +120,7 @@ export default function SuccessScreen() {
           {result.quest_title ? <AppText variant="secondary" style={styles.center}>{result.quest_title}</AppText> : null}
         </View>
 
+        <ReminderOffer />
         {result.together ? <ParticipationInbox proof={result.completion_id} /> : null}
         <Button variant="ghost" title={t(details ? 'success.less' : shareEnabled ? 'success.details' : 'success.detailsOnly')} onPress={() => setDetails(!details)} />
         {details && <>

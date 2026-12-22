@@ -50,6 +50,7 @@ select set_config('request.jwt.claim.sub', '90000000-0000-0000-0000-000000000001
 do $$ begin
   assert (select count(*) from public.get_friends_map()) = 1, 'only the place older than the delay shows';
   assert (select display_name from public.get_friends_map() limit 1) = 'Map 2';
+  assert (select latitude = 48.21 and longitude = 16.3725 from public.get_friends_map() limit 1), 'only the approximate place';
 end $$;
 
 select set_config('request.jwt.claim.sub', '90000000-0000-0000-0000-000000000003', false);

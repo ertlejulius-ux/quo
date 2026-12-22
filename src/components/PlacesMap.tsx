@@ -95,7 +95,7 @@ export function PlacesMap({ layer, interactive }: { layer: MapLayer; interactive
           coordinate={{ latitude: p.latitude, longitude: p.longitude }}
           pinColor={colors.warm}
           title={t('map.friendPlace', { name: p.display_name, date: day(p.quest_date) })}
-          description={t(`tiers.${p.tier}`)}
+          description={t(`tiers.${p.tier}`) + ' · ' + t('map.approx')}
         />
       ))}
     </MapView>

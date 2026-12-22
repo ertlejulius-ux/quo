@@ -1,37 +1,34 @@
 import { type Href, router } from 'expo-router';
 
+import { useFlag } from '@/store/remote';
 
 // One question per screen. The order is defined here, so adding or moving a step
 // only needs a change in this file (plus the screen itself).
 export type OnboardingStep =
   | 'age'
-  | 'courage'
   | 'city'
   | 'name'
   | 'username'
-  | 'photo'
   | 'invite'
-  | 'reminders'
   | 'places'
   | 'terms';
 
-const ORDER: OnboardingStep[] = ['age', 'city', 'courage', 'name', 'username', 'places', 'terms'];
+// Photo and courage level are set later in the profile, reminders are offered after the first quest.
+const ORDER: OnboardingStep[] = ['age', 'city', 'name', 'username', 'places', 'invite', 'terms'];
 
 const ROUTES: Record<OnboardingStep, Href> = {
   age: '/',
-  courage: '/courage',
   city: '/city',
   name: '/name',
   username: '/username',
-  photo: '/photo',
   invite: '/invite-code',
-  reminders: '/reminders',
   places: '/places',
   terms: '/terms',
 };
 
 export function useOnboardingSteps() {
-  const steps = ORDER;
+  const invites = useFlag('invites');
+  const steps = ORDER.filter((step) => step !== 'invite' || invites);
   return {
     steps,
     total: steps.length,

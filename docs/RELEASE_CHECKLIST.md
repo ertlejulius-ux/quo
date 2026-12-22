@@ -49,8 +49,7 @@ npx eas submit --profile production --platform android
 - [ ] Quest abschließen (Rück- und Frontfoto, Standort) → XP, Streak, Erfolgsscreen
 - [ ] Boss-Quest außerhalb des Radius → klare Fehlermeldung
 - [ ] Freund hinzufügen, Feed, Flamme, Kommentar, Melden, Blockieren
-- [ ] Duell starten und annehmen
-- [ ] Karte zeigt eigene Orte und entdeckte Bezirke
+- [ ] Karte zeigt eigene Orte; Orte von Freunden nur ungefähr (etwa 500 m) und nach 24 Stunden
 - [ ] Erinnerung um 10:00 und abends kommt an; nach erledigter Quest keine Abend-Erinnerung
 - [ ] Sprache Deutsch/Englisch, große Systemschrift, VoiceOver/TalkBack, „Bewegung reduzieren“
 - [ ] Flugmodus → Fehlermeldung mit „Erneut versuchen“

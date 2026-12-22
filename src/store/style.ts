@@ -20,7 +20,7 @@ export const stamps = [
   { de: 'Kompass', en: 'Compass', xp: 250 },
   { de: 'Krone', en: 'Crown', xp: 500 },
 ];
-const defaults = { ink: 0, stamp: 0, stories: true, compact: false, week: true, muted: true, quick: '❤️' };
+const defaults = { ink: 0, stamp: 0, stories: true, muted: true, quick: '❤️' };
 type Options = typeof defaults;
 type Store = { profiles: Record<string, Options>; edit: (id: string, patch: Partial<Options>) => void };
 const useStyles = create<Store>()(persist(set => ({

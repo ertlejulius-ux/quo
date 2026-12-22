@@ -23,6 +23,7 @@ import { useProfile, useSignedUrl } from '@/hooks/queries';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { formatDate, formatNumber } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
+import { useFlag } from '@/store/remote';
 import { type Colors, fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
 const statList = (colors: Colors): { key: StatName; color: string }[] => [
@@ -40,6 +41,8 @@ export default function UserProfileScreen() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const queryClient = useQueryClient();
+  const duelsEnabled = useFlag('duels');
+  const achievementsEnabled = useFlag('achievements');
   const profile = useProfile(id);
   const safety = useSafetyActions();
   const [busy, setBusy] = useState(false);
@@ -135,7 +138,7 @@ export default function UserProfileScreen() {
             style={styles.flex}
           />
         </View>
-      ) : p.relationship === 'friends' ? (
+      ) : p.relationship === 'friends' && duelsEnabled ? (
         <Button title={t('userProfile.challenge')} variant="secondary" onPress={() => router.push('/duel/new')} />
       ) : null}
 
@@ -180,7 +183,7 @@ export default function UserProfileScreen() {
             </View>
           ) : null}
 
-          {p.achievements?.length ? (
+          {achievementsEnabled && p.achievements?.length ? (
             <View style={styles.section}>
               <AppText variant="heading" accessibilityRole="header">
                 {t('achievements.title')}

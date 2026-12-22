@@ -1,13 +1,12 @@
 import { EmojiSheet } from '@/components/EmojiSheet';
 import { inks, useEditStyle, usePersonal } from '@/store/style';
 import { Check } from 'lucide-react-native';
-import { QuestStamp } from '@/components/QuestStamp';
 import { feedback, stopHaptics } from '@/lib/haptics';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { Alert, Linking, Switch, View } from 'react-native';
+import { Alert, Linking, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
@@ -17,7 +16,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
-import { ChoiceCard } from '@/components/ChoiceCard';
 import { SettingsRow } from '@/components/SettingsRow';
 import { SubScreen } from '@/components/SubScreen';
 import i18n from '@/i18n';
@@ -43,8 +41,7 @@ export default function SettingsScreen() {
   const quick = usePersonal('quick');
   const inkIndex = usePersonal('ink');
   const [picking, setPicking] = useState(false);
-  const flags = { stories: usePersonal('stories'), week: usePersonal('week'), compact: usePersonal('compact'), muted: usePersonal('muted') };
-  const [preview, setPreview] = useState(0);
+  const showStories = usePersonal('stories');
   const haptics = useSettingsStore(s => s.haptics);
   const themeMode = useSettingsStore((s) => s.themeMode);
   const setThemeMode = useSettingsStore((s) => s.setThemeMode);
@@ -138,16 +135,7 @@ export default function SettingsScreen() {
         <AppText variant="heading" accessibilityRole="header">
           {t('settings.appearance')}
         </AppText>
-        <View style={styles.choices} accessibilityRole="radiogroup">
-          {THEMES.map((m) => (
-            <ChoiceCard
-              key={m}
-              title={t(`settings.themes.${m}`)}
-              selected={themeMode === m}
-              onPress={() => setThemeMode(m)}
-            />
-          ))}
-        </View>
+        <SegmentedControl options={THEMES.map((m) => ({ value: m, label: t(`settings.themes.${m}`) }))} value={themeMode} onChange={setThemeMode} />
         <AppText variant="label" style={{ marginTop: spacing.sm }}>{t('settings.colorTitle')}</AppText>
         <View style={styles.swatches} accessibilityRole="radiogroup">
           {inks.map((ink, i) => {
@@ -166,40 +154,25 @@ export default function SettingsScreen() {
         </View>
         {emojiEnabled && <SettingsRow label={t('settings.quickReaction') + '  ' + quick} onPress={()=>setPicking(true)} />}
         {emojiEnabled && picking && <EmojiSheet selected={quick} close={()=>setPicking(false)} onSelect={glyph=>edit({quick:glyph})} />}
-        {(Object.keys(flags) as (keyof typeof flags)[]).filter(key => key !== 'stories' || storiesEnabled).map(key => (
-          <View key={key} style={{flexDirection:'row',alignItems:'center',gap:12,minHeight:44}}>
-            <AppText style={{flex:1}}>{t(`settings.personal.${key}`)}</AppText>
-            <Switch accessibilityLabel={t(`settings.personal.${key}`)} value={flags[key]} onValueChange={v=>edit({[key]:v})} />
-          </View>
-        ))}
-        <AppText variant="heading">{t('settings.haptics')}</AppText>
-        <SegmentedControl
-          options={(['off', 'soft', 'strong'] as const).map(value => ({ value, label: t(`settings.feedback.${value}`) }))}
-          value={haptics}
-          onChange={value => {
+        {storiesEnabled ? (
+          <SettingsRow label={t('settings.stories')} value={showStories} onValueChange={(v) => edit({ stories: v })} />
+        ) : null}
+        <SettingsRow
+          label={t('settings.haptics')}
+          value={haptics !== 'off'}
+          onValueChange={(on) => {
             stopHaptics();
-            useSettingsStore.getState().setHaptics(value);
-            setPreview(n => n + 1);
+            useSettingsStore.getState().setHaptics(on ? 'strong' : 'off');
+            if (on) feedback('tap');
           }}
         />
-        {preview > 0 && <View style={{ alignItems: 'center' }}><QuestStamp key={preview} /></View>}
-        <Button cue="none" variant="ghost" title={t('settings.previewStamp')} onPress={() => setPreview(n => n + 1)} />
       </Card>
 
       <Card>
         <AppText variant="heading" accessibilityRole="header">
           {t('settings.language')}
         </AppText>
-        <View style={styles.choices} accessibilityRole="radiogroup">
-          {LANGUAGES.map((l) => (
-            <ChoiceCard
-              key={l}
-              title={t(`settings.languages.${l}`)}
-              selected={language === l}
-              onPress={() => onChangeLanguage(l)}
-            />
-          ))}
-        </View>
+        <SegmentedControl options={LANGUAGES.map((l) => ({ value: l, label: t(`settings.languages.${l}`) }))} value={language} onChange={onChangeLanguage} />
       </Card>
 
       <Card>
@@ -255,9 +228,6 @@ const useStyles = makeStyles((colors) => ({
   swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   swatch: { width: 48, height: 48, borderRadius: 24, borderWidth: 2, padding: 3 },
   swatchInner: { flex: 1, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  choices: {
-    gap: spacing.sm,
-  },
   version: {
     textAlign: 'center',
     color: colors.muted,

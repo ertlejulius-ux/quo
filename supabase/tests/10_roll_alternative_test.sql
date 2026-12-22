@@ -2,6 +2,10 @@
 \set ON_ERROR_STOP 1
 reset role;
 
+do $$ begin
+  assert private.cfg_int('quests.rolls_per_day', 0) = 1, 'one roll by default';
+end $$;
+update public.app_config set value = '3' where key = 'quests.rolls_per_day';
 insert into auth.users (id, email) values ('a0000000-0000-0000-0000-000000000001', 'roll1@test.local');
 set role authenticated;
 select set_config('request.jwt.claim.sub', 'a0000000-0000-0000-0000-000000000001', false);
@@ -17,7 +21,7 @@ declare
 begin
   t0 := public.get_today('de');
   assert (t0 ->> 'alt_rolls')::int = 0, 'nothing rolled yet';
-  assert (t0 ->> 'alt_rolls_left')::int = 3, 'three rolls by default';
+  assert (t0 ->> 'alt_rolls_left')::int = 3, 'three rolls when set to three';
 
   t1 := public.roll_alternative('de');
   assert (t1 ->> 'alt_rolls')::int = 1;

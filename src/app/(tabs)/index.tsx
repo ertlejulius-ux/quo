@@ -1,4 +1,3 @@
-import { usePersonal } from '@/store/style';
 import { feedback } from '@/lib/haptics';
 import { SuggestQuest } from '@/components/SuggestQuest';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -37,7 +36,6 @@ import { layout, spacing, useColors } from '@/theme';
 
 export default function TodayScreen() {
   const { t } = useTranslation();
-  const showWeek = usePersonal('week');
   const lang = useLanguage();
   const queryClient = useQueryClient();
   const today = useToday();
@@ -112,6 +110,8 @@ export default function TodayScreen() {
         queryClient.invalidateQueries({ queryKey: queryKeys.today(lang) }),
         progress.refetch(),
         queryClient.invalidateQueries({ queryKey: ['feed'] }),
+        queryClient.invalidateQueries({ queryKey: ['recentPhotos'] }),
+        queryClient.invalidateQueries({ queryKey: ['myPhotos'] }),
       ]);
     } catch (e) {
       Alert.alert(errorMessage(e));
@@ -204,7 +204,7 @@ export default function TodayScreen() {
         <>
           {photo.data ? (
             <>
-              {showWeek && p?.week && <WeekBar week={p.week} today={d.date} />}
+              {p?.week && <WeekBar week={p.week} today={d.date} />}
               <View style={{ width: '100%', maxWidth: 315, alignSelf: 'center', gap: spacing.sm }}>
                 <ProofPhoto backPath={photo.data.photo_back_path} frontPath={photo.data.photo_front_path}
                   questTitle={slot === 'easy' ? d.easy.title : d.main.title} />

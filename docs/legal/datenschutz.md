@@ -38,24 +38,23 @@ Einen Datenschutzbeauftragten müssen wir nicht bestellen.
 
 ### 3.4 Quest-Fotos, Kommentare und Reaktionen
 - **Daten:** das Foto und das Selfie zum Abschluss einer Quest, Datum, die Quest, Markierungen von Freunden, Kommentare und Reaktionen.
-- **Wer es sieht:** nur deine Freunde. Wenn du einen Inhalt teilst (zum Beispiel als Bild in eine andere App), entscheidest du das selbst.
+- **Wer es sieht:** nur deine Freunde, und zwar 24 Stunden lang. Danach siehst nur noch du den Beitrag mit Fotos und Kommentaren. Unser Moderationsteam kann gemeldete Beiträge prüfen. Wenn du einen Inhalt teilst (zum Beispiel als Bild in eine andere App), entscheidest du das selbst.
 - **Speicherung:** Fotos liegen in einem nicht öffentlichen Speicher und werden nur über Links ausgeliefert, die nach einer Stunde ablaufen.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 - **Bitte beachte:** Auf Fotos dürfen fremde Menschen höchstens im Hintergrund zu sehen sein (siehe Nutzungsbedingungen).
 
 ### 3.5 Standort
 - **Wann:** nur in dem Moment, in dem du eine Quest mit festem Ort abschließt, und nur mit deiner Erlaubnis in den iPhone- bzw. Android-Einstellungen. Kein Tracking im Hintergrund.
-- **Was wir speichern:** den Ort deines Quest-Fotos, auf etwa 100 Meter gerundet, und den Bezirk.
+- **Was wir speichern:** den Ort deines Quest-Fotos, auf etwa 100 Meter gerundet, und den Bezirk. Freunden zeigen wir davon höchstens einen gröberen Punkt, auf etwa 500 Meter genau.
 - **Wer es sieht:** du auf deiner eigenen Karte. Deine Freunde nur, wenn du „Orte mit Freunden teilen“ einschaltest. Dann erscheinen deine Orte frühestens 24 Stunden später, nie live. Ausschalten blendet sie sofort wieder aus.
 - **Rechtsgrundlage:** Prüfung am Quest-Ort: Vertrag (lit. b). Teilen mit Freunden: deine Einwilligung (lit. a), jederzeit widerrufbar.
 
-### 3.6 Freunde, Duelle und Einladungen
-- **Daten:** wer mit wem befreundet ist, offene Anfragen, Blockierungen, Duelle, Einladungscodes.
+### 3.6 Freunde und Einladungen
+- **Daten:** wer mit wem befreundet ist, offene Anfragen, Blockierungen, Einladungscodes.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 
 ### 3.7 Events
-- **Eigene Events** speichern wir nicht: Sie bleiben nur auf deinem Gerät. Dasselbe gilt für gemerkte Events.
-- **Vorgeschlagene Events** (Titel, Zeit, Ort, Link, Stadt) speichern wir mit deinem Konto. Nach Freigabe sehen alle Mitglieder deiner Stadt das Event, aber nicht, wer es vorgeschlagen hat.
+- **Gemerkte Events** speichern wir nicht: Sie bleiben nur auf deinem Gerät.
 - **Event-Kalender von Dritten:** Die App lädt öffentliche Veranstaltungskalender direkt von den Webseiten der Veranstalter. Dabei sieht der jeweilige Anbieter deine IP-Adresse, wie bei jedem Website-Besuch.
 - **Kalender auf deinem Gerät:** Nur wenn du es willst, trägt die App gemerkte Events in deinen Kalender ein. Wir lesen deinen Kalender nicht aus.
 - **Rechtsgrundlage:** Vertrag (lit. b).

@@ -11,9 +11,8 @@ Anbieter: Julius Ertle, Richard-Wagner-Straße 12, 9500 Villach, Österreich, er
 5. **Melden und Blockieren.** Jeder Beitrag, jeder Kommentar und jedes Profil kann gemeldet und blockiert werden. Gemeldete Inhalte werden sofort ausgeblendet und von uns in der Regel innerhalb von 24 Stunden geprüft.
 6. **Sicherheit unterwegs.** Quests sind freiwillig. Achte auf Verkehr und Regeln vor Ort, betritt keine gesperrten oder privaten Bereiche und bring dich und andere nicht in Gefahr.
 7. **Deine Inhalte.** Deine Fotos und Texte bleiben deine. Du erlaubst uns, sie in der App so anzuzeigen, wie du es einstellst (Freunde, Karte), und sie zur Moderation zu prüfen.
-8. **Vorgeschlagene Events.** Was du als Event vorschlägst, darf nach Freigabe allen Mitgliedern deiner Stadt gezeigt werden. Wir dürfen Vorschläge ablehnen.
-9. **Konto.** Du kannst dein Konto jederzeit in den Einstellungen löschen. Wir können Konten bei Verstößen sperren oder löschen.
-10. **Haftung.** Wir haften nur für Vorsatz und grobe Fahrlässigkeit, soweit gesetzlich zulässig.
-11. **Recht.** Es gilt österreichisches Recht. Zwingende Verbraucherschutzrechte bleiben unberührt.
+8. **Konto.** Du kannst dein Konto jederzeit in den Einstellungen löschen. Wir können Konten bei Verstößen sperren oder löschen.
+9. **Haftung.** Wir haften nur für Vorsatz und grobe Fahrlässigkeit, soweit gesetzlich zulässig.
+10. **Recht.** Es gilt österreichisches Recht. Zwingende Verbraucherschutzrechte bleiben unberührt.
 
 Stand: 22. Dezember 2026

@@ -44,6 +44,11 @@ export function shareDelayHours() {
   return getConfig<number>('map.share_delay_hours', 24);
 }
 
+// Hours friends can see a post (the server enforces it).
+export function feedHours() {
+  return getConfig<number>('feed.visible_hours', 24);
+}
+
 export function usePlaceSharing() {
   const user = useUserId();
   return useQuery({ queryKey: ['placeSharing', user], queryFn: fetchPlaceSharing, enabled: !!user });

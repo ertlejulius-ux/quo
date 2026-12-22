@@ -74,7 +74,7 @@
   },
   "welcome": {
     "headline": "Raus. Jeden Tag.",
-    "text": "Eine kleine Quest pro Tag in deiner Stadt. Mit Foto beweisen, Streak halten, Freunde battlen.",
+    "text": "Eine kleine Quest pro Tag in deiner Stadt. Foto machen, Streak halten, Freunde mitnehmen.",
     "start": "Los geht's"
   },
   "signIn": {
@@ -112,12 +112,6 @@
       "title": "Such dir einen Benutzernamen aus",
       "subtitle": "Damit dich Freunde finden. Ändern geht später nicht mehr, also lieber keinen, den du nächsten Monat peinlich findest."
     },
-    "photo": {
-      "title": "Ein Foto von dir?",
-      "subtitle": "Dann erkennen dich deine Freunde schneller. Muss aber nicht sein.",
-      "choose": "Foto auswählen",
-      "change": "Anderes Foto"
-    },
     "invite": {
       "title": "Hat dich jemand eingeladen?",
       "subtitle": "Dann trag den Code ein. Ihr bekommt beide Bonus-XP.",
@@ -127,7 +121,8 @@
     "reminders": {
       "title": "Sollen wir dich erinnern?",
       "subtitle": "Einmal am Tag um 10 Uhr und abends, wenn dein Streak wackelt. Mehr nicht.",
-      "allow": "Erinnerungen erlauben"
+      "allow": "Erinnerungen erlauben",
+      "notNow": "Nicht jetzt"
     },
     "terms": {
       "title": "Fast geschafft",
@@ -297,7 +292,7 @@
     "introCta": "Kamera öffnen",
     "introPhotos": "Du machst ein Live-Foto vom Ort und ein Selfie. Fotos aus der Galerie zählen nicht. Fotografiere den Ort, nicht fremde Personen.",
     "locationNote": "Für diese Quest prüfen wir kurz, ob du vor Ort bist.",
-    "audience": "Nur deine Freunde sehen den Beitrag.",
+    "audience": "Nur deine Freunde sehen den Beitrag, und nur für {{hours}} Stunden. Danach siehst nur noch du ihn.",
     "progress": "{{step}} von 2",
     "retakePlace": "Ortsfoto neu",
     "retakeSelfie": "Selfie neu",
@@ -395,8 +390,8 @@
     "commentsA11y_other": "{{count}} Kommentare",
     "openComments": "Kommentare ansehen",
     "loadMore": "Mehr laden",
-    "emptyTitle": "Du bist heute zuerst da.",
-    "emptyText": "Hier erscheinen die Fotos deiner Freunde.",
+    "emptyTitle": "Gerade ist es ruhig hier.",
+    "emptyText": "Hier siehst du die Quests deiner Freunde von den letzten {{hours}} Stunden.",
     "emptyNoFriendsTitle": "Noch niemand hier",
     "emptyNoFriendsText": "Such nach einem Benutzernamen oder teile deinen Einladungslink.",
     "openProfileA11y": "Profil von {{name}} öffnen",
@@ -471,7 +466,8 @@
     "emptyFriends": "Noch keine Orte von Freunden. Sie erscheinen, wenn Freunde teilen.",
     "settings": "Einstellungen",
     "open": "Karte öffnen",
-    "openHint": "Öffnet die Karte im Vollbild zum Verschieben und Zoomen."
+    "openHint": "Öffnet die Karte im Vollbild zum Verschieben und Zoomen.",
+    "approx": "ungefährer Ort"
   },
   "profile": {
     "title": "Profil",
@@ -496,16 +492,18 @@
     "glanceMonth": "Quests im {{month}}",
     "toNextLevel": "Noch {{xp}} XP bis Level {{level}}",
     "freezesShort": "{{count}}/{{max}} Streak-Schutz",
-    "lastWeek": "Letzte 7 Tage"
+    "week": "Deine letzten 7 Tage",
+    "todayOpen": "Heute noch offen",
+    "photosTitle": "Alle deine Fotos",
+    "photosNote": "Nur du siehst sie. Freunde sehen einen Beitrag {{hours}} Stunden lang.",
+    "photosEmpty": "Nach deiner ersten Quest liegen deine Fotos hier.",
+    "detailsTitle": "Details",
+    "streakLabel_one": "{{count}} Tag Streak",
+    "streakLabel_other": "{{count}} Tage Streak",
+    "dayA11yOpen": "{{day}}: keine Quest"
   },
   "settings": {
-    "previewStamp": "Questabschluss testen",
-    "haptics": "Haptik",
-    "feedback": {
-      "off": "Aus",
-      "soft": "Sanft",
-      "strong": "Stark"
-    },
+    "haptics": "Vibration",
     "title": "Einstellungen",
     "profileSection": "Profil",
     "editProfile": "Profil bearbeiten",
@@ -517,7 +515,7 @@
     "blockedEmpty": "Du hast niemanden blockiert.",
     "language": "Sprache",
     "languages": {
-      "system": "Wie am Gerät",
+      "system": "Automatisch",
       "de": "Deutsch",
       "en": "English"
     },
@@ -550,22 +548,17 @@
     },
     "appearance": "Darstellung",
     "themes": {
-      "system": "Wie am Gerät",
+      "system": "Automatisch",
       "light": "Hell",
       "dark": "Dunkel"
     },
     "shop": "XP-Shop",
     "quickReaction": "Schnellreaktion",
-    "personal": {
-      "stories": "Stories im Feed",
-      "week": "Woche auf Heute",
-      "compact": "Kleinere Feed-Fotos",
-      "muted": "Videos stumm starten"
-    },
     "sharePlaces": "Orte mit Freunden teilen",
-    "sharePlacesText": "Freunde sehen, wo du Quests gemacht hast. Gerundet auf etwa 100 m und erst nach {{hours}} Stunden. Nur für angenommene Freunde.",
+    "sharePlacesText": "Freunde sehen ungefähr, wo du Quests gemacht hast: auf etwa 500 m genau und erst nach {{hours}} Stunden. Nur für angenommene Freunde.",
     "sharePlacesFailed": "Das hat nicht geklappt. Versuch es später noch einmal.",
-    "colorTitle": "Farbe der App"
+    "colorTitle": "Farbe der App",
+    "stories": "Stories im Feed"
   },
   "notifications": {
     "channelName": "Erinnerungen",
@@ -1284,7 +1277,7 @@
     "title": "Orte mit Freunden teilen?",
     "subtitle": "Das ist eine wichtige Entscheidung. Du kannst sie jederzeit in den Einstellungen ändern.",
     "whatTitle": "Was geteilt wird",
-    "what": "Der Ort, an dem du eine Quest abschließt. Auf etwa 100 Meter gerundet, mit Datum und Schwierigkeit der Quest.",
+    "what": "Ungefähr, wo du eine Quest abgeschlossen hast, auf etwa 500 Meter genau. Dazu Datum und Schwierigkeit der Quest.",
     "whoTitle": "Wer es sieht",
     "who": "Nur Freunde, die du angenommen hast. Niemand sonst und nie öffentlich.",
     "whenTitle": "Wann",
@@ -1360,7 +1353,7 @@
     "pending": "Wird geprüft",
     "deleteMine": "Löschen",
     "week": "Meine Woche",
-    "weekEmpty": "Diese Woche ist noch leer. Merk dir Events mit dem Lesezeichen oder füg eigene hinzu.",
+    "weekEmpty": "Diese Woche ist noch leer. Merk dir Events mit dem Lesezeichen.",
     "exportCalendar": "In meinen Kalender eintragen",
     "exportFile": "Als Kalender-Datei teilen",
     "exportDone_one": "1 Event eingetragen.",
@@ -1374,5 +1367,10 @@
     "position": "{{index}} von {{count}}",
     "category": "Kategorie",
     "details": "Details"
+  },
+  "crash": {
+    "title": "Da ist etwas schiefgelaufen.",
+    "text": "Lad die Seite neu. Wenn es wieder passiert, schließ die App und öffne sie nochmal.",
+    "reload": "Neu laden"
   }
 }
