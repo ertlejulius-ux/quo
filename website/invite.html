@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Einladung zu quo</title>
+<title>Einladung</title>
 <meta name="description" content="Jeden Tag eine kleine Quest in deiner Stadt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,14 +29,13 @@
 </head>
 <body>
 <main>
-  <div class="logo" aria-label="quo">quo</div>
-  <h1>Du wurdest zu quo eingeladen</h1>
+  <h1>Du wurdest eingeladen</h1>
   <p>Jeden Tag eine kleine Quest in Wien oder Graz. Foto machen, Streak halten, mit Freunden Duelle gewinnen.</p>
   <div id="codeBox" class="hidden">
     <div class="code" id="code" aria-live="polite"></div>
   </div>
   <p class="label hidden" id="codeHint">Gib diesen Code bei der Anmeldung ein. Ihr bekommt beide Bonus-XP.</p>
-  <a class="button" id="open" href="quo://">In der App öffnen</a>
+  <a class="button" id="open" href="tagesquest://">In der App öffnen</a>
   <a class="button secondary" id="ios" href="#">App Store</a>
   <a class="button secondary" id="android" href="#">Google Play</a>
   <button type="button" id="copy" class="hidden">Code kopieren</button>
@@ -44,7 +43,7 @@
 <script>
   const STORE = {
     ios: 'https://apps.apple.com/',
-    android: 'https://play.google.com/store/apps/details?id=at.quoapp.quo',
+    android: 'https://play.google.com/store/apps/details?id=at.tagesquest.app',
   };
   const params = new URLSearchParams(location.search);
   const raw = params.get('c') || location.hash.slice(1) || '';
@@ -60,7 +59,7 @@
     copy.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(code); copy.textContent = 'Kopiert'; } catch (e) {}
     });
-    const deepLink = 'quo://invite/' + encodeURIComponent(code);
+    const deepLink = 'tagesquest://invite/' + encodeURIComponent(code);
     document.getElementById('open').href = deepLink;
     // Try to open the app right away (works when it is installed).
     setTimeout(() => { location.href = deepLink; }, 300);

@@ -28,7 +28,7 @@ export function AnnouncementBanner({ announcement, index = 0 }: { announcement: 
   function onCta() {
     if (!a.cta_url) return;
     if (/^https?:\/\//.test(a.cta_url)) WebBrowser.openBrowserAsync(a.cta_url).catch(() => {});
-    else router.push(a.cta_url.replace(/^quo:\/\//, '/') as Href);
+    else router.push(a.cta_url.replace(/^tagesquest:\/\//, '/') as Href);
   }
 
   return (

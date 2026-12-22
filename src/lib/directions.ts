@@ -1,4 +1,4 @@
-// Omit the origin so Maps can determine it without sharing it with Quo.
+// Omit the origin so Maps can determine it without sharing it with the app.
 export function walkingRoute(destination: string, ios: boolean) {
   const target = encodeURIComponent(destination);
   return ios

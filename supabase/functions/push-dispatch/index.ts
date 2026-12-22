@@ -40,7 +40,7 @@ const TEXTS: Record<Lang, Record<string, { title: string; body: string }>> = {
     referral_reward: { title: '+{xp} XP', body: '{name} hat die erste Quest geschafft.' },
     achievement: { title: 'Neues Badge', body: '{badge}' },
     challenge_reached: { title: 'Ziel erreicht', body: 'Eure Stadt hat das gemeinsame Ziel geschafft. Hol dir deine XP.' },
-    broadcast: { title: 'quo', body: '' },
+    broadcast: { title: 'Neuigkeiten', body: '' },
   },
   en: {
     friend_request: { title: 'New friend request', body: '{name} wants to be your friend.' },
@@ -56,7 +56,7 @@ const TEXTS: Record<Lang, Record<string, { title: string; body: string }>> = {
     referral_reward: { title: '+{xp} XP', body: '{name} finished their first quest.' },
     achievement: { title: 'New badge', body: '{badge}' },
     challenge_reached: { title: 'Goal reached', body: 'Your city reached the community goal. Collect your XP.' },
-    broadcast: { title: 'quo', body: '' },
+    broadcast: { title: 'News', body: '' },
   },
 };
 
@@ -120,7 +120,7 @@ Deno.serve(async (req) => {
       const base = TEXTS[lang][row.type] ?? TEXTS[lang].broadcast;
       const d = row.data ?? {};
       const vars = {
-        name: row.actor_name ?? 'quo',
+        name: row.actor_name ?? (lang === 'de' ? 'Jemand' : 'Someone'),
         xp: String(d.xp ?? ''),
         quest: String(d.quest_title ?? ''),
         comment: String(d.preview ?? d.body ?? '').slice(0, 120),

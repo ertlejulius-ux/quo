@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Quo",
-    "slug": "quo",
-    "scheme": "quo",
+    "name": "App",
+    "slug": "tagesquest",
+    "scheme": "tagesquest",
     "version": "1.0.0",
     "runtimeVersion": {
       "policy": "appVersion"
@@ -16,7 +16,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "at.quoapp.quo",
+      "bundleIdentifier": "at.tagesquest.app",
       "usesAppleSignIn": true,
       "config": {
         "usesNonExemptEncryption": false
@@ -30,7 +30,7 @@
       }
     },
     "android": {
-      "package": "at.quoapp.quo",
+      "package": "at.tagesquest.app",
       "adaptiveIcon": {
         "backgroundColor": "#1F3A2B",
         "foregroundImage": "./assets/android-icon-foreground.png",

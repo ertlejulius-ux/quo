@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { LoadingView } from '@/components/StateViews';
 import { useInviteStore } from '@/store/invite';
 
-// Opened by an invite link: quo://invite/AB3C9DE
+// Opened by an invite link: tagesquest://invite/AB3C9DE
 // We keep the code and continue to the normal start. After sign-up and
 // onboarding (or right away, if already logged in) it is redeemed.
 export default function InviteLinkScreen() {

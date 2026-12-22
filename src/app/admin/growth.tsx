@@ -43,7 +43,7 @@ function Metric({ id, value, cohort, goal, direction }: MetricProps) {
   );
 }
 
-// The five numbers that show whether Quo works. Targets are rules of thumb,
+// The five numbers that show whether the app works. Targets are rules of thumb,
 // not facts: adjust them as soon as real data exists.
 export default function AdminGrowth() {
   const styles = useStyles();

@@ -1,4 +1,4 @@
-# Quo design spec: a pocket field journal for the city
+# Design spec: a pocket field journal for the city
 
 Short on purpose. The code is the source of truth. Tokens live in `src/theme/colors.ts` (Moos, light and dark), nothing in this document replaces them.
 

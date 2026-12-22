@@ -14,7 +14,7 @@ import type {
   Today,
 } from './types';
 
-// Everything that makes Quo grow: invites, nudges, leaderboards, badges,
+// Everything that makes the app grow: invites, nudges, leaderboards, badges,
 // community challenges and the notification inbox.
 
 // ---------- Quest of the day ----------

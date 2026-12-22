@@ -1,6 +1,6 @@
 # Admin-Bereich und schnelle Updates
 
-Fast alles in Quo lässt sich ändern, ohne eine neue App-Version in die Stores zu bringen:
+Fast alles in der App lässt sich ändern, ohne eine neue App-Version in die Stores zu bringen:
 Texte, Quests, Belohnungen, Funktionen, Banner, Events und Push-Nachrichten.
 Das meiste davon geht direkt in der App unter **Einstellungen → Admin**.
 
@@ -192,9 +192,9 @@ Nutzer wählen in **Einstellungen → Push-Benachrichtigungen**, welche Arten si
 Jeder Nutzer hat einen Einladungscode. Der Link lautet `share.invite_base_url` + Code.
 
 - `website/invite.html` ist eine fertige Landingpage. Sie liest `?c=CODE`, öffnet die App
-  über `quo://invite/CODE` und zeigt sonst die Store-Links.
+  über `tagesquest://invite/CODE` und zeigt sonst die Store-Links.
 - Hoste den Ordner `website/` (z. B. GitHub Pages, Netlify) und setze dann in der
-  Konfiguration `share.invite_base_url` auf z. B. `"https://quo.example/invite.html?c="`.
+  Konfiguration `share.invite_base_url` auf z. B. `"https://example.com/invite.html?c="`.
 - Store-Links in der Seite (`STORE` im Skript) anpassen.
 
 Wer über einen Link kommt, bekommt den Code automatisch eingetragen. Belohnt wird erst,

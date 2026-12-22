@@ -12,7 +12,7 @@ Regel bis zum Test: keine neuen Funktionen, nur Fehler beheben.
 
 ## Was im Code erledigt ist
 
-- Bundle-ID `at.quoapp.quo`, Version 1.0.0, Build-Nummer zählt EAS automatisch hoch.
+- Bundle-ID `at.tagesquest.app`, Version 1.0.0, Build-Nummer zählt EAS automatisch hoch.
 - Sign in with Apple ist eingebaut (Pflicht, weil es Google-Login gibt).
 - Konto löschen in den Einstellungen (Pflicht bei Apple).
 - Melden, Blockieren, Moderation im Admin (Pflicht für Apps mit Nutzerfotos).
@@ -60,11 +60,11 @@ Bisher wurde die App nie auf einem echten Gerät außerhalb von Expo Go getestet
 
 ## Merkliste: offen, sobald der Name feststeht (Stand 22. Dezember 2026)
 
-Der Reihe nach. Bis dahin pausiert der Weg zu TestFlight.
+Der Reihe nach. Der Test kann auch ohne endgültigen Namen starten. Auf dem Handy steht bis dahin „App“.
 
 1. [ ] Finalen Namen festlegen (App Store, Marken bei EUIPO und österreichischem Patentamt, Domain, Instagram und TikTok prüfen)
 2. [ ] Namen im Projekt ändern: `app.json` (Name, Slug, Scheme, Bundle-ID, Android-Paket), Berechtigungstexte, App-Texte, Einladungslinks, Rechtstexte
-3. [ ] Bundle-ID entscheiden, bevor die App in App Store Connect angelegt wird. Nach dem ersten Upload lässt sie sich nicht mehr ändern. Die Schritte oben nennen noch `at.quoapp.quo`
+3. [x] Neutrale Bundle-ID `at.tagesquest.app` eingestellt. Sie bleibt für immer, der sichtbare Name nicht
 4. [ ] Domain kaufen, eigene Kontaktadresse anlegen
 5. [ ] E-Mail-Versand von Gmail auf Brevo umstellen (vor dem Test mit Uni-Leuten), danach Abschnitt 4 der Datenschutzerklärung anpassen
 6. [ ] Vertrag zur Auftragsverarbeitung (DPA) im Supabase-Dashboard abschließen

@@ -10,8 +10,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const projectId = process.env.EAS_PROJECT_ID ?? config.extra?.eas?.projectId;
   return {
     ...config,
-    name: config.name ?? 'Quo',
-    slug: config.slug ?? 'quo',
+    name: config.name ?? 'App',
+    slug: config.slug ?? 'tagesquest',
     updates: {
       ...config.updates,
       ...(projectId ? { url: `https://u.expo.dev/${projectId}` } : {}),

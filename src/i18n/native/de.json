@@ -1,8 +1,10 @@
 {
   "ios": {
-    "CFBundleDisplayName": "Quo",
-    "NSCameraUsageDescription": "Quo braucht die Kamera für das Live-Foto, mit dem du deine Quest beweist.",
-    "NSLocationWhenInUseUsageDescription": "Quo prüft einmalig, ob du am Quest-Ort bist. Dein Standort wird anderen nie angezeigt.",
-    "NSPhotoLibraryUsageDescription": "Quo lässt dich ein Profilbild auswählen. Quest-Beweise kommen immer aus der Live-Kamera."
+    "CFBundleDisplayName": "App",
+    "NSCameraUsageDescription": "Die App braucht die Kamera für das Live-Foto, mit dem du eine Quest abschließt.",
+    "NSLocationWhenInUseUsageDescription": "Die App prüft beim Abschluss einer Quest, ob du am Quest-Ort bist. Freunde sehen deinen Ort nur, wenn du das in den Einstellungen erlaubst.",
+    "NSPhotoLibraryUsageDescription": "Die App lässt dich ein Profilbild aus deinen Fotos wählen. Quest-Fotos kommen immer live von der Kamera.",
+    "NSCalendarsUsageDescription": "Die App trägt Events, die du dir gemerkt hast, auf deinen Wunsch in deinen Kalender ein.",
+    "NSCalendarsFullAccessUsageDescription": "Die App trägt Events, die du dir gemerkt hast, auf deinen Wunsch in deinen Kalender ein."
   }
 }

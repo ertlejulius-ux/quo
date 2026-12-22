@@ -1,4 +1,4 @@
-# Quo
+# App (noch ohne Namen)
 
 Jeden Tag eine kleine Quest in deiner Stadt (Wien oder Graz). Du beweist sie mit
 einem Live-Foto und einem Standort-Check, hältst deinen Streak, sammelst XP und
@@ -65,14 +65,14 @@ Alles dazu in **[`docs/ADMIN.md`](docs/ADMIN.md)**.
    Der Service-Key kommt **nie** in die App.
 
 4. **Authentication → URL Configuration**
-   - Site URL: `quo://`
-   - Redirect URLs: `quo://**` und `exp://**` (das zweite nur zum Testen in Expo Go)
+   - Site URL: `tagesquest://`
+   - Redirect URLs: `tagesquest://**` und `exp://**` (das zweite nur zum Testen in Expo Go)
 
 5. **Authentication → Providers**
    - **Email**: aktivieren. Unter *Email Templates → Magic Link* muss der Code drinstehen,
-     z. B. `Dein Quo-Code: {{ .Token }}`. Die App fragt einen 6-stelligen Code ab, keinen Link.
+     z. B. `Dein Code: {{ .Token }}`. Die App fragt einen 6-stelligen Code ab, keinen Link.
    - **Apple**: Services-ID, Team-ID, Key-ID und Key aus dem Apple-Developer-Konto eintragen.
-     Bei *Client IDs* die Bundle-ID (`at.quoapp.quo`) eintragen. Zum Testen in Expo Go
+     Bei *Client IDs* die Bundle-ID (`at.tagesquest.app`) eintragen. Zum Testen in Expo Go
      zusätzlich `host.exp.Exponent`.
    - **Google**: OAuth-Client (Typ *Web application*) in der Google Cloud Console anlegen,
      Client-ID und Secret eintragen. Als Redirect-URI in Google die Callback-URL von Supabase
@@ -161,7 +161,7 @@ siehe `assets/geo/README.md`.
 ## Offene Platzhalter vor dem Release
 
 Siehe `docs/RELEASE_CHECKLIST.md`. Kurz:
-- Bundle-ID `at.quoapp.quo` festlegen
+- Bundle-ID `at.tagesquest.app` festlegen
 - AGB, Datenschutz und Support-Links in `src/config/links.ts`
 - echte Bezirks-Polygone
 - Google-Maps-Key für Android

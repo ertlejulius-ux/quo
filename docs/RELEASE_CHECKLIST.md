@@ -2,7 +2,7 @@
 
 ## 1. Vorher entscheiden
 
-- [ ] **Bundle-ID / Package-Name**: `at.quoapp.quo` ist ein Platzhalter (`app.json`, iOS und Android).
+- [ ] **Bundle-ID / Package-Name**: `at.tagesquest.app` (neutral) (`app.json`, iOS und Android).
       Nach dem ersten Store-Upload nicht mehr änderbar.
 - [ ] **Rechtliche Seiten** online stellen und eintragen (Admin → Konfiguration → `links`,
       Fallback in `src/config/links.ts`):

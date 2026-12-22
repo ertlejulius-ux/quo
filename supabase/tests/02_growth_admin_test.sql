@@ -533,7 +533,7 @@ begin
           where q ->> 'slug' = 'easy-new-street') = 12;
 
   n := public.admin_send_broadcast('{"de": "Neue Quests!", "en": "New quests!"}', '{"de": "Schau rein."}',
-                                   'vienna', 'quo://');
+                                   'vienna', 'tagesquest://');
   assert n >= 4, 'broadcast recipients ' || n;
   assert (public.get_notifications('en') -> 0 -> 'data' ->> 'title') = 'New quests!';
 end $$;

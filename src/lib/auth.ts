@@ -48,8 +48,8 @@ export async function signInWithApple(): Promise<boolean> {
 
 // Returns false if the user closed the browser.
 export async function signInWithGoogle(): Promise<boolean> {
-  // In Expo Go this is exp://..., in the real app quo://auth/callback
-  const redirectTo = makeRedirectUri({ scheme: 'quo', path: 'auth/callback' });
+  // In Expo Go this is exp://..., in the real app tagesquest://auth/callback
+  const redirectTo = makeRedirectUri({ scheme: 'tagesquest', path: 'auth/callback' });
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: { redirectTo, skipBrowserRedirect: true },

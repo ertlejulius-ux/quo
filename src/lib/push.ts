@@ -89,8 +89,8 @@ export function openNotificationTarget(n: NotificationTarget | AppNotification) 
     WebBrowser.openBrowserAsync(target).catch(() => {});
     return;
   }
-  if (typeof target === 'string' && target.startsWith('quo://')) {
-    router.push(target.replace('quo://', '/') as Href);
+  if (typeof target === 'string' && target.startsWith('tagesquest://')) {
+    router.push(target.replace('tagesquest://', '/') as Href);
     return;
   }
   router.push(target as Href);

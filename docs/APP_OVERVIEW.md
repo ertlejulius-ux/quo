@@ -1,4 +1,4 @@
-# Quo: Funktionen und Design
+# App: Funktionen und Design
 
 Stand: 18. Dezember 2026. Dieses Dokument beschreibt, was die App kann und wie sie aussieht.
 Technische Einrichtung steht in `README.md`, der Admin-Bereich in `docs/ADMIN.md`.
@@ -140,7 +140,7 @@ sammelt, gewinnt. Pro Person ein offenes Duell pro Woche.
 
 **Rangliste.** Wöchentliche XP-Rangliste unter deinen Freunden.
 
-**Einladen.** Jeder hat einen persönlichen Code und Link (`quo://invite/CODE`, plus
+**Einladen.** Jeder hat einen persönlichen Code und Link (`tagesquest://invite/CODE`, plus
 Landingpage `website/invite.html`). Wenn der Eingeladene seine erste Quest erledigt hat, gibt es
 XP für beide und einen Freeze für den Einladenden. Das Limit pro Einladendem und Monat und die
 Frist für den Code sind einstellbar.
@@ -306,7 +306,7 @@ Code und Namen auf Englisch.
 | Apple- und Google-Login | brauchen Konten |
 | Öffentliche Profile | bewusst nicht gebaut (Datenschutz, Foto-Prüfung) |
 | Echte AGB und Datenschutzseite | Platzhalter |
-| Bundle-ID `at.quoapp.quo` | Platzhalter |
+| Bundle-ID `at.tagesquest.app` | Platzhalter |
 | Test auf echten Geräten | noch nicht passiert |
 
 ## Design update (field journal)
@@ -337,7 +337,7 @@ The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for
 
 ## Update: Kein Name, gleicher Kopf, Glas-Leiste, Karten-Vorschau
 
-- Noch kein fester Name: Überall steht statt des Schriftzugs das neutrale Zeichen (die Quadrate). Texte sagen "die App" statt eines Namens. Das URL-Schema `quo://` und die Bundle-IDs bleiben technisch gleich.
+- Noch kein fester Name: Überall steht statt des Schriftzugs das neutrale Zeichen (die Quadrate). Texte sagen "die App" statt eines Namens. Das URL-Schema `tagesquest://` und die Bundle-IDs bleiben technisch gleich.
 - Alle Tabs haben denselben Kopf: Zeichen links, Aktionen rechts. Den Seitennamen hören nur Screenreader.
 - Die Tab-Leiste schwebt über dem Inhalt, mit Liquid Glass auf iOS 26 (sonst helle Fläche mit Schatten). Man kann mit dem Finger über die Leiste ziehen, um Tabs zu wechseln, und die Seiten selbst wischen.
 - Karte: im Tab eine eingerahmte Vorschau, die Wischen durchlässt. Antippen öffnet die echte Karte im Vollbild (`/map-full`).
