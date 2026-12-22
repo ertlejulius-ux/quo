@@ -15,7 +15,7 @@ We have not appointed a data protection officer.
 
 - We only process what the app needs to work.
 - Only your friends see your quest photos, for 24 hours.
-- We only ask for your location when you complete a quest, and only with your permission. Friends only see your places if you explicitly allow it.
+- We only access your location with your permission: when you complete a quest or have turned on travel mode. Friends only see your places if you explicitly allow it.
 - No advertising, no selling of data, no tracking or analytics services.
 - You can delete your account and your data in the app at any time.
 
@@ -49,6 +49,8 @@ We have not appointed a data protection officer.
 - **What we store:** for quests with a location check, the place of the quest. For all others, the place where you complete the quest, rounded to about 100 metres, and the district if known. If you complete a quest at home, this can be the area where you live.
 - **Who sees it:** you, on your own map. Your friends only if you turn on "Share places with friends". They then see a point rounded to about 500 metres, the day and the difficulty of the quest. Places appear no earlier than 24 hours after the quest and for at most 90 days. Turning it off hides them immediately.
 - **Legal basis:** location check: contract (point b). Your own map and sharing with friends: your consent (point a). You can withdraw it at any time by turning off location access in your phone settings or sharing in the app.
+
+**Travel mode:** if you turn it on in the settings, the app checks your approximate location when you open it. Your phone works out the city from it. It does not send us the location itself for this. We only store the city you are in and your home city, so that quests and events match. Others still see your home city in your profile. Legal basis: your consent (point a). You can turn travel mode off at any time, and your home city applies again.
 
 ### 3.6 Friends and invitations
 - **Data:** who is friends with whom, open requests, blocks and invitation codes.

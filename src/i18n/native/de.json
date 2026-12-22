@@ -2,7 +2,7 @@
   "ios": {
     "CFBundleDisplayName": "Obliko",
     "NSCameraUsageDescription": "Damit fotografierst du deine Quests.",
-    "NSLocationWhenInUseUsageDescription": "Damit wird geprüft, ob du am Ort der Quest bist, und deine Quests erscheinen auf deiner Karte. Deine Freunde sehen ungefähr, wo du warst, wenn du das in der App einschaltest.",
+    "NSLocationWhenInUseUsageDescription": "Damit wird geprüft, ob du am Ort der Quest bist, und deine Quests erscheinen auf deiner Karte. Im Reisemodus findet die App damit deine Stadt. Deine Freunde sehen ungefähr, wo du warst, wenn du das in der App einschaltest.",
     "NSPhotoLibraryUsageDescription": "Damit du ein Profilbild aussuchen kannst.",
     "NSCalendarsUsageDescription": "Damit du gemerkte Events in deinen Kalender eintragen kannst.",
     "NSCalendarsFullAccessUsageDescription": "Damit du gemerkte Events in deinen Kalender eintragen kannst.",

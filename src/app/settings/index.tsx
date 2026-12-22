@@ -11,6 +11,7 @@ import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { setPlaceSharing, shareDelayHours, usePlaceSharing } from '@/api/places';
+import { refreshAfterCityChange, setTravelMode, useTravelMode } from '@/api/travel';
 import { deleteMyAccount, updateMyProfile } from '@/api/profile';
 import { useQueryClient } from '@tanstack/react-query';
 import { AppText } from '@/components/AppText';
@@ -22,6 +23,7 @@ import i18n from '@/i18n';
 import { versionLabel } from '@/lib/appInfo';
 import { signOut } from '@/lib/auth';
 import { errorMessage } from '@/lib/errors';
+import { requestLocationPermission } from '@/lib/location';
 import { cancelAllReminders, requestNotificationPermission } from '@/lib/notifications';
 import { useFlag, useLinks, useStaffRole } from '@/store/remote';
 import { useUserId } from '@/store/session';
@@ -53,6 +55,7 @@ export default function SettingsScreen() {
   const invitesEnabled = useFlag('invites');
   const queryClient = useQueryClient();
   const sharing = usePlaceSharing();
+  const travel = useTravelMode();
   const shopEnabled = useFlag('xp_shop');
   const emojiEnabled = useFlag('emoji_reactions');
   const storiesEnabled = useFlag('stories');
@@ -69,6 +72,23 @@ export default function SettingsScreen() {
       await queryClient.invalidateQueries({ queryKey: ['placeSharing'] });
     } catch {
       Alert.alert(t('settings.sharePlacesFailed'));
+    }
+  }
+
+  async function onToggleTravel(value: boolean) {
+    try {
+      if (value && !(await requestLocationPermission())) {
+        Alert.alert(t('settings.travelDenied'), undefined, [
+          { text: t('common.cancel'), style: 'cancel' },
+          { text: t('proof.openSettings'), onPress: () => Linking.openSettings() },
+        ]);
+        return;
+      }
+      await setTravelMode(value);
+      await queryClient.invalidateQueries({ queryKey: ['travelMode'] });
+      if (!value) await refreshAfterCityChange(); // back to the home city
+    } catch {
+      Alert.alert(t('settings.travelFailed'));
     }
   }
 
@@ -125,6 +145,12 @@ export default function SettingsScreen() {
           description={t('settings.sharePlacesText', { hours: shareDelayHours() })}
           value={sharing.data?.enabled ?? false}
           onValueChange={onTogglePlaces}
+        />
+        <SettingsRow
+          label={t('settings.travel')}
+          description={t('settings.travelText')}
+          value={travel.data ?? false}
+          onValueChange={onToggleTravel}
         />
         {invitesEnabled ? (
           <SettingsRow label={t('invite.title')} onPress={() => router.push('/invite-friends')} />

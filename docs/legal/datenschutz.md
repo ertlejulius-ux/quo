@@ -15,7 +15,7 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 
 - Wir verarbeiten nur, was die App zum Funktionieren braucht.
 - Deine Quest-Fotos sehen nur deine Freunde, und das 24 Stunden lang.
-- Deinen Standort fragen wir nur ab, wenn du eine Quest abschließt, und nur mit deiner Erlaubnis. Freunde sehen deine Orte nur, wenn du es ausdrücklich erlaubst.
+- Deinen Standort fragen wir nur mit deiner Erlaubnis ab: wenn du eine Quest abschließt oder den Reisemodus eingeschaltet hast. Freunde sehen deine Orte nur, wenn du es ausdrücklich erlaubst.
 - Keine Werbung, kein Verkauf von Daten, keine Tracking- oder Analyse-Dienste.
 - Du kannst dein Konto und deine Daten jederzeit in der App löschen.
 
@@ -49,6 +49,8 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 - **Was wir speichern:** bei Quests mit Ortsprüfung den Ort der Quest. Bei allen anderen den Ort, an dem du die Quest abschließt, auf etwa 100 Meter gerundet. Dazu, soweit bekannt, den Bezirk. Das kann auch die Gegend sein, in der du wohnst, wenn du eine Quest zu Hause abschließt.
 - **Wer es sieht:** du auf deiner eigenen Karte. Deine Freunde nur, wenn du „Orte mit Freunden teilen“ einschaltest. Sie sehen dann einen Punkt, der auf etwa 500 Meter gerundet ist, den Tag und die Schwierigkeit der Quest. Orte erscheinen frühestens 24 Stunden nach der Quest und höchstens 90 Tage lang. Ausschalten blendet sie sofort wieder aus.
 - **Rechtsgrundlage:** Ortsprüfung: Vertrag (lit. b). Eigene Karte und Teilen mit Freunden: deine Einwilligung (lit. a). Du kannst sie jederzeit widerrufen, indem du den Standort in den Handy-Einstellungen oder das Teilen in der App ausschaltest.
+
+**Reisemodus:** Schaltest du ihn in den Einstellungen ein, fragt die App deinen ungefähren Standort ab, wenn du sie öffnest. Dein Handy ermittelt daraus die Stadt. Den Standort selbst schickt es dafür nicht an uns. Wir speichern nur die Stadt, in der du gerade bist, und deine Heimatstadt, damit Quests und Events passen. Andere sehen in deinem Profil weiter die Heimatstadt. Rechtsgrundlage: deine Einwilligung (lit. a). Du kannst den Reisemodus jederzeit ausschalten, dann gilt wieder deine Heimatstadt.
 
 ### 3.6 Freunde und Einladungen
 - **Daten:** wer mit wem befreundet ist, offene Anfragen, Blockierungen, Einladungscodes.

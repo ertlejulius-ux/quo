@@ -33,3 +33,16 @@ export async function getCheckInLocation(required: boolean): Promise<CheckInLoca
     return null;
   }
 }
+
+// Which city are we in? Rough is enough, and a position from the last minutes too.
+export async function getRoughLocation(): Promise<{ latitude: number; longitude: number } | null> {
+  if (!(await Location.getForegroundPermissionsAsync()).granted) return null;
+  const position =
+    (await Location.getLastKnownPositionAsync({ maxAge: 10 * 60_000, requiredAccuracy: 5000 })) ??
+    (await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low }));
+  return { latitude: position.coords.latitude, longitude: position.coords.longitude };
+}
+
+export async function requestLocationPermission(): Promise<boolean> {
+  return (await Location.requestForegroundPermissionsAsync()).granted;
+}

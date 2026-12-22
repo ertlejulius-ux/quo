@@ -6,6 +6,7 @@ import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { updateMyProfile } from '@/api/profile';
+import { useTravelMode } from '@/api/travel';
 import type { CityId, CourageLevel, MyProfile } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
@@ -36,6 +37,7 @@ function EditProfileForm({ me }: { me: MyProfile }) {
   const [displayName, setDisplayName] = useState(me.display_name ?? '');
   const [courage, setCourage] = useState<CourageLevel>(me.courage_level ?? 1);
   const [city, setCity] = useState<CityId>(me.city_id ?? 'vienna');
+  const travelling = useTravelMode().data === true;
   const [busy, setBusy] = useState<null | 'save' | 'avatar'>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -61,10 +63,10 @@ function EditProfileForm({ me }: { me: MyProfile }) {
       await updateMyProfile(me.id, {
         display_name: displayName.trim(),
         courage_level: courage,
-        city_id: city,
+        ...(travelling ? null : { city_id: city }),
       });
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
-      if (city !== me.city_id) {
+      if (!travelling && city !== me.city_id) {
         await Promise.all(['map', 'outings', 'challenges', 'today'].map(key =>
           queryClient.invalidateQueries({ queryKey: [key] })));
       }
@@ -111,8 +113,8 @@ function EditProfileForm({ me }: { me: MyProfile }) {
       <AppText variant="heading" accessibilityRole="header">
         {t('city.title')}
       </AppText>
-      <CityPicker value={city} onChange={setCity} />
-      <AppText variant="secondary">{t('settings.changesFromTomorrow')}</AppText>
+      <CityPicker value={travelling ? me.city_id : city} onChange={setCity} disabled={travelling} />
+      <AppText variant="secondary">{t(travelling ? 'settings.travelOn' : 'settings.changesFromTomorrow')}</AppText>
 
       {error ? (
         <AppText variant="bodyStrong" style={styles.error} accessibilityLiveRegion="polite">

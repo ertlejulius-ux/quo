@@ -18,6 +18,30 @@ const aliases: Record<string, string> = {
   Hannover: 'Hanover', 'Marburg an der Lahn': 'Marburg', Bern: 'Berne',
 };
 
+const NEAR_KM = 25;
+// Finds the city for travel mode. Cities with their own quests win over the suburb next door.
+// `current` stays until another city is clearly closer, so it does not flip at a border.
+export function cityAt(latitude: number, longitude: number, current?: CityId | null): CityId | null {
+  const km = (id: CityId) => {
+    const city = cities.get(id)!;
+    return Math.hypot((city.latitude - latitude) * 111.2, (city.longitude - longitude) * 111.2 * Math.cos((latitude * Math.PI) / 180));
+  };
+  const closest = (ids: Iterable<CityId>) => {
+    let best: { id: CityId; km: number } | null = null;
+    for (const id of ids) {
+      const distance = km(id);
+      if (distance <= NEAR_KM && (!best || distance < best.km)) best = { id, km: distance };
+    }
+    return best;
+  };
+  const main = closest(featured);
+  if (main) return current && featured.has(current) && km(current) <= Math.min(NEAR_KM, main.km + 3) ? current : main.id;
+  if (current && cities.has(current) && km(current) <= 8) return current;
+  // The list is sorted by population: take the largest town nearby.
+  for (const id of cities.keys()) if (km(id) <= 8) return id;
+  return closest(cities.keys())?.id ?? null;
+}
+
 function normalize(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/ß/g, 'ss').replace(/([aou])e/g, '$1').replace(/[^a-z0-9]/g, '');

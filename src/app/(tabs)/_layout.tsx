@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
+import { useTravelCity } from '@/hooks/useTravelCity';
 import { swipeEnded, swipeStarted } from '@/lib/swipeGuard';
 import { useFlag } from '@/store/remote';
 import { useColors } from '@/theme';
@@ -228,6 +229,7 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
 }
 
 export default function TabsLayout() {
+  useTravelCity();
   const campus = useFlag('campus');
   const cityEvents = useFlag('city_events');
   const weekend = useFlag('weekend');
