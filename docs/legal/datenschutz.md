@@ -4,9 +4,9 @@
 
 ## 1. Wer verantwortlich ist
 
-[Vor- und Nachname]
-[Anschrift]
-E-Mail: [Datenschutz-E-Mail]
+Julius Ertle
+[Anschrift: Straße, Hausnummer, PLZ Ort, Österreich]
+E-Mail: ertlejulius@gmail.com
 
 Einen Datenschutzbeauftragten müssen wir nicht bestellen.
 
@@ -74,7 +74,7 @@ Beim Zugriff auf unsere Server fallen technisch nötige Daten an (IP-Adresse, Ze
 
 ## 4. Empfänger und Auftragsverarbeiter
 
-- **Supabase Inc.** (Datenbank, Anmeldung, Datei-Speicher, Server-Funktionen). Serverregion: [Region aus dem Supabase-Dashboard eintragen, z. B. EU (Frankfurt)]. Mit Supabase besteht ein Auftragsverarbeitungsvertrag.
+- **Supabase Inc.** (Datenbank, Anmeldung, Datei-Speicher, Server-Funktionen). Serverregion: EU (Frankfurt am Main, Deutschland). Mit Supabase besteht ein Auftragsverarbeitungsvertrag.
 - **Expo / 650 Industries, Inc.** (Zustellung von Push-Nachrichten an Apple und Google), USA.
 - **Apple** und **Google**, wenn du dich mit ihnen anmeldest, sowie für die Zustellung von Push-Nachrichten.
 - **E-Mail-Versand** der Anmelde-Codes: [Anbieter eintragen, z. B. den SMTP-Dienst, der in Supabase eingestellt ist].
@@ -85,16 +85,16 @@ Für Übermittlungen in die USA stützen wir uns auf das EU-US Data Privacy Fram
 ## 5. Wie lange wir Daten speichern
 
 - Solange dein Konto besteht.
-- Wenn du dein Konto in den Einstellungen löschst, löschen wir Profil, Fotos, Kommentare, Freundschaften, Orte und alle übrigen Daten zu deinem Konto sofort. In Sicherungskopien können Reste noch bis zu [Anzahl] Tage liegen, danach werden sie überschrieben.
+- Wenn du dein Konto in den Einstellungen löschst, löschen wir Profil, Fotos, Kommentare, Freundschaften, Orte und alle übrigen Daten zu deinem Konto sofort. In Sicherungskopien können Reste noch bis zu 7 Tage liegen, danach werden sie überschrieben.
 - Meldungen, die du selbst abgegeben hast, werden mit deinem Konto gelöscht.
-- Sperren wegen Verstößen bewahren wir bis zu [Anzahl] Monate auf, damit sich niemand nach einer Sperre sofort neu anmelden kann. [Technisch prüfen, bevor das veröffentlicht wird.]
-- Protokolle des Moderationsteams (wer welche Entscheidung getroffen hat): [Anzahl] Monate.
+- Sperren wegen Verstößen speichern wir, solange das Konto besteht. Sie werden mit dem Konto gelöscht.
+- Protokolle des Moderationsteams (wer welche Entscheidung getroffen hat) bewahren wir auf, solange sie nötig sind, um Entscheidungen nachvollziehen zu können.
 
 ## 6. Deine Rechte
 
 Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung kannst du jederzeit widerrufen, ohne dass das die Rechtmäßigkeit der bisherigen Verarbeitung berührt.
 
-Schreib uns dafür an [Datenschutz-E-Mail]. Vieles kannst du direkt in der App erledigen: Profil ändern, Orte nicht mehr teilen, Benachrichtigungen ausschalten, Konto löschen.
+Schreib uns dafür an ertlejulius@gmail.com. Vieles kannst du direkt in der App erledigen: Profil ändern, Orte nicht mehr teilen, Benachrichtigungen ausschalten, Konto löschen.
 
 Du kannst dich bei der Österreichischen Datenschutzbehörde beschweren: Barichgasse 40–42, 1030 Wien, dsb@dsb.gv.at, www.dsb.gv.at.
 
@@ -110,4 +110,4 @@ Verbindungen sind verschlüsselt (HTTPS). Der Zugriff auf Daten ist in der Daten
 
 Wenn sich die App ändert, passen wir diese Erklärung an. Bei wesentlichen Änderungen informieren wir dich in der App.
 
-Stand: [Datum]
+Stand: 22. Dezember 2026

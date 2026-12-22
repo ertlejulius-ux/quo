@@ -2,7 +2,7 @@
 
 > Entwurf, keine Rechtsberatung. Vor Veröffentlichung prüfen lassen. Alles in [eckigen Klammern] ausfüllen.
 
-Anbieter: [Vor- und Nachname, Anschrift, E-Mail]
+Anbieter: Julius Ertle, [Anschrift], ertlejulius@gmail.com
 
 1. **Mindestalter.** Die App ist nur für Personen ab 18 Jahren.
 2. **Testphase.** Die App ist eine kostenlose Testversion. Funktionen können sich ändern, ausfallen oder wegfallen. Es gibt keinen Anspruch auf Verfügbarkeit.
@@ -16,4 +16,4 @@ Anbieter: [Vor- und Nachname, Anschrift, E-Mail]
 10. **Haftung.** Wir haften nur für Vorsatz und grobe Fahrlässigkeit, soweit gesetzlich zulässig.
 11. **Recht.** Es gilt österreichisches Recht. Zwingende Verbraucherschutzrechte bleiben unberührt.
 
-Stand: [Datum]
+Stand: 22. Dezember 2026
