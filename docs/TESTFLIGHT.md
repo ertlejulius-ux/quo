@@ -57,3 +57,26 @@ Regel bis zum Test: keine neuen Funktionen, nur Fehler beheben.
 8. Konto löschen und neu anmelden.
 
 Bisher wurde die App nie auf einem echten Gerät außerhalb von Expo Go getestet. Die erste TestFlight-Version ist genau dafür da.
+
+## Merkliste: offen, sobald der Name feststeht (Stand 22. Dezember 2026)
+
+Der Reihe nach. Bis dahin pausiert der Weg zu TestFlight.
+
+1. [ ] Finalen Namen festlegen (App Store, Marken bei EUIPO und österreichischem Patentamt, Domain, Instagram und TikTok prüfen)
+2. [ ] Namen im Projekt ändern: `app.json` (Name, Slug, Scheme, Bundle-ID, Android-Paket), Berechtigungstexte, App-Texte, Einladungslinks, Rechtstexte
+3. [ ] Bundle-ID entscheiden, bevor die App in App Store Connect angelegt wird. Nach dem ersten Upload lässt sie sich nicht mehr ändern. Die Schritte oben nennen noch `at.quoapp.quo`
+4. [ ] Domain kaufen, eigene Kontaktadresse anlegen
+5. [ ] E-Mail-Versand von Gmail auf Brevo umstellen (vor dem Test mit Uni-Leuten), danach Abschnitt 4 der Datenschutzerklärung anpassen
+6. [ ] Vertrag zur Auftragsverarbeitung (DPA) im Supabase-Dashboard abschließen
+7. [ ] Aufbewahrung der Backups in Supabase prüfen (im Text stehen 7 Tage, das ist eine Annahme)
+8. [ ] Rechtstexte prüfen lassen, Entwurfs-Hinweise entfernen, online stellen, Links im Admin unter Konfiguration > `links` eintragen
+9. [ ] Klären, welche Adresse öffentlich stehen muss (WKO Gründerservice)
+10. [ ] Apple Developer Program abschließen
+11. [ ] Supabase: Weiterleitungen, Apple- und Google-Login für die endgültige Bundle-ID
+12. [ ] `npx supabase db push --remote` (Projekt "Quo"), dann Build und Upload wie oben
+
+Noch zu entscheiden oder zu klären:
+
+- [ ] Quest-Fotos nach 30 Tagen automatisch löschen? (ja oder nein)
+- [ ] Admin-Testmodus für @julius ging nicht, Ergebnis der SQL-Abfrage fehlt noch
+- [ ] Vor dem öffentlichen Start: Gesperrte können sich nach dem Löschen des Kontos neu anmelden
