@@ -1,6 +1,6 @@
 {
   "ios": {
-    "CFBundleDisplayName": "App",
+    "CFBundleDisplayName": "Obliko",
     "NSCameraUsageDescription": "You use it to photograph your quests.",
     "NSLocationWhenInUseUsageDescription": "Used to check that you're at the quest location. Your friends see roughly where you were if you turn that on in the app.",
     "NSPhotoLibraryUsageDescription": "So you can pick a profile picture.",

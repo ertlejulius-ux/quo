@@ -337,7 +337,7 @@ The visual language and screen structure were reworked. See `DESIGN_SPEC.md` for
 
 ## Update: Kein Name, gleicher Kopf, Glas-Leiste, Karten-Vorschau
 
-- Noch kein fester Name: Überall steht statt des Schriftzugs das neutrale Zeichen (die Quadrate). Texte sagen "die App" statt eines Namens. Das URL-Schema `tagesquest://` und die Bundle-IDs bleiben technisch gleich.
+- Arbeitstitel Obliko (nur unter dem App-Symbol). In der App noch kein Name: Überall steht statt des Schriftzugs das neutrale Zeichen (die Quadrate). Texte sagen "die App" statt eines Namens. Das URL-Schema `tagesquest://` und die Bundle-IDs bleiben technisch gleich.
 - Alle Tabs haben denselben Kopf: Zeichen links, Aktionen rechts. Den Seitennamen hören nur Screenreader.
 - Die Tab-Leiste schwebt über dem Inhalt, mit Liquid Glass auf iOS 26 (sonst helle Fläche mit Schatten). Man kann mit dem Finger über die Leiste ziehen, um Tabs zu wechseln, und die Seiten selbst wischen.
 - Karte: im Tab eine eingerahmte Vorschau, die Wischen durchlässt. Antippen öffnet die echte Karte im Vollbild (`/map-full`).

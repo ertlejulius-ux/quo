@@ -62,9 +62,9 @@ Bisher wurde die App nie auf einem echten Gerät außerhalb von Expo Go getestet
 
 ## Merkliste: offen, sobald der Name feststeht (Stand 22. Dezember 2026)
 
-Der Reihe nach. Der Test kann auch ohne endgültigen Namen starten. Auf dem Handy steht bis dahin „App“.
+Der Reihe nach. Der Test kann auch ohne endgültigen Namen starten. Arbeitstitel ist **Obliko**: So heißt die App auf dem Handy, Bundle-ID und Links bleiben neutral.
 
-1. [ ] Finalen Namen festlegen (App Store, Marken bei EUIPO und österreichischem Patentamt, Domain, Instagram und TikTok prüfen)
+1. [ ] Obliko prüfen und als finalen Namen bestätigen (App Store, Marken bei EUIPO und österreichischem Patentamt, Domain, Instagram und TikTok prüfen)
 2. [ ] Namen im Projekt ändern: `app.json` (Name, Slug, Scheme, Bundle-ID, Android-Paket), Berechtigungstexte, App-Texte, Einladungslinks, Rechtstexte
 3. [x] Neutrale Bundle-ID `at.tagesquest.app` eingestellt. Sie bleibt für immer, der sichtbare Name nicht
 4. [ ] Domain kaufen, eigene Kontaktadresse anlegen
