@@ -106,6 +106,12 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "23f1f030-8000-47d1-955c-5bbb519b87f9"
+      }
+    },
+    "owner": "ertlej"
   }
 }

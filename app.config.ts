@@ -7,7 +7,7 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 // GOOGLE_MAPS_ANDROID_API_KEY (only for Android builds, not for Expo Go)
 export default ({ config }: ConfigContext): ExpoConfig => {
   const mapsKey = process.env.GOOGLE_MAPS_ANDROID_API_KEY;
-  const projectId = process.env.EAS_PROJECT_ID ?? config.extra?.eas?.projectId;
+  const projectId = process.env.EAS_PROJECT_ID || config.extra?.eas?.projectId;
   return {
     ...config,
     name: config.name ?? 'App',
