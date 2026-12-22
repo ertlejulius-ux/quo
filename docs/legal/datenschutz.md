@@ -1,36 +1,113 @@
 # Datenschutzerklärung (ENTWURF)
 
-> Entwurf zur Orientierung, keine Rechtsberatung. Vor Veröffentlichung von einer Juristin oder einem Juristen prüfen lassen. Alles in [eckigen Klammern] ausfüllen.
+> Entwurf auf Basis dessen, was die App technisch tut (Stand Dezember 2026). Keine Rechtsberatung. Vor Veröffentlichung prüfen lassen. Alles in [eckigen Klammern] ausfüllen. Wenn sich die App ändert, muss dieser Text mitgehen.
 
-**Verantwortlich:** [Name, Anschrift, E-Mail]
+## 1. Wer verantwortlich ist
 
-## Welche Daten wir verarbeiten und wozu
+[Vor- und Nachname]
+[Anschrift]
+E-Mail: [Datenschutz-E-Mail]
 
-- **Konto:** E-Mail-Adresse oder Apple-/Google-Kennung, um dich anzumelden.
-- **Geburtsdatum:** nur um zu prüfen, dass du mindestens 18 bist.
-- **Profil:** Name, Benutzername, Stadt, optional Profilbild. Sichtbar für andere Mitglieder.
-- **Quest-Fotos:** Foto und Selfie, die du beim Abschluss machst. Sichtbar nur für deine Freunde. Gemeldete Fotos sieht unser Moderationsteam.
-- **Standort:** einmal beim Abschluss einer Quest, um zu prüfen, ob du am Ort bist. Freunde sehen den Ort deiner Fotos nur, wenn du das ausdrücklich erlaubst; du kannst es jederzeit ausschalten.
-- **Benachrichtigungen:** ein Gerätekennzeichen für Push-Nachrichten, wenn du sie erlaubst.
-- **Kalender:** nur auf deinen Wunsch trägt die App gemerkte Events in deinen Kalender ein. Wir lesen deinen Kalender nicht aus.
-- **Eigene Events** bleiben auf deinem Gerät. **Vorgeschlagene Events** speichern wir, nach Freigabe sehen sie alle Mitglieder deiner Stadt.
+Einen Datenschutzbeauftragten müssen wir nicht bestellen.
 
-Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO), bei Standort-Teilen und Push deine Einwilligung (lit. a).
+## 2. Kurz gesagt
 
-## Wo die Daten liegen
+- Wir verarbeiten nur, was die App zum Funktionieren braucht.
+- Deine Quest-Fotos sehen nur deine Freunde.
+- Deinen Standort prüfen wir nur beim Abschluss einer Quest. Freunde sehen deine Orte nur, wenn du es ausdrücklich erlaubst.
+- Keine Werbung, kein Verkauf von Daten, keine Tracking- oder Analyse-Dienste.
+- Du kannst dein Konto und deine Daten jederzeit in der App löschen.
 
-Supabase Inc. als Auftragsverarbeiter, Serverregion [Region eintragen]. Fotos werden nur über zeitlich begrenzte Links ausgeliefert.
+## 3. Welche Daten wir verarbeiten, wozu und auf welcher Grundlage
 
-## Keine Werbung, kein Tracking
+### 3.1 Konto und Anmeldung
+- **Daten:** E-Mail-Adresse oder die Kennung von „Mit Apple anmelden“ oder „Mit Google anmelden“, Zeitpunkt der Anmeldung.
+- **Zweck:** dich anmelden und dein Konto schützen. Bei der Anmeldung per E-Mail schicken wir dir einen Einmal-Code.
+- **Rechtsgrundlage:** Vertrag (Art. 6 Abs. 1 lit. b DSGVO).
 
-Wir verkaufen keine Daten, zeigen keine Werbung und nutzen keine Tracking-Dienste Dritter.
+### 3.2 Geburtsdatum
+- **Zweck:** nur prüfen, dass du mindestens 18 Jahre alt bist.
+- **Wer es sieht:** nur du. Es wird nie anderen Mitgliedern gezeigt.
+- **Rechtsgrundlage:** Vertrag und unsere rechtliche Pflicht zum Jugendschutz (lit. b und c).
 
-## Speicherdauer und Löschung
+### 3.3 Profil
+- **Daten:** Anzeigename, Benutzername, Stadt, optional Profilbild, Level, Streak und Abzeichen.
+- **Wer es sieht:** Name und Benutzername können andere Mitglieder finden (zum Beispiel über die Freundessuche). Weitere Angaben sehen deine Freunde.
+- **Rechtsgrundlage:** Vertrag (lit. b).
 
-Du kannst dein Konto in den Einstellungen löschen. Dann löschen wir Profil, Fotos und Beiträge. [Frist für Backups eintragen]
+### 3.4 Quest-Fotos, Kommentare und Reaktionen
+- **Daten:** das Foto und das Selfie zum Abschluss einer Quest, Datum, die Quest, Markierungen von Freunden, Kommentare und Reaktionen.
+- **Wer es sieht:** nur deine Freunde. Wenn du einen Inhalt teilst (zum Beispiel als Bild in eine andere App), entscheidest du das selbst.
+- **Speicherung:** Fotos liegen in einem nicht öffentlichen Speicher und werden nur über Links ausgeliefert, die nach einer Stunde ablaufen.
+- **Rechtsgrundlage:** Vertrag (lit. b).
+- **Bitte beachte:** Auf Fotos dürfen fremde Menschen höchstens im Hintergrund zu sehen sein (siehe Nutzungsbedingungen).
 
-## Deine Rechte
+### 3.5 Standort
+- **Wann:** nur in dem Moment, in dem du eine Quest mit festem Ort abschließt, und nur mit deiner Erlaubnis in den iPhone- bzw. Android-Einstellungen. Kein Tracking im Hintergrund.
+- **Was wir speichern:** den Ort deines Quest-Fotos, auf etwa 100 Meter gerundet, und den Bezirk.
+- **Wer es sieht:** du auf deiner eigenen Karte. Deine Freunde nur, wenn du „Orte mit Freunden teilen“ einschaltest. Dann erscheinen deine Orte frühestens 24 Stunden später, nie live. Ausschalten blendet sie sofort wieder aus.
+- **Rechtsgrundlage:** Prüfung am Quest-Ort: Vertrag (lit. b). Teilen mit Freunden: deine Einwilligung (lit. a), jederzeit widerrufbar.
 
-Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Widerruf einer Einwilligung. Beschwerde bei der Österreichischen Datenschutzbehörde (dsb.gv.at).
+### 3.6 Freunde, Duelle und Einladungen
+- **Daten:** wer mit wem befreundet ist, offene Anfragen, Blockierungen, Duelle, Einladungscodes.
+- **Rechtsgrundlage:** Vertrag (lit. b).
 
-Kontakt: [E-Mail]
+### 3.7 Events
+- **Eigene Events** speichern wir nicht: Sie bleiben nur auf deinem Gerät. Dasselbe gilt für gemerkte Events.
+- **Vorgeschlagene Events** (Titel, Zeit, Ort, Link, Stadt) speichern wir mit deinem Konto. Nach Freigabe sehen alle Mitglieder deiner Stadt das Event, aber nicht, wer es vorgeschlagen hat.
+- **Event-Kalender von Dritten:** Die App lädt öffentliche Veranstaltungskalender direkt von den Webseiten der Veranstalter. Dabei sieht der jeweilige Anbieter deine IP-Adresse, wie bei jedem Website-Besuch.
+- **Kalender auf deinem Gerät:** Nur wenn du es willst, trägt die App gemerkte Events in deinen Kalender ein. Wir lesen deinen Kalender nicht aus.
+- **Rechtsgrundlage:** Vertrag (lit. b).
+
+### 3.8 Benachrichtigungen
+- **Daten:** ein Gerätekennzeichen für Push-Nachrichten, Spracheinstellung und deine Benachrichtigungs-Einstellungen.
+- **Rechtsgrundlage:** deine Einwilligung (lit. a), die du in den iPhone- bzw. Android-Einstellungen jederzeit widerrufen kannst.
+
+### 3.9 Meldungen und Moderation
+- **Daten:** wer was gemeldet hat, der Grund, eine optionale Notiz, die Entscheidung des Moderationsteams und ggf. eine Sperre.
+- **Zweck:** die Gemeinschaft schützen und rechtswidrige Inhalte entfernen.
+- **Wer es sieht:** nur unser Moderationsteam. Die gemeldete Person erfährt nicht, wer gemeldet hat.
+- **Rechtsgrundlage:** berechtigtes Interesse an einer sicheren Plattform (lit. f) und rechtliche Pflichten (lit. c).
+
+### 3.10 Technische Daten
+Beim Zugriff auf unsere Server fallen technisch nötige Daten an (IP-Adresse, Zeitpunkt, Gerät und App-Version). Wir nutzen sie nur für Betrieb und Sicherheit. Rechtsgrundlage: berechtigtes Interesse (lit. f).
+
+## 4. Empfänger und Auftragsverarbeiter
+
+- **Supabase Inc.** (Datenbank, Anmeldung, Datei-Speicher, Server-Funktionen). Serverregion: [Region aus dem Supabase-Dashboard eintragen, z. B. EU (Frankfurt)]. Mit Supabase besteht ein Auftragsverarbeitungsvertrag.
+- **Expo / 650 Industries, Inc.** (Zustellung von Push-Nachrichten an Apple und Google), USA.
+- **Apple** und **Google**, wenn du dich mit ihnen anmeldest, sowie für die Zustellung von Push-Nachrichten.
+- **E-Mail-Versand** der Anmelde-Codes: [Anbieter eintragen, z. B. den SMTP-Dienst, der in Supabase eingestellt ist].
+- **Kartendienst** des Betriebssystems (Apple Karten auf dem iPhone, Google Maps auf Android) zur Anzeige der Karte.
+
+Für Übermittlungen in die USA stützen wir uns auf das EU-US Data Privacy Framework bzw. Standardvertragsklauseln. [Prüfen und je Anbieter bestätigen.]
+
+## 5. Wie lange wir Daten speichern
+
+- Solange dein Konto besteht.
+- Wenn du dein Konto in den Einstellungen löschst, löschen wir Profil, Fotos, Kommentare, Freundschaften, Orte und alle übrigen Daten zu deinem Konto sofort. In Sicherungskopien können Reste noch bis zu [Anzahl] Tage liegen, danach werden sie überschrieben.
+- Meldungen, die du selbst abgegeben hast, werden mit deinem Konto gelöscht.
+- Sperren wegen Verstößen bewahren wir bis zu [Anzahl] Monate auf, damit sich niemand nach einer Sperre sofort neu anmelden kann. [Technisch prüfen, bevor das veröffentlicht wird.]
+- Protokolle des Moderationsteams (wer welche Entscheidung getroffen hat): [Anzahl] Monate.
+
+## 6. Deine Rechte
+
+Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung kannst du jederzeit widerrufen, ohne dass das die Rechtmäßigkeit der bisherigen Verarbeitung berührt.
+
+Schreib uns dafür an [Datenschutz-E-Mail]. Vieles kannst du direkt in der App erledigen: Profil ändern, Orte nicht mehr teilen, Benachrichtigungen ausschalten, Konto löschen.
+
+Du kannst dich bei der Österreichischen Datenschutzbehörde beschweren: Barichgasse 40–42, 1030 Wien, dsb@dsb.gv.at, www.dsb.gv.at.
+
+## 7. Mindestalter
+
+Die App ist nur für Personen ab 18 Jahren. Wir verarbeiten wissentlich keine Daten von Minderjährigen. Wenn wir erfahren, dass ein Konto einer minderjährigen Person gehört, löschen wir es.
+
+## 8. Sicherheit
+
+Verbindungen sind verschlüsselt (HTTPS). Der Zugriff auf Daten ist in der Datenbank selbst pro Person beschränkt (Row Level Security). Fotos sind nur über kurzlebige Links abrufbar. Unser Moderationsteam hat nur so viel Zugriff, wie es zum Prüfen von Meldungen braucht.
+
+## 9. Änderungen
+
+Wenn sich die App ändert, passen wir diese Erklärung an. Bei wesentlichen Änderungen informieren wir dich in der App.
+
+Stand: [Datum]

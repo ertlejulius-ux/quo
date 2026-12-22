@@ -306,7 +306,8 @@
     "checking": "Wir prüfen, ob deine Quest angekommen ist.",
     "checkFailed": "Wir konnten nicht prüfen, ob deine Quest angekommen ist. Deine Fotos sind noch da. Versuch es gleich nochmal.",
     "checkAgain": "Nochmal prüfen",
-    "backToToday": "Zurück zu Heute"
+    "backToToday": "Zurück zu Heute",
+    "hintStrangers": "Fremde Menschen nur im Hintergrund, nie im Mittelpunkt."
   },
   "success": {
     "detailsOnly": "Details",

@@ -494,6 +494,8 @@ function ProofFlow({ quest, outing, startTogether }: { quest: Quest; outing: boo
         <AppText variant="secondary" style={styles.lightSoft} numberOfLines={1}>
           {quest.title}
         </AppText>
+        {/* People the user does not know may only be in the background (privacy, house rules). */}
+        <AppText variant="label" style={styles.lightSoft}>{t('proof.hintStrangers')}</AppText>
         {problem ? (
           <AppText variant="secondary" style={styles.lightSoft} accessibilityLiveRegion="assertive">
             {problem.message}

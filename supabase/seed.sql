@@ -94,9 +94,9 @@ from (values
    'Ride a tram to the last stop and explore the area for ten minutes.'),
 
   ('social-ask-tip', 'de', 'Frag nach einem Tipp',
-   'Frag jemanden in einem kleinen Geschäft nach dem Lieblingsort im Bezirk und geh hin.'),
+   'Frag jemanden in einem kleinen Geschäft nach dem Lieblingsort im Bezirk und geh hin. Fotografiere den Ort.'),
   ('social-ask-tip', 'en', 'Ask for a tip',
-   'Ask someone in a small shop for their favourite spot in the district, then go there.'),
+   'Ask someone in a small shop for their favourite spot in the district, then go there. Photograph the spot.'),
 
   ('social-compliment', 'de', 'Ein ehrliches Kompliment',
    'Mach einer Person, die du nicht kennst, ein ehrliches Kompliment. Fotografiere danach den Ort.'),
@@ -104,14 +104,14 @@ from (values
    'Give an honest compliment to someone you do not know. Afterwards, take a photo of the place.'),
 
   ('vie-stephansplatz-music', 'de', 'Applaus am Stephansplatz',
-   'Hör am Stephansplatz einem Straßenmusiker ein ganzes Lied lang zu und applaudiere.'),
+   'Hör am Stephansplatz einem Straßenmusiker ein ganzes Lied lang zu und applaudiere. Fotografiere den Platz, nicht die Person.'),
   ('vie-stephansplatz-music', 'en', 'Applause at Stephansplatz',
-   'Listen to a street musician at Stephansplatz for a whole song and applaud.'),
+   'Listen to a street musician at Stephansplatz for a whole song and applaud. Photograph the square, not the person.'),
 
   ('graz-hauptplatz-photo', 'de', 'Foto für Fremde',
-   'Biete am Hauptplatz jemandem an, ein Foto für sie oder ihn zu machen.'),
+   'Biete am Hauptplatz jemandem an, ein Foto für sie oder ihn zu machen. Dein Beweisfoto zeigt den Platz, nicht die Person.'),
   ('graz-hauptplatz-photo', 'en', 'A photo for strangers',
-   'Offer to take a photo for someone at the Hauptplatz.'),
+   'Offer to take a photo for someone at the Hauptplatz. Your proof shows the square, not the person.'),
 
   ('brave-open-stage', 'de', 'Bühne frei',
    'Geh zu einem Open Mic, Pub Quiz oder einer Tanzstunde und mach mit, statt nur zuzuschauen.'),

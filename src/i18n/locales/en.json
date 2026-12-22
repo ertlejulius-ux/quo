@@ -306,7 +306,8 @@
     "checking": "We're checking whether your quest went through.",
     "checkFailed": "We couldn't check whether your quest went through. Your photos are still here. Try again in a moment.",
     "checkAgain": "Check again",
-    "backToToday": "Back to Today"
+    "backToToday": "Back to Today",
+    "hintStrangers": "Strangers only in the background, never the focus."
   },
   "success": {
     "detailsOnly": "Details",
