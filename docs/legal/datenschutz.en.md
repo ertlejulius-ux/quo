@@ -14,8 +14,8 @@ We have not appointed a data protection officer.
 ## 2. In short
 
 - We only process what the app needs to work.
-- Only your friends see your quest photos, for 24 hours.
-- We only access your location with your permission: when you complete a quest or have turned on travel mode. Friends only see your places if you explicitly allow it.
+- For every quest photo you choose who sees it: your friends, individual groups or nobody. It is visible for 24 hours.
+- We only access your location with your permission: when you do a quest, save your home, or have turned on travel mode or quests with friends. Friends only see your places if you explicitly allow it.
 - No advertising, no selling of data, no tracking or analytics services.
 - You can delete your account and your data in the app at any time.
 
@@ -32,39 +32,45 @@ We have not appointed a data protection officer.
 - **Legal basis:** contract and our legal duty to protect minors (points b and c).
 
 ### 3.3 Profile
-- **Data:** display name, username, city, an optional profile picture, level, streak and badges.
-- **Who sees it:** other members can find your name and username, for example through friend search. Your friends see the other details.
+- **Data:** display name, username, city, an optional profile picture and how many quests you have done.
+- **Who sees it:** other members can find your name, username and profile picture, for example through friend search or in a group you share. Your friends see the other details.
 - **Legal basis:** contract (point b).
 
 ### 3.4 Quest photos, comments and reactions
 - **Data:** the photo and the selfie you take to complete a quest, the date, the quest, friends you tag, comments and reactions.
-- **Who sees it:** only your friends, for 24 hours. After that, only you can see the post with its photos and comments. Our moderation team can review reported posts. If you share something yourself, for example as a picture to another app, that is your decision.
+- **Who sees it:** the people you choose when you send it: your friends, individual groups of yours, both or nobody. They see the post for 24 hours. Every member of the app can join city groups, so people you do not know see it there too. After that, only you can see the post with its photos and comments. Our moderation team can review reported posts. If you share something yourself, for example as a picture to another app, that is your decision.
 - **Storage:** photos are kept in non-public storage and are only delivered through links that expire after one hour.
 - **Legal basis:** contract (point b).
 - **Please note:** strangers may only appear in the background of photos (see the terms of use).
 
 ### 3.5 Location
-- **When:** at the moment you complete a quest, and only if you have allowed location access in your phone settings. Once you have allowed it, this applies to every quest, including quests without a fixed place. We never access your location in the background.
-- **Why:** for quests with a location check, we check whether you are there. The place also appears on your own map.
-- **What we store:** for quests with a location check, the place of the quest. For all others, the place where you complete the quest, rounded to about 100 metres, and the district if known. If you complete a quest at home, this can be the area where you live.
+- **When:** when you start and complete an outdoor quest or arrive at an event, and only if you have allowed location access in your phone settings. Quests for home work without location. We never access your location in the background.
+- **Why:** outdoor quests count when you are at least 300 metres away from home. Your photo also appears at this place on your own map.
+- **Your home** is stored on your phone only. The phone does the comparison and only tells us whether you are away from home.
+- **What we store:** for quests with a fixed place, the place of the quest. For all other outdoor quests and for events, the place where you complete them, rounded to about 100 metres, and the district if known. For quests at home we store no place.
 - **Who sees it:** you, on your own map. Your friends only if you turn on "Share places with friends". They then see a point rounded to about 500 metres, the day and the difficulty of the quest. Places appear no earlier than 24 hours after the quest and for at most 90 days. Turning it off hides them immediately.
-- **Legal basis:** location check: contract (point b). Your own map and sharing with friends: your consent (point a). You can withdraw it at any time by turning off location access in your phone settings or sharing in the app.
+- **Legal basis:** checking whether you are outside: contract (point b). Your own map and sharing with friends: your consent (point a). You can withdraw it at any time by turning off location access in your phone settings or sharing in the app.
 
 **Travel mode:** if you turn it on in the settings, the app checks your approximate location when you open it. Your phone works out the city from it. It does not send us the location itself for this. We only store the city you are in and your home city, so that quests and events match. Others still see your home city in your profile. Legal basis: your consent (point a). You can turn travel mode off at any time, and your home city applies again.
 
-### 3.6 Friends and invitations
-- **Data:** who is friends with whom, open requests, blocks and invitation codes.
+**Quests with friends:** if you turn them on in "Your rules", the app sends us your approximate location when you open it, rounded to about one kilometre. If a friend who has also turned this on is nearby, you both get a quest for two. We use the location for at most 3 hours. There is only ever one entry per person. It is overwritten the next time you open the app and deleted as soon as you turn the feature off. Friends do not see your location, but they can tell from the quest that someone is nearby. Legal basis: your consent (point a), which you can withdraw at any time by turning it off.
+
+### 3.6 Friends, groups and invitations
+- **Data:** who is friends with whom, open requests, blocks, invitation codes, your groups and when you joined.
+- **Who sees it:** all members of a group see who else is in it. Private groups can only be joined with a code, city groups by every member of the app.
 - **Legal basis:** contract (point b).
 
 ### 3.7 Events
-- **Saved events** stay on your device. We do not store them on our servers.
+- **When you go:** if you take your photo at an event, we store its title with your post and when the event ends.
 - **Event calendars from others:** the app loads public event calendars directly from the organisers' websites. The provider sees your IP address, as with any website visit.
-- **The calendar on your device:** the app only adds saved events to your calendar if you want it to. We do not read your calendar.
+- **Weather:** the app asks the Norwegian weather service MET Norway about the weather in your city. It sends the coordinates of the city centre and not your location. The service sees your IP address. The weather data is licensed under CC BY 4.0.
 - **Legal basis:** contract (point b).
 
-### 3.8 Notifications
-- **Data:** a device identifier for push notifications, your language and your notification settings.
-- **Legal basis:** your consent (point a), which you can withdraw in your phone settings at any time.
+### 3.8 Your rules and reminders
+- **Data:** time per quest, weekly goal, interests, how open you are to quests with strangers, whether you want to lock apps, which quests you were given, days off and days you stay home.
+- **Purpose:** choosing quests and events that suit you and working out how much time you have. Other members do not see this.
+- **Reminder:** if you want, your phone reminds you once a day. We send nothing from our servers for this.
+- **Legal basis:** contract (point b).
 
 ### 3.9 Reports and moderation
 - **Data:** who reported what, the reason, an optional note, the decision of the moderation team and any ban.
@@ -89,9 +95,10 @@ This site sets no cookies and loads nothing from other providers. When you visit
 ## 4. Recipients and processors
 
 - **Supabase Inc.** (database, sign-in, file storage, server functions). Server region: EU (Frankfurt am Main, Germany). We have a data processing agreement with Supabase.
-- **Expo / 650 Industries, Inc.** (app updates and delivery of push notifications to Apple and Google), USA.
-- **Apple** and **Google**, if you sign in with them, and for delivering push notifications.
+- **Expo / 650 Industries, Inc.** (app updates), USA.
+- **Apple** and **Google**, if you sign in with them.
 - **Sending emails** with sign-in codes: Google (Gmail). Google receives your email address and the content of the email with the code.
+- **MET Norway** (Norwegian Meteorological Institute) for the weather in your city, Norway.
 - **Map service** of the operating system (Apple Maps on iPhone, Google Maps on Android) to display the map.
 
 The app is meant for people in Europe, and our database is in the EU. Some of the providers listed are based in the USA and may also process data there. The basis for this is the EU-US Data Privacy Framework or standard contractual clauses.
@@ -124,4 +131,4 @@ Connections are encrypted (HTTPS). Access to data is restricted per person in th
 
 If the app changes, we update this policy. We tell you about important changes in the app.
 
-Last updated: 22 December 2026
+Last updated: 23 December 2026

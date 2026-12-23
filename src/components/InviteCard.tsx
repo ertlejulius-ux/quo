@@ -62,7 +62,7 @@ export function InviteCard({ index = 0, compact = false }: { index?: number; com
       <Button
         title={t('invite.share')}
         variant="light"
-        icon={<Share2 size={18} color={colors.text} />}
+        icon={<Share2 size={18} color={colors.accentDeep} />}
         onPress={() => shareInvite(i).catch(() => {})}
       />
       {i.invited > 0 ? (

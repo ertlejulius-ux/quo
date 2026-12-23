@@ -189,7 +189,8 @@
     "findFriends": "Find friends",
     "openProfile": "Open profile",
     "close": "Close",
-    "testReset": "Test: reset today"
+    "testReset": "Test: reset today",
+    "friendsTwo": "{{name}} and {{other}} have already been out today"
   },
   "proof": {
     "cameraTitle": "The app needs your camera",
@@ -217,7 +218,8 @@
     "checkFailed": "We can't tell right now if your quest went through. Your photos are still here.",
     "checkAgain": "Check again",
     "backToToday": "Back to Today",
-    "hintStrangers": "Please don't photograph strangers."
+    "hintStrangers": "Please don't photograph strangers.",
+    "hintHome": "Take your photo"
   },
   "success": {
     "title": "Done",
@@ -376,13 +378,13 @@
     "sharePlaces": "Share places with friends",
     "sharePlacesText": "Your friends see roughly where you were (within 500 m), {{hours}} hours later.",
     "sharePlacesFailed": "That didn't work. Try again later.",
-    "colorTitle": "App colour"
+    "colorTitle": "App colour",
+    "weather": "Weather data from MET Norway (CC BY 4.0)"
   },
   "notifications": {
     "channelName": "Reminders",
     "dailyTitle": "Today's quests are here",
-    "dailyBody": "Pick one.",
-    "pushChannelName": "Friends and news"
+    "dailyBody": "Pick one."
   },
   "errors": {
     "generic": "That didn't work. Try again.",
@@ -1036,7 +1038,7 @@
     "start": "Start quest",
     "decline": "Not today",
     "badWeather": "The weather is bad, so there is a quest for home today too.",
-    "sick": "Get well soon. A quest at home is enough today."
+    "sick": "A quest at home is enough today."
   },
   "ring": {
     "title": "Your week",
@@ -1049,18 +1051,18 @@
     "freeAskText_one": "You get {{count}} minute without a quest.",
     "freeAskText_other": "You get {{count}} minutes without a quest.",
     "freeYes": "Take it off",
-    "sick": "I'm sick",
+    "sick": "I'm staying home today",
     "sickOn": "You have quests for home today.",
     "sickLeft_one": "{{count}} more time this month",
     "sickLeft_other": "{{count}} more times this month",
-    "sickAsk": "Are you sick today?",
+    "sickAsk": "Are you staying home today?",
     "sickAskText": "Then you get quests you can do at home today.",
-    "sickYes": "Yes, I'm sick",
+    "sickYes": "Yes, I'm staying home",
     "rulesText": "Time, quests per week and what you like",
     "state": {
       "done": "quest done",
       "free": "day off",
-      "sick": "sick"
+      "sick": "at home"
     }
   },
   "time": {

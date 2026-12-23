@@ -228,7 +228,7 @@ export default function SettingsScreen() {
       <Button title={t('settings.deleteAccount')} variant="danger" onPress={onDeleteAccount} loading={deleting} />
 
       <AppText variant="label" style={styles.version}>
-        {versionLabel()}
+        {versionLabel()}{'\n'}{t('settings.weather')}
       </AppText>
     </SubScreen>
   );

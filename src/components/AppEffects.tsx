@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { redeemInvite } from '@/api/growth';
 import { getErrorCode } from '@/lib/errors';
-import { openNotificationTarget } from '@/lib/push';
+import { openNotificationTarget, unregisterForPush } from '@/lib/push';
 import { useInviteStore } from '@/store/invite';
 import { useFlag } from '@/store/remote';
 
@@ -31,6 +31,9 @@ export function AppEffects() {
     });
     return () => sub.remove();
   }, [queryClient]);
+
+  // Phones that were signed up by an older version.
+  useEffect(() => { unregisterForPush().catch(() => {}); }, []);
 
   // A push arrived while the app is open: refresh the bell and the feed.
   useEffect(() => {

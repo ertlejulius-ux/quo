@@ -1,47 +1,16 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Notifications from 'expo-notifications';
 import type { Href } from 'expo-router';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 
-import { registerPushToken, unregisterPushToken } from '@/api/growth';
+import { unregisterPushToken } from '@/api/growth';
 import type { AppNotification, NotificationType } from '@/api/types';
-import i18n from '@/i18n';
-import { easProjectId, platform } from '@/lib/appInfo';
-import { getFlag } from '@/store/remote';
 
-// Push messages from the server (friend requests, flames, nudges, news ...).
-// Sent by the Edge Function supabase/functions/push-dispatch.
-// Needs a development or store build with an EAS project id; in Expo Go
-// on Android push does not work, so we silently skip it there.
+// The app sends one local reminder a day and nothing else (src/lib/notifications.ts).
+// Older versions signed the phone up for push messages. This signs it off again.
 
 const TOKEN_KEY = 'quo-push-token';
-const PUSH_CHANNEL_ID = 'social';
 
-export async function registerForPush(): Promise<void> {
-  if (!getFlag('push_notifications') || platform === 'web') return;
-  const projectId = easProjectId();
-  if (!projectId) return;
-  const permission = await Notifications.getPermissionsAsync();
-  if (!permission.granted) return; // we ask in the settings / after the first quest
-  try {
-    if (platform === 'android') {
-      // The server sends pushes on this channel (supabase/functions/push-dispatch).
-      await Notifications.setNotificationChannelAsync(PUSH_CHANNEL_ID, {
-        name: i18n.t('notifications.pushChannelName'),
-        // eslint-disable-next-line import/namespace -- exported, the lint rule can't follow the re-export
-        importance: Notifications.AndroidImportance.HIGH,
-      });
-    }
-    const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId });
-    await registerPushToken(token, platform, i18n.language);
-    await AsyncStorage.setItem(TOKEN_KEY, token);
-  } catch {
-    // Simulator, Expo Go or no network: try again on the next start.
-  }
-}
-
-// Call before signing out, so the phone does not get messages of the old account.
 export async function unregisterForPush(): Promise<void> {
   const token = await AsyncStorage.getItem(TOKEN_KEY);
   if (!token) return;

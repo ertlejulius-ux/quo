@@ -189,7 +189,8 @@
     "findFriends": "Freunde suchen",
     "openProfile": "Profil öffnen",
     "close": "Schließen",
-    "testReset": "Test: Tag zurücksetzen"
+    "testReset": "Test: Tag zurücksetzen",
+    "friendsTwo": "{{name}} und {{other}} waren heute schon draußen"
   },
   "proof": {
     "cameraTitle": "Die App braucht deine Kamera",
@@ -217,7 +218,8 @@
     "checkFailed": "Wir wissen gerade nicht, ob deine Quest angekommen ist. Deine Fotos sind noch da.",
     "checkAgain": "Nochmal schauen",
     "backToToday": "Zurück zu Heute",
-    "hintStrangers": "Bitte keine fremden Leute fotografieren."
+    "hintStrangers": "Bitte keine fremden Leute fotografieren.",
+    "hintHome": "Mach dein Foto"
   },
   "success": {
     "title": "Geschafft",
@@ -376,13 +378,13 @@
     "sharePlaces": "Orte mit Freunden teilen",
     "sharePlacesText": "Deine Freunde sehen {{hours}} Stunden später ungefähr, wo du warst (auf 500 m genau).",
     "sharePlacesFailed": "Hat nicht geklappt. Versuch es später nochmal.",
-    "colorTitle": "Farbe der App"
+    "colorTitle": "Farbe der App",
+    "weather": "Wetterdaten von MET Norway (CC BY 4.0)"
   },
   "notifications": {
     "channelName": "Erinnerungen",
     "dailyTitle": "Deine Quests für heute sind da",
-    "dailyBody": "Such dir eine aus.",
-    "pushChannelName": "Freunde und Neuigkeiten"
+    "dailyBody": "Such dir eine aus."
   },
   "errors": {
     "generic": "Das hat nicht geklappt. Versuch es nochmal.",
@@ -1036,7 +1038,7 @@
     "start": "Quest starten",
     "decline": "Geht heute nicht",
     "badWeather": "Das Wetter ist schlecht, darum ist heute auch eine Quest für daheim dabei.",
-    "sick": "Gute Besserung. Heute reicht eine Quest für daheim."
+    "sick": "Heute reicht eine Quest für daheim."
   },
   "ring": {
     "title": "Deine Woche",
@@ -1049,18 +1051,18 @@
     "freeAskText_one": "Du bekommst {{count}} Minute ohne Quest.",
     "freeAskText_other": "Du bekommst {{count}} Minuten ohne Quest.",
     "freeYes": "Freinehmen",
-    "sick": "Ich bin krank",
+    "sick": "Ich bleib heute daheim",
     "sickOn": "Heute hast du Quests für daheim.",
     "sickLeft_one": "Geht diesen Monat noch {{count}} Mal",
     "sickLeft_other": "Geht diesen Monat noch {{count}} Mal",
-    "sickAsk": "Bist du heute krank?",
+    "sickAsk": "Bleibst du heute daheim?",
     "sickAskText": "Dann bekommst du heute Quests, die du zu Hause machen kannst.",
-    "sickYes": "Ja, bin krank",
+    "sickYes": "Ja, ich bleib daheim",
     "rulesText": "Zeit, Quests pro Woche und was du magst",
     "state": {
       "done": "Quest gemacht",
       "free": "frei",
-      "sick": "krank"
+      "sick": "daheim"
     }
   },
   "time": {

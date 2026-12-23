@@ -173,7 +173,7 @@ const useStyles = makeStyles((colors) => ({
   stage: { flexGrow: 1, gap: spacing.md },
   hint: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: layout.minTouchSize,
-    paddingHorizontal: spacing.lg, borderRadius: radius.control, backgroundColor: colors.tint,
+    paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderRadius: radius.control, backgroundColor: colors.tint,
   },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 }));

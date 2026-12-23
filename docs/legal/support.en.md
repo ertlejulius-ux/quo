@@ -8,10 +8,10 @@ Write to ertlejulius@gmail.com. It helps us most if you tell us which phone you 
 Check your spam folder and make sure you typed the address correctly. You can also sign in with Apple or Google. This can create a new account if you signed in with a different address before.
 
 ### I cannot complete a quest
-The app needs the camera for this. For some quests it also checks whether you are in the right place. Check in your phone settings that the app may use the camera and your location.
+The app needs the camera for this. For outdoor quests it also checks whether you are at least 300 metres away from home. Check in your phone settings that the app may use the camera and your location.
 
 ### Who sees my photos?
-Your friends in the app, for 24 hours. After that, only you can see them.
+For every photo you choose whether your friends, individual groups or nobody can see it. After 24 hours, only you can see it. City groups also include people you do not know.
 
 ### Can friends see where I am?
 Only if you turn on "Share places with friends". Even then, they see the place 24 hours later and only roughly. You can turn it off in the settings at any time.

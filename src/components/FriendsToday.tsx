@@ -47,6 +47,8 @@ export function FriendsStack({ day }: { day: string | undefined }) {
 
   const label = list.length === 1
     ? t('today.friendsOne', { name: list[0].name })
+    : list.length === 2
+    ? t('today.friendsTwo', { name: list[0].name, other: list[1].name })
     : t('today.friendsMore', { name: list[0].name, others: list.length - 1 });
 
   return (
@@ -155,7 +157,7 @@ function FriendsSheet({ people, onClose }: { people: Person[]; onClose: () => vo
 const useStyles = makeStyles((colors) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 44 },
   stack: { flexDirection: 'row', alignItems: 'center' },
-  ring: { borderWidth: 2, borderColor: posterText.strong, borderRadius: 20 },
+  ring: { borderWidth: 2, borderColor: posterText.strong, borderRadius: 20, backgroundColor: colors.bg },
   label: { flex: 1, color: posterText.soft },
   flex: { flex: 1 },
   sheet: { flex: 1, backgroundColor: colors.bg },

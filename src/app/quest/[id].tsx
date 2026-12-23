@@ -296,8 +296,8 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
         side={front ? 'front' : 'back'}
         step={front ? 2 : 1}
         title={task.title}
-        hint={t(front ? 'proof.hintSelfie' : 'proof.hintPlace')}
-        note={front ? undefined : t('proof.hintStrangers')}
+        hint={t(front ? 'proof.hintSelfie' : task.kind === 'quest' && task.quest.indoor ? 'proof.hintHome' : 'proof.hintPlace')}
+        note={front || (task.kind === 'quest' && task.quest.indoor) ? undefined : t('proof.hintStrangers')}
         problem={problem?.message}
         onPhoto={onPhoto}
         onError={(e) => setProblem({ kind: 'other', message: errorMessage(e) })}

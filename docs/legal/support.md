@@ -8,10 +8,10 @@ Schreib an ertlejulius@gmail.com. Am meisten hilft uns, wenn du dazuschreibst, w
 Schau im Spam-Ordner nach und prüf, ob du die Adresse richtig geschrieben hast. Du kannst dich auch mit Apple oder Google anmelden. Damit kann aber ein neues Konto entstehen, wenn du dich vorher mit einer anderen Adresse angemeldet hast.
 
 ### Ich kann eine Quest nicht abschließen
-Die App braucht dafür die Kamera. Bei manchen Quests prüft sie auch, ob du am richtigen Ort bist. Schau in den Einstellungen deines Handys nach, ob Kamera und Standort für die App erlaubt sind.
+Die App braucht dafür die Kamera. Bei Quests für draußen prüft sie auch, ob du mindestens 300 Meter von zu Hause weg bist. Schau in den Einstellungen deines Handys nach, ob Kamera und Standort für die App erlaubt sind.
 
 ### Wer sieht meine Fotos?
-Deine Freunde in der App, 24 Stunden lang. Danach siehst nur noch du sie.
+Du wählst bei jedem Foto aus, ob es deine Freunde, einzelne Gruppen oder niemand sieht. Nach 24 Stunden siehst nur noch du es. In Stadtgruppen sind auch Leute, die du nicht kennst.
 
 ### Sehen Freunde, wo ich bin?
 Nur, wenn du „Orte mit Freunden teilen“ einschaltest. Auch dann sehen sie den Ort erst 24 Stunden später und nur ungefähr. In den Einstellungen kannst du es jederzeit ausschalten.

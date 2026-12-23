@@ -1,14 +1,9 @@
-# App (noch ohne Namen)
+# Obliko (Arbeitstitel)
 
-Jeden Tag eine kleine Quest in deiner Stadt (Wien oder Graz). Du beweist sie mit
-einem Live-Foto und einem Standort-Check, hältst deinen Streak, sammelst XP und
-misst dich in wöchentlichen Duellen mit Freunden.
+Erst raus, dann Insta. Jeden Tag drei Quests in deiner Stadt zur Auswahl. Du beweist sie mit einem Foto,
+einem Selfie und 300 Metern Abstand von zu Hause. Was die App kann: [`docs/APP_OVERVIEW.md`](docs/APP_OVERVIEW.md).
 
 Expo (SDK 58) · TypeScript · Expo Router · Supabase · React Query · zustand · i18next
-
-**Wachstum:** Einladungscodes mit Belohnung, Teilen-Karten, Freunde auf Quests markieren
-(Co-op-Bonus), Freunde anstupsen, wöchentliche Rangliste, Abzeichen, Streak-Freezes und
-Meilensteine, Community-Challenges pro Stadt, XP-Boosts, Benachrichtigungen mit Push.
 
 **Admin:** Dashboard, Moderation, Nutzerverwaltung, Quests und Quest-Planung, Live-Events,
 Banner, Push an alle, Feature-Flags mit Rollout, Konfiguration, Texte ohne Update ändern,
@@ -22,7 +17,7 @@ Alles dazu in **[`docs/ADMIN.md`](docs/ADMIN.md)**.
 | Ordner | Inhalt |
 | --- | --- |
 | `src/app` | Alle Screens. Jede Datei ist eine Route (Expo Router). `(auth)`, `(onboarding)` und `(tabs)` sind Gruppen, die je nach Login-Status freigeschaltet werden. |
-| `src/components` | Wiederverwendbare Bausteine (Button, Card, QuestCard, FeedCard …). |
+| `src/components` | Wiederverwendbare Bausteine (Button, QuestStack, FeedCard …). |
 | `src/theme` | Farben, Abstände, Schriften, Animationen. Keine Farbe steht direkt in einem Screen. |
 | `src/i18n` | Übersetzungen (`locales/de.json`, `locales/en.json`) und Datums-/Zahlenformat. |
 | `src/api` | Alle Aufrufe an Supabase (RPCs, Storage). |
@@ -101,7 +96,7 @@ Dann mit **Expo Go** (SDK 58) den QR-Code scannen.
 **Hinweise zu Expo Go**
 - Die Karte nutzt auf iOS Apple Maps und läuft sofort. Auf Android braucht ein eigener Build
   einen Google-Maps-Key (`GOOGLE_MAPS_ANDROID_API_KEY`, siehe `app.config.ts`).
-- Benachrichtigungen sind lokal geplant (10:00 und 19:00 Uhr) und funktionieren in Expo Go.
+- Benachrichtigungen sind lokal geplant (einmal am Tag um 10:00 Uhr) und funktionieren in Expo Go.
 - Google-Login öffnet den Browser und kommt über `exp://…` zurück. Dafür muss `exp://**`
   als Redirect-URL eingetragen sein.
 

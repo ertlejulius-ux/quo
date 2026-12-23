@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Coffee, SlidersHorizontal, Thermometer } from 'lucide-react-native';
+import { Check, ChevronRight, Coffee, SlidersHorizontal, House } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -42,7 +42,7 @@ export function WeekSheet({ visible, data, busy, onClose, onFreeDay, onSick, onR
           <Row icon={<Coffee size={20} color={colors.text} />} title={t('ring.free')}
             text={data.free_day ? t('ring.freeOn') : t('ring.freeLeft', { count: data.free_left })}
             disabled={busy || data.free_day || data.free_left === 0 || data.done > 0} onPress={onFreeDay} />
-          <Row icon={<Thermometer size={20} color={colors.text} />} title={t('ring.sick')}
+          <Row icon={<House size={20} color={colors.text} />} title={t('ring.sick')}
             text={data.sick ? t('ring.sickOn') : t('ring.sickLeft', { count: data.sick_left })}
             disabled={busy || data.sick || data.sick_left === 0} onPress={onSick} />
           <Row icon={<SlidersHorizontal size={20} color={colors.text} />} title={t('rules.title')} text={t('ring.rulesText')} onPress={onRules} />
@@ -67,7 +67,7 @@ function Day({ day, today }: { day: RingDay; today: string }) {
       <View style={[styles.dot, day.date === today && { borderColor: colors.accent }, state === 'done' && { backgroundColor: colors.brand, borderColor: colors.brand }]}>
         {state === 'done' ? <Check size={16} color={colors.onDeep} strokeWidth={2.5} /> : null}
         {state === 'free' ? <Coffee size={15} color={colors.muted} /> : null}
-        {state === 'sick' ? <Thermometer size={15} color={colors.muted} /> : null}
+        {state === 'sick' ? <House size={15} color={colors.muted} /> : null}
       </View>
     </View>
   );

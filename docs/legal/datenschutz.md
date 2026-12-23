@@ -14,8 +14,8 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 ## 2. Kurz gesagt
 
 - Wir verarbeiten nur, was die App zum Funktionieren braucht.
-- Deine Quest-Fotos sehen nur deine Freunde, und das 24 Stunden lang.
-- Deinen Standort fragen wir nur mit deiner Erlaubnis ab: wenn du eine Quest abschließt oder den Reisemodus eingeschaltet hast. Freunde sehen deine Orte nur, wenn du es ausdrücklich erlaubst.
+- Bei jedem Quest-Foto wählst du, wer es sieht: deine Freunde, einzelne Gruppen oder niemand. Es ist 24 Stunden lang zu sehen.
+- Deinen Standort fragen wir nur mit deiner Erlaubnis ab: wenn du eine Quest machst, dein Zuhause speicherst oder den Reisemodus oder Quests mit Freunden eingeschaltet hast. Freunde sehen deine Orte nur, wenn du es ausdrücklich erlaubst.
 - Keine Werbung, kein Verkauf von Daten, keine Tracking- oder Analyse-Dienste.
 - Du kannst dein Konto und deine Daten jederzeit in der App löschen.
 
@@ -32,39 +32,45 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 - **Rechtsgrundlage:** Vertrag und unsere rechtliche Pflicht zum Jugendschutz (lit. b und c).
 
 ### 3.3 Profil
-- **Daten:** Anzeigename, Benutzername, Stadt, optional Profilbild, Level, Streak und Abzeichen.
-- **Wer es sieht:** Name und Benutzername können andere Mitglieder finden (zum Beispiel über die Freundessuche). Weitere Angaben sehen deine Freunde.
+- **Daten:** Anzeigename, Benutzername, Stadt, optional Profilbild und wie viele Quests du gemacht hast.
+- **Wer es sieht:** Name, Benutzername und Profilbild können andere Mitglieder finden (zum Beispiel über die Freundessuche oder in einer gemeinsamen Gruppe). Weitere Angaben sehen deine Freunde.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 
 ### 3.4 Quest-Fotos, Kommentare und Reaktionen
 - **Daten:** das Foto und das Selfie zum Abschluss einer Quest, Datum, die Quest, Markierungen von Freunden, Kommentare und Reaktionen.
-- **Wer es sieht:** nur deine Freunde, und zwar 24 Stunden lang. Danach siehst nur noch du den Beitrag mit Fotos und Kommentaren. Unser Moderationsteam kann gemeldete Beiträge prüfen. Wenn du einen Inhalt teilst (zum Beispiel als Bild in eine andere App), entscheidest du das selbst.
+- **Wer es sieht:** die Leute, die du beim Abschicken auswählst, also deine Freunde, einzelne deiner Gruppen, beide oder niemand. Sie sehen den Beitrag 24 Stunden lang. In Stadtgruppen kann jedes Mitglied der App beitreten, dort sehen ihn also auch Leute, die du nicht kennst. Danach siehst nur noch du den Beitrag mit Fotos und Kommentaren. Unser Moderationsteam kann gemeldete Beiträge prüfen. Wenn du einen Inhalt teilst (zum Beispiel als Bild in eine andere App), entscheidest du das selbst.
 - **Speicherung:** Fotos liegen in einem nicht öffentlichen Speicher und werden nur über Links ausgeliefert, die nach einer Stunde ablaufen.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 - **Bitte beachte:** Auf Fotos dürfen fremde Menschen höchstens im Hintergrund zu sehen sein (siehe Nutzungsbedingungen).
 
 ### 3.5 Standort
-- **Wann:** in dem Moment, in dem du eine Quest abschließt, und nur, wenn du den Standort in den Einstellungen deines Handys erlaubt hast. Hast du ihn einmal erlaubt, gilt das für jede Quest, auch für Quests ohne festen Ort. Im Hintergrund fragen wir den Standort nie ab.
-- **Wozu:** Bei Quests mit Ortsprüfung prüfen wir, ob du dort bist. Außerdem erscheint der Ort auf deiner eigenen Karte.
-- **Was wir speichern:** bei Quests mit Ortsprüfung den Ort der Quest. Bei allen anderen den Ort, an dem du die Quest abschließt, auf etwa 100 Meter gerundet. Dazu, soweit bekannt, den Bezirk. Das kann auch die Gegend sein, in der du wohnst, wenn du eine Quest zu Hause abschließt.
+- **Wann:** wenn du eine Quest für draußen startest und abschließt oder bei einem Event ankommst, und nur, wenn du den Standort in den Einstellungen deines Handys erlaubt hast. Quests für daheim gehen ohne Standort. Im Hintergrund fragen wir den Standort nie ab.
+- **Wozu:** Quests für draußen zählen, wenn du mindestens 300 Meter von zu Hause weg bist. Außerdem erscheint dein Foto an diesem Ort auf deiner eigenen Karte.
+- **Dein Zuhause** speichert die App nur auf deinem Handy. Das Handy vergleicht selbst und schickt uns nur, ob du weg von zu Hause bist.
+- **Was wir speichern:** bei Quests mit festem Ort den Ort der Quest. Bei allen anderen Quests für draußen und bei Events den Ort, an dem du sie abschließt, auf etwa 100 Meter gerundet. Dazu, soweit bekannt, den Bezirk. Bei Quests für daheim speichern wir keinen Ort.
 - **Wer es sieht:** du auf deiner eigenen Karte. Deine Freunde nur, wenn du „Orte mit Freunden teilen“ einschaltest. Sie sehen dann einen Punkt, der auf etwa 500 Meter gerundet ist, den Tag und die Schwierigkeit der Quest. Orte erscheinen frühestens 24 Stunden nach der Quest und höchstens 90 Tage lang. Ausschalten blendet sie sofort wieder aus.
-- **Rechtsgrundlage:** Ortsprüfung: Vertrag (lit. b). Eigene Karte und Teilen mit Freunden: deine Einwilligung (lit. a). Du kannst sie jederzeit widerrufen, indem du den Standort in den Handy-Einstellungen oder das Teilen in der App ausschaltest.
+- **Rechtsgrundlage:** Prüfung, ob du draußen bist: Vertrag (lit. b). Eigene Karte und Teilen mit Freunden: deine Einwilligung (lit. a). Du kannst sie jederzeit widerrufen, indem du den Standort in den Handy-Einstellungen oder das Teilen in der App ausschaltest.
 
 **Reisemodus:** Schaltest du ihn in den Einstellungen ein, fragt die App deinen ungefähren Standort ab, wenn du sie öffnest. Dein Handy ermittelt daraus die Stadt. Den Standort selbst schickt es dafür nicht an uns. Wir speichern nur die Stadt, in der du gerade bist, und deine Heimatstadt, damit Quests und Events passen. Andere sehen in deinem Profil weiter die Heimatstadt. Rechtsgrundlage: deine Einwilligung (lit. a). Du kannst den Reisemodus jederzeit ausschalten, dann gilt wieder deine Heimatstadt.
 
-### 3.6 Freunde und Einladungen
-- **Daten:** wer mit wem befreundet ist, offene Anfragen, Blockierungen, Einladungscodes.
+**Quests mit Freunden:** Schaltest du sie in „Deine Regeln“ ein, schickt die App beim Öffnen deinen ungefähren Standort an uns, auf etwa einen Kilometer gerundet. Ist ein Freund in der Nähe, der das auch eingeschaltet hat, bekommt ihr eine Quest für zwei. Wir benutzen den Standort höchstens 3 Stunden lang. Es gibt immer nur einen Eintrag pro Person, er wird beim nächsten Öffnen überschrieben und gelöscht, sobald du die Funktion ausschaltest. Freunde sehen deinen Standort nicht, sie können aus der Quest aber schließen, dass jemand in der Nähe ist. Rechtsgrundlage: deine Einwilligung (lit. a), die du jederzeit durch Ausschalten widerrufen kannst.
+
+### 3.6 Freunde, Gruppen und Einladungen
+- **Daten:** wer mit wem befreundet ist, offene Anfragen, Blockierungen, Einladungscodes, deine Gruppen und wann du beigetreten bist.
+- **Wer es sieht:** Alle Mitglieder einer Gruppe sehen, wer sonst noch dabei ist. In private Gruppen kommt man nur mit einem Code, in Stadtgruppen kann jedes Mitglied der App beitreten.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 
 ### 3.7 Events
-- **Gemerkte Events** bleiben auf deinem Gerät. Wir speichern sie nicht auf unseren Servern.
+- **Wenn du hingehst:** Machst du bei einem Event dein Foto, speichern wir den Titel mit deinem Beitrag und wann das Event endet.
 - **Event-Kalender von Dritten:** Die App lädt öffentliche Veranstaltungskalender direkt von den Webseiten der Veranstalter. Dabei sieht der jeweilige Anbieter deine IP-Adresse, wie bei jedem Website-Besuch.
-- **Kalender auf deinem Gerät:** Nur wenn du es willst, trägt die App gemerkte Events in deinen Kalender ein. Wir lesen deinen Kalender nicht aus.
+- **Wetter:** Die App fragt beim norwegischen Wetterdienst MET Norway nach dem Wetter in deiner Stadt. Sie schickt dafür die Koordinaten der Stadtmitte und nicht deinen Standort. Der Dienst sieht dabei deine IP-Adresse. Die Wetterdaten stehen unter der Lizenz CC BY 4.0.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 
-### 3.8 Benachrichtigungen
-- **Daten:** ein Gerätekennzeichen für Push-Nachrichten, Spracheinstellung und deine Benachrichtigungs-Einstellungen.
-- **Rechtsgrundlage:** deine Einwilligung (lit. a), die du in den iPhone- bzw. Android-Einstellungen jederzeit widerrufen kannst.
+### 3.8 Deine Regeln und Erinnerungen
+- **Daten:** Zeit pro Quest, Wochenziel, Interessen, wie offen du für Quests mit fremden Leuten bist, ob du Apps sperren willst, welche Quests du bekommen hast, freie Tage und Tage, an denen du daheim bleibst.
+- **Zweck:** passende Quests und Events aussuchen und ausrechnen, wie viel Zeit du hast. Andere Mitglieder sehen das nicht.
+- **Erinnerung:** Wenn du willst, erinnert dich dein Handy einmal am Tag. Dafür schicken wir nichts von unseren Servern.
+- **Rechtsgrundlage:** Vertrag (lit. b).
 
 ### 3.9 Meldungen und Moderation
 - **Daten:** wer was gemeldet hat, der Grund, eine optionale Notiz, die Entscheidung des Moderationsteams und ggf. eine Sperre.
@@ -89,9 +95,10 @@ Die Seite setzt keine Cookies und lädt nichts von anderen Anbietern nach. Beim 
 ## 4. Empfänger und Auftragsverarbeiter
 
 - **Supabase Inc.** (Datenbank, Anmeldung, Datei-Speicher, Server-Funktionen). Serverregion: EU (Frankfurt am Main, Deutschland). Mit Supabase besteht ein Auftragsverarbeitungsvertrag.
-- **Expo / 650 Industries, Inc.** (App-Updates und Zustellung von Push-Nachrichten an Apple und Google), USA.
-- **Apple** und **Google**, wenn du dich mit ihnen anmeldest, sowie für die Zustellung von Push-Nachrichten.
+- **Expo / 650 Industries, Inc.** (App-Updates), USA.
+- **Apple** und **Google**, wenn du dich mit ihnen anmeldest.
 - **E-Mail-Versand** der Anmelde-Codes: Google (Gmail). Google erhält dafür deine E-Mail-Adresse und den Inhalt der Code-Mail.
+- **MET Norway** (Norwegisches Meteorologisches Institut) für das Wetter in deiner Stadt, Norwegen.
 - **Kartendienst** des Betriebssystems (Apple Karten auf dem iPhone, Google Maps auf Android) zur Anzeige der Karte.
 
 Die App richtet sich an Menschen in Europa, und unsere Datenbank liegt in der EU. Einige der genannten Anbieter sitzen aber in den USA und können Daten auch dort verarbeiten. Grundlage dafür sind das EU-US Data Privacy Framework bzw. Standardvertragsklauseln.
@@ -124,4 +131,4 @@ Verbindungen sind verschlüsselt (HTTPS). Der Zugriff auf Daten ist in der Daten
 
 Wenn sich die App ändert, passen wir diese Erklärung an. Bei wesentlichen Änderungen informieren wir dich in der App.
 
-Stand: 22. Dezember 2026
+Stand: 23. Dezember 2026
