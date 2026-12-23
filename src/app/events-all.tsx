@@ -57,7 +57,7 @@ export default function AllEventsScreen() {
       {kinds.length > 1 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.kinds} contentContainerStyle={styles.kindsContent} accessibilityRole="tablist">
           {[null, ...kinds].map((k) => (
-            <Pressable key={k ?? 'all'} accessibilityRole="tab" accessibilityState={{ selected: k === kind }}
+            <Pressable key={k ?? 'all'} accessibilityRole="tab" accessibilityState={{ selected: k === kind }} hitSlop={{ top: 4, bottom: 4 }}
               onPress={() => { if (k !== kind) feedback('tick'); setKind(k); }} style={[styles.kind, k === kind && styles.kindOn]}>
               <AppText variant="bodyStrong" style={{ color: k === kind ? colors.bg : colors.text }}>{t(`calendar.filter.${k ?? 'all'}`)}</AppText>
             </Pressable>

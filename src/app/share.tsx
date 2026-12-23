@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useCompletion } from '@/api/photos';
 import { getSignedUrls } from '@/api/storage';
+import type { CityId } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ModalHeader } from '@/components/ModalHeader';
@@ -89,8 +90,16 @@ function Day({ visit, title, back, front, quest }: Params) {
     .map((w) => ({ key: w.id, title: w.title, files: { back: fileUri(w.files.back), front: fileUri(w.files.front) } }));
   const saved = (review.data?.photos ?? []).filter((p) => p.day === today && p.id !== arrived).reverse();
   const items: Item[] = [...fresh, ...local.reverse(), ...saved.map((p): Item => ({ key: p.id, title: p.title }))];
-  const at = Math.max(0, items.findIndex((i) => (picked ? i.key === picked : i.title === quest)));
+  const found = items.findIndex((i) => (picked ? i.key === picked : i.title === quest));
+  const at = Math.max(0, found);
   const item = items[at];
+
+  // Asked for one quest and its photo is not here: never show another one in its place.
+  if (quest && !picked && found < 0 && item) {
+    return review.isPending || review.isFetching ? <LoadingView />
+      : review.isError ? <ErrorView error={review.error} onRetry={() => review.refetch()} />
+      : <EmptyView title={t('share.gone')} text={t('share.goneText')} />;
+  }
 
   if (!item) {
     return review.isPending || review.isFetching ? <LoadingView />
@@ -116,17 +125,19 @@ function SavedPhoto({ id, fallback, onNext }: { id: string; fallback?: string; o
   if (error) return <ErrorView error={error} onRetry={retry} />;
   if (post.data && !mine) return <EmptyView title={t('errors.NOT_FOUND')} />;
   if (!mine || !back.data || !front.data) return <LoadingView />;
-  return <DayStage title={mine.title ?? fallback ?? ''} today={mine.day === today} date={mine.created_at} photo={back.data} selfie={front.data} onNext={onNext} />;
+  return <DayStage title={mine.title ?? fallback ?? ''} today={mine.day === today} date={mine.day} from={mine.city} photo={back.data} selfie={front.data} onNext={onNext} />;
 }
 
-type DayStageProps = { title: string; today: boolean; date?: string; photo: string; selfie: string; onNext?: () => void };
+// `date` is the day of the quest, `from` its city. Both are only there for saved photos.
+type DayStageProps = { title: string; today: boolean; date?: string; from?: CityId | null; photo: string; selfie: string; onNext?: () => void };
 
-function DayStage({ title, today, date, photo, selfie, onNext }: DayStageProps) {
+function DayStage({ title, today, date, from, photo, selfie, onNext }: DayStageProps) {
   const { t } = useTranslation();
   const day = useChoices().data;
-  const city = useMyProfile().data?.city_id ?? day?.city_id;
+  const home = useMyProfile().data?.city_id ?? day?.city_id;
+  const city = from ?? home;
   const [withSelfie, setWithSelfie] = useState(false);
-  const label = !today && date ? formatDate(new Date(date), { day: 'numeric', month: 'long' })
+  const label = !today && date ? formatDate(new Date(date + 'T12:00:00Z'), { day: 'numeric', month: 'long' })
     : city ? t('share.today', { city: t(`cities.${city}`) }) : t('share.todayOnly');
   const kind = day?.cards.find((c) => c.quest.title === title)?.kind;
   return (
@@ -151,7 +162,9 @@ function DayStage({ title, today, date, photo, selfie, onNext }: DayStageProps) 
 function Week({ week }: { week: string | null }) {
   const { t } = useTranslation();
   const review = useWeekReview(week);
-  const city = useMyProfile().data?.city_id;
+  const home = useMyProfile().data?.city_id;
+  // The city the week happened in, also after moving.
+  const city = review.data?.photos.at(-1)?.city ?? home;
   const paths = useMemo(() => pickPhotos(review.data?.photos ?? []).map((p) => p.back), [review.data]);
   const urls = useQuery({
     queryKey: ['weekPhotos', paths],

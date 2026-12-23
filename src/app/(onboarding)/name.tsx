@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { saveRules } from '@/api/choices';
 import { completeOnboarding, isUsernameAvailable } from '@/api/profile';
+import type { MyProfile } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
@@ -83,7 +84,11 @@ export default function NameScreen() {
       } else {
         setAsked(userId, { interests: 1 }); // skipped once already
       }
-      // The root layout sees the finished sign-up and opens the app.
+      // The root layout sees the finished sign-up and opens the app. The server said yes, so
+      // it counts even if loading the profile again fails right now.
+      queryClient.setQueryData<MyProfile>(queryKeys.myProfile, (old) => old && {
+        ...old, username: wanted, display_name: name, city_id: cityId, onboarding_completed_at: new Date().toISOString(),
+      });
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
       reset();
     } catch (e) {

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { searchUsers } from '@/api/admin';
 import { AppText } from '@/components/AppText';
 import { Chip } from '@/components/Chip';
-import { LoadingView } from '@/components/StateViews';
+import { ErrorView, LoadingView } from '@/components/StateViews';
 import { TextField } from '@/components/TextField';
 import { AdminRow } from '@/components/admin/AdminRow';
 import { AdminScreen } from '@/components/admin/AdminScreen';
@@ -31,6 +31,8 @@ export default function AdminUsersScreen() {
       />
       {q.length < 2 ? null : results.isPending ? (
         <LoadingView />
+      ) : results.isError ? (
+        <ErrorView error={results.error} onRetry={() => results.refetch()} />
       ) : (results.data ?? []).length === 0 ? (
         <AppText variant="secondary">{t('friends.noResults')}</AppText>
       ) : (

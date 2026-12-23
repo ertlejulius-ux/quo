@@ -29,6 +29,8 @@ export function viennaMidnight(date: string) {
 
 const plusDays = (date: string, count: number) => new Date(Date.parse(date + 'T12:00Z') + count * DAY).toISOString().slice(0, 10);
 const midnightAfter = (time: number, days: number) => new Date(viennaMidnight(plusDays(viennaDay(time), days))).toISOString();
+// For reloading the day when it changes while the app is open.
+export const msToMidnight = (now = Date.now()) => viennaMidnight(plusDays(viennaDay(now), 1)) - now;
 
 export function creditOf(visit: Visit): TimeCredit {
   const at = Date.parse(visit.at);
@@ -70,6 +72,7 @@ export function withVisits(data: Choices, visits: Visit[], now = Date.now()): Ch
       cards: !sameDay ? sum.cards
         : visit.questId === OWN_QUEST ? [...sum.cards, ownCard(visit.id, visit.title, true)]
         : sum.cards.map((c) => (c.quest.id === visit.questId ? { ...c, done: true } : c)),
+      events: visit.event ? [...(sum.events ?? []), { title: visit.title, day: date, at: visit.at }] : sum.events,
       done: sum.done + (sameDay && !already ? 1 : 0),
       month: (sum.month ?? 0) + (sameDay && !already && sum.done === 0 ? 1 : 0),
       week: inWeek && !already ? {

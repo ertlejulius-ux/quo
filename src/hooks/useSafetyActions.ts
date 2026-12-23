@@ -17,12 +17,11 @@ export function useSafetyActions() {
   const queryClient = useQueryClient();
   const [sheet, setSheet] = useState<{ title?: string; options: SheetOption[] } | null>(null);
 
+  // Blocking or removing someone changes almost every list with people in it.
   const refresh = () => {
-    queryClient.invalidateQueries({ queryKey: ['feed'] });
-    queryClient.invalidateQueries({ queryKey: ['friends'] });
-    queryClient.invalidateQueries({ queryKey: ['duels'] });
-    queryClient.invalidateQueries({ queryKey: ['comments'] });
-    queryClient.invalidateQueries({ queryKey: ['blocked'] });
+    for (const key of ['feed', 'friends', 'comments', 'blocked', 'profile', 'groups', 'groupFeed', 'suggestions', 'search', 'friendsMap', 'friendPlans']) {
+      void queryClient.invalidateQueries({ queryKey: [key] });
+    }
   };
 
   async function run(action: () => Promise<void>, successMessage: string) {
@@ -40,7 +39,7 @@ export function useSafetyActions() {
       title: t('report.title'),
       options: REASONS.map((reason) => ({
         label: t(`report.reasons.${reason}`),
-        onPress: () => run(() => report(target, targetId, reason), t('report.thanks')),
+        onPress: () => run(() => report(target, targetId, reason), t(target === 'user' ? 'report.thanksUser' : 'report.thanks')),
       })),
     });
   }

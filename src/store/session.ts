@@ -1,6 +1,8 @@
 import type { Session } from '@supabase/supabase-js';
 import { create } from 'zustand';
 
+import { forgetDay } from '@/lib/lastDay';
+import { cancelAllReminders } from '@/lib/notifications';
 import { queryClient } from '@/lib/queryClient';
 import { savedSession, supabase } from '@/lib/supabase';
 
@@ -30,7 +32,13 @@ export function startSessionListener() {
   const { data } = supabase.auth.onAuthStateChange((event, session) => {
     if (event === 'INITIAL_SESSION') return; // read above
     // Nobody can do a quest while signed out, so nothing may stay locked.
-    if (event === 'SIGNED_OUT') turnLockOff().catch(() => {});
+    if (event === 'SIGNED_OUT') {
+      turnLockOff().catch(() => {});
+      // Also when the server signed this phone out: nothing of the account stays behind.
+      queryClient.clear();
+      forgetDay().catch(() => {});
+      cancelAllReminders().catch(() => {});
+    }
     useSessionStore.setState({ session, initialized: true });
     // Back online: load again what failed before.
     if (event === 'TOKEN_REFRESHED') {

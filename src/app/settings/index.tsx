@@ -116,12 +116,14 @@ export default function SettingsScreen() {
           label={t('settings.sharePlaces')}
           description={t('settings.sharePlacesText', { hours: shareDelayHours() })}
           value={sharing.data?.enabled ?? false}
+          disabled={!sharing.data}
           onValueChange={onTogglePlaces}
         />
         <SettingsRow
           label={t('settings.travel')}
           description={t('settings.travelText')}
           value={travel.data ?? false}
+          disabled={travel.data === undefined}
           onValueChange={onToggleTravel}
         />
         {invitesEnabled ? (

@@ -2,11 +2,10 @@ import { useQueries, useQuery } from '@tanstack/react-query';
 import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 
-import { calendars, eventEnd, fetchCalendar, type Listing } from '@/api/calendars';
+import { calendars, fetchCalendar, type Listing } from '@/api/calendars';
 import { fetchSubmittedEvents } from '@/api/eventSubmissions';
 import type { CityId } from '@/api/types';
-import { dayKey } from '@/api/vienna';
-import { eventKey, HOUR } from '@/lib/events';
+import { eventKey, HOUR, stillOn } from '@/lib/events';
 
 // Below two sources a week would often be empty. Such a city gets no events tab.
 const MIN_SOURCES = 2;
@@ -39,7 +38,7 @@ export function useCityEvents(city: CityId) {
   }));
   const seen = new Set<string>();
   const events = [...results.flatMap((r) => r.data ?? []), ...extra]
-    .filter((e) => (e.dayOnly ? dayKey(e.time) >= dayKey(now) : eventEnd(e) > now))
+    .filter((e) => stillOn(e, now))
     .sort((a, b) => a.time - b.time)
     .filter((e) => {
       const key = eventKey(e);

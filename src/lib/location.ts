@@ -16,6 +16,10 @@ export async function getCheckInLocation(required: boolean): Promise<CheckInLoca
     if (required) throw new AppError('LOCATION_DENIED');
     return null;
   }
+  // "Precise location" off: only a few kilometres exact, that never passes. Say what to change.
+  if (required && (permission.ios?.accuracy === 'reduced' || permission.android?.accuracy === 'coarse')) {
+    throw new AppError('LOCATION_REDUCED');
+  }
 
   try {
     const position = await Promise.race([

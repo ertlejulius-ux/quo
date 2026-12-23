@@ -5,13 +5,12 @@ import { type Colors, radius, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 
-type Tone = 'clay' | 'olive' | 'outline' | 'dark';
+type Tone = 'clay' | 'olive' | 'outline';
 
 const getTones = (colors: Colors): Record<Tone, { bg: string; fg: string; border: string }> => ({
   clay: { bg: colors.tint, fg: colors.text, border: colors.tint },
   olive: { bg: colors.accent, fg: colors.onAccent, border: colors.accent },
   outline: { bg: 'transparent', fg: colors.text, border: colors.line },
-  dark: { bg: 'rgba(255,255,255,0.14)', fg: colors.onDeep, border: 'transparent' },
 });
 
 type Props = { label: string; tone?: Tone; icon?: ReactNode };

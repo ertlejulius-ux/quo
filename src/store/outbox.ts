@@ -54,14 +54,14 @@ const loaded = new Promise<void>((resolve) => {
 
 // ---------- What the app calls ----------
 
-type NewVisit = Omit<Visit, 'id' | 'at'> & { accuracy: number | null; tagged: string[]; proof: SendProof; back: string; front: string };
+type NewVisit = Omit<Visit, 'id'> & { accuracy: number | null; tagged: string[]; proof: SendProof; back: string; front: string };
 
 // Keeps the photos on the phone and starts sending. From here on the quest counts.
 export async function finishVisit(userId: string, { back, front, ...visit }: NewVisit): Promise<Waiting> {
   await loaded;
   const id = Crypto.randomUUID();
   const files = { back: await keepFile(back, `${id}-back.jpg`), front: await keepFile(front, `${id}-front.jpg`) };
-  const entry: Waiting = { ...visit, id, at: new Date().toISOString(), userId, files, uploaded: {}, tries: 0, nextAt: 0, sent: false, failed: null };
+  const entry: Waiting = { ...visit, id, userId, files, uploaded: {}, tries: 0, nextAt: 0, sent: false, failed: null };
   useOutbox.setState((s) => ({ waiting: [...s.waiting, entry] }));
   void sendWaiting();
   return entry;

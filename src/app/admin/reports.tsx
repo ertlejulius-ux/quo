@@ -70,7 +70,7 @@ export default function ReportsScreen() {
         reports.data.map((g) => (
           <Card key={`${g.target_type}-${g.target_id}`}>
             <View style={styles.chips}>
-              <Chip label={t(`admin.reports.type.${g.target_type}`)} tone="dark" />
+              <Chip label={t(`admin.reports.type.${g.target_type}`)} tone="olive" />
               <Chip label={t('admin.reports.count', { count: g.report_count })} tone="clay" />
               {g.reasons.map((r) => (
                 <Chip key={r} label={t(`report.reasons.${r}`)} tone="outline" />

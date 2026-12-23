@@ -5,11 +5,13 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { signOut } from '@/lib/auth';
 import { type OnboardingStep, onboardingSteps } from '@/lib/onboardingSteps';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
+import { Pressable } from './Pressable';
 import { ProgressBar } from './ProgressBar';
 
 type Props = {
@@ -28,7 +30,8 @@ export function OnboardingLayout({ step, title, subtitle, children, footer }: Pr
   const { t } = useTranslation();
   const { indexOf, total } = onboardingSteps;
   const position = Math.max(0, indexOf(step));
-  const canGoBack = position > 0 && router.canGoBack();
+  // From the city there is nothing to go back to: the age is set once.
+  const canGoBack = position > indexOf('city') && router.canGoBack();
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
@@ -50,6 +53,10 @@ export function OnboardingLayout({ step, title, subtitle, children, footer }: Pr
               accessibilityLabel={t('onboarding.stepOf', { step: position + 1, total })}
             />
           </View>
+          {/* Signed in with the wrong account: there has to be a way out. */}
+          <Pressable accessibilityRole="button" onPress={() => void signOut()} style={styles.out}>
+            <AppText variant="secondary">{t('settings.signOut')}</AppText>
+          </Pressable>
         </View>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.titleBlock}>
@@ -79,7 +86,8 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.sm,
   },
   back: { width: layout.minTouchSize, height: layout.minTouchSize },
-  progress: { flex: 1, paddingRight: spacing.md },
+  progress: { flex: 1 },
+  out: { minHeight: layout.minTouchSize, justifyContent: 'center', paddingHorizontal: spacing.sm },
   content: {
     padding: layout.screenPadding,
     paddingTop: spacing.xxl,

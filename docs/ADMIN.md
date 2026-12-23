@@ -1,7 +1,7 @@
 # Admin-Bereich und schnelle Updates
 
 Fast alles in der App lässt sich ändern, ohne eine neue App-Version in die Stores zu bringen:
-Texte, Quests, Belohnungen, Funktionen, Banner, Events und Push-Nachrichten.
+Texte, Quests, Belohnungen, Funktionen, Banner, Events und Nachrichten an alle.
 Das meiste davon geht direkt in der App unter **Einstellungen → Admin**.
 
 ---
@@ -35,12 +35,12 @@ nicht die App. Jede Änderung eines Admins landet im **Audit-Log**.
 | --- | --- |
 | **Dashboard** | Kennzahlen (Nutzer gesamt und neu, aktiv heute, erledigte Quests heute / 7 Tage, offene Meldungen, Einladungen, aktive Streaks, Push-Geräte, Sperren, Retention), Verlauf der letzten 14 Tage, beliebteste Quests |
 | **Meldungen** | Gemeldete Beiträge und Kommentare ansehen. *Freigeben* (wieder sichtbar) oder *Entfernen*. Nutzer direkt sperren |
-| **Nutzer** | Suche nach Name oder Benutzername, Profil mit XP und Streak. Sperren (mit Grund und Dauer, optional Inhalte entfernen), entsperren. Admins: XP oder Streak-Freezes gutschreiben, Rollen vergeben |
+| **Nutzer** | Suche nach Name oder Benutzername, Profil mit XP und Streak, Fotos nur, wenn sie gemeldet wurden. Sperren (mit Grund und Dauer, optional Inhalte entfernen), entsperren. Admins: XP oder Streak-Freezes gutschreiben, Rollen vergeben |
 | **Konfiguration** | Alle Zahlen und Einstellungen der App (siehe Abschnitt 4). Werte sind JSON |
 | **Feature-Flags** | Funktionen ein- und ausschalten, schrittweise ausrollen (z. B. 10 % der Nutzer), nur für eine Stadt, nur für iOS oder Android, erst ab App-Version X |
 | **Banner** | Hinweise oben im Heute-Screen. Stil (Info, Erfolg, Warnung), Zeitraum, Stadt, Plattform, Link, wegklickbar ja/nein, Texte in Deutsch und Englisch |
 | **Texte** | Jeden Text der App überschreiben, pro Sprache, ohne Update. Schlüssel wie in `src/i18n/locales/de.json`, z. B. `today.title`. Löschen stellt den Originaltext wieder her |
-| **Push** | Nachricht an alle oder nur an eine Stadt, optional mit Link. Landet in der Glocke und als Push |
+| **Nachricht an alle** | An alle oder nur an eine Stadt, optional mit Link. Erscheint in der Glocke, aufs Handy wird nichts geschickt |
 | **Quests** | Neue Quests anlegen, bearbeiten, deaktivieren. Ort, Radius, Stufe, XP, Stats, Texte in beiden Sprachen |
 | **Planung** | Für ein Datum und eine Stadt festlegen, welche Quest alle bekommen („Quest des Tages“) |
 | **Live-Events** | **XP-Boosts** (z. B. doppelte XP am Wochenende, nur Graz, nur Brave-Quests) und **Community-Challenges** (gemeinsames Ziel einer Stadt, z. B. 1.000 Quests diese Woche, mit Belohnung) |
@@ -139,6 +139,9 @@ nötig, `app.min_version` hochsetzen.
 
 ## 6. Push-Benachrichtigungen einrichten
 
+**Zurzeit nicht in Benutzung.** Die App meldet sich nur selbst auf dem Handy (tägliche Erinnerung, Events, Sperre).
+Die folgenden Schritte braucht es erst, wenn wieder Nachrichten vom Server aufs Handy gehen sollen.
+
 Die App sammelt Benachrichtigungen (Freundschaftsanfragen, Flammen, Kommentare, Anstupser,
 Duelle, Abzeichen, Admin-Nachrichten) in der Tabelle `notifications`. Die Edge Function
 `push-dispatch` verschickt sie als Push über den Expo-Dienst.
@@ -191,11 +194,11 @@ Nutzer wählen in **Einstellungen → Push-Benachrichtigungen**, welche Arten si
 
 Jeder Nutzer hat einen Einladungscode. Der Link lautet `share.invite_base_url` + Code.
 
-- `website/invite.html` ist eine fertige Landingpage. Sie liest `?c=CODE`, öffnet die App
-  über `tagesquest://invite/CODE` und zeigt sonst die Store-Links.
-- Hoste den Ordner `website/` (z. B. GitHub Pages, Netlify) und setze dann in der
-  Konfiguration `share.invite_base_url` auf z. B. `"https://example.com/invite.html?c="`.
-- Store-Links in der Seite (`STORE` im Skript) anpassen.
+- `website/invite.html` ist die Seite dazu. Sie liest `?c=CODE`, zeigt den Code und öffnet die App
+  über `tagesquest://invite/CODE`. Sie liegt online unter `https://ertlejulius-ux.github.io/obliko/invite.html`
+  (Datei in den Ordner `obliko` des Seiten-Repositorys kopieren).
+- `share.invite_base_url` steht auf `"https://ertlejulius-ux.github.io/obliko/invite.html?c="`.
+- Sobald die App im App Store ist, dort den Store-Link ergänzen.
 
 Wer über einen Link kommt, bekommt den Code automatisch eingetragen. Belohnt wird erst,
 wenn der neue Nutzer seine **erste Quest** erledigt hat (Schutz vor Fake-Konten), und

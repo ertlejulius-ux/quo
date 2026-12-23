@@ -1,4 +1,5 @@
 import { type Calendar, cleanEnd, type Listing } from './calendars';
+import { CALLED_OFF, cleanText, daysBetween } from './calendarText';
 import { cities } from '../lib/cities';
 import { dayKey } from './vienna';
 
@@ -36,11 +37,8 @@ export function publicEvents(source: Calendar, body:string, now:number) {
   function accept(event:Entry) {
     if(typeof event.name!=='string' || typeof event.startDate!=='string') return;
     recognized=true;
-    const title = event.name.replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&#(x[0-9a-f]{1,6}|\d{1,7});/gi,(_,code)=>{
-      const cp=Number(code.startsWith('x')?'0'+code:code);
-      return cp>=32 && cp<=0x10ffff ? String.fromCodePoint(cp) : '';
-    }).replace(/&#0?39;/g,"'").replace(/\s+/g,' ').trim();
-    if (!title || /\bonline\b|\bwebinar\b|abgesagt|verschoben|cancelled|postponed|canceled|^belegt\b/i.test(title+' '+event.eventStatus)) return;
+    const title = cleanText(event.name);
+    if (!title || /\bonline\b|\bwebinar\b|^belegt\b/i.test(title) || CALLED_OFF.test(title+' '+(event.eventStatus??''))) return;
     const place=event.location;
     const locality=place?.address?.addressLocality;
     if(locality && (typeof locality!=='string' || !aliases.includes(fold(locality)))) return;
@@ -50,7 +48,10 @@ export function publicEvents(source: Calendar, body:string, now:number) {
       Math.hypot((Number(coords.latitude)-town.latitude)*111,(Number(coords.longitude)-town.longitude)*73)>28) return;
     const dayOnly=event.startDate.length===10;
     const time=localTime(event.startDate);
-    if(!Number.isFinite(time) || (dayOnly ? event.startDate<dayKey(now) : time<now)) return;
+    const until=typeof event.endDate==='string'?localTime(event.endDate):NaN;
+    // A festival or an exhibition: one entry for each of its days.
+    const long=Number.isFinite(until) && until-time>(dayOnly?0:24*3600000);
+    if(!Number.isFinite(time) || (long ? until<now-24*3600000 : dayOnly ? event.startDate<dayKey(now) : time<now)) return;
     let url=source.home;
     try {
       const target=new URL(event.url ?? source.home,source.home);
@@ -59,14 +60,22 @@ export function publicEvents(source: Calendar, body:string, now:number) {
          (source.name==='Eventbrite' && /^eventbrite\.(com|de|ch|at|it|fr|co\.uk|es|nl|ie)$/.test(host)) ||
          (source.name==='stura-tuebingen.de' && host==='vs-tuebingen.de'))) url=target.href;
     } catch { /* use the source's home page */ }
-    out.push({time,end:dayOnly || typeof event.endDate!=='string' || event.endDate.length===10 ? undefined : cleanEnd(time,localTime(event.endDate)),title,url,source,dayOnly,kind:category(title,source.kind),
-      venue:typeof place?.name==='string'?place.name:undefined});
+    const rest={title,url,source,kind:category(title,source.kind),venue:typeof place?.name==='string'?cleanText(place.name).slice(0,120):undefined};
+    if(long) {
+      const last=dayKey(dayOnly ? until+12*3600000 : until-1);
+      for(const day of daysBetween(dayKey(time),last,now)) out.push({...rest,time:Date.parse(day+'T11:00Z'),dayOnly:true,end:undefined});
+      return;
+    }
+    out.push({...rest,time,dayOnly,end:dayOnly || typeof event.endDate!=='string' || event.endDate.length===10 ? undefined : cleanEnd(time,until)});
   }
   if(source.format==='tribe'){
     const page=JSON.parse(body);
     if(!Array.isArray(page.events)) throw Error('events');
-    for(const ev of page.events) if(ev.status!=='cancelled' && ev.utc_start_date) accept({
-      name:ev.title,url:ev.url,startDate:ev.utc_start_date.replace(' ','T')+'Z',endDate:typeof ev.utc_end_date==='string'?ev.utc_end_date.replace(' ','T')+'Z':undefined,
+    for(const ev of page.events) if(ev && ev.status!=='cancelled' && typeof ev.utc_start_date==='string') accept({
+      name:ev.title,url:ev.url,
+      startDate:ev.all_day && typeof ev.start_date==='string'?ev.start_date.slice(0,10):ev.utc_start_date.replace(' ','T')+'Z',
+      endDate:ev.all_day && typeof ev.end_date==='string'?(ev.end_date.slice(0,10)>ev.start_date?.slice(0,10)?ev.end_date.slice(0,10):undefined)
+        :typeof ev.utc_end_date==='string'?ev.utc_end_date.replace(' ','T')+'Z':undefined,
       location:{name:ev.venue?.venue,address:{addressLocality:ev.venue?.city}},
     });
     return out;
@@ -99,7 +108,7 @@ export function publicEvents(source: Calendar, body:string, now:number) {
     try {
       const raw=JSON.parse(block[1]);
       const list=Array.isArray(raw)?raw:raw.itemListElement ?? raw['@graph'] ?? [raw];
-      for(const row of list) accept(row.item ?? row);
+      for(const row of list) try { accept(row.item ?? row); } catch { /* one broken entry */ }
     } catch { /* unrelated structured data */ }
   }
   if(source.kind==='campus'){

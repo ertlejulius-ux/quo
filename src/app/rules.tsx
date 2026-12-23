@@ -84,16 +84,19 @@ function Form({ r }: { r: Rules }) {
       const after = Object.keys(changes).length ? await save.mutateAsync(changes) : r;
       if (changed.includes('times') && times !== undefined) await setTimes(times);
       if (nextMeters && changed.includes('meters')) setMeters(nextMeters);
+      // Stricter hours count now, looser ones from tomorrow. One change can be both.
       const later = changed.includes('times') && softer(lock.times, times ?? null);
+      const sooner = changed.includes('times') && softer(times ?? null, lock.times);
       const words = [
         t('rules.saved'),
         changes.minutes === undefined ? null
           : after.minutes_next != null ? t('rules.savedMore', { count: after.minutes_next })
           : after.minutes === 0 ? t('rules.savedZero') : t('rules.savedMinutes', { count: after.minutes }),
-        later ? t('rules.savedHours') : null,
+        later ? t(sooner ? 'rules.savedHoursBoth' : 'rules.savedHours') : null,
         changes.openness || changes.interests ? t('rules.savedQuests') : null,
       ].filter(Boolean).join(' ');
-      setDraft({});
+      // What was changed while this was saving stays to be saved.
+      setDraft((d) => Object.fromEntries(Object.entries(d).filter(([key, value]) => !same(value, draft[key as keyof Draft]))));
       setSaved(words);
       feedback('tap');
       AccessibilityInfo.announceForAccessibility(words);

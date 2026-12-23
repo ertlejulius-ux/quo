@@ -65,6 +65,13 @@ Sperre (geht nur in der echten App, nicht in Expo Go):
 26. Nach den Fotos auf die blasse Frage tippen und schreiben: Die Tastatur verdeckt das Feld nicht, „Fertig“ auf der Tastatur schließt sie. Im Feed steht der Text unter dem Foto.
 27. Als Admin im Admin-Bereich „Wie ein normaler Nutzer“ einschalten: Neben dem Würfel steht wieder „noch 3×“, daheim zählt keine Quest für draußen.
 28. Feed mit einem Konto, das Freunde von Freunden hat: Oben steht „Kennst du die?“. Hinzufügen und mit dem Kreuz ausblenden.
+29. Quest und Event am selben Tag: Die Apps bleiben zur festen Sperrzeit zu, und die Minuten werden nur einmal abgezogen.
+30. Flugmodus, App ganz schließen und neu öffnen: „Heute“ ist da, eine Quest geht durch, die Gruppen sind noch ausgewählt.
+31. „Genauer Standort“ am iPhone ausschalten und eine Quest draußen starten: Die App sagt, was zu tun ist. Wieder einschalten.
+32. Bei einem Event zum ersten Mal „Ich geh hin“: Mitteilungen erlauben, die Erinnerung kommt trotzdem.
+33. Tastatur bei „Gruppen“, „Freunde einladen“ und beim Satz zum Entsperren: Das Feld bleibt sichtbar, auch auf einem kleinen iPhone.
+34. Einladungslink an ein zweites Handy schicken: Die Seite zeigt den Code, „In der App öffnen“ geht.
+35. Anfrage bekommen: Name antippen, dort geht Melden und Blockieren. Abmelden auf den Seiten der Anmeldung.
 
 Rest: Anmelden mit Apple, Google und E-Mail-Code, unter 18 wird blockiert, Kamera mit Zoom und Blitz, Quest daheim wird
 abgelehnt, Feed mit Freunden und Gruppen, Melden und Blockieren, Beitrag nach 24 Stunden weg, Konto löschen.

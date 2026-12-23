@@ -1,5 +1,6 @@
 import snapshot from './campusCache.json';
 import feeds from './campusFeeds.json';
+import { CALLED_OFF, cleanText, daysBetween, repeats } from './calendarText';
 import { publicEvents } from './publicEvents';
 import { readProgramme, dayKey, plusDays } from './vienna';
 import type { CityId } from './types';
@@ -50,34 +51,78 @@ function start(raw: string) {
   return NaN;
 }
 
+const isoDay = (d8: string) => `${d8.slice(0, 4)}-${d8.slice(4, 6)}-${d8.slice(6, 8)}`;
+const noon = (day: string) => Date.parse(day + 'T11:00Z');
+const clockParts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vienna', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const wallTime = (time: number) => clockParts.format(time).replace(/:/g, '');
+
 export function parseCalendar(source: Calendar, body: string, now = Date.now()) {
   if (source.format==='venue' || source.format==='bremen' || source.format==='schema' || source.format==='tribe') return publicEvents(source,body,now);
   const out: Listing[] = [];
-  function add(title: string, time: number, url?: string, dayOnly = false, end = NaN) {
-    if (!title || !Number.isFinite(time) || time < now || /abgesagt|verschoben|cancelled|postponed/i.test(title)) return;
-    const clean = title.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, '&').replace(/\\([,;])/g, '$1').trim();
-    out.push({ source, time, end: dayOnly ? undefined : cleanEnd(time, end), dayOnly, title: clean.replace(/&#x27;/g, "'"), url: url?.startsWith('https://'+new URL(source.home).host+'/') ? url : source.home });
+  function add(title: string, time: number, url?: string, dayOnly = false, end = NaN, venue?: string) {
+    const clean = cleanText(typeof title === 'string' ? title : '');
+    if (!clean || !Number.isFinite(time) || CALLED_OFF.test(clean)) return;
+    // Without a time the day counts, not the hour.
+    if (dayOnly ? dayKey(time) < dayKey(now) : end - time > 24 * 3600000 ? end < now : time < now) return;
+    const link = url?.startsWith('https://'+new URL(source.home).host+'/') ? url : source.home;
+    const place = typeof venue === 'string' && venue.trim() ? { venue: cleanText(venue).slice(0, 120) } : null;
+    // Over several days: one entry for each of them.
+    if (!dayOnly && end - time > 24 * 3600000) {
+      for (const day of daysBetween(dayKey(time), dayKey(end - 1), now)) add(clean, noon(day), url, true, NaN, venue);
+      return;
+    }
+    out.push({ source, time, end: dayOnly ? undefined : cleanEnd(time, end), dayOnly, title: clean, url: link, ...place });
   }
   if (source.format && source.format !== 'ics') {
     readProgramme(source,body,now,(name,raw,url,dayOnly)=>add(name,start(raw),url,dayOnly));
   } else if (source.kind === 'campus' || source.format === 'ics') {
     if (!body.includes('BEGIN:VCALENDAR')) throw Error('calendar');
-    for (const block of body.replace(/\r?\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1)) {
+    const entries = body.replace(/\r?\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1).map((block) => {
       const fields = block.split('END:VEVENT')[0].split('BEGIN:VALARM')[0].split(/\r?\n/);
-      const get = (key: string) => {
-        const line = fields.find(f => f.startsWith(key + ':') || f.startsWith(key + ';')) ?? '';
-        return line.slice(line.indexOf(':')+1);
-      };
-      if (get('STATUS') !== 'CANCELLED') add(get('SUMMARY'), start(get('DTSTART')), get('URL'), false, start(get('DTEND')));
+      const all = (key: string) => fields.filter(f => f.startsWith(key + ':') || f.startsWith(key + ';')).map(f => f.slice(f.indexOf(':')+1));
+      return { get: (key: string) => all(key)[0] ?? '', all };
+    });
+    // Single dates of a series that were moved or called off have an entry of their own.
+    const moved = new Set(entries.filter(e => e.get('RECURRENCE-ID')).map(e => e.get('UID') + e.get('RECURRENCE-ID').slice(0, 8)));
+    for (const { get, all } of entries) {
+      if (get('STATUS') === 'CANCELLED') continue;
+      const from = get('DTSTART');
+      const to = get('DTEND');
+      const rest = [get('URL'), get('LOCATION')] as const;
+      const allDay = /^\d{8}$/.test(from);
+      const first = allDay ? isoDay(from) : Number.isFinite(start(from)) ? dayKey(start(from)) : '';
+      if (!first) continue;
+      const clock = allDay ? '' : wallTime(start(from));
+      const length = allDay ? 0 : start(to) - start(from);
+      // An all-day end is the day after the last one.
+      const days = allDay && /^\d{8}$/.test(to) ? Math.round((noon(isoDay(to)) - noon(first)) / 86400000) : 1;
+      const skip = new Set(all('EXDATE').flatMap(v => v.split(',')).map(v => v.slice(0, 8)));
+      const dates = get('RRULE') ? repeats(get('RRULE'), first, now) : [first];
+      for (const date of dates) {
+        const d8 = date.replace(/-/g, '');
+        if (skip.has(d8) || (get('RRULE') && moved.has(get('UID') + d8))) continue;
+        if (!allDay) {
+          const at = get('RRULE') ? start(d8 + 'T' + clock) : start(from);
+          add(get('SUMMARY'), at, rest[0], false, at + length, rest[1]);
+        } else if (days > 1) {
+          for (const day of daysBetween(date, plusDays(date, days - 1), now)) add(get('SUMMARY'), noon(day), rest[0], true, NaN, rest[1]);
+        } else add(get('SUMMARY'), noon(date), rest[0], true, NaN, rest[1]);
+      }
     }
   } else {
     const data = JSON.parse(body);
     if (Array.isArray(data)) {
-      for (const item of data) add(item.title, item.start_datetime * 1000, source.home + 'event/' + encodeURIComponent(item.slug), false, (item.end_datetime ?? NaN) * 1000);
+      for (const item of data) add(item?.title, item?.start_datetime * 1000, source.home + 'event/' + encodeURIComponent(item?.slug), false, (item?.end_datetime ?? NaN) * 1000, item?.place?.name);
     } else {
       for (const item of data.events) {
-        if (item.venue?.city && !/^(graz|wien|vienna)$/i.test(item.venue.city.trim())) continue;
-        add(item.title, Date.parse(item.utc_start_date.replace(' ', 'T') + 'Z'), item.url, false, Date.parse(String(item.utc_end_date).replace(' ', 'T') + 'Z'));
+        if (typeof item?.venue?.city === 'string' && item.venue.city && !/^(graz|wien|vienna)$/i.test(item.venue.city.trim())) continue;
+        const utc = (value: unknown) => Date.parse(String(value).replace(' ', 'T') + 'Z');
+        // WordPress writes all-day events as midnight to midnight.
+        if (item?.all_day && typeof item.start_date === 'string') {
+          const first = item.start_date.slice(0, 10);
+          const last = typeof item.end_date === 'string' ? item.end_date.slice(0, 10) : first;
+          for (const day of daysBetween(first, last, now)) add(item.title, noon(day), item.url, true, NaN, item.venue?.venue);
+        } else add(item?.title, utc(item?.utc_start_date), item?.url, false, utc(item?.utc_end_date), item?.venue?.venue);
       }
     }
   }

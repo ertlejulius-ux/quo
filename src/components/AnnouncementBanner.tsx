@@ -22,7 +22,7 @@ export function AnnouncementBanner({ announcement, index = 0 }: { announcement: 
   const dismiss = useRemoteStore((s) => s.dismiss);
   const a = announcement;
   const dark = a.style === 'event' || a.style === 'celebration';
-  const fg = dark ? colors.bg : colors.text;
+  const fg = dark ? colors.onDeep : colors.text;
   const Icon =
     a.style === 'warning' ? BadgeExclamationPoint : a.style === 'celebration' ? PartyPopper : a.style === 'event' ? Megaphone : Info;
 
@@ -43,7 +43,7 @@ export function AnnouncementBanner({ announcement, index = 0 }: { announcement: 
             </AppText>
           ) : null}
           {a.body ? (
-            <AppText variant="body" style={{ color: dark ? colors.tint : colors.muted }}>
+            <AppText variant="body" style={{ color: dark ? colors.onDeepMuted : colors.muted }}>
               {a.body}
             </AppText>
           ) : null}

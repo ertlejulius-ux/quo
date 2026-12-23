@@ -1,8 +1,8 @@
 import type { Interest } from '@/api/choices';
-import { eventEnd, type Listing } from '@/api/calendars';
+import type { Listing } from '@/api/calendars';
 import { dayKey, plusDays } from '@/api/vienna';
 
-import { eventKey, kindOf, sportWords } from './events';
+import { eventKey, kindOf, sportWords, stillOn } from './events';
 
 // The five events of the week: where friends go and what someone likes first, not five of the
 // same kind and not all on one evening. The same list for the same input, so nothing jumps around.
@@ -34,7 +34,7 @@ export function interestsOf(event: Listing): Interest[] {
 export function thisWeek(events: Listing[], now: number): Listing[] {
   const today = dayKey(now);
   const end = plusDays(today, 7);
-  return events.filter((e) => { const day = dayKey(e.time); return day < end && (e.dayOnly ? day >= today : eventEnd(e) > now); });
+  return events.filter((e) => dayKey(e.time) < end && stillOn(e, now));
 }
 
 export type Picked = { tip: Listing | null; fits: boolean; rest: Listing[] };
@@ -57,7 +57,9 @@ export function pickEvents(events: Listing[], liked: Interest[], now: number, fr
       const score = item.score
         - 2 * picked.filter((p) => p.kind === item.kind).length
         - 2 * picked.filter((p) => p.day === item.day).length
-        - picked.filter((p) => p.event.source.url === item.event.source.url).length;
+        - picked.filter((p) => p.event.source.url === item.event.source.url).length
+        // Over several days or every week: once is enough among the five.
+        - 20 * picked.filter((p) => p.event.title === item.event.title).length;
       if (score > top || (score === top && best && item.event.time < best.event.time)) { best = item; top = score; }
     }
     if (!best) break;

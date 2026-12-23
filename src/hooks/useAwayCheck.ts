@@ -16,8 +16,9 @@ export type AwayState =
   | { status: 'blocked'; reason: 'denied' | 'near' | 'far' | 'other'; message: string };
 
 // Looks once where the phone is: far enough from home and, for a few quests, at the right place.
-// It runs while the camera is already open. `needed` off: a quest at home, or an admin testing.
-export function useAwayCheck({ needed, place }: { needed: boolean; place: Place }) {
+// It runs while the camera is already open. `needed` off: an admin testing. `skip`: a quest at
+// home, where the position is nobody's business.
+export function useAwayCheck({ needed, place, skip }: { needed: boolean; place: Place; skip?: boolean }) {
   const { t } = useTranslation();
   const userId = useUserId();
   const minAccuracy = useConfig<number>('location.min_accuracy_m', 100);
@@ -28,7 +29,7 @@ export function useAwayCheck({ needed, place }: { needed: boolean; place: Place 
   useEffect(() => {
     let gone = false;
     const done = (next: AwayState) => { if (!gone) setState(next); };
-    getCheckInLocation(needed).then((here) => {
+    (skip ? Promise.resolve(null) : getCheckInLocation(needed)).then((here) => {
       if (!needed || !here) return done({ status: 'ok', location: here, at: Date.now() });
       if (here.accuracy !== null && here.accuracy > minAccuracy) {
         return done({ status: 'blocked', reason: 'other', message: t('errors.LOCATION_INACCURATE') });
@@ -43,7 +44,8 @@ export function useAwayCheck({ needed, place }: { needed: boolean; place: Place 
       done({ status: 'ok', location: here, at: Date.now() });
     }).catch((e) => {
       if (!needed) return done({ status: 'ok', location: null, at: Date.now() });
-      done({ status: 'blocked', reason: getErrorCode(e) === 'LOCATION_DENIED' ? 'denied' : 'other', message: errorMessage(e) });
+      const code = getErrorCode(e);
+      done({ status: 'blocked', reason: code === 'LOCATION_DENIED' || code === 'LOCATION_REDUCED' ? 'denied' : 'other', message: errorMessage(e) });
     });
     return () => { gone = true; };
     // One look per attempt. New settings or a new home count from the next one.

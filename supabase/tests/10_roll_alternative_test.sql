@@ -3,7 +3,7 @@
 reset role;
 
 do $$ begin
-  assert private.cfg_int('quests.rolls_per_day', 0) = 1, 'one roll by default';
+  assert private.cfg_int('quests.rolls_per_day', 0) = 3, 'three rolls by default';
 end $$;
 update public.app_config set value = '3' where key = 'quests.rolls_per_day';
 insert into auth.users (id, email) values ('a0000000-0000-0000-0000-000000000001', 'roll1@test.local');

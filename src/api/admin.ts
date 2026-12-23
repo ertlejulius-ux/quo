@@ -156,8 +156,8 @@ export type AdminUser = {
     quest_title: string;
     xp_awarded: number;
     moderation_status: string;
-    photo_back_path: string;
-    photo_front_path: string;
+    photo_back_path: string | null; // only for reported photos
+    photo_front_path: string | null;
   }[];
   xp_log: { amount: number; source: string; note: string | null; created_at: string }[];
 };

@@ -30,6 +30,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, f
             key={o.value}
             onPress={() => onChange(o.value)}
             accessibilityRole="tab"
+            hitSlop={{ top: 4, bottom: 4 }}
             accessibilityState={{ selected }}
             style={[styles.item, selected && styles.selected]}
           >

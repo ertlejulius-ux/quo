@@ -3,6 +3,7 @@ import { useEffect, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { links } from '@/config/links';
 import { signOut } from '@/lib/auth';
 import { refreshRemote, useRemoteStore } from '@/store/remote';
 import { useSessionStore } from '@/store/session';
@@ -54,7 +55,8 @@ export function RemoteGate({ children }: { children: ReactNode }) {
   if (userId && bootstrap?.banned) {
     return (
       <GateScreen title={t('gate.bannedTitle')} text={t('gate.bannedText')}>
-        <Button title={t('settings.signOut')} variant="light" onPress={signOut} />
+        <Button title={t('gate.writeUs')} variant="light" onPress={() => void Linking.openURL(links.support)} />
+        <Button title={t('settings.signOut')} variant="ghostLight" onPress={signOut} />
       </GateScreen>
     );
   }

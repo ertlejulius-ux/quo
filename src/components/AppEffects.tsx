@@ -1,12 +1,15 @@
 import { useQueryClient } from '@tanstack/react-query';
 import * as Notifications from 'expo-notifications';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Alert, AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { redeemInvite } from '@/api/growth';
+import { useGroups } from '@/hooks/choices';
 import { useLockSync } from '@/hooks/useLock';
-import { getErrorCode } from '@/lib/errors';
+import { ownLock } from '@/store/lock';
+import { useUserId } from '@/store/session';
+import { errorMessage, getErrorCode } from '@/lib/errors';
 import { openNotificationTarget, unregisterForPush } from '@/lib/push';
 import { useInviteStore } from '@/store/invite';
 import { cleanLoosePhotos, sendWaiting } from '@/store/outbox';
@@ -23,6 +26,14 @@ export function AppEffects() {
   const lastResponse = Notifications.useLastNotificationResponse();
   const handled = useRef<string | null>(null);
   useLockSync();
+  useGroups(); // kept on the phone, for quests without internet
+  const userId = useUserId();
+  useEffect(() => { if (userId) void ownLock(userId).catch(() => {}); }, [userId]);
+  const [returns, setReturns] = useState(0); // back from the background: try again
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') setReturns((n) => n + 1); });
+    return () => sub.remove();
+  }, []);
 
   // Back from the background (maybe after midnight): reload today's quests and progress,
   // so the choice and the week are never a day old.
@@ -74,20 +85,23 @@ export function AppEffects() {
         if (cancelled) return;
         queryClient.invalidateQueries({ queryKey: ['friends'] });
         queryClient.invalidateQueries({ queryKey: ['invite'] });
-        Alert.alert(t('invite.redeemedTitle'), t('invite.redeemedText', { name: result.display_name }));
+        const sent = result.status === 'request_sent';
+        Alert.alert(t(sent ? 'invite.requestTitle' : 'invite.redeemedTitle'),
+          t(sent ? 'invite.requestText' : 'invite.redeemedText', { name: result.display_name }));
+        setPendingCode(null);
       })
       .catch((e) => {
+        if (cancelled) return;
         const code = getErrorCode(e);
-        // Old account or already used: quietly forget the code.
-        if (code === 'INVALID_INVITE_CODE' && !cancelled) Alert.alert(t('errors.INVALID_INVITE_CODE'));
-      })
-      .finally(() => {
-        if (!cancelled) setPendingCode(null);
+        // No internet or a server hiccup: keep the code and try again later.
+        if (code === null || code === 'NETWORK') return;
+        Alert.alert(errorMessage(e));
+        setPendingCode(null);
       });
     return () => {
       cancelled = true;
     };
-  }, [pendingCode, invitesEnabled, queryClient, setPendingCode, t]);
+  }, [pendingCode, invitesEnabled, queryClient, setPendingCode, t, returns]);
 
   return null;
 }

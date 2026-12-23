@@ -11,6 +11,8 @@ import { type Credit, emptyLock, HORIZON, type LockState, minutesLeft, nextMidni
 export const { lockSupported } = phone;
 
 type LockStore = {
+  owner?: string; // whose lock this is
+  clock?: { offset: number; at: number }; // time zone and time of the last look
   on: boolean;
   allowed: boolean; // Screen Time access. Can be taken away in the iPhone settings.
   open: boolean; // the chosen apps are open right now
@@ -60,12 +62,21 @@ async function run(fresh = false) {
   }
   const now = Date.now();
   const fired = phone.fired();
-  const { block } = get();
+  const { block, state: before, clock } = get();
   const closed = spans(block, now, now + HORIZON);
-  const next = plan(get().state, get().credits, fired, now, fresh, closed);
+  // Another time zone or the clock put back: the watches run on the old time, start them anew.
+  const offset = new Date(now).getTimezoneOffset();
+  if (clock && (clock.offset !== offset || now < clock.at - 5 * 60_000)) fresh = true;
+  // A wall the phone took away (time used up) is built again when there is new time.
+  const there = new Set(phone.activities());
+  const next = plan({ ...before, walls: (before.walls ?? []).filter((w) => there.has(w.name)) }, get().credits, fired, now, fresh, closed);
   next.stop.forEach(phone.unwatch);
   let { session, upcoming, walls = [] } = next.state;
   for (const s of next.start) {
+    if (s.after && !(session?.name === s.after && !session.byClock)) {
+      upcoming = upcoming.filter((u) => u !== s);
+      continue;
+    }
     try {
       await phone.watch(s);
     } catch {
@@ -84,7 +95,7 @@ async function run(fresh = false) {
   const state = { ...next.state, session, upcoming, walls };
   phone.arm(state, closed);
   set({
-    allowed, state, open: next.open, left: minutesLeft(state, fired, now),
+    allowed, state, open: next.open, left: minutesLeft(state, fired, now), clock: { offset, at: now },
     shutUntil: state.pause ? null : closedUntil(block, now), change: nextChange(block, now),
   });
   if (next.open) phone.openApps();
@@ -118,8 +129,24 @@ export const turnLockOn = () => inTurn(async () => {
 
 export const turnLockOff = () => inTurn(() => {
   if (!get().on) return;
-  set({ ...off, block: { ...get().block, until: null } });
+  // What was used stays used, also when the lock is switched on again today.
+  const now = Date.now();
+  const { state, credits, block } = get();
+  const { used } = plan({ ...state, pause: { name: 'off', until: now + 1 } }, credits, phone.fired(), now).state;
+  set({ ...off, credits, state: { ...emptyLock, used }, block: { ...block, until: null } });
   phone.release();
+});
+
+// Another account on this phone starts without the apps and hours of the one before.
+export const ownLock = (userId: string) => inTurn(() => {
+  const { owner } = get();
+  if (owner === userId) return;
+  if (owner) {
+    set({ ...off, count: { apps: 0, groups: 0, sites: 0 }, block: noBlock });
+    phone.release();
+    phone.forgetApps();
+  }
+  set({ owner: userId });
 });
 
 // The sentence was typed: open until midnight, tomorrow everything is as before.

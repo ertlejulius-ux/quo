@@ -37,7 +37,9 @@ export default function SuccessScreen() {
   const [short] = useState(() => useSettingsStore.getState().stamps >= 5);
   useEffect(() => { useSettingsStore.setState((s) => ({ stamps: s.stamps + 1 })); }, []);
 
-  const minutes = result.time?.minutes ?? 0;
+  // Photo taken before midnight, sent after it: the quest counts, the minutes are over.
+  const [opened] = useState(() => Date.now());
+  const minutes = result.time && Date.parse(result.time.ends_at) > opened ? result.time.minutes : 0;
   const city = result.city_id ? t(`cities.${result.city_id}`) : '';
   const headline = minutes ? t('time.minutes', { count: minutes }) : t('success.title');
   const text = !minutes ? result.title

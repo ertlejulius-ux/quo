@@ -31,8 +31,13 @@ export function times(e: Listing) {
   if (!e.dayOnly) return { start: e.time, end: eventEnd(e), known: e.end };
   const start = new Date(e.time);
   start.setHours(8, 0, 0, 0);
-  return { start: start.getTime(), end: start.getTime() + 14 * HOUR, known: start.getTime() + 14 * HOUR };
+  // A party goes on after midnight: until six in the morning.
+  const end = start.getTime() + (kindOf(e) === 'music' ? 22 : 14) * HOUR;
+  return { start: start.getTime(), end, known: end };
 }
+
+// Not over yet. A party from yesterday stays in the list through the night.
+export const stillOn = (e: Listing, now: number) => (e.dayOnly ? dayKey(e.time) >= dayKey(now) || times(e).end > now : eventEnd(e) > now);
 
 // Two hours before the start. Without a time: at ten in the morning.
 export function remindAt(e: Listing) {

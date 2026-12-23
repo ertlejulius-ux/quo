@@ -12,6 +12,8 @@ import { dayKey } from '@/api/vienna';
 import { useFeed, useFriendSuggestions } from '@/hooks/queries';
 import { errorMessage } from '@/lib/errors';
 import { posterText } from '@/lib/tierColors';
+import { useUserId } from '@/store/session';
+import { useSettingsStore } from '@/store/settings';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
@@ -81,6 +83,9 @@ function FriendsSheet({ people, onClose }: { people: Person[]; onClose: () => vo
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const suggestions = useFriendSuggestions();
+  const userId = useUserId();
+  const hidden = useSettingsStore((s) => (userId ? s.hiddenPeople[userId] : undefined));
+  const offered = (suggestions.data ?? []).filter((s) => !hidden?.includes(s.id));
   const [busy, setBusy] = useState<string | null>(null);
   const [sent, setSent] = useState<string[]>([]);
 
@@ -88,9 +93,9 @@ function FriendsSheet({ people, onClose }: { people: Person[]; onClose: () => vo
     setBusy(id);
     try {
       await sendFriendRequest(id);
+      // The row stays and says "Angefragt". It is gone the next time the list loads.
       setSent((list) => [...list, id]);
       void queryClient.invalidateQueries({ queryKey: ['friends'] });
-      void queryClient.invalidateQueries({ queryKey: ['suggestions'] });
     } catch (e) {
       Alert.alert(errorMessage(e));
     } finally {
@@ -126,8 +131,8 @@ function FriendsSheet({ people, onClose }: { people: Person[]; onClose: () => vo
           <AppText variant="heading" accessibilityRole="header" style={styles.sectionTitle}>
             {t('today.suggestionsTitle')}
           </AppText>
-          {suggestions.data?.length ? (
-            suggestions.data.map((s) => (
+          {offered.length ? (
+            offered.map((s) => (
               <View key={s.id} style={styles.person}>
                 <Avatar name={s.display_name} size={44} />
                 <View style={styles.flex}>

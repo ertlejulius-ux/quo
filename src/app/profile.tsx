@@ -27,7 +27,7 @@ export default function ProfileScreen() {
   if (!me) return <SubScreen title={t('profile.title')} right={settings}><LoadingView /></SubScreen>;
 
   const links = [
-    { icon: MapPin, label: t('success.places', { count: map?.places_in_city ?? 0, city: t(`cities.${me.city_id ?? 'vienna'}`) }), go: () => router.navigate('/map') },
+    { icon: MapPin, label: map ? t('success.places', { count: map.places_in_city, city: t(`cities.${me.city_id ?? 'vienna'}`) }) : t('tabs.map'), go: () => router.navigate('/map') },
     { icon: SlidersHorizontal, label: t('rules.title'), go: () => router.push('/rules') },
     { icon: UserPlus, label: t('friends.find'), go: () => router.push('/friends/add') },
   ];

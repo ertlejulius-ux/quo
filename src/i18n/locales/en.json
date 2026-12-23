@@ -69,7 +69,8 @@
     "phoneHint": "With country code, e.g. +43 660 1234567",
     "sendCode": "Send code",
     "invalidEmail": "That email address doesn't look right.",
-    "invalidPhone": "Your number needs a country code, e.g. +43 660 1234567."
+    "invalidPhone": "Your number needs a country code, e.g. +43 660 1234567.",
+    "emailPlaceholder": "name@example.com"
   },
   "verify": {
     "title": "Enter code",
@@ -122,7 +123,11 @@
     "monthPlaceholder": "MM",
     "yearPlaceholder": "YYYY",
     "invalid": "That date doesn't exist.",
-    "privacy": "We only use it to check your age. Other people can't see it."
+    "privacy": "We only use it to check your age. Other people can't see it.",
+    "checkTitle": "You were born on {{date}}?",
+    "checkText": "Obliko is for ages 18 and up. If the date is right, you can’t use the app.",
+    "checkChange": "Change date",
+    "checkYes": "Yes, that’s right"
   },
   "city": {
     "title": "Which city are you in?",
@@ -214,7 +219,10 @@
     "retakeSelfie": "Retake selfie",
     "backToToday": "Back to Today",
     "hintStrangers": "Please don't photograph strangers.",
-    "hintHome": "Take your photo"
+    "hintHome": "Take your photo",
+    "discardTitle": "Delete the photos?",
+    "discardText": "Your photo, your selfie and your text will be gone.",
+    "discard": "Delete"
   },
   "success": {
     "title": "Done",
@@ -289,7 +297,8 @@
       "privacy": "It shows strangers",
       "spam": "Spam",
       "other": "Something else"
-    }
+    },
+    "thanksUser": "Thanks, we’ll take a look."
   },
   "block": {
     "action": "Block",
@@ -319,7 +328,8 @@
     "approx": "approximate place",
     "empty": "Do a quest and your photo sticks here.",
     "friendsCount_one": "Places of {{count}} friend",
-    "friendsCount_other": "Places of {{count}} friends"
+    "friendsCount_other": "Places of {{count}} friends",
+    "emptyCity": "None of your photos are in {{city}} yet."
   },
   "profile": {
     "title": "Profile",
@@ -447,7 +457,11 @@
     "GROUP_NAME": "The name needs 2 to 40 characters.",
     "GROUP_LIMIT": "You are already in a lot of groups. Leave one first.",
     "GROUP_FULL": "The group is full.",
-    "TOO_LATE": "That quest was too long ago."
+    "TOO_LATE": "That quest was too long ago.",
+    "LOCATION_REDUCED": "Precise Location is off. Turn it on in Settings under Location.",
+    "TOO_MANY_COMMENTS": "That was a lot of comments. Try again later.",
+    "RATE_LIMIT": "You have sent a lot of requests today. You can send more tomorrow.",
+    "ONBOARDING_INCOMPLETE": "Finish signing up first."
   },
   "boost": {
     "title": "{{multiplier}}× XP"
@@ -477,7 +491,9 @@
     "emptyDay": "No photo from today yet",
     "emptyDayText": "Do a quest and you can share it here.",
     "noPhoto": "The photo won't load. Check your internet and open this page again.",
-    "inviteMessage": "You get small tasks in your city every day. Join in: {{link}} (code: {{code}}) {{hashtag}}"
+    "inviteMessage": "You get small tasks in your city every day. Join in: {{link}} (code: {{code}}) {{hashtag}}",
+    "gone": "That photo isn’t here any more",
+    "goneText": "Deleted and archived photos can’t be shared."
   },
   "invite": {
     "title": "Invite friends",
@@ -492,10 +508,12 @@
     "openButton": "Invite friends",
     "redeemTitle": "Got a code?",
     "redeemLabel": "Invite code or username",
-    "redeemHint": "Only works in your first few days.",
+    "redeemHint": "With the code you are friends right away, with the username a request is sent. Only works in the first days.",
     "redeemButton": "Redeem",
     "redeemedTitle": "You're friends now",
-    "redeemedText": "{{name}} now sees your photos when you share them with friends."
+    "redeemedText": "{{name}} now sees your photos when you share them with friends.",
+    "requestTitle": "Request sent",
+    "requestText": "{{name}} still has to accept it."
   },
   "userProfile": {
     "mutual_one": "{{count}} mutual friend",
@@ -530,7 +548,8 @@
     "maintenanceTitle": "Down for a moment",
     "maintenanceText": "We're working on the app. Check back in a few minutes.",
     "bannedTitle": "Account suspended",
-    "bannedText": "You broke the rules. If you see it differently, write to us."
+    "bannedText": "You broke the rules. If you see it differently, write to us.",
+    "writeUs": "Write to us"
   },
   "admin": {
     "title": "Admin",
@@ -570,7 +589,7 @@
       "announcements": "Banners",
       "announcementsText": "Notes and events on the Today screen",
       "broadcast": "Message to everyone",
-      "broadcastText": "Push and bell for everyone or one city",
+      "broadcastText": "Shows up in the bell, for everyone or one city",
       "flags": "Features",
       "flagsText": "Features on/off, % rollout, city, platform, version",
       "config": "Settings",
@@ -681,7 +700,8 @@
       "banDays": "Days",
       "banDaysHint": "Empty = forever",
       "removeContent": "Hide all photos and comments",
-      "removeContentHint": "For example for spam accounts."
+      "removeContentHint": "For example for spam accounts.",
+      "photosReported": "You only see photos someone has reported."
     },
     "xpSource": {
       "quest": "Quest",
@@ -733,14 +753,14 @@
       },
       "ctaLabel": "Button text",
       "ctaUrl": "Button link",
-      "ctaUrlHint": "https://… or a screen of the app, e.g. /leaderboard",
+      "ctaUrlHint": "https://… or a page of the app, e.g. /events",
       "priority": "Priority",
       "priorityHint": "Higher = further up",
       "dismissible": "Can be closed",
       "new": "New banner"
     },
     "broadcast": {
-      "intro": "Shows up in everyone's bell and as push for everyone who allows news. Use sparingly.",
+      "intro": "Shows up in the bell inside the app. Nothing is sent to the phone. Use it rarely.",
       "send": "Send",
       "confirmTitle": "Send now?",
       "confirmText": "The message goes to: {{where}}. This can't be undone.",
@@ -982,7 +1002,8 @@
     "here": "I'm here",
     "hereText": "Take a photo there. You get your time when the event is over.",
     "laterText": "Going there counts as a quest. You can take your photo here from one hour before the start.",
-    "photoText": "Take a photo of the event and then a selfie."
+    "photoText": "Take a photo of the event and then a selfie.",
+    "done": "You have already been to this event."
   },
   "crash": {
     "title": "Something went wrong",
@@ -1025,13 +1046,14 @@
     "savedMore_one": "The {{count}} minute counts from tomorrow.",
     "savedMore_other": "The {{count}} minutes count from tomorrow.",
     "savedZero": "Your apps stay closed from now on.",
-    "savedHours": "The new locked hours count from tomorrow.",
+    "savedHours": "The looser lock times count from tomorrow.",
     "savedQuests": "Your quests change from tomorrow.",
     "timeTomorrow_zero": "This counts from tomorrow. Your apps stay closed today.",
     "timeTomorrow_one": "This counts from tomorrow. Today you still have {{count}} minute per quest.",
     "timeTomorrow_other": "This counts from tomorrow. Today you still have {{count}} minutes per quest.",
     "leaveTitle": "Do you want to save the changes?",
-    "leaveDrop": "Don't save"
+    "leaveDrop": "Don't save",
+    "savedHoursBoth": "What is stricter counts now, the rest from tomorrow."
   },
   "interests": {
     "music": "Music",
@@ -1210,7 +1232,8 @@
       "askTitle": "When should your apps always be closed?",
       "askText": "At night or during lectures, for example. They stay closed then, even if you have minutes left.",
       "none": "I don't want locked hours",
-      "questLate": "These are your locked hours, so your apps stay closed until {{time}}."
+      "questLate": "These are your locked hours, so your apps stay closed until {{time}}.",
+      "same": "Both times are the same, so nothing gets locked."
     },
     "complete": {
       "title": "Lock completely",
@@ -1230,7 +1253,8 @@
       "endTitle": "End the complete lock",
       "endText": "Type this sentence. After that a quest opens your apps again.",
       "end": "End the lock"
-    }
+    },
+    "typeHint": "Type the sentence letter by letter. Dictation, swiping and pasting don’t work here."
   },
   "camera": {
     "wide": "0.5×",
@@ -1350,5 +1374,9 @@
     "days_other": "Out on {{count}} days",
     "empty": "No photos this week yet",
     "emptyText": "Do a quest and it shows up here."
+  },
+  "notFound": {
+    "title": "This page doesn’t exist",
+    "home": "Back to start"
   }
 }

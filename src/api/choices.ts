@@ -24,11 +24,17 @@ export type Rules = {
 };
 
 // Never more than three to choose from. What is done stays, then the braver one goes first
-// and after that the one for the city.
+// and after that the one for the city. Once the personal one is done the dice change the
+// braver one, so then it stays and the city one goes.
 export function threeOf(cards: ChoiceCard[]) {
+  const ownDone = cards.some((c) => c.kind === 'own' && c.done);
   let left = cards;
-  for (const kind of ['brave', 'city', 'own'] as const) {
+  for (const kind of ownDone ? (['city', 'brave', 'own'] as const) : (['brave', 'city', 'own'] as const)) {
     if (left.length > 3) left = left.filter((c) => c.kind !== kind || c.done);
+  }
+  // A day at home with many cards: the last open ones wait.
+  for (let i = left.length - 1; i >= 0 && left.length > 3; i--) {
+    if (!left[i].done) left = left.filter((_, n) => n !== i);
   }
   return left;
 }
@@ -49,6 +55,7 @@ export type Choices = {
   rolls_left?: number; // the dice, today
   month?: number; // days outside this month
   offline?: boolean; // the last known list, there was no internet
+  events?: { title: string; day: string; at: string }[]; // events done in the last weeks
   free_day: boolean;
   free_left: number;
   week: RingWeek;
@@ -157,7 +164,7 @@ export const completeEvent = (event: { title: string; startsAt: string; endsAt: 
 
 // ---------- The week in photos ----------
 
-export type WeekPhoto = { id: string; day: string; back: string; title: string };
+export type WeekPhoto = { id: string; day: string; city?: CityId | null; back: string; title: string };
 export type WeekReview = { week: string; quests: number; days: number; places: number; photos: WeekPhoto[] };
 
 // `week`: any day of it. Null is this week.

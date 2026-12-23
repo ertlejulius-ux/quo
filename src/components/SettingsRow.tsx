@@ -13,11 +13,12 @@ type Props = {
   onPress?: () => void;
   value?: boolean; // shows a switch when set
   onValueChange?: (value: boolean) => void;
+  disabled?: boolean; // for a switch whose value is not loaded yet
   right?: ReactNode;
   destructive?: boolean;
 };
 
-export function SettingsRow({ label, description, onPress, value, onValueChange, right, destructive }: Props) {
+export function SettingsRow({ label, description, onPress, value, onValueChange, disabled, right, destructive }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const isSwitch = value !== undefined && onValueChange;
@@ -32,6 +33,7 @@ export function SettingsRow({ label, description, onPress, value, onValueChange,
       {isSwitch ? (
         <Switch
           value={value}
+          disabled={disabled}
           onValueChange={onValueChange}
           trackColor={{ true: colors.accent, false: colors.line }}
           thumbColor={colors.surface}

@@ -15,12 +15,15 @@ import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { IconButton } from '@/components/IconButton';
 import { ModalHeader } from '@/components/ModalHeader';
-import { LoadingView } from '@/components/StateViews';
+import { Pressable } from '@/components/Pressable';
+import { ErrorView, LoadingView } from '@/components/StateViews';
 import { TextField } from '@/components/TextField';
 import { useFriendSuggestions, useFriends, useUserSearch } from '@/hooks/queries';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { errorMessage } from '@/lib/errors';
 import { useFlag } from '@/store/remote';
+import { useUserId } from '@/store/session';
+import { useSettingsStore } from '@/store/settings';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 export default function AddFriendScreen() {
@@ -34,6 +37,9 @@ export default function AddFriendScreen() {
   const safety = useSafetyActions();
   const [busyId, setBusyId] = useState<string | null>(null);
   const suggestions = useFriendSuggestions();
+  const userId = useUserId();
+  const hidden = useSettingsStore((s) => (userId ? s.hiddenPeople[userId] : undefined));
+  const offered = (suggestions.data ?? []).filter((s) => !hidden?.includes(s.id));
   const invitesEnabled = useFlag('invites');
 
   async function onAdd(user: Pick<UserSearchResult, 'id'>) {
@@ -79,7 +85,7 @@ export default function AddFriendScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         <ModalHeader title={t('friends.addTitle')} />
         <TextField
           label={t('friends.searchLabel')}
@@ -99,18 +105,14 @@ export default function AddFriendScreen() {
           />
         ) : null}
 
-        {query.trim().length < 2 && (suggestions.data?.length ?? 0) > 0 ? (
+        {query.trim().length < 2 && offered.length > 0 ? (
           <View style={styles.section}>
             <AppText variant="heading" accessibilityRole="header">
               {t('friends.suggestions')}
             </AppText>
-            {suggestions.data!.map((s) => (
+            {offered.map((s) => (
               <View key={s.id} style={styles.row}>
-                <Avatar name={s.display_name} size={44} />
-                <View style={styles.flex}>
-                  <AppText variant="bodyStrong">{s.display_name}</AppText>
-                  <AppText variant="label">{t('userProfile.mutual', { count: s.mutual_count })}</AppText>
-                </View>
+                <Person id={s.id} name={s.display_name} line={t('userProfile.mutual', { count: s.mutual_count })} />
                 <Button
                   title={t('friends.add')}
                   onPress={() => onAdd(s)}
@@ -125,16 +127,14 @@ export default function AddFriendScreen() {
         {query.trim().length >= 2 ? (
           search.isPending ? (
             <LoadingView />
+          ) : search.isError ? (
+            <ErrorView error={search.error} onRetry={() => search.refetch()} />
           ) : (search.data ?? []).length === 0 ? (
             <AppText variant="secondary">{t('friends.noResults')}</AppText>
           ) : (
             (search.data ?? []).map((user) => (
               <View key={user.id} style={styles.row}>
-                <Avatar name={user.display_name} size={44} />
-                <View style={styles.flex}>
-                  <AppText variant="bodyStrong">{user.display_name}</AppText>
-                  <AppText variant="label">@{user.username}</AppText>
-                </View>
+                <Person id={user.id} name={user.display_name} line={`@${user.username}`} />
                 {user.friendship_status === 'friends' ? (
                   <Chip label={t('friends.statusFriends')} tone="olive" />
                 ) : user.friendship_status === 'request_sent' ? (
@@ -159,11 +159,7 @@ export default function AddFriendScreen() {
             </AppText>
             {sent.map((f) => (
               <View key={f.friendship_id} style={styles.row}>
-                <Avatar name={f.display_name} path={f.avatar_path} size={44} />
-                <View style={styles.flex}>
-                  <AppText variant="bodyStrong">{f.display_name}</AppText>
-                  <AppText variant="label">@{f.username}</AppText>
-                </View>
+                <Person id={f.user_id} name={f.display_name} line={`@${f.username}`} path={f.avatar_path} />
                 <Button title={t('friends.cancelRequest')} variant="ghost" onPress={() => onCancelRequest(f)} />
               </View>
             ))}
@@ -171,21 +167,19 @@ export default function AddFriendScreen() {
         ) : null}
 
         <View style={styles.section}>
-          <AppText variant="heading" accessibilityRole="header">
-            {t('friends.myFriends', { count: myFriends.length })}
-          </AppText>
-          {myFriends.length === 0 ? (
+          {friends.data ? (
+            <AppText variant="heading" accessibilityRole="header">
+              {t('friends.myFriends', { count: myFriends.length })}
+            </AppText>
+          ) : null}
+          {friends.isError && !friends.data ? <ErrorView error={friends.error} onRetry={() => friends.refetch()} />
+          : friends.isPending ? <LoadingView />
+          : myFriends.length === 0 ? (
             <AppText variant="secondary">{t('friends.noFriendsYet')}</AppText>
           ) : (
             myFriends.map((f) => (
               <View key={f.friendship_id} style={styles.row}>
-                <Avatar name={f.display_name} path={f.avatar_path} size={44} />
-                <View style={styles.flex}>
-                  <AppText variant="bodyStrong">{f.display_name}</AppText>
-                  <AppText variant="label">
-                    @{f.username}
-                  </AppText>
-                </View>
+                <Person id={f.user_id} name={f.display_name} line={`@${f.username}`} path={f.avatar_path} />
                 <IconButton
                   icon={<MoreHorizontal size={22} color={colors.muted} />}
                   onPress={() => onFriendMenu(f)}
@@ -203,6 +197,22 @@ export default function AddFriendScreen() {
         onClose={safety.closeSheet}
       />
     </SafeAreaView>
+  );
+}
+
+// Picture and name lead to the profile, where someone can also be reported or blocked.
+function Person({ id, name, line, path }: { id: string; name: string; line: string; path?: string | null }) {
+  const styles = useStyles();
+  const { t } = useTranslation();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={t('feed.openProfileA11y', { name })}
+      onPress={() => router.push({ pathname: '/user/[id]', params: { id } })} style={[styles.row, styles.flex]}>
+      <Avatar name={name} path={path} size={44} />
+      <View style={styles.flex}>
+        <AppText variant="bodyStrong">{name}</AppText>
+        <AppText variant="label">{line}</AppText>
+      </View>
+    </Pressable>
   );
 }
 

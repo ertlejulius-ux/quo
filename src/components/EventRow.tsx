@@ -43,15 +43,16 @@ type Props = { event: Listing; friends: Goer[]; going?: boolean; day?: string; o
 export function EventRow({ event, friends, going, day, onPress }: Props) {
   const styles = useStyles();
   const colors = useColors();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const who = useGoingWords()(friends);
   const clock = clockOf(event);
   return (
     <Pressable accessibilityRole="button" onPress={() => { feedback('tick'); onPress(); }} style={({ pressed }) => [styles.row, pressed && { opacity: 0.6 }]}>
       <View style={[styles.bar, { backgroundColor: kindColors[kindOf(event)] }]} />
-      <View style={styles.when}>
+      {/* "08:00 PM" is wider than "20:00". */}
+      <View style={[styles.when, i18n.language.startsWith('en') && styles.whenWide]}>
         {day ? <AppText variant="label" numberOfLines={1} adjustsFontSizeToFit>{day}</AppText> : null}
-        {clock ? <AppText variant="bodyStrong">{clock}</AppText> : day ? null : <AppText variant="label">{t('events.noTime')}</AppText>}
+        {clock ? <AppText variant="bodyStrong" numberOfLines={1} adjustsFontSizeToFit>{clock}</AppText> : day ? null : <AppText variant="label">{t('events.noTime')}</AppText>}
       </View>
       <View style={styles.text}>
         <AppText variant="bodyStrong" numberOfLines={2}>{event.title}</AppText>
@@ -67,5 +68,6 @@ const useStyles = makeStyles((colors) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 68, paddingVertical: spacing.md, borderTopWidth: 1, borderTopColor: colors.line },
   bar: { width: 4, alignSelf: 'stretch', borderRadius: 2 },
   when: { width: 58 },
+  whenWide: { width: 78 },
   text: { flex: 1, gap: 2 },
 }));

@@ -12,21 +12,14 @@ import { IconButton } from '@/components/IconButton';
 import { TextField } from '@/components/TextField';
 import { featureFlags } from '@/config/featureFlags';
 import { useFlag } from '@/store/remote';
-import {
-  isAppleSignInAvailable,
-  isValidEmail,
-  isValidPhone,
-  sendEmailCode,
-  sendSmsCode,
-  signInWithApple,
-  signInWithGoogle,
-} from '@/lib/auth';
+import { isAppleSignInAvailable, isValidEmail, isValidPhone, lastCode, sendEmailCode, sendSmsCode, signInWithApple, signInWithGoogle } from '@/lib/auth';
 import { errorMessage } from '@/lib/errors';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 import { goBack } from '@/lib/nav';
 
 type Channel = 'email' | 'phone';
 type Busy = null | 'apple' | 'google' | 'code';
+
 
 export default function SignInScreen() {
   const styles = useStyles();
@@ -63,8 +56,12 @@ export default function SignInScreen() {
       return;
     }
     await run('code', async () => {
-      if (channel === 'email') await sendEmailCode(value);
-      else await sendSmsCode(value);
+      const target = value.trim().toLowerCase();
+      if (lastCode.target !== target || Date.now() - lastCode.at > 60_000) {
+        if (channel === 'email') await sendEmailCode(value);
+        else await sendSmsCode(value);
+        Object.assign(lastCode, { target, at: Date.now() });
+      }
       router.push({ pathname: '/verify', params: { channel, target: value.trim() } });
     });
   }
@@ -76,11 +73,9 @@ export default function SignInScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <IconButton
-            icon={<ArrowLeft size={24} color={colors.text} />}
-            onPress={() => goBack()}
-            accessibilityLabel={t('common.back')}
-          />
+          <View style={styles.back}>
+            <IconButton icon={<ArrowLeft size={24} color={colors.text} />} onPress={() => goBack()} accessibilityLabel={t('common.back')} />
+          </View>
           <AppText variant="title" accessibilityRole="header">
             {t('signIn.title')}
           </AppText>
@@ -132,7 +127,7 @@ export default function SignInScreen() {
           {channel === 'email' ? (
             <TextField
               label={t('signIn.emailLabel')}
-              placeholder="name@beispiel.at"
+              placeholder={t('signIn.emailPlaceholder')}
               value={value}
               onChangeText={setValue}
               keyboardType="email-address"
@@ -177,6 +172,7 @@ const useStyles = makeStyles((colors) => ({
     padding: layout.screenPadding,
     gap: spacing.md,
   },
+  back: { alignSelf: 'flex-start' },
   providers: {
     gap: spacing.sm,
     marginTop: spacing.lg,

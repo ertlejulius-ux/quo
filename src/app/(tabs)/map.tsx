@@ -30,7 +30,9 @@ export default function MapScreen() {
   const [layer, setLayer] = useState<MapLayer>('all');
   const people = new Set(friends?.map((p) => p.user_id)).size;
   const line = layer === 'friends' ? (!friends ? null : people ? t('map.friendsCount', { count: people }) : t('map.emptyFriends'))
-    : !map.data ? null : map.data.places_in_city ? t('success.places', { count: map.data.places_in_city, city: t(`cities.${map.data.city_id}`) }) : t('map.empty');
+    : !map.data ? null : map.data.places_in_city ? t('success.places', { count: map.data.places_in_city, city: t(`cities.${map.data.city_id}`) })
+    // Photos from another city are on the map too: only say what is missing here.
+    : map.data.places.length ? t('map.emptyCity', { city: t(`cities.${map.data.city_id}`) }) : t('map.empty');
   const openFull = () => router.push({ pathname: '/map-full', params: { layer } });
 
   return (
@@ -55,6 +57,7 @@ export default function MapScreen() {
                 key={value}
                 accessibilityRole="tab"
                 accessibilityState={{ selected }}
+                hitSlop={{ top: 8, bottom: 8 }}
                 onPress={() => { if (!selected) feedback('tick'); setLayer(value); }}
                 style={[styles.chip, selected && { backgroundColor: colors.brand }]}
               >
@@ -66,7 +69,7 @@ export default function MapScreen() {
           })}
         </View>
 
-        <Pressable accessibilityRole="button" accessibilityLabel={t('map.open')} onPress={openFull}
+        <Pressable accessibilityRole="button" accessibilityLabel={t('map.open')} onPress={openFull} hitSlop={4}
           style={[styles.open, !glass && styles.solid]}>
           {glass ? <GlassSurface radius={18} /> : null}
           <Maximize2 size={16} color={colors.text} />

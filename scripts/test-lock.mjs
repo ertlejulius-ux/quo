@@ -208,12 +208,12 @@ test('time earned before the lecture: shut at 8, open again at 16', () => {
   const c = [today('a', 45, at(20, 7))];
   const p = look(only(UNI), emptyLock, c, [], at(20, 7));
   assert.equal(p.open, true);
-  assert.deepEqual(p.build.map((w) => [w.from, w.to, w.reopen]), [[at(20, 8), at(20, 16), true]]);
+  assert.deepEqual(p.build.map((w) => [w.from, w.to, w.reopen]), [[at(20, 8), at(20, 16), false], [at(20, 8), at(20, 16), true]]);
   const during = look(only(UNI), p.state, c, [], at(20, 12));
   assert.deepEqual([during.open, during.start, during.stop, during.build], [false, [], [], []]);
   const after = look(only(UNI), during.state, c, [], at(20, 16, 1));
   assert.deepEqual([after.open, after.start, after.build], [true, [], []]);
-  assert.deepEqual(after.stop, [p.build[0].name]);
+  assert.deepEqual(after.stop, p.build.map((w) => w.name));
 });
 
 test('used up before the lecture: nothing opens afterwards', () => {
@@ -222,7 +222,7 @@ test('used up before the lecture: nothing opens afterwards', () => {
   const s = p.start[0];
   const b = look(only(UNI), p.state, c, [hit(s, 45, at(20, 7, 50))], at(20, 7, 51));
   assert.deepEqual([b.open, b.state.walls], [false, []]);
-  assert.deepEqual(b.stop.sort(), [s.name, p.build[0].name].sort());
+  assert.deepEqual(b.stop.sort(), [s.name, ...p.build.map((w) => w.name)].sort());
 });
 
 test('a quest during the closed hours keeps its time for later', () => {
@@ -254,7 +254,7 @@ test('closed completely: nothing opens, also not by a quest', () => {
 test('an event that ends during the closed hours opens after them', () => {
   const e = credit('e', 30, at(20, 14), at(22, 0));
   const p = look(only(UNI), emptyLock, [e], [], at(20, 10));
-  assert.deepEqual(p.build.map((w) => [w.from, w.reopen]), [[at(20, 8), true], [at(21, 8), true]]);
+  assert.deepEqual(p.build.map((w) => [w.from, w.reopen]), [[at(20, 8), true], [at(21, 8), false], [at(21, 8), true]]);
   const later = look(only(UNI), p.state, [e], [], at(20, 15));
   assert.equal(later.open, false);
   assert.equal(later.state.session.name, p.start[0].name);
@@ -296,4 +296,40 @@ test('five minutes before the end there is a notice', () => {
 test('state saved by an older version has no walls', () => {
   const { walls: _w, ...old } = emptyLock;
   assert.equal(run(old, [credit('a', 45)]).open, true);
+});
+
+// ---------- Quest and event time on one day ----------
+
+const midnight = at(21, 0);
+const eventTime = (from) => credit('e', 30, from, at(22, 0));
+
+test('two watches at once: the same minutes are taken away only once', () => {
+  const q = today('q', 60, at(20, 14));
+  const a = look(noBlock, emptyLock, [q, eventTime(at(20, 16))], [], at(20, 14));
+  const [questWatch, eventWatch] = a.start;
+  const fired = [hit(questWatch, 9, at(20, 15)), hit(questWatch, 30, at(20, 16, 30)), hit(eventWatch, 20, at(20, 16, 30))];
+  const b = look(noBlock, a.state, [q, eventTime(at(20, 16))], fired, at(20, 17));
+  // 30 minutes in all, 20 of them after the event time started. Not 50.
+  assert.deepEqual(b.state.used, { q: 30, e: 0 });
+  assert.equal(b.state.session.minutes, 60);
+});
+
+test('at midnight the quest time ends and the event time goes on by itself', () => {
+  const c = [today('q', 45, at(20, 14)), eventTime(at(20, 12))];
+  const p = look(noBlock, emptyLock, c, [], at(20, 14));
+  assert.deepEqual(p.start.map((s) => [s.from, s.end, s.minutes, !!s.after]),
+    [[at(20, 14), midnight, 75, false], [midnight, at(22, 0), 30, true]]);
+  const same = look(noBlock, p.state, c, [], at(20, 18));
+  assert.deepEqual([same.start, same.stop], [[], []]);
+  // Next morning: only what is left of the event time.
+  const fired = [hit(p.start[0], 50, at(20, 20))];
+  const next = look(noBlock, p.state, [eventTime(at(20, 12))], fired, at(21, 9));
+  assert.equal(next.state.session.minutes, 25);
+});
+
+test('closed hours keep their closing when the time is used up', () => {
+  const c = [today('a', 45, at(20, 7))];
+  const p = look(only(UNI), emptyLock, c, [], at(20, 7));
+  assert.deepEqual(p.build.map((w) => w.reopen), [false, true]);
+  assert.notEqual(p.build[0].name, p.build[1].name);
 });

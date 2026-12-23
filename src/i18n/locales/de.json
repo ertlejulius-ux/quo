@@ -69,7 +69,8 @@
     "phoneHint": "Mit Ländervorwahl, z. B. +43 660 1234567",
     "sendCode": "Code senden",
     "invalidEmail": "Die E-Mail-Adresse stimmt so nicht.",
-    "invalidPhone": "Die Nummer braucht eine Vorwahl, z. B. +43 660 1234567."
+    "invalidPhone": "Die Nummer braucht eine Vorwahl, z. B. +43 660 1234567.",
+    "emailPlaceholder": "name@beispiel.at"
   },
   "verify": {
     "title": "Code eingeben",
@@ -122,7 +123,11 @@
     "monthPlaceholder": "MM",
     "yearPlaceholder": "JJJJ",
     "invalid": "Dieses Datum gibt es nicht.",
-    "privacy": "Wir brauchen das nur, um dein Alter zu prüfen. Andere sehen es nicht."
+    "privacy": "Wir brauchen das nur, um dein Alter zu prüfen. Andere sehen es nicht.",
+    "checkTitle": "Du bist am {{date}} geboren?",
+    "checkText": "Obliko ist ab 18. Wenn das Datum stimmt, kannst du die App nicht benutzen.",
+    "checkChange": "Datum ändern",
+    "checkYes": "Ja, stimmt"
   },
   "city": {
     "title": "In welcher Stadt bist du?",
@@ -214,7 +219,10 @@
     "retakeSelfie": "Selfie neu",
     "backToToday": "Zurück zu Heute",
     "hintStrangers": "Bitte keine fremden Leute fotografieren.",
-    "hintHome": "Mach dein Foto"
+    "hintHome": "Mach dein Foto",
+    "discardTitle": "Fotos löschen?",
+    "discardText": "Dein Foto, dein Selfie und dein Text sind dann weg.",
+    "discard": "Löschen"
   },
   "success": {
     "title": "Geschafft",
@@ -289,7 +297,8 @@
       "privacy": "Da sind Fremde drauf",
       "spam": "Spam",
       "other": "Etwas anderes"
-    }
+    },
+    "thanksUser": "Danke, wir schauen uns das an."
   },
   "block": {
     "action": "Blockieren",
@@ -319,7 +328,8 @@
     "approx": "ungefährer Ort",
     "empty": "Mach eine Quest, dann klebt hier dein Foto.",
     "friendsCount_one": "Orte von {{count}} Freund",
-    "friendsCount_other": "Orte von {{count}} Freunden"
+    "friendsCount_other": "Orte von {{count}} Freunden",
+    "emptyCity": "In {{city}} klebt noch kein Foto von dir."
   },
   "profile": {
     "title": "Profil",
@@ -447,7 +457,11 @@
     "GROUP_NAME": "Der Name braucht 2 bis 40 Zeichen.",
     "GROUP_LIMIT": "Du bist schon in sehr vielen Gruppen. Verlass zuerst eine.",
     "GROUP_FULL": "Die Gruppe ist voll.",
-    "TOO_LATE": "Die Quest ist schon zu lange her."
+    "TOO_LATE": "Die Quest ist schon zu lange her.",
+    "LOCATION_REDUCED": "„Genauer Standort“ ist ausgeschaltet. Schalte ihn in den Einstellungen bei Standort ein.",
+    "TOO_MANY_COMMENTS": "Das waren gerade sehr viele Kommentare. Versuch es später nochmal.",
+    "RATE_LIMIT": "Du hast heute schon sehr viele Anfragen geschickt. Morgen geht es wieder.",
+    "ONBOARDING_INCOMPLETE": "Schließ zuerst die Anmeldung ab."
   },
   "boost": {
     "title": "{{multiplier}}× XP"
@@ -477,7 +491,9 @@
     "emptyDay": "Heute hast du noch kein Foto",
     "emptyDayText": "Mach eine Quest, dann kannst du sie hier teilen.",
     "noPhoto": "Das Foto lädt gerade nicht. Schau, ob du Internet hast, und mach die Seite noch einmal auf.",
-    "inviteMessage": "Hier kriegst du jeden Tag kleine Aufgaben in deiner Stadt. Mach mit: {{link}} (Code: {{code}}) {{hashtag}}"
+    "inviteMessage": "Hier kriegst du jeden Tag kleine Aufgaben in deiner Stadt. Mach mit: {{link}} (Code: {{code}}) {{hashtag}}",
+    "gone": "Das Foto ist nicht mehr da",
+    "goneText": "Gelöschte und archivierte Fotos kannst du nicht teilen."
   },
   "invite": {
     "title": "Freunde einladen",
@@ -492,10 +508,12 @@
     "openButton": "Freunde einladen",
     "redeemTitle": "Hast du einen Code?",
     "redeemLabel": "Einladungscode oder Benutzername",
-    "redeemHint": "Geht nur in den ersten Tagen.",
+    "redeemHint": "Mit dem Code seid ihr sofort befreundet, mit dem Benutzernamen geht eine Anfrage raus. Das geht nur in den ersten Tagen.",
     "redeemButton": "Einlösen",
     "redeemedTitle": "Ihr seid jetzt Freunde",
-    "redeemedText": "{{name}} sieht jetzt deine Fotos, wenn du sie mit Freunden teilst."
+    "redeemedText": "{{name}} sieht jetzt deine Fotos, wenn du sie mit Freunden teilst.",
+    "requestTitle": "Anfrage geschickt",
+    "requestText": "{{name}} muss sie noch annehmen."
   },
   "userProfile": {
     "mutual_one": "{{count}} gemeinsamer Freund",
@@ -530,7 +548,8 @@
     "maintenanceTitle": "Gerade geht nichts",
     "maintenanceText": "Wir arbeiten an der App. Schau in ein paar Minuten nochmal rein.",
     "bannedTitle": "Konto gesperrt",
-    "bannedText": "Du hast gegen die Regeln verstoßen. Wenn du das anders siehst, schreib uns."
+    "bannedText": "Du hast gegen die Regeln verstoßen. Wenn du das anders siehst, schreib uns.",
+    "writeUs": "Schreib uns"
   },
   "admin": {
     "title": "Admin",
@@ -570,7 +589,7 @@
       "announcements": "Banner",
       "announcementsText": "Hinweise und Events auf dem Heute-Screen",
       "broadcast": "Nachricht an alle",
-      "broadcastText": "Push und Glocke für alle oder eine Stadt",
+      "broadcastText": "Erscheint in der Glocke, für alle oder eine Stadt",
       "flags": "Funktionen",
       "flagsText": "Features an/aus, %-Rollout, Stadt, Plattform, Version",
       "config": "Einstellungen",
@@ -681,7 +700,8 @@
       "banDays": "Tage",
       "banDaysHint": "Leer = für immer",
       "removeContent": "Alle Fotos und Kommentare ausblenden",
-      "removeContentHint": "Zum Beispiel bei Spam-Konten."
+      "removeContentHint": "Zum Beispiel bei Spam-Konten.",
+      "photosReported": "Du siehst nur Fotos, die jemand gemeldet hat."
     },
     "xpSource": {
       "quest": "Quest",
@@ -733,14 +753,14 @@
       },
       "ctaLabel": "Button-Text",
       "ctaUrl": "Button-Link",
-      "ctaUrlHint": "https://… oder ein Screen der App, z. B. /leaderboard",
+      "ctaUrlHint": "https://… oder eine Seite der App, z. B. /events",
       "priority": "Priorität",
       "priorityHint": "Höher = weiter oben",
       "dismissible": "Kann weggeklickt werden",
       "new": "Neues Banner"
     },
     "broadcast": {
-      "intro": "Erscheint in der Glocke aller Nutzer und als Push bei allen, die News erlauben. Sparsam verwenden.",
+      "intro": "Erscheint in der Glocke der App. Aufs Handy wird nichts geschickt. Sparsam verwenden.",
       "send": "Senden",
       "confirmTitle": "Jetzt senden?",
       "confirmText": "Die Nachricht geht an: {{where}}. Das lässt sich nicht rückgängig machen.",
@@ -982,7 +1002,8 @@
     "here": "Ich bin da",
     "hereText": "Mach vor Ort ein Foto. Deine Zeit bekommst du, wenn das Event vorbei ist.",
     "laterText": "Wenn du hingehst, zählt das als Quest. Dein Foto kannst du ab einer Stunde vor Beginn hier machen.",
-    "photoText": "Mach ein Foto vom Event und danach ein Selfie."
+    "photoText": "Mach ein Foto vom Event und danach ein Selfie.",
+    "done": "Bei diesem Event warst du schon."
   },
   "crash": {
     "title": "Da ist etwas schiefgegangen",
@@ -1025,13 +1046,14 @@
     "savedMore_one": "Die {{count}} Minute gilt ab morgen.",
     "savedMore_other": "Die {{count}} Minuten gelten ab morgen.",
     "savedZero": "Deine Apps bleiben ab jetzt zu.",
-    "savedHours": "Die neuen Sperrzeiten gelten ab morgen.",
+    "savedHours": "Die lockeren Sperrzeiten gelten ab morgen.",
     "savedQuests": "Deine Quests ändern sich ab morgen.",
     "timeTomorrow_zero": "Das gilt ab morgen. Heute bleiben deine Apps zu.",
     "timeTomorrow_one": "Das gilt ab morgen. Heute hast du noch {{count}} Minute pro Quest.",
     "timeTomorrow_other": "Das gilt ab morgen. Heute hast du noch {{count}} Minuten pro Quest.",
     "leaveTitle": "Willst du die Änderungen speichern?",
-    "leaveDrop": "Nicht speichern"
+    "leaveDrop": "Nicht speichern",
+    "savedHoursBoth": "Was strenger ist, gilt sofort, der Rest ab morgen."
   },
   "interests": {
     "music": "Musik",
@@ -1210,7 +1232,8 @@
       "askTitle": "Wann sollen deine Apps immer zu sein?",
       "askText": "Zum Beispiel nachts oder während der Uni. Dann bleiben sie zu, auch wenn du noch Minuten übrig hast.",
       "none": "Ich will keine Sperrzeiten",
-      "questLate": "Gerade ist Sperrzeit, deine Apps bleiben bis {{time}} zu."
+      "questLate": "Gerade ist Sperrzeit, deine Apps bleiben bis {{time}} zu.",
+      "same": "Beide Zeiten sind gleich, so wird nichts gesperrt."
     },
     "complete": {
       "title": "Komplett sperren",
@@ -1230,7 +1253,8 @@
       "endTitle": "Komplette Sperre beenden",
       "endText": "Schreib diesen Satz ab. Danach öffnet eine Quest deine Apps wieder.",
       "end": "Sperre beenden"
-    }
+    },
+    "typeHint": "Tipp den Satz Buchstabe für Buchstabe. Diktieren, Wischen und Einfügen gehen hier nicht."
   },
   "camera": {
     "wide": "0,5×",
@@ -1350,5 +1374,9 @@
     "days_other": "An {{count}} Tagen unterwegs",
     "empty": "Diese Woche hast du noch keine Fotos",
     "emptyText": "Mach eine Quest, dann ist sie hier dabei."
+  },
+  "notFound": {
+    "title": "Die Seite gibt es nicht",
+    "home": "Zur Startseite"
   }
 }

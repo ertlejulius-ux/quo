@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Redirect } from 'expo-router';
 import { useRef, useState } from 'react';
-import { View, type TextInputInstance } from 'react-native';
+import { Alert, View, type TextInputInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { setBirthdate } from '@/api/profile';
@@ -10,6 +10,7 @@ import { Button } from '@/components/Button';
 import { OnboardingLayout } from '@/components/OnboardingLayout';
 import { TextField } from '@/components/TextField';
 import { useMyProfile } from '@/hooks/queries';
+import { formatDate } from '@/i18n/format';
 import { toIsoDate } from '@/lib/date';
 import { onboardingSteps } from '@/lib/onboardingSteps';
 import { errorMessage } from '@/lib/errors';
@@ -35,11 +36,25 @@ export default function AgeScreen() {
 
   const iso = toIsoDate(day, month, year);
 
-  async function onContinue() {
+  // A typo in the year would lock the account for good: under 18 is asked once more.
+  function onContinue() {
     if (!iso) {
       setError(t('age.invalid'));
       return;
     }
+    const adult = new Date();
+    adult.setFullYear(adult.getFullYear() - 18);
+    if (iso <= adult.toISOString().slice(0, 10)) return void send();
+    const [y, m, d] = iso.split('-');
+    Alert.alert(t('age.checkTitle', { date: formatDate(new Date(Number(y), Number(m) - 1, Number(d)), { day: 'numeric', month: 'long', year: 'numeric', timeZone: undefined }) }),
+      t('age.checkText'), [
+        { text: t('age.checkChange'), style: 'cancel' },
+        { text: t('age.checkYes'), onPress: () => void send() },
+      ]);
+  }
+
+  async function send() {
+    if (!iso) return;
     setBusy(true);
     setError(null);
     try {

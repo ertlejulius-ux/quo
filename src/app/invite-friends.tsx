@@ -33,7 +33,9 @@ export default function InviteFriendsScreen() {
         queryClient.invalidateQueries({ queryKey: ['invite'] }),
         queryClient.invalidateQueries({ queryKey: ['friends'] }),
       ]);
-      Alert.alert(t('invite.redeemedTitle'), t('invite.redeemedText', { name: result.display_name }));
+      const sent = result.status === 'request_sent';
+      Alert.alert(t(sent ? 'invite.requestTitle' : 'invite.redeemedTitle'),
+        t(sent ? 'invite.requestText' : 'invite.redeemedText', { name: result.display_name }));
     } catch (e) {
       Alert.alert(errorMessage(e));
     } finally {
@@ -45,7 +47,7 @@ export default function InviteFriendsScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         <ModalHeader title={t('invite.title')} />
         <InviteCard />
         {i?.can_redeem ? (

@@ -152,11 +152,12 @@ export default function AdminUserScreen() {
             <AppText variant="label">
               {formatPostTime(c.created_at)} · {c.moderation_status}
             </AppText>
-            {showPhotos ? (
+            {showPhotos && c.photo_back_path && c.photo_front_path ? (
               <ProofPhoto backPath={c.photo_back_path} frontPath={c.photo_front_path} questTitle={c.quest_title} />
             ) : null}
           </View>
         ))}
+        {showPhotos ? <AppText variant="label">{t('admin.users.photosReported')}</AppText> : null}
         {u.recent.length > 0 ? (
           <Button
             title={showPhotos ? t('admin.users.hidePhotos') : t('admin.users.showPhotos')}

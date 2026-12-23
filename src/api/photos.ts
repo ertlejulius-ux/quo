@@ -1,3 +1,4 @@
+import type { CityId } from '@/api/types';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 
 import { useLanguage } from '@/hooks/queries';
@@ -12,8 +13,10 @@ import { deleteFiles } from './storage';
 export type CompletionPhoto = {
   id: string;
   day: string;
+  city?: CityId | null;
   created_at: string;
   is_own: boolean;
+  time_hidden?: boolean; // a stranger from a city group only learns the day
   archived?: boolean; // only the owner ever gets one of these
   title: string;
   note?: string | null; // what the person wrote about it

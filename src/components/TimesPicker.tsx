@@ -49,7 +49,8 @@ export function TimesPicker({ value, onChange }: { value: Times; onChange: (next
           );
         })}
       </View>
-      {value.to <= value.from ? <AppText variant="secondary">{t('lock.hours.night', { time: clock(value.to) })}</AppText> : null}
+      {value.to === value.from ? <AppText variant="bodyStrong" accessibilityLiveRegion="polite">{t('lock.hours.same')}</AppText>
+        : value.to < value.from ? <AppText variant="secondary">{t('lock.hours.night', { time: clock(value.to) })}</AppText> : null}
     </View>
   );
 }

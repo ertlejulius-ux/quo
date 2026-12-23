@@ -62,7 +62,7 @@ Du suchst dir eine kleine Aufgabe aus, gehst los, machst ein Foto und ein Selfie
 | **Heute** | Wochenring, eine große Quest, zwei weitere als Zeilen, Würfel, Glocke, Profilbild |
 | **Feed** | Fotos von Freunden und Gruppen, 24 Stunden lang |
 | **Karte** | Deine Fotos an ihrem Ort, dazu die Orte von Freunden, die das erlauben |
-| **Events** | Veranstaltungen der Woche (nur Wien und Graz) |
+| **Events** | Veranstaltungen der Woche (in Städten mit mindestens zwei Kalendern) |
 
 Das Profil öffnet man über das Profilbild oben auf „Heute“. Zwischen den Tabs kann man wischen.
 
@@ -82,6 +82,7 @@ Zur Auswahl stehen immer genau drei. Die Datenbank hat eigene Quests für 62 St�
 - **Keine Doppelten:** Dieselbe Aufgabe kommt nie zweimal am Tag, auch nicht an einem anderen Ort. Was du gemacht hast, kommt
   zwei Monate nicht wieder, was du nur gesehen hast, drei Wochen.
 - **Würfel:** dreimal am Tag kannst du eine andere Quest würfeln. Die Quest für die Stadt bleibt stehen.
+- **Genauer Standort:** Ist er am iPhone aus, sagt die App, dass man ihn für Quests draußen einschalten muss.
 - **Eigene Quest:** Passt auch nach dem dritten Wurf nichts, schreibst du selbst auf, was du machst, zum Beispiel „Kaffee mit Mia“.
   Weg von zu Hause, Foto und Selfie gelten wie immer, und die Zeit ist dieselbe. Admins sehen den Knopf immer, außer sie schalten im Admin-Bereich „Wie ein normaler Nutzer“ ein.
 - **Etwas dazuschreiben:** Unter den beiden Fotos steht blass eine Frage, die zur Quest passt. Wer mag, schreibt bis zu 140 Zeichen.
@@ -141,12 +142,14 @@ Fotos macht man direkt in der App, aus der Galerie geht nichts.
 
 - Fotos sind **24 Stunden** lang sichtbar. Der Feed hat ein Ende („Das war's für heute.“).
 - Man kann ein Herz geben (auch mit Doppeltipp) und kommentieren.
-- **Freunde** findet man über den Benutzernamen, einen Einladungscode oder Vorschläge.
+- **Freunde** findet man über den Benutzernamen, einen Einladungscode oder Vorschläge. Nur der geheime Code macht euch sofort zu
+  Freunden, sonst geht eine Anfrage raus.
 - **„Kennst du die?“:** Oben im Feed stehen Freunde von Freunden, mit einem Knopf zum Hinzufügen. Das Kreuz blendet jemanden dauerhaft aus.
 - **Private Gruppen** kann jeder machen, man kommt mit einem Code hinein.
 - **Stadtgruppen** legen wir an, jeder aus der Stadt kann beitreten. Dort erscheint ein Foto erst nach 3 Stunden und ohne Uhrzeit,
   damit Fremde nicht sehen, wo jemand gerade ist.
-- **Melden und Blockieren** gibt es überall. Gemeldetes sehen andere erst wieder, wenn es geprüft ist.
+- **Melden und Blockieren** gibt es überall, auch bei Anfragen (Name antippen). Gemeldete Fotos und Kommentare sehen andere erst
+  wieder, wenn sie geprüft sind. Wer jemanden blockiert, nimmt die Person auch aus der eigenen privaten Gruppe.
 
 ## 10. Karte
 
@@ -157,7 +160,9 @@ Fotos macht man direkt in der App, aus der Galerie geht nichts.
 
 ## 11. Events
 
-Nur in Wien (12 Kalender) und Graz (5 Kalender). Die Kalender kommen von den Veranstaltern selbst.
+In jeder Stadt mit mindestens zwei Kalendern (Wien und Graz haben die meisten). Die Kalender kommen von Veranstaltern, Hochschulen
+und Eventseiten wie Eventbrite, Meetup und Songkick. Ganztägige, wöchentliche und mehrtägige Termine werden richtig gezeigt,
+abgesagte fallen weg.
 
 - Oben ein Tipp nach deinen Interessen und Freunden, darunter vier weitere nach Tagen, dazu eine Seite mit allen der Woche.
 - **„Ich geh hin“:** Das Event steht oben, und du bekommst zwei Stunden vorher eine Mitteilung (ohne Uhrzeit am selben Tag um 10 Uhr).
@@ -206,7 +211,8 @@ Außer der täglichen Erinnerung sagt die App nur kurz vor Schluss Bescheid und 
 ## 15. Admin-Bereich
 
 Nur für Konten, die als Admin eingetragen sind, unter Einstellungen → Admin. Damit ändert man ohne neuen Build:
-Texte, Quests, Planung der Quest des Tages, Events, Banner, Push, Feature-Schalter, Einstellungen, Meldungen und Nutzer.
+Texte, Quests, Planung der Quest des Tages, Events, Banner, Nachricht an alle, Feature-Schalter, Einstellungen, Meldungen und Nutzer.
+Fotos sieht das Team nur, wenn etwas gemeldet wurde.
 Einige Seiten dort stammen noch aus der alten Version mit XP und Abzeichen. Details: `docs/ADMIN.md`.
 
 Wichtige Schalter: `share_cards` (Teilen), `invites`, `coop_tags` (Freunde markieren), `dach_cities` (alle Städte in DE, AT, CH; aus).
@@ -230,7 +236,7 @@ Wichtige Schalter: `share_cards` (Teilen), `invites`, `coop_tags` (Freunde marki
 - Neue native Teile oder Berechtigungen brauchen einen neuen Build über TestFlight.
 - Datenbank: `npx supabase db push --remote` (es muss „Quo“ dastehen).
 
-**Prüfen:** `npm run check` (Typen und Stil), `npm run test:lock` (Sperre), `npm run test:db` (Datenbank).
+**Prüfen:** `npm run check` (Typen und Stil), `npm run test:lock` (Sperre und Kalender), `npm run test:db` (Datenbank).
 
 **Weitere Dokumente:** `README.md` (Einrichtung), `docs/APP_OVERVIEW.md`, `docs/FEATURE_FREEZE.md`, `docs/TESTFLIGHT.md` (Testliste),
 `docs/MODERATION.md`, `docs/SPRACHE.md` (wie die App redet).

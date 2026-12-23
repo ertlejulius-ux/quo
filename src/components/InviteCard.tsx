@@ -12,6 +12,7 @@ import { AppText } from './AppText';
 import { Button } from './Button';
 import { Card } from './Card';
 import { IconButton } from './IconButton';
+import { ErrorView, LoadingView } from './StateViews';
 
 // Shows the personal code and a share button.
 export function InviteCard({ index = 0, compact = false }: { index?: number; compact?: boolean }) {
@@ -22,7 +23,9 @@ export function InviteCard({ index = 0, compact = false }: { index?: number; com
   const invite = useInviteInfo();
   const [copied, setCopied] = useState(false);
 
-  if (!enabled || !invite.data) return null;
+  if (!enabled) return null;
+  if (invite.isError && !invite.data) return <ErrorView error={invite.error} onRetry={() => invite.refetch()} />;
+  if (!invite.data) return <LoadingView />;
   const i = invite.data;
 
   async function onCopy() {

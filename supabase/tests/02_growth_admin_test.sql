@@ -156,12 +156,24 @@ begin
     assert false, 'unknown code';
   exception when others then assert sqlerrm = 'INVALID_INVITE_CODE', sqlerrm;
   end;
-  -- Username works as code too
-  r := public.redeem_invite('Carol');
-  assert r ->> 'display_name' = 'Carol';
+  -- A username only asks, the secret code makes friends at once.
+  r := public.redeem_invite('@Carol');
+  assert r ->> 'display_name' = 'Carol' and r ->> 'status' = 'request_sent', r::text;
+  assert (select status from public.get_friends() where username = 'carol') = 'request_sent';
+  perform public.remove_friend((select user_id from public.get_friends() where username = 'carol'));
+end $$;
+reset role;
+select set_config('t.carol', (select invite_code from public.profiles where username = 'carol'), false);
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000d1', false);
+do $$
+declare r jsonb;
+begin
+  r := public.redeem_invite(current_setting('t.carol'));
+  assert r ->> 'display_name' = 'Carol' and r ->> 'status' = 'friends';
   assert (r ->> 'reward_xp')::int = 50;
   begin
-    perform public.redeem_invite('carol');
+    perform public.redeem_invite(current_setting('t.carol'));
     assert false, 'only once';
   exception when others then assert sqlerrm = 'INVITE_ALREADY_USED', sqlerrm;
   end;

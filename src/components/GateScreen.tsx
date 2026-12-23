@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect, type ReactNode } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -11,6 +12,10 @@ import { Logo } from './Logo';
 export function GateScreen({ title, text, children }: { title: string; text?: string | null; children?: ReactNode }) {
   const styles = useStyles();
   const colors = useColors();
+  // These screens can be the first thing shown: the splash screen would stay on top of them.
+  useEffect(() => {
+    SplashScreen.hide();
+  }, []);
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.content}>

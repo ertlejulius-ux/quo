@@ -19,6 +19,7 @@ import {
 } from '@/api/social';
 import { getSignedUrl, type Bucket } from '@/api/storage';
 import { AppError, getErrorCode } from '@/lib/errors';
+import { keep, kept } from '@/lib/lastDay';
 import { queryKeys } from '@/lib/queryClient';
 import { allowRenewal } from '@/lib/supabase';
 import { useFlag } from '@/store/remote';
@@ -38,7 +39,14 @@ export function useMyProfile() {
     queryKey: queryKeys.myProfile,
     queryFn: () => {
       allowRenewal();
-      return withTimeout(fetchMyProfile(userId!), 8000);
+      return withTimeout(fetchMyProfile(userId!), 8000).then(
+        (profile) => { void keep('profile', userId!, profile); return profile; },
+        // No internet: the profile from last time, so quests still work.
+        async (e) => {
+          const known = getErrorCode(e) === 'NETWORK' ? await kept<Awaited<ReturnType<typeof fetchMyProfile>>>('profile', userId!) : null;
+          if (known) return known;
+          throw e;
+        });
     },
     enabled: !!userId,
     // The whole app waits for this one. Offline it says so instead of trying on and on.

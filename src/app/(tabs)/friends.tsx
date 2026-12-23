@@ -123,13 +123,19 @@ export default function FeedScreen() {
 
       {!group && received.map((r) => (
         <View key={r.friendship_id} style={styles.request}>
-          <Avatar name={r.display_name} path={r.avatar_path} />
-          <View style={styles.flex}>
-            <AppText variant="bodyStrong" numberOfLines={1}>{r.display_name}</AppText>
-            <AppText variant="label" numberOfLines={1}>@{r.username}</AppText>
+          {/* The profile has "report" and "block", for requests from people someone doesn't want. */}
+          <Pressable accessibilityRole="button" accessibilityLabel={t('feed.openProfileA11y', { name: r.display_name })}
+            onPress={() => router.push({ pathname: '/user/[id]', params: { id: r.user_id } })} style={styles.who}>
+            <Avatar name={r.display_name} path={r.avatar_path} />
+            <View style={styles.flex}>
+              <AppText variant="bodyStrong" numberOfLines={1}>{r.display_name}</AppText>
+              <AppText variant="label" numberOfLines={1}>@{r.username}</AppText>
+            </View>
+          </Pressable>
+          <View style={styles.answer}>
+            <Button title={t('friends.accept')} onPress={() => onRespond(r.friendship_id, true)} style={styles.small} />
+            <Button title={t('friends.decline')} variant="secondary" onPress={() => onRespond(r.friendship_id, false)} style={styles.small} />
           </View>
-          <Button title={t('friends.accept')} onPress={() => onRespond(r.friendship_id, true)} style={styles.small} />
-          <Button title={t('friends.decline')} variant="ghost" onPress={() => onRespond(r.friendship_id, false)} style={styles.small} />
         </View>
       ))}
 
@@ -170,9 +176,11 @@ const useStyles = makeStyles((colors) => ({
     borderRadius: radius.pill, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface,
   },
   tabOn: { backgroundColor: colors.text, borderColor: colors.text },
-  request: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  request: { gap: spacing.sm },
+  who: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: layout.minTouchSize },
+  answer: { flexDirection: 'row', gap: spacing.sm },
   flex: { flex: 1 },
-  small: { minHeight: 44, paddingHorizontal: spacing.md },
+  small: { flex: 1, minHeight: 44, paddingHorizontal: spacing.md },
   start: { flex: 1, justifyContent: 'center', gap: spacing.sm },
   end: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xxl },
   centered: { textAlign: 'center' },

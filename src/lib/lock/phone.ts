@@ -76,6 +76,11 @@ export async function readDraft() {
   return { count: draft, removed };
 }
 
+export function forgetApps() {
+  const { [DRAFT]: _draft, [CHOSEN]: _chosen, ...rest } = tokens();
+  screenTime().userDefaultsSet(TOKENS, rest);
+}
+
 export function dropDraft() {
   const { [DRAFT]: _old, ...rest } = tokens();
   screenTime().userDefaultsSet(TOKENS, rest);
@@ -115,11 +120,20 @@ const close = (notBefore: number) => ({ type: 'blockSelection' as const, familyA
 // change, because it depends on the closed hours.
 export function arm({ session, upcoming, walls = [] }: LockState, closed: Span[]) {
   const st = screenTime();
-  // Used up before the closed hours are over: they must not open the apps again.
-  const opening = walls.filter((w) => w.reopen).map((w) => w.name);
-  for (const s of [...(session ? [session] : []), ...upcoming]) {
+  const all = [...(session ? [session] : []), ...upcoming];
+  for (const s of all) {
     const { name, from, minutes } = s;
-    st.configureActions({ activityName: name, callbackName: 'intervalDidEnd', actions: [close(s.end - MINUTE)] });
+    // Another watch still has time then: this end must not close the apps.
+    const covered = all.some((o) => o !== s && o.from <= s.end && o.end > s.end);
+    st.configureActions({ activityName: name, callbackName: 'intervalDidEnd', actions: covered ? [] : [close(s.end - MINUTE)] });
+    // Used up: what would take over at midnight stops, and closed hours must not open the
+    // apps again, unless another watch still has time after them.
+    const next = all.filter((o) => o.after === name);
+    const others = all.filter((o) => o !== s && o.after !== name);
+    const stopped = [
+      ...walls.filter((w) => w.reopen && !others.some((o) => !o.byClock && o.from < w.to && o.end > w.to)).map((w) => w.name),
+      ...next.map((o) => o.name),
+    ];
     if (from > Date.now()) {
       const shut = closed.some((c) => c.from <= from && c.to > from);
       st.configureActions({
@@ -132,7 +146,7 @@ export function arm({ session, upcoming, walls = [] }: LockState, closed: Span[]
       activityName: name, callbackName: 'eventDidReachThreshold', eventName: `m${minutes}`,
       actions: [
         close(earliest(s, minutes)),
-        ...(opening.length ? [{ type: 'stopMonitoring' as const, activityNames: opening, neverTriggerBefore: new Date(earliest(s, minutes)) }] : []),
+        ...(stopped.length ? [{ type: 'stopMonitoring' as const, activityNames: stopped, neverTriggerBefore: new Date(earliest(s, minutes)) }] : []),
       ],
     });
     const warn = warnAt(s);
@@ -167,12 +181,13 @@ export async function watch(session: Session) {
 export async function buildWall({ name, from, to, reopen }: Wall) {
   const st = screenTime();
   const now = Date.now();
-  if (from > now) st.configureActions({ activityName: name, callbackName: 'intervalDidStart', actions: [close(from - MINUTE)] });
+  if (!reopen && from > now) st.configureActions({ activityName: name, callbackName: 'intervalDidStart', actions: [close(from - MINUTE)] });
   st.configureActions({
     activityName: name, callbackName: 'intervalDidEnd',
     actions: reopen ? [{ type: 'resetBlocks', neverTriggerBefore: new Date(to - MINUTE) }] : [],
   });
-  const start = Math.max(from, now);
+  // iOS wants at least 15 minutes. The opening one may have "started" earlier, so it is on time.
+  const start = reopen ? Math.min(Math.max(from, now), to - 15 * MINUTE) : Math.max(from, now);
   await st.startMonitoring(name, { intervalStart: parts(start), intervalEnd: parts(watchEnd(start, to)), repeats: false }, []);
 }
 
@@ -182,6 +197,9 @@ export async function watchPause(name: string, until: number) {
   const now = Date.now();
   await st.startMonitoring(name, { intervalStart: parts(now), intervalEnd: parts(watchEnd(now, until)), repeats: false }, []);
 }
+
+// What iOS is watching right now.
+export const activities = () => screenTime().getActivities() as string[];
 
 // Actions first: stopping also counts as an end for iOS and would run them.
 export function unwatch(name: string) {

@@ -26,6 +26,10 @@ const KNOWN_CODES = [
   'LOCATION_DENIED',
   'LOCATION_UNAVAILABLE',
   'LOCATION_INACCURATE',
+  'LOCATION_REDUCED',
+  'TOO_MANY_COMMENTS',
+  'RATE_LIMIT',
+  'ONBOARDING_INCOMPLETE',
   'OUT_OF_RANGE',
   'USER_NOT_FOUND',
   'CANNOT_ADD_SELF',
@@ -81,6 +85,8 @@ export function getErrorCode(error: unknown): ErrorCode | null {
       : typeof error === 'object' && error && 'message' in error
         ? String((error as { message: unknown }).message)
         : '';
+  // Supabase's sign-in calls wrap "no internet" in this.
+  if (error instanceof Error && error.name === 'AuthRetryableFetchError') return 'NETWORK';
   const found = KNOWN_CODES.find((code) => message.includes(code));
   if (found) return found;
   if (/network request failed|fetch failed|failed to fetch/i.test(message)) return 'NETWORK';

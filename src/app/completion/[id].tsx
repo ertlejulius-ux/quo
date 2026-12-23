@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import { MoreHorizontal, Send } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -39,7 +39,13 @@ export default function CompletionScreen() {
   const post = useCompletion(id);
   const comments = useComments(id);
   const safety = useSafetyActions();
-  const photoOptions = usePhotoActions(() => goBack());
+  // Only if this page is still open: otherwise the app would go back one page too far.
+  const open = useRef(true);
+  useEffect(() => {
+    open.current = true;
+    return () => { open.current = false; };
+  }, []);
+  const photoOptions = usePhotoActions(() => { if (open.current) goBack(); });
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
 
@@ -131,7 +137,8 @@ export default function CompletionScreen() {
                 <View style={styles.commentHeader}>
                   <View style={styles.flex}>
                     <AppText variant="bodyStrong">{c.is_own ? t('feed.you') : c.display_name}</AppText>
-                    <AppText variant="label">{formatPostTime(c.created_at)}</AppText>
+                    {/* Their times would tell a stranger roughly when the photo was taken. */}
+                    {item?.time_hidden ? null : <AppText variant="label">{formatPostTime(c.created_at)}</AppText>}
                   </View>
                   <IconButton
                     icon={<MoreHorizontal size={20} color={colors.muted} />}

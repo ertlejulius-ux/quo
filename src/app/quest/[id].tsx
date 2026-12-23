@@ -104,13 +104,13 @@ export default function ProofScreen() {
   return <ProofFlow task={task} needsPosition={needsPosition} />;
 }
 
-function TopBar() {
+function TopBar({ onClose = goBack }: { onClose?: () => void }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
   return (
     <View style={styles.topBar}>
-      <IconButton icon={<X size={24} color={colors.text} />} onPress={goBack} accessibilityLabel={t('common.close')} />
+      <IconButton icon={<X size={24} color={colors.text} />} onPress={onClose} accessibilityLabel={t('common.close')} />
     </View>
   );
 }
@@ -170,7 +170,8 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
   const userId = useUserId();
   const cityId = useMyProfile().data?.city_id;
   const lang = useLanguage();
-  const groups = (useGroups().data ?? []).filter((g) => g.joined);
+  const allGroups = useGroups().data;
+  const groups = (allGroups ?? []).filter((g) => g.joined);
   const friends = (useFriends().data ?? []).filter((f) => f.status === 'friends');
   const tagsEnabled = useFlag('coop_tags');
   const maxTags = useConfig<number>('coop.max_tags', 3);
@@ -182,17 +183,22 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
 
   const place = task.kind === 'quest' && task.quest.latitude != null && task.quest.longitude != null
     ? { latitude: task.quest.latitude, longitude: task.quest.longitude, radius: task.quest.radius_m ?? 150 } : null;
-  const { state: away, again } = useAwayCheck({ needed: needsPosition, place });
+  // A quest at home does not look where the phone is at all.
+  const atHome = task.kind === 'quest' && task.quest.indoor;
+  const { state: away, again } = useAwayCheck({ needed: needsPosition, place, skip: atHome });
 
   const [step, setStep] = useState<'back' | 'front' | 'review'>('back');
   const [backUri, setBackUri] = useState<string | null>(null);
   const [frontUri, setFrontUri] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  // When the last photo was taken. A quest done just before midnight counts for that day.
+  const takenAt = useRef('');
   // A second tap in the same frame must not finish the quest twice.
   const lock = useRef(false);
 
   function onPhoto(uri: string) {
+    takenAt.current = new Date().toISOString();
     setProblem(null);
     // Checked long ago: look again, so nobody takes the photos back at home.
     if (needsPosition && away.status === 'ok' && Date.now() - away.at > CHECK_AGAIN) again();
@@ -213,10 +219,12 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
     setProblem(null);
     try {
       const [back, front] = await Promise.all([resizeImage(backUri, PHOTO_MAX_WIDTH), resizeImage(frontUri, PHOTO_MAX_WIDTH / 2)]);
+      // Groups not loaded (offline on a new phone): keep what was chosen before.
       const known = groups.map((g) => g.id);
-      const chosen = { friends: audience.friends, groups: audience.groups.filter((id) => known.includes(id)) };
+      const chosen = { friends: audience.friends, groups: allGroups ? audience.groups.filter((id) => known.includes(id)) : audience.groups };
       const here = away.location;
       const visit = await finishVisit(userId, {
+        at: takenAt.current,
         questId: task.kind === 'quest' ? task.quest.id : null,
         event: task.kind === 'event' ? { startsAt: task.startsAt, endsAt: task.endsAt } : null,
         title: task.title,
@@ -236,7 +244,8 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
         front,
       });
       // Groups with strangers are never chosen again on their own.
-      useSettingsStore.getState().setAudience(chosen.friends, chosen.groups.filter((id) => groups.find((g) => g.id === id)?.kind === 'private'));
+      useSettingsStore.getState().setAudience(chosen.friends,
+        allGroups ? chosen.groups.filter((id) => groups.find((g) => g.id === id)?.kind === 'private') : saved.shareWithGroups);
       if (task.kind === 'quest' && task.quest.id === OWN_QUEST) useSettingsStore.getState().setOwnQuest(userId, null);
       const result = resultOf(visit, day && withVisits(day, [visit]));
       router.replace({ pathname: '/quest/success', params: { id: visit.id, result: JSON.stringify(result), back: backUri, front: frontUri } });
@@ -275,7 +284,8 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
         problem={problem ?? undefined}
         onPhoto={onPhoto}
         onError={(e) => setProblem(errorMessage(e))}
-        onClose={goBack}
+        // Only retaking one photo: back to the two that are there, nothing is lost.
+        onClose={backUri && frontUri ? () => setStep('review') : goBack}
       />
     );
   }
@@ -283,7 +293,10 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
   const retake = (which: 'back' | 'front') => { setProblem(null); setStep(which); };
   return (
     <SafeAreaView style={styles.page}>
-      <TopBar />
+      <TopBar onClose={() => Alert.alert(t('proof.discardTitle'), t('proof.discardText'), [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('proof.discard'), style: 'destructive', onPress: goBack },
+      ])} />
       <ScrollView contentContainerStyle={styles.review} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         <AppText variant="heading" style={styles.centered} accessibilityRole="header">{task.title}</AppText>
         <View style={{ alignSelf: 'center', width: '100%', maxWidth: Math.max(184, (height - 500) * 0.8) }}>

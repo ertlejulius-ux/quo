@@ -26,7 +26,8 @@ function hours(times: Times, start: number, end: number): Span[] {
   const list: Span[] = [];
   for (let i = -1; midnight(start, i) < end; i++) {
     const day = new Date(midnight(start, i));
-    if (!times.days.includes(day.getDay() || 7)) continue;
+    // The same start and end means nothing, not a whole day: nobody locks themselves out for good.
+    if (times.from === times.to || !times.days.includes(day.getDay() || 7)) continue;
     const at = (minutes: number, plus: number) => new Date(day.getFullYear(), day.getMonth(), day.getDate() + plus, 0, minutes).getTime();
     list.push({ from: at(times.from, 0), to: at(times.to, times.to <= times.from ? 1 : 0) });
   }
@@ -63,7 +64,7 @@ export function nextChange(block: Block, now: number): number | null {
 
 const closedAt = (times: Times | null, minute: number) => !!times && times.days.some((day) => {
   const from = (day - 1) * DAY_MINUTES + times.from;
-  const length = (times.to - times.from + DAY_MINUTES) % DAY_MINUTES || DAY_MINUTES;
+  const length = (times.to - times.from + DAY_MINUTES) % DAY_MINUTES;
   return (minute - from + WEEK) % WEEK < length;
 });
 

@@ -10,7 +10,7 @@ import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
 import { TextField } from '@/components/TextField';
 import { sendEmailCode, sendSmsCode, verifyEmailCode, verifySmsCode } from '@/lib/auth';
-import { errorMessage } from '@/lib/errors';
+import { errorMessage, getErrorCode } from '@/lib/errors';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 import { goBack } from '@/lib/nav';
 
@@ -42,8 +42,8 @@ export default function VerifyScreen() {
       if (channel === 'phone') await verifySmsCode(target, code);
       else await verifyEmailCode(target, code);
       // Success: the root layout notices the new login and moves on.
-    } catch {
-      setError(t('verify.wrongCode'));
+    } catch (e) {
+      setError(getErrorCode(e) === 'NETWORK' ? errorMessage(e) : t('verify.wrongCode'));
     } finally {
       setBusy(false);
     }
@@ -67,11 +67,9 @@ export default function VerifyScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.content}>
-          <IconButton
-            icon={<ArrowLeft size={24} color={colors.text} />}
-            onPress={() => goBack()}
-            accessibilityLabel={t('common.back')}
-          />
+          <View style={styles.back}>
+            <IconButton icon={<ArrowLeft size={24} color={colors.text} />} onPress={() => goBack()} accessibilityLabel={t('common.back')} />
+          </View>
           <AppText variant="title" accessibilityRole="header">
             {t('verify.title')}
           </AppText>
@@ -123,6 +121,7 @@ const useStyles = makeStyles((colors) => ({
     padding: layout.screenPadding,
     gap: spacing.md,
   },
+  back: { alignSelf: 'flex-start' },
   codeInput: {
     fontSize: 24,
     letterSpacing: 8,

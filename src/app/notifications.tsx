@@ -15,7 +15,7 @@ import { SubScreen } from '@/components/SubScreen';
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
 import { useNotifications } from '@/hooks/queries';
 import { formatPostTime } from '@/i18n/format';
-import { openNotificationTarget } from '@/lib/push';
+import { openNotificationTarget, routeForNotification } from '@/lib/push';
 import { makeStyles, radius, spacing, useColors } from '@/theme';
 
 // Left from the time with points and duels. Nobody needs to see these any more.
@@ -94,10 +94,13 @@ function NotificationRow({ item }: { item: AppNotification }) {
   const { t } = useTranslation();
   const Icon = ICONS[item.type] ?? Bell;
   const text = notificationText(item, t);
+  // A message without a link leads here: opening it would stack this page on itself.
+  const leads = routeForNotification(item) !== '/notifications';
   return (
     <Pressable
       onPress={() => openNotificationTarget(item)}
-      accessibilityRole="button"
+      disabled={!leads}
+      accessibilityRole={leads ? 'button' : 'text'}
       accessibilityLabel={`${text.title}. ${text.body}`}
       style={({ pressed }) => [styles.row, !item.read && styles.unread, pressed && styles.pressed]}
     >

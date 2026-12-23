@@ -28,7 +28,7 @@ export function SubScreen({ title, right, footer, children }: { title: string; r
         </AppText>
         {right}
       </View>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         {children}
       </ScrollView>
       {footer ? <View style={styles.footer}>{footer}</View> : null}

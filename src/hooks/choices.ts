@@ -5,10 +5,10 @@ import { Alert } from 'react-native';
 import { type Choices, fetchChoices, fetchPhotoMap, fetchRules, fetchWeekReview, type Rules, saveRules, sendNearbyPosition } from '@/api/choices';
 import { fetchGroup, fetchGroupFeed, fetchGroups } from '@/api/groups';
 import { errorMessage, getErrorCode } from '@/lib/errors';
-import { lastDay, rememberDay } from '@/lib/lastDay';
+import { kept, keep, lastDay, rememberDay } from '@/lib/lastDay';
 import { getRoughLocation } from '@/lib/location';
 import { queryKeys } from '@/lib/queryClient';
-import { withOwn, withVisits } from '@/lib/visit';
+import { msToMidnight, withOwn, withVisits } from '@/lib/visit';
 import { badWeatherIn } from '@/lib/weather';
 import { capWaiting, useOutbox } from '@/store/outbox';
 import { useUserId } from '@/store/session';
@@ -46,11 +46,13 @@ export function useChoices() {
   // Quests whose photos are still on the way count already.
   const waiting = useOutbox((s) => s.waiting);
   const own = useSettingsStore((s) => (user ? s.ownQuest[user] : undefined));
-  const select = useCallback((data: Choices) => withOwn(withVisits(data, waiting.filter((w) => w.userId === user)), own), [waiting, user, own]);
+  const select = useCallback((data: Choices) => withOwn(withVisits(data, waiting.filter((w) => w.userId === user && !w.failed)), own), [waiting, user, own]);
   return useQuery({
     queryKey: queryKeys.choices(lang),
     enabled: !!city,
     select,
+    // Open over midnight: the new day loads by itself.
+    refetchInterval: () => msToMidnight() + 2000,
     queryFn: async () => {
       // Weather and position may take a moment. The quests do not wait longer than that.
       const [bad] = await Promise.all([badWeatherIn(city), within(shareNearby(client), 3000)]);
@@ -109,7 +111,22 @@ export function useSaveRules() {
 
 export function useGroups() {
   const user = useUserId();
-  return useQuery({ queryKey: queryKeys.groups, queryFn: fetchGroups, enabled: !!user });
+  return useQuery({
+    queryKey: queryKeys.groups,
+    enabled: !!user,
+    // Kept on the phone: a photo taken offline still goes to the right groups.
+    queryFn: async () => {
+      try {
+        const groups = await fetchGroups();
+        void keep('groups', user!, groups);
+        return groups;
+      } catch (e) {
+        const known = getErrorCode(e) === 'NETWORK' ? await kept<Awaited<ReturnType<typeof fetchGroups>>>('groups', user!) : null;
+        if (known) return known;
+        throw e;
+      }
+    },
+  });
 }
 
 export function useGroup(id: string) {

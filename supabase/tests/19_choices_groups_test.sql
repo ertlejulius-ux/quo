@@ -91,6 +91,14 @@ begin
   perform pg_temp.act_as(2); perform public.set_my_rules(p_nearby => true); perform public.set_nearby_position(48.2, 16.37);
   perform pg_temp.act_as(1);
   assert pg_temp.card(public.get_choices('de'), 'friends') is null, 'the friend is in another city';
+end $$;
+-- Ten minutes later (a new position is only taken that often).
+reset role;
+update private.nearby_limits set last_at = last_at - interval '11 minutes';
+set role authenticated;
+do $$
+declare c jsonb;
+begin
   perform pg_temp.act_as(2); perform public.set_nearby_position(47.0750, 15.4400);
   perform pg_temp.act_as(4); perform public.set_my_rules(p_nearby => true); perform public.set_nearby_position(47.0707, 15.4395);
   assert pg_temp.card(public.get_choices('de'), 'friends') is null, 'strangers do not count';
@@ -211,7 +219,7 @@ begin
   assert private.can_view_proof(pg_temp.pic(1,'f',1)) and private.can_view_avatar('9c000000-0000-0000-0000-000000000001');
   assert public.get_completion(post) ->> 'back' = pg_temp.pic(1,'b',1);
   insert into public.comments (completion_id, user_id, body) values (post, '9c000000-0000-0000-0000-000000000003', 'schön');
-  assert (select count(*) from public.quest_completions) = 2, 'table access follows';
+  assert (select count(*) from public.quest_completions) = 0, 'the rows with exact times are only for friends';
   assert (select count(*) from public.completion_places) = 0, 'no places of others';
   perform pg_temp.act_as(4); -- stranger
   assert (select count(*) from public.quest_completions) = 0;

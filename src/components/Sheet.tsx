@@ -18,7 +18,7 @@ export function Sheet({ visible, title, onClose, children }: { visible: boolean;
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <SafeAreaView style={styles.sheet} edges={['top', 'bottom']}>
         <View style={styles.header}>
-          <AppText variant="title" accessibilityRole="header" style={styles.title} numberOfLines={1}>{title}</AppText>
+          <AppText variant="title" accessibilityRole="header" style={styles.title} numberOfLines={2}>{title}</AppText>
           <IconButton icon={<X size={24} color={colors.text} />} accessibilityLabel={t('common.close')} onPress={onClose} />
         </View>
         {children}

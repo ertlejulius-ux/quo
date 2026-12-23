@@ -51,6 +51,10 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
   const place = placeOf(event);
   const here = now >= start - HOUR && now <= end + HOUR;
   const full = !!choices && choices.done >= choices.max;
+  // Done already: today, or for a single evening since it started.
+  const title = event.title.trim().slice(0, 120);
+  const visited = !!choices?.events?.some((e) => e.title === title
+    && (e.day === choices.date || (end - start <= 24 * HOUR && Date.parse(e.at) >= start - HOUR)));
   const reminds = remindAt(event) > now;
 
   async function run(action: () => Promise<void>) {
@@ -59,9 +63,11 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
   }
 
   async function onJoin() {
+    // Ask first, then join: the reminder is planned the moment someone is going.
+    const allowed = !reminds || (await requestNotificationPermission().catch(() => false));
     plans.join(event);
     feedback('tick');
-    if (reminds) setSilent(!(await requestNotificationPermission().catch(() => false)));
+    setSilent(!allowed);
   }
 
   function checkIn() {
@@ -75,7 +81,8 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
     });
   }
 
-  const text = gone ? t('events.gone')
+  const text = visited ? t('events.done')
+    : gone ? t('events.gone')
     : here ? t(full ? 'errors.DAY_FULL' : 'events.hereText')
     : !plan ? t('events.laterText')
     : !reminds ? t('events.laterText')
@@ -109,7 +116,8 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
       <AppText variant="secondary">{text}</AppText>
 
       <View style={{ gap: spacing.sm }}>
-        {here && !full ? <Button title={t('events.here')} cue="start" onPress={checkIn} />
+        {visited ? null
+          : here && !full ? <Button title={t('events.here')} cue="start" onPress={checkIn} />
           : plan ? <Button title={t('events.going')} variant="secondary" loading={busy} icon={<Check size={18} color={colors.text} />} accessibilityHint={t('events.leaveHint')} onPress={() => run(() => plans.leave(plan))} />
           : here ? null
           : <Button title={t('events.join')} onPress={onJoin} />}

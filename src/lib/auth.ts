@@ -90,6 +90,10 @@ export async function signInWithGoogle(): Promise<boolean> {
 
 // ---------- E-mail with one-time code ----------
 
+// The code asked for last. Coming back from the code page leads there again instead of asking
+// for a new one, which the server would turn down for a minute. Used up once it has worked.
+export const lastCode = { target: '', at: 0 };
+
 export async function sendEmailCode(email: string) {
   const { error } = await supabase.auth.signInWithOtp({
     email: email.trim().toLowerCase(),
@@ -105,6 +109,7 @@ export async function verifyEmailCode(email: string, code: string) {
     type: 'email',
   });
   if (error) throw error;
+  lastCode.at = 0;
 }
 
 // ---------- Phone number with SMS code (behind feature flag) ----------
@@ -121,6 +126,7 @@ export async function verifySmsCode(phone: string, code: string) {
     type: 'sms',
   });
   if (error) throw error;
+  lastCode.at = 0;
 }
 
 export function normalizePhone(phone: string) {

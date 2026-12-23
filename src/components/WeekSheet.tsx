@@ -4,6 +4,7 @@ import { ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Choices, RingDay } from '@/api/choices';
+import { useWeekReview } from '@/hooks/choices';
 import { formatDate } from '@/i18n/format';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
@@ -29,6 +30,7 @@ export function WeekSheet({ visible, data, busy, onClose, onFreeDay, onSick, onR
   const colors = useColors();
   const { t } = useTranslation();
   const { goal, done, days } = data.week;
+  const photos = useWeekReview(null).data?.photos.length; // undefined while unknown
   return (
     <Sheet visible={visible} title={t('ring.title')} onClose={onClose}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -41,7 +43,7 @@ export function WeekSheet({ visible, data, busy, onClose, onFreeDay, onSick, onR
           {days.map((day) => <Day key={day.date} day={day} today={data.date} />)}
         </View>
         <View>
-          {done > 0 ? <Row icon={<Images size={20} color={colors.text} />} title={t('review.title')} text={t('review.row')} onPress={onReview} /> : null}
+          {done > 0 && photos !== 0 ? <Row icon={<Images size={20} color={colors.text} />} title={t('review.title')} text={t('review.row')} onPress={onReview} /> : null}
           <Row icon={<Coffee size={20} color={colors.text} />} title={t('ring.free')}
             text={data.free_day ? t('ring.freeOn') : t('ring.freeLeft', { count: data.free_left })}
             disabled={busy || data.free_day || data.free_left === 0 || data.done > 0} onPress={onFreeDay} />

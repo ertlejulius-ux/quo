@@ -240,6 +240,7 @@ export type RedeemResult = {
   display_name: string;
   username: string;
   reward_xp: number;
+  status: 'friends' | 'request_sent'; // a username only asks
 };
 
 export type FriendSuggestion = {

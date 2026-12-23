@@ -51,20 +51,22 @@ function Typing({ mode, onClose, onToday, onOff, onRemove, onEnd }: Props) {
           autoComplete="off"
           autoCapitalize="sentences"
         />
+        <AppText variant="secondary">{t('lock.typeHint')}</AppText>
+        {/* The buttons scroll along, so on small phones the field is never behind them. */}
+        <View style={styles.footer}>
+          {onToday ? <Button title={t('lock.today')} disabled={!right} onPress={onToday} /> : null}
+          {onOff ? <Button title={t('lock.offConfirm')} variant="danger" disabled={!right} onPress={onOff} /> : null}
+          {onRemove ? <Button title={t('lock.removeConfirm')} variant="danger" disabled={!right} onPress={onRemove} /> : null}
+          {onEnd ? <Button title={t('lock.complete.end')} disabled={!right} onPress={onEnd} /> : null}
+          <Button title={t(mode !== 'remove' ? 'lock.keep' : 'lock.removeKeep')} variant="ghost" onPress={onClose} />
+        </View>
       </ScrollView>
-      <View style={styles.footer}>
-        {onToday ? <Button title={t('lock.today')} disabled={!right} onPress={onToday} /> : null}
-        {onOff ? <Button title={t('lock.offConfirm')} variant="danger" disabled={!right} onPress={onOff} /> : null}
-        {onRemove ? <Button title={t('lock.removeConfirm')} variant="danger" disabled={!right} onPress={onRemove} /> : null}
-        {onEnd ? <Button title={t('lock.complete.end')} disabled={!right} onPress={onEnd} /> : null}
-        <Button title={t(mode !== 'remove' ? 'lock.keep' : 'lock.removeKeep')} variant="ghost" onPress={onClose} />
-      </View>
     </KeyboardAvoidingView>
   );
 }
 
 const useStyles = makeStyles(() => ({
   flex: { flex: 1 },
-  content: { paddingHorizontal: layout.screenPadding, gap: spacing.xl, paddingTop: spacing.sm },
-  footer: { paddingHorizontal: layout.screenPadding, paddingVertical: spacing.md, gap: spacing.xs },
+  content: { paddingHorizontal: layout.screenPadding, gap: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
+  footer: { gap: spacing.xs },
 }));

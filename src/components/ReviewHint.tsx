@@ -21,7 +21,7 @@ function Hint({ week }: { week: string | null }) {
   const colors = useColors();
   const { t } = useTranslation();
   const review = useWeekReview(week).data;
-  if (!review?.quests) return null;
+  if (!review?.photos.length) return null;
   return (
     <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/share', params: { tab: 'week', ...(week ? { week } : {}) } })}
       style={({ pressed }) => [styles.hint, pressed && { opacity: 0.6 }]}>

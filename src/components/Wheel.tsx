@@ -24,8 +24,6 @@ export function Wheel({ values, index, onChange, label, spoken, unit, small = fa
   const list = useRef<React.ComponentRef<typeof Animated.ScrollView>>(null);
   const passed = useRef(start); // the row in the middle right now
   const settled = useRef(start); // the last one reported
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
 
   // The saved value arrived later or changed somewhere else.
   useEffect(() => {
@@ -48,10 +46,8 @@ export function Wheel({ values, index, onChange, label, spoken, unit, small = fa
       passed.current = now;
       feedback('tick');
     }
-    // The browser never says when scrolling has ended.
-    if (Platform.OS !== 'web') return;
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => settle(offset), 160);
+    // Counts at once: "save" while the wheel is still turning takes what is in the middle.
+    settle(offset);
   }
   const step = (by: number) => {
     const next = Math.max(0, Math.min(values.length - 1, settled.current + by));
@@ -80,8 +76,6 @@ export function Wheel({ values, index, onChange, label, spoken, unit, small = fa
           useNativeDriver: Platform.OS !== 'web',
           listener: (e: { nativeEvent: { contentOffset: { y: number } } }) => onScroll(e.nativeEvent.contentOffset.y),
         })}
-        onMomentumScrollEnd={(e) => settle(e.nativeEvent.contentOffset.y)}
-        onScrollEndDrag={(e) => { if (Math.abs(e.nativeEvent.velocity?.y ?? 0) < 0.05) settle(e.nativeEvent.contentOffset.y); }}
         contentContainerStyle={{ paddingVertical: ROW * side }}
       >
         {values.map((text, i) => {
