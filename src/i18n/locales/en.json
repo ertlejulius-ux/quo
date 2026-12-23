@@ -350,7 +350,7 @@
     },
     "notifications": "Notifications",
     "reminders": "Daily reminder",
-    "remindersText": "Once a day, as long as you haven't done a quest yet. Apart from that, the app only tells you shortly before your apps close.",
+    "remindersText": "Once a day, as long as you haven't done a quest yet. Apart from that, the app only tells you shortly before your apps close and before events you are going to.",
     "remindersDenied": "Notifications are turned off in your phone settings.",
     "helpAndLegal": "Help and legal",
     "terms": "Terms",
@@ -385,6 +385,7 @@
     "dailyBody": "Pick one."
   },
   "errors": {
+    "PHOTO_UNDER_REVIEW": "Someone reported this photo and we are looking at it. Your friends cannot see it until then. After that you can delete it.",
     "generic": "That didn't work. Try again.",
     "NETWORK": "You're offline right now. Check your internet connection and try again.",
     "USERNAME_TAKEN": "Someone already has that name.",
@@ -890,7 +891,23 @@
       "reject": "Reject"
     }
   },
+  "archive": {
+    "title": "Archive",
+    "text": "Only you can see these photos. Tap one to bring it back or delete it.",
+    "empty": "Nothing here",
+    "emptyText": "Tap the three dots on one of your photos to archive it.",
+    "note": "This photo is in your archive. Only you can see it.",
+    "put": "Archive",
+    "ask": "Archive this photo?",
+    "askText": "Then only you can see it. You find it in your profile at the very bottom under \"Archive\". The quest still counts.",
+    "restore": "Take out of the archive",
+    "delete": "Delete photo",
+    "deleteAsk": "Delete this photo?",
+    "deleteText": "The photo, the selfie and the comments are then gone for good. The quest still counts.",
+    "deleteYes": "Delete"
+  },
   "photo": {
+    "optionsA11y": "Archive or delete photo",
     "rear": "Photo of the place",
     "selfie": "Selfie",
     "open": "Open full screen",
@@ -913,6 +930,7 @@
       "music": "Concerts & parties",
       "film": "Film",
       "culture": "Culture",
+      "sport": "Sports",
       "market": "Markets",
       "personal": "Mine"
     },
@@ -923,15 +941,32 @@
   },
   "events": {
     "openLink": "Open website",
-    "weekTitle": "This week",
-    "weekText": "Picked by what you like. Going there counts as a quest.",
-    "weekTextOpen": "Going there counts as a quest.",
+    "mine": "You're going",
+    "tip": "Tip for this week",
+    "tipFits": "Good match for you",
+    "all": "All events this week",
+    "noTime": "No time yet",
+    "join": "I'm going",
+    "going": "You're going",
+    "leaveHint": "Tap if you're not going after all",
+    "share": "Show friends",
+    "shareText": "Your friends see on the event that you're going.",
+    "friendOne": "{{name}} is going",
+    "friendTwo": "{{name}} and {{other}} are going",
+    "friendMore": "{{name}} and {{others}} others are going",
+    "way": "Directions",
+    "remind": "You get a notification two hours before.",
+    "remindMorning": "On the day of the event you get a notification at 10 am.",
+    "silent": "Notifications are turned off in your phone settings, so the app can't remind you.",
+    "gone": "The event is no longer in the calendar. Check the website before you go.",
+    "reminderAt": "Starts at {{time}}",
+    "reminderToday": "Is today",
     "setInterests": "Say what I like",
     "none": "We found nothing this week",
     "noneText": "Have another look in a few days.",
     "here": "I'm here",
     "hereText": "Take a photo there. You get your time when the event is over.",
-    "laterText": "You can take your photo here from one hour before the start. Then it counts as a quest.",
+    "laterText": "Going there counts as a quest. You can take your photo here from one hour before the start.",
     "photoText": "Take a photo of the event and then a selfie."
   },
   "crash": {
@@ -1004,9 +1039,9 @@
     "atHome": "Works at home",
     "start": "Start quest",
     "decline": "Not today",
-    "badWeather": "The weather is bad, so there is a quest for home today too.",
-    "sick": "A quest at home is enough today.",
-    "dark": "It's already dark outside. You can also do a quest at home today."
+    "badWeather": "The weather is bad. You can do this one at home.",
+    "dark": "It's already dark outside. You can do this one at home.",
+    "position": "Quest {{at}} of {{count}}"
   },
   "ring": {
     "title": "Your week",
@@ -1228,7 +1263,7 @@
     },
     "others": {
       "title": "Pick one",
-      "text": "Tap another quest to open it. One a day is enough."
+      "text": "Swipe the quest sideways to see the next one. One a day is enough."
     },
     "start": {
       "title": "Start here",
@@ -1248,7 +1283,7 @@
     },
     "events": {
       "title": "Events",
-      "text": "Up to five events for this week. Going to one counts as a quest."
+      "text": "At the top is one that fits you well, below is the rest of the week. Going there counts as a quest."
     },
     "profile": {
       "title": "Your profile",

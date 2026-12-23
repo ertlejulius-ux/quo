@@ -21,7 +21,7 @@ function category(title:string, fallback:Calendar['kind']) {
   if (/flohmarkt|trödel|vintage market|kleidertausch|marché aux puces|flea market/i.test(title)) return 'market';
   if (/kino|filmfest|cin[eé]ma|screening|filmabend|movie night|kurzfilm/i.test(title)) return 'film';
   if (/campus|student|studier|hochschul|semester|university|erasmus|\buni\b|étudiant/i.test(title)) return 'campus';
-  if (/party|concert|konzert|rave|techno|\bdj\b|nightclub|disco/i.test(title)) return 'music';
+  if (/party|concert|konzert|rave|techno|\bdj\b|nightclub|\bdisco\b/i.test(title)) return 'music';
   return fallback;
 }
 

@@ -4,6 +4,8 @@ import { useLanguage } from '@/hooks/queries';
 import { supabase } from '@/lib/supabase';
 import { useUserId } from '@/store/session';
 
+import { deleteFiles } from './storage';
+
 // Your own photos stay with you; friends only see a post for a limited time.
 // The server decides who may open what.
 
@@ -12,6 +14,7 @@ export type CompletionPhoto = {
   day: string;
   created_at: string;
   is_own: boolean;
+  archived?: boolean; // only the owner ever gets one of these
   title: string;
   back: string;
   front: string;
@@ -48,4 +51,31 @@ export function useMyPhotos() {
     },
     getNextPageParam: (last) => (last.length < PAGE ? undefined : last[last.length - 1].created_at),
   });
+}
+
+// Photos someone put away. Nobody else can open them.
+export function useArchive() {
+  const user = useUserId();
+  return useQuery({
+    queryKey: ['archive', user],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('get_archived_photos');
+      if (error) throw error;
+      return (data ?? []) as MyPhoto[];
+    },
+  });
+}
+
+export async function archivePhoto(id: string, archived: boolean) {
+  const { error } = await supabase.rpc('archive_photo', { p_id: id, p_archived: archived });
+  if (error) throw error;
+}
+
+// The post is gone with the first call. If removing the files is cut off, the next start of
+// the app finishes it (cleanLoosePhotos).
+export async function deletePhoto(id: string) {
+  const { data, error } = await supabase.rpc('delete_photo', { p_id: id });
+  if (error) throw error;
+  await deleteFiles('proofs', (data ?? []) as string[]).catch(() => {});
 }

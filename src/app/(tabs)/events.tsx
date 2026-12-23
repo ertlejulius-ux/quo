@@ -1,52 +1,56 @@
 import { router, useFocusEffect } from 'expo-router';
-import { ChevronRight, Clock, ExternalLink, MapPin } from 'lucide-react-native';
+import { ChevronRight, Clock, MapPin } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
-import { Alert, Linking, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { eventEnd, type Listing } from '@/api/calendars';
-import { dayKey, plusDays } from '@/api/vienna';
+import type { Listing } from '@/api/calendars';
+import { dayKey } from '@/api/vienna';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { clockOf, EventRow, useDayName, useGoingWords } from '@/components/EventRow';
+import { EventSheet } from '@/components/EventSheet';
 import { PosterChip, PosterFact, PosterFrame, usePosterStyles } from '@/components/Poster';
 import { Pressable } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
-import { Sheet } from '@/components/Sheet';
-import { useChoices, useRules } from '@/hooks/choices';
+import { useRules } from '@/hooks/choices';
 import { useMyProfile } from '@/hooks/queries';
 import { useCityEvents } from '@/hooks/useCityEvents';
-import { formatDate } from '@/i18n/format';
+import { usePlans } from '@/hooks/usePlans';
+import { eventKey, HOUR, kindOf, placeOf, times } from '@/lib/events';
 import { feedback } from '@/lib/haptics';
-import { pickEvents } from '@/lib/pickEvents';
+import { pickEvents, thisWeek } from '@/lib/pickEvents';
 import { useQuestions } from '@/lib/questions';
 import { kindColors, posterText } from '@/lib/tierColors';
-import { fonts, layout, makeStyles, radius, spacing, useColors } from '@/theme';
+import { layout, makeStyles, spacing, useColors } from '@/theme';
 
-const ZONE = 'Europe/Vienna';
-const kindOf = (e: Listing) => e.kind ?? e.source.kind;
-const placeOf = (e: Listing) => e.venue || e.source.name;
-
-// Someone can check in from an hour before the start until an hour after the end.
-// Events without a time count from morning to night.
-function times(e: Listing) {
-  if (!e.dayOnly) return { start: e.time, end: eventEnd(e), known: e.end };
-  const start = new Date(e.time);
-  start.setHours(8, 0, 0, 0);
-  return { start: start.getTime(), end: start.getTime() + 14 * 3600000, known: start.getTime() + 14 * 3600000 };
-}
-
-// Up to five events for this week that fit someone. Being there counts as a quest.
+// Where someone is going, one tip that fits best, the rest of the week by day. Being there
+// counts as a quest.
 export default function EventsScreen() {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
   const city = useMyProfile().data?.city_id ?? 'vienna';
   const liked = useRules().data?.interests;
-  const { events, now, loading, failed, reload } = useCityEvents(city);
-  const week = useMemo(() => pickEvents(events, liked ?? [], now), [events, liked, now]);
+  const { events, isGone, now, loading, failed, reload } = useCityEvents(city);
+  const plans = usePlans();
+  const { mine, planOf, friendsAt } = plans;
   const [open, setOpen] = useState<Listing | null>(null);
-  const today = dayKey(now);
+  const dayName = useDayName(now);
+
+  const going = mine.filter((p) => times(p.event).end + HOUR > now);
+  const { tip, fits, rest } = useMemo(() => {
+    const taken = new Set(mine.map((p) => p.key));
+    const others = events.filter((e) => !taken.has(eventKey(e)));
+    const friends = new Map(others.map((e) => [eventKey(e), friendsAt(e).length]));
+    return pickEvents(others, liked ?? [], now, (key) => friends.get(key) ?? 0);
+  // `friendsAt` is new on every render, but only changes together with `plans.friends`.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [events, liked, now, mine, plans.friends]);
+  const count = thisWeek(events, now).length;
+  const days = [...new Set(rest.map((e) => dayKey(e.time)))].map((day) => rest.filter((e) => dayKey(e.time) === day));
+
   const { again } = useQuestions();
   const ask = () => router.push({ pathname: '/ask', params: { about: 'interests' } });
   useFocusEffect(useCallback(() => {
@@ -55,104 +59,79 @@ export default function EventsScreen() {
     return () => clearTimeout(timer);
   }, [again]));
 
-  const dayName = (e: Listing) => {
-    const day = dayKey(e.time);
-    return day === today ? t('calendar.group.today') : day === plusDays(today, 1) ? t('calendar.group.tomorrow')
-      : formatDate(new Date(e.time), { weekday: 'long', timeZone: ZONE });
-  };
-  const clock = (e: Listing) => (e.dayOnly ? null : formatDate(new Date(e.time), { hour: '2-digit', minute: '2-digit', timeZone: ZONE }));
-
   return (
-    <Screen title={t('tabs.events')} onRefresh={reload}>
-      {!week.length ? (
+    <Screen title={t('tabs.events')} onRefresh={() => Promise.all([reload(), plans.reload()])}>
+      {going.length ? (
+        <View style={styles.section}>
+          <AppText variant="heading" accessibilityRole="header">{t('events.mine')}</AppText>
+          <View>
+            {going.map((p) => <EventRow key={p.key} event={p.event} going day={dayName(p.event)} friends={friendsAt(p.event)} onPress={() => setOpen(p.event)} />)}
+          </View>
+        </View>
+      ) : null}
+
+      {!tip ? (
         loading ? <LoadingView />
           : failed ? <ErrorView error={new Error('NETWORK')} onRetry={() => void reload()} />
+          : going.length ? null
           : <EmptyView title={t('events.none')} text={t('events.noneText')} />
       ) : (
         <>
-          <View>
-            <AppText variant="title" accessibilityRole="header">{t('events.weekTitle')}</AppText>
-            <AppText variant="secondary">{t(liked?.length ? 'events.weekText' : 'events.weekTextOpen')}</AppText>
+          <View style={styles.section}>
+            <AppText variant="heading" accessibilityRole="header">{t(fits ? 'events.tipFits' : 'events.tip')}</AppText>
+            <Tip event={tip} day={dayName(tip)} friends={friendsAt(tip)} onPress={() => { feedback('tick'); setOpen(tip); }} />
           </View>
-          {week.map((e) => (
-            <Pressable key={e.source.url + e.time + e.title} accessibilityRole="button" onPress={() => { feedback('tick'); setOpen(e); }}
-              style={({ pressed }) => [styles.card, pressed && { opacity: 0.7 }]}>
-              <View style={[styles.date, { backgroundColor: kindColors[kindOf(e)] }]}>
-                <AppText variant="label" style={{ color: posterText.soft }}>{formatDate(new Date(e.time), { weekday: 'short', timeZone: ZONE }).replace('.', '')}</AppText>
-                <AppText style={styles.number}>{formatDate(new Date(e.time), { day: 'numeric', timeZone: ZONE }).replace('.', '')}</AppText>
+          {days.map((list) => (
+            <View key={dayKey(list[0].time)} style={styles.section}>
+              <AppText variant="heading" accessibilityRole="header">{dayName(list[0])}</AppText>
+              <View>
+                {list.map((e) => <EventRow key={eventKey(e)} event={e} friends={friendsAt(e)} onPress={() => setOpen(e)} />)}
               </View>
-              <View style={styles.text}>
-                <AppText variant="bodyStrong" numberOfLines={2}>{e.title}</AppText>
-                <AppText variant="secondary" numberOfLines={1}>{[clock(e), placeOf(e)].filter(Boolean).join(' · ')}</AppText>
-              </View>
+            </View>
+          ))}
+          {count > rest.length + 1 + going.length ? (
+            <Pressable accessibilityRole="button" onPress={() => router.push('/events-all')} style={({ pressed }) => [styles.all, pressed && { opacity: 0.6 }]}>
+              <AppText variant="bodyStrong" style={styles.flex}>{t('events.all')}</AppText>
+              <AppText variant="secondary">{count}</AppText>
               <ChevronRight size={18} color={colors.muted} />
             </Pressable>
-          ))}
-          {liked?.length ? null : <Button title={t('events.setInterests')} variant="ghost" onPress={ask} />}
+          ) : null}
+          {liked && !liked.length ? <Button title={t('events.setInterests')} variant="ghost" onPress={ask} /> : null}
         </>
       )}
 
-      <Sheet visible={!!open} title="" onClose={() => setOpen(null)}>
-        {open ? <Details event={open} day={dayName(open)} clock={clock(open)} now={now} onClose={() => setOpen(null)} /> : null}
-      </Sheet>
+      <EventSheet event={open} now={now} plans={plans} gone={!!open && !!planOf(open) && isGone(open)} onClose={() => setOpen(null)} />
     </Screen>
   );
 }
 
-function Details({ event, day, clock, now, onClose }: { event: Listing; day: string; clock: string | null; now: number; onClose: () => void }) {
+function Tip({ event, day, friends, onPress }: { event: Listing; day: string; friends: Parameters<ReturnType<typeof useGoingWords>>[0]; onPress: () => void }) {
   const styles = useStyles();
-  const colors = useColors();
   const poster = usePosterStyles();
   const { t } = useTranslation();
-  const choices = useChoices().data;
-  const { start, end, known } = times(event);
-  const hour = 3600000;
-  const here = now >= start - hour && now <= end + hour;
-  const full = !!choices && choices.done >= choices.max;
-
-  function checkIn() {
-    onClose();
-    router.push({
-      pathname: '/quest/[id]',
-      params: {
-        id: 'event', title: event.title, startsAt: new Date(start).toISOString(),
-        ...(known ? { endsAt: new Date(known).toISOString() } : {}), ...(event.venue ? { place: event.venue } : {}),
-      },
-    });
-  }
-
+  const who = useGoingWords()(friends);
+  const place = placeOf(event);
   return (
-    <View style={styles.details}>
-      <PosterFrame color={kindColors[kindOf(event)]} style={styles.poster}>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => pressed && { opacity: 0.85 }}>
+      <PosterFrame color={kindColors[kindOf(event)]} style={styles.tip}>
         <PosterChip label={t(`calendar.filter.${kindOf(event)}`)} />
-        <View style={{ gap: spacing.md }}>
-          <AppText variant="label" style={poster.soft}>{day}</AppText>
-          <AppText style={poster.headline}>{event.title}</AppText>
+        <View style={styles.section}>
+          <AppText style={[poster.headline, styles.headline]} numberOfLines={3}>{event.title}</AppText>
+          {who ? <AppText variant="bodyStrong" style={{ color: posterText.strong }}>{who}</AppText> : null}
           <View style={poster.facts}>
-            {clock ? <PosterFact icon={<Clock size={13} color={posterText.soft} />} text={clock} /> : null}
-            {placeOf(event) ? <PosterFact icon={<MapPin size={13} color={posterText.soft} />} text={placeOf(event)} /> : null}
+            <PosterFact icon={<Clock size={13} color={posterText.soft} />} text={[day, clockOf(event)].filter(Boolean).join(', ')} />
+            {place ? <PosterFact icon={<MapPin size={13} color={posterText.soft} />} text={place} /> : null}
           </View>
         </View>
       </PosterFrame>
-      <AppText variant="secondary" style={{ textAlign: 'center' }}>
-        {full ? t('errors.DAY_FULL') : here ? t('events.hereText') : t('events.laterText')}
-      </AppText>
-      <View style={{ gap: spacing.sm }}>
-        {here && !full ? <Button title={t('events.here')} cue="start" onPress={checkIn} /> : null}
-        {event.url ? (
-          <Button title={t('events.openLink')} variant="secondary" icon={<ExternalLink size={18} color={colors.text} />}
-            onPress={() => Linking.openURL(event.url).catch(() => Alert.alert(t('calendar.linkUnavailable')))} />
-        ) : null}
-      </View>
-    </View>
+    </Pressable>
   );
 }
 
 const useStyles = makeStyles((colors) => ({
-  card: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.md, paddingRight: spacing.lg, borderRadius: radius.card, backgroundColor: colors.surface },
-  date: { width: 60, height: 64, borderRadius: radius.chip, alignItems: 'center', justifyContent: 'center' },
-  number: { color: posterText.strong, fontFamily: fonts.headingBold, fontSize: 26, lineHeight: 30 },
-  text: { flex: 1, gap: 2 },
-  details: { flex: 1, justifyContent: 'center', gap: spacing.xl, paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xl },
-  poster: { flex: 0, minHeight: 320 },
+  section: { gap: spacing.md },
+  flex: { flex: 1 },
+  tip: { flex: 0, minHeight: 230 },
+  headline: { fontSize: 28, lineHeight: 32 },
+  all: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: layout.minTouchSize + 10, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.line },
 }));

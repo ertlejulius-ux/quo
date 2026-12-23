@@ -127,6 +127,8 @@ function RootNavigator() {
           <Stack.Screen name="notifications" />
           <Stack.Screen name="user/[id]" />
           <Stack.Screen name="profile" />
+          <Stack.Screen name="archive" />
+          <Stack.Screen name="events-all" />
           <Stack.Screen name="rules" />
           <Stack.Screen name="ask" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
           <Stack.Screen name="review" options={{ presentation: 'modal' }} />

@@ -40,6 +40,7 @@ We have not appointed a data protection officer.
 - **Data:** the photo and the selfie you take to complete a quest, the date, the quest, friends you tag, comments and reactions.
 - **Who sees it:** the people you choose when you send it: your friends, individual groups of yours, both or nobody. They see the post for 24 hours. Every member of the app can join city groups, so people you do not know see it there too. That is why it only appears there after 3 hours and without the time. After the 24 hours, only you can see the post with its photos and comments. Our moderation team can review reported posts. If you share something yourself, for example as a picture to another app, that is your decision.
 - **Without internet:** the photos stay on your phone until they are uploaded, for at most 4 days. The app then deletes them there. Together with the photos it tells us when you did the quest.
+- **Archiving and deleting:** you can do both with each of your photos through the three dots. Only you can see an archived photo, and you can bring it back. If you delete it, we immediately delete the photo, the selfie, the place, the comments and the reactions. We only keep that you did this quest on that day, so that your weekly goal and your time stay correct. You can only delete a reported photo once we have reviewed the report.
 - **Storage:** photos are kept in non-public storage and are only delivered through links that expire after one hour.
 - **Legal basis:** contract (point b).
 - **Please note:** strangers may only appear in the background of photos (see the terms of use).
@@ -63,9 +64,12 @@ We have not appointed a data protection officer.
 
 ### 3.7 Events
 - **When you go:** if you take your photo at an event, we store its title with your post and when the event ends.
+- **"I'm going":** the events you mark stay on your phone. Your phone itself reminds you before the event.
+- **Show friends:** only if you turn this on for an event do we store its title and start with your account. Your friends then see on the event that you are going. If you turn it off or decide not to go, we delete this immediately. One day after the start nobody sees it any more, and we delete it afterwards. The legal basis for this is your consent (point a), which you can withdraw at any time by turning it off.
+- **Directions:** if you tap this, your phone's maps app opens with the name of the place.
 - **Event calendars from others:** the app loads public event calendars directly from the organisers' websites. The provider sees your IP address, as with any website visit.
 - **Weather:** the app asks the Norwegian weather service MET Norway about the weather in your city. It sends the coordinates of the city centre and not your location. The service sees your IP address. The weather data is licensed under CC BY 4.0.
-- **Legal basis:** contract (point b).
+- **Legal basis** for everything else here: contract (point b).
 
 ### 3.8 Your rules and reminders
 - **Data:** time per quest, weekly goal, interests, how open you are to quests with strangers, whether you want to lock apps, which quests you were given, days off and days you stay home.

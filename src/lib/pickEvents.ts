@@ -2,8 +2,10 @@ import type { Interest } from '@/api/choices';
 import { eventEnd, type Listing } from '@/api/calendars';
 import { dayKey, plusDays } from '@/api/vienna';
 
-// The five events of the week: what someone likes first, not five of the same kind and
-// not all on one evening. The same list for the same input, so nothing jumps around.
+import { eventKey, kindOf, sportWords } from './events';
+
+// The five events of the week: where friends go and what someone likes first, not five of the
+// same kind and not all on one evening. The same list for the same input, so nothing jumps around.
 
 export const WEEK_EVENTS = 5;
 
@@ -11,32 +13,40 @@ const byKind: Partial<Record<NonNullable<Listing['kind']>, Interest[]>> = {
   music: ['music', 'party'], culture: ['art'], film: ['art'], market: ['food', 'free'],
 };
 const byWord: [RegExp, Interest][] = [
-  [/party|rave|techno|club|\bdj\b|disco|afterwork/i, 'party'],
-  [/konzert|concert|live|jazz|band|chor|orchest/i, 'music'],
-  [/essen|food|kulinar|küche|wein|bier|brunch|street ?food|markt/i, 'food'],
-  [/ausstellung|museum|galerie|vernissage|theater|lesung|kunst|art\b/i, 'art'],
-  [/lauf|\brun\b|yoga|sport|turnier|klettern|boulder|fußball|volleyball|eislauf/i, 'sport'],
-  [/wander|natur|garten|park\b|wald|berg|hike/i, 'nature'],
+  [/party|rave|techno|club|\bdj\b|\bdisco\b|afterwork|hip.?hop|\brnb\b/i, 'party'],
+  [/konzert|concert|\blive\b|jazz|\bbands?\b|chor\b|orchest/i, 'music'],
+  [/\bessen\b|abendessen|food|kulinar|küche|wein|bier|brunch|street ?food|markt/i, 'food'],
+  [/ausstellung|museum|galerie|vernissage|theater|lesung|kunst|\bart\b/i, 'art'],
+  [sportWords, 'sport'],
+  [/wander|natur|garten|park\b|\bwald\b|\bberg(e|tour)?\b|hike/i, 'nature'],
   [/gratis|kostenlos|eintritt frei|freier eintritt|free entry/i, 'free'],
   [/workshop|zeichn|malen|töpfer|basteln|open mic|karaoke|jam\b|diy|nähen/i, 'creative'],
 ];
 
 export function interestsOf(event: Listing): Interest[] {
-  const found = new Set(byKind[event.kind ?? event.source.kind] ?? []);
+  const kind = kindOf(event);
+  const found = new Set(kind === 'sport' ? [] : byKind[kind] ?? []);
   for (const [word, interest] of byWord) if (word.test(event.title)) found.add(interest);
   return [...found];
 }
 
-export function pickEvents(events: Listing[], liked: Interest[], now: number): Listing[] {
+// Everything that is still on in the next seven days.
+export function thisWeek(events: Listing[], now: number): Listing[] {
   const today = dayKey(now);
   const end = plusDays(today, 7);
-  const week = events
-    .filter((e) => { const day = dayKey(e.time); return day < end && (e.dayOnly ? day >= today : eventEnd(e) > now); })
+  return events.filter((e) => { const day = dayKey(e.time); return day < end && (e.dayOnly ? day >= today : eventEnd(e) > now); });
+}
+
+export type Picked = { tip: Listing | null; fits: boolean; rest: Listing[] };
+
+// `friends`: how many friends go to an event, by its key.
+export function pickEvents(events: Listing[], liked: Interest[], now: number, friends: (key: string) => number): Picked {
+  const week = thisWeek(events, now)
     .map((event) => {
-      const kind = event.kind ?? event.source.kind;
+      const kind = kindOf(event);
       const matches = interestsOf(event).filter((i) => liked.includes(i)).length;
       // A real start time helps, and what students do is never wrong.
-      return { event, kind, day: dayKey(event.time), score: matches * 3 + (kind === 'campus' ? 1 : 0) + (event.dayOnly ? 0 : 1) };
+      return { event, kind, day: dayKey(event.time), matches, score: matches * 3 + Math.min(3, friends(eventKey(event))) * 4 + (kind === 'campus' ? 1 : 0) + (event.dayOnly ? 0 : 1) };
     });
   const picked: typeof week = [];
   while (picked.length < WEEK_EVENTS && picked.length < week.length) {
@@ -53,5 +63,6 @@ export function pickEvents(events: Listing[], liked: Interest[], now: number): L
     if (!best) break;
     picked.push(best);
   }
-  return picked.map((p) => p.event).sort((a, b) => a.time - b.time);
+  const [tip, ...rest] = picked;
+  return { tip: tip?.event ?? null, fits: !!tip?.matches, rest: rest.map((p) => p.event).sort((a, b) => a.time - b.time) };
 }

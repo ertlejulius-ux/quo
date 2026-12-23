@@ -9,6 +9,7 @@ import { forgetDay } from '@/lib/lastDay';
 import { cancelAllReminders } from '@/lib/notifications';
 import { forgetVisitsOf } from '@/store/outbox';
 import { useUserId } from '@/store/session';
+import { usePlansStore } from '@/store/plans';
 import { useSettingsStore } from '@/store/settings';
 
 // Deletes the account on the server and everything this phone knew about it.
@@ -26,6 +27,7 @@ export function useDeleteAccount() {
       if (userId) {
         await forgetVisitsOf(userId);
         useSettingsStore.getState().forgetUser(userId);
+        usePlansStore.getState().forgetUser(userId);
       }
       await forgetDay();
       await cancelAllReminders().catch(() => {});

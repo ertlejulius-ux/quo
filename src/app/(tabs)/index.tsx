@@ -15,7 +15,7 @@ import { LockEscape } from '@/components/LockEscape';
 import { OutboxNote } from '@/components/OutboxNote';
 import { NotificationBell } from '@/components/NotificationBell';
 import { Pressable } from '@/components/Pressable';
-import { QuestStack } from '@/components/QuestStack';
+import { QuestPager } from '@/components/QuestPager';
 import { Screen } from '@/components/Screen';
 import { ReviewHint } from '@/components/ReviewHint';
 import { ErrorView, LoadingView } from '@/components/StateViews';
@@ -34,6 +34,9 @@ import { guideRef, setGuideScroll } from '@/store/guide';
 import { lockSupported } from '@/store/lock';
 import { useAnnouncements, useFlag, useRemoteStore } from '@/store/remote';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
+
+// Sideways swipes on a quest show the next quest. Above that, on the week, they switch tabs.
+const WEEK_HEIGHT = 120;
 
 export default function TodayScreen() {
   const { t } = useTranslation();
@@ -54,7 +57,7 @@ export default function TodayScreen() {
     </View>
   );
   return (
-    <Screen title={t('today.title')} headerRight={header} scroll={false}>
+    <Screen title={t('today.title')} headerRight={header} scroll={false} swipeTabs={WEEK_HEIGHT}>
       {day.data ? <Day data={day.data} onReload={() => day.refetch()} />
         : day.isError ? <><ErrorView error={day.error} onRetry={() => day.refetch()} /><LockEscape /></>
         : <LoadingView />}
@@ -71,7 +74,6 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
   const setChoices = useSetChoices();
   const { home } = useHome();
   const lock = useLock();
-  const [picked, setPicked] = useState<string>();
   const [week, setWeek] = useState(false);
   const [busy, setBusy] = useState(false);
   const announcements = useAnnouncements();
@@ -79,11 +81,10 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
   const storeUrl = useRemoteStore((s) => s.bootstrap?.store_url ?? null);
 
   const full = data.done >= data.max;
-  // Both done: only what was done stays. Otherwise the first one that is still open is up.
+  // Both done: only what was done stays. Otherwise the ones that are still open come first.
   // Five would be too many to choose from: the braver one goes first.
   const shown = data.cards.length > 4 ? data.cards.filter((c) => c.kind !== 'brave' || c.done) : data.cards;
-  const cards = full ? data.cards.filter((c) => c.done) : shown;
-  const current = cards.find((c) => c.quest.id === picked) ?? cards.find((c) => !c.done) ?? cards[0];
+  const cards = full ? data.cards.filter((c) => c.done) : [...shown.filter((c) => !c.done), ...shown.filter((c) => c.done)];
   const { minutes, later } = freeTime(data.time);
   const earns = data.rules.minutes;
 
@@ -127,7 +128,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
     }
   }
 
-  const note = data.sick ? t('choice.sick') : data.bad_weather ? t('choice.badWeather') : data.dark ? t('choice.dark') : null;
+  const note = data.sick ? null : data.bad_weather ? t('choice.badWeather') : data.dark ? t('choice.dark') : null;
   const locked = lock.on && lock.status !== 'lost';
   // With the lock on, the phone knows what is really left.
   const timeLine = lock.status === 'paused' ? t('lock.paused')
@@ -156,10 +157,9 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
 
       {/* Fits on the page. Only a long quest on a small phone can be scrolled. */}
       <ScrollView ref={stage} onScroll={(e) => { scrolled.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={32}
-        style={styles.flex} contentContainerStyle={styles.stage} alwaysBounceVertical={false} showsVerticalScrollIndicator={false}>
+        style={styles.scroll} contentContainerStyle={styles.stage} alwaysBounceVertical={false} showsVerticalScrollIndicator={false}>
         <OutboxNote />
         {announcements.map((a) => <AnnouncementBanner key={a.id} announcement={a} />)}
-        {note ? <AppText variant="secondary">{note}</AppText> : null}
         {missing ? (
           <Pressable ref={home ? undefined : guideRef('setup')} accessibilityRole="button" onPress={() => router.push(missing.to)} style={({ pressed }) => [styles.hint, pressed && { opacity: 0.6 }]}>
             <AppText variant="secondary" style={styles.flex}>{missing.text}</AppText>
@@ -167,15 +167,15 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
           </Pressable>
         ) : null}
         <ReviewHint />
-        {current ? (
-          <QuestStack
+        {cards.length ? (
+          <QuestPager
+            key={cards.map((c) => c.quest.id).join()} // other quests: start at the first one again
             cards={cards}
-            selected={current.quest.id}
+            note={note}
             city={t(`cities.${data.city_id}`)}
             day={data.date}
             full={full}
             declining={busy}
-            onSelect={setPicked}
             onStart={(id) => router.push({ pathname: '/quest/[id]', params: { id } })}
             onDecline={() => run(() => declineFriendsQuest(lang))}
           />
@@ -193,7 +193,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
         busy={busy}
         onClose={() => setWeek(false)}
         onFreeDay={() => confirm(t('ring.freeAsk'), t('ring.freeAskText', { count: earns }), t('ring.freeYes'), () => run(() => takeFreeDay(lang)))}
-        onSick={() => confirm(t('ring.sickAsk'), t('ring.sickAskText'), t('ring.sickYes'), () => run(() => setSickDay(lang), () => { setPicked(undefined); setWeek(false); }))}
+        onSick={() => confirm(t('ring.sickAsk'), t('ring.sickAskText'), t('ring.sickYes'), () => run(() => setSickDay(lang), () => setWeek(false)))}
         onRules={() => { setWeek(false); router.push('/rules'); }}
         onReview={() => { setWeek(false); router.push('/review'); }}
       />
@@ -205,7 +205,9 @@ const useStyles = makeStyles((colors) => ({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
   week: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, minHeight: 56 },
-  stage: { flexGrow: 1, gap: spacing.md },
+  // As wide as the screen, so that the next quest can come in from the edge.
+  scroll: { flex: 1, marginHorizontal: -layout.screenPadding },
+  stage: { flexGrow: 1, gap: spacing.md, paddingHorizontal: layout.screenPadding },
   hint: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: layout.minTouchSize,
     paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderRadius: radius.control, backgroundColor: colors.tint,

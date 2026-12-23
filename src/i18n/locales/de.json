@@ -350,7 +350,7 @@
     },
     "notifications": "Benachrichtigungen",
     "reminders": "Tägliche Erinnerung",
-    "remindersText": "Einmal am Tag, solange du noch keine Quest gemacht hast. Sonst sagt dir die App nur Bescheid, kurz bevor deine Apps zugehen.",
+    "remindersText": "Einmal am Tag, solange du noch keine Quest gemacht hast. Sonst sagt dir die App nur Bescheid, kurz bevor deine Apps zugehen und vor Events, zu denen du gehst.",
     "remindersDenied": "Du hast Mitteilungen in den Handy-Einstellungen ausgeschaltet.",
     "helpAndLegal": "Hilfe und Rechtliches",
     "terms": "AGB",
@@ -385,6 +385,7 @@
     "dailyBody": "Such dir eine aus."
   },
   "errors": {
+    "PHOTO_UNDER_REVIEW": "Jemand hat das Foto gemeldet und wir schauen es uns gerade an. Deine Freunde sehen es so lange nicht. Danach kannst du es löschen.",
     "generic": "Das hat nicht geklappt. Versuch es nochmal.",
     "NETWORK": "Du bist gerade offline. Schau, ob du Internet hast, und versuch es dann nochmal.",
     "USERNAME_TAKEN": "Den Namen hat schon jemand.",
@@ -890,7 +891,23 @@
       "reject": "Ablehnen"
     }
   },
+  "archive": {
+    "title": "Archiv",
+    "text": "Diese Fotos siehst nur du. Tipp auf eins, wenn du es zurückholen oder löschen willst.",
+    "empty": "Hier ist nichts",
+    "emptyText": "Tipp bei einem deiner Fotos auf die drei Punkte, wenn du es archivieren willst.",
+    "note": "Das Foto ist im Archiv. Nur du siehst es.",
+    "put": "Archivieren",
+    "ask": "Foto archivieren?",
+    "askText": "Dann siehst nur noch du es. Du findest es im Profil ganz unten unter „Archiv“. Die Quest zählt weiter.",
+    "restore": "Aus dem Archiv holen",
+    "delete": "Foto löschen",
+    "deleteAsk": "Foto löschen?",
+    "deleteText": "Foto, Selfie und Kommentare sind dann für immer weg. Die Quest zählt weiter.",
+    "deleteYes": "Löschen"
+  },
   "photo": {
+    "optionsA11y": "Foto archivieren oder löschen",
     "rear": "Foto vom Ort",
     "selfie": "Selfie",
     "open": "Vollbild öffnen",
@@ -913,6 +930,7 @@
       "music": "Konzerte & Partys",
       "film": "Kino",
       "culture": "Kultur",
+      "sport": "Sport",
       "market": "Märkte",
       "personal": "Meins"
     },
@@ -923,15 +941,32 @@
   },
   "events": {
     "openLink": "Zur Website",
-    "weekTitle": "Diese Woche",
-    "weekText": "Ausgesucht nach dem, was du magst. Wenn du hingehst, zählt das als Quest.",
-    "weekTextOpen": "Wenn du hingehst, zählt das als Quest.",
+    "mine": "Du gehst hin",
+    "tip": "Tipp für diese Woche",
+    "tipFits": "Passt zu dir",
+    "all": "Alle Events diese Woche",
+    "noTime": "Zeit offen",
+    "join": "Ich geh hin",
+    "going": "Du gehst hin",
+    "leaveHint": "Tippen, wenn du doch nicht hingehst",
+    "share": "Freunden zeigen",
+    "shareText": "Deine Freunde sehen beim Event, dass du hingehst.",
+    "friendOne": "{{name}} geht hin",
+    "friendTwo": "{{name}} und {{other}} gehen hin",
+    "friendMore": "{{name}} und {{others}} andere gehen hin",
+    "way": "Weg dorthin",
+    "remind": "Zwei Stunden vorher bekommst du eine Mitteilung.",
+    "remindMorning": "Am Tag vom Event bekommst du um 10 Uhr eine Mitteilung.",
+    "silent": "Du hast Mitteilungen in den Handy-Einstellungen ausgeschaltet. Die App kann dich darum nicht erinnern.",
+    "gone": "Das Event steht nicht mehr im Kalender. Schau vorher auf der Website nach, ob es stattfindet.",
+    "reminderAt": "Fängt um {{time}} an",
+    "reminderToday": "Ist heute",
     "setInterests": "Sagen, was ich mag",
     "none": "Diese Woche haben wir nichts gefunden",
     "noneText": "Schau in ein paar Tagen wieder rein.",
     "here": "Ich bin da",
     "hereText": "Mach vor Ort ein Foto. Deine Zeit bekommst du, wenn das Event vorbei ist.",
-    "laterText": "Eine Stunde vor Beginn kannst du hier dein Foto machen. Dann zählt es als Quest.",
+    "laterText": "Wenn du hingehst, zählt das als Quest. Dein Foto kannst du ab einer Stunde vor Beginn hier machen.",
     "photoText": "Mach ein Foto vom Event und danach ein Selfie."
   },
   "crash": {
@@ -1004,9 +1039,9 @@
     "atHome": "Geht zu Hause",
     "start": "Quest starten",
     "decline": "Geht heute nicht",
-    "badWeather": "Das Wetter ist schlecht, darum ist heute auch eine Quest für daheim dabei.",
-    "sick": "Heute reicht eine Quest für daheim.",
-    "dark": "Draußen ist es schon dunkel. Du kannst heute auch eine Quest daheim machen."
+    "badWeather": "Das Wetter ist schlecht. Die Quest hier geht auch daheim.",
+    "dark": "Draußen ist es schon dunkel. Die Quest hier geht auch daheim.",
+    "position": "Quest {{at}} von {{count}}"
   },
   "ring": {
     "title": "Deine Woche",
@@ -1228,7 +1263,7 @@
     },
     "others": {
       "title": "Such dir eine aus",
-      "text": "Tipp auf eine andere Quest, dann geht sie auf. Eine am Tag reicht."
+      "text": "Wisch die Quest zur Seite, dann kommt die nächste. Eine am Tag reicht."
     },
     "start": {
       "title": "Hier geht's los",
@@ -1248,7 +1283,7 @@
     },
     "events": {
       "title": "Events",
-      "text": "Hier stehen bis zu fünf Events für diese Woche. Wenn du hingehst, zählt das als Quest."
+      "text": "Oben steht, was gut zu dir passt, darunter der Rest der Woche. Wenn du hingehst, zählt das als Quest."
     },
     "profile": {
       "title": "Dein Profil",

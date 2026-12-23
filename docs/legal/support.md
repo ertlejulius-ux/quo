@@ -33,6 +33,12 @@ Nein. Das weiß nur dein iPhone.
 ### Wer sieht meine Fotos?
 Du wählst bei jedem Foto aus, ob es deine Freunde, einzelne Gruppen oder niemand sieht. Nach 24 Stunden siehst nur noch du es. In Stadtgruppen sind auch Leute, die du nicht kennst. Dort erscheint es erst nach 3 Stunden.
 
+### Wie lösche ich ein Foto?
+Tipp beim Foto auf die drei Punkte. Mit „Archivieren“ siehst nur noch du es, und du kannst es im Profil unter „Archiv“ zurückholen. Mit „Foto löschen“ ist es für immer weg. Die Quest zählt in beiden Fällen weiter.
+
+### Was passiert, wenn ich bei einem Event auf „Ich geh hin“ tippe?
+Das Event steht dann ganz oben, und dein Handy erinnert dich zwei Stunden vorher. Hat das Event keine Uhrzeit, kommt die Mitteilung am selben Tag um 10 Uhr. Deine Freunde sehen es nur, wenn du „Freunden zeigen“ einschaltest.
+
 ### Sehen Freunde, wo ich bin?
 Nur, wenn du „Orte mit Freunden teilen“ einschaltest. Auch dann sehen sie den Ort erst 24 Stunden später und nur ungefähr. In den Einstellungen kannst du es jederzeit ausschalten.
 

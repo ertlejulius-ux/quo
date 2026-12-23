@@ -18,7 +18,7 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 | Heute | Wochenring, drei Quests, Glocke, Profilbild (führt zum Profil) |
 | Feed | Fotos von Freunden oder einer Gruppe, 24 Stunden lang. Am Ende steht „Das war's für heute.“ |
 | Karte | Die eigenen Fotos an ihrem Ort, dazu die Orte von Freunden, die das erlauben |
-| Events | Diese Woche, höchstens fünf, nach Interessen. Nur in Städten mit mindestens zwei Kalendern |
+| Events | Oben ein Tipp nach Interessen und Freunden, darunter vier weitere nach Tagen, dazu eine Seite mit allen der Woche. Nur in Städten mit mindestens zwei Kalendern |
 
 ## Regeln für Quests
 
@@ -89,4 +89,6 @@ Schwarz als Standard, Waldgrün als Akzent, keine Verläufe, keine Emojis, Lucid
 
 Jede Tabelle hat Row Level Security. Die neuen Tabellen sind ganz gesperrt, die App benutzt nur Datenbank-Funktionen.
 Fotos liegen in einem privaten Speicher und kommen über Links, die ablaufen.
+Archivierte und gelöschte Fotos haben einen eigenen Status, andere sehen nur `visible`. Beim Löschen bleibt die Zeile ohne Fotos, damit Woche und Zeit stimmen.
+„Ich geh hin“ steht nur auf dem Handy (`src/store/plans.ts`). In `event_plans` kommt es erst mit „Freunden zeigen“.
 Konto löschen geht auch für gesperrte Konten unter 18 und beendet die Verbindung zu Apple (`supabase/functions/delete-account`).

@@ -33,6 +33,12 @@ No. Only your iPhone knows that.
 ### Who sees my photos?
 For every photo you choose whether your friends, individual groups or nobody can see it. After 24 hours, only you can see it. City groups also include people you do not know. It only appears there after 3 hours.
 
+### How do I delete a photo?
+Tap the three dots on the photo. With "Archive", only you can see it, and you can bring it back in your profile under "Archive". With "Delete photo", it is gone for good. The quest still counts either way.
+
+### What happens when I tap "I'm going" on an event?
+The event then stands at the top, and your phone reminds you two hours before. If the event has no time, the notification comes on that day at 10 am. Your friends only see it if you turn on "Show friends".
+
 ### Can friends see where I am?
 Only if you turn on "Share places with friends". Even then, they see the place 24 hours later and only roughly. You can turn it off in the settings at any time.
 

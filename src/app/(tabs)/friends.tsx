@@ -21,6 +21,7 @@ import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
 import { useChoices, useGroupFeed, useGroups } from '@/hooks/choices';
 import { useFeed, useFriends } from '@/hooks/queries';
 import { useOpenPosts } from '@/hooks/useOpenPosts';
+import { usePhotoActions } from '@/hooks/usePhotoActions';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { errorMessage } from '@/lib/errors';
 import { feedback } from '@/lib/haptics';
@@ -42,6 +43,7 @@ export default function FeedScreen() {
   const groupFeed = useGroupFeed(group?.id ?? null);
   const feed = group ? groupFeed : friendFeed;
   const safety = useSafetyActions();
+  const photoOptions = usePhotoActions();
   const outToday = (useChoices().data?.done ?? 0) > 0;
 
   const received = (friends.data ?? []).filter((f) => f.status === 'request_received');
@@ -71,7 +73,7 @@ export default function FeedScreen() {
 
   const openComments = (item: FeedItem) => router.push({ pathname: '/completion/[id]', params: { id: item.completion_id } });
   function onOpenMenu(item: FeedItem) {
-    if (item.is_own) return safety.openMenu(undefined, [{ label: t('feed.openComments'), onPress: () => openComments(item) }]);
+    if (item.is_own) return safety.openMenu(undefined, [{ label: t('feed.openComments'), onPress: () => openComments(item) }, ...photoOptions({ id: item.completion_id })]);
     const friend = (friends.data ?? []).some((f) => f.user_id === item.user_id && f.status === 'friends');
     safety.openMenu(item.display_name, [
       { label: t('report.photo'), onPress: () => safety.openReport('completion', item.completion_id) },

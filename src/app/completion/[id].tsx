@@ -18,9 +18,11 @@ import { TextField } from '@/components/TextField';
 import { useCompletion } from '@/api/photos';
 import { useComments } from '@/hooks/queries';
 import { postClosesAt, useOpenPosts } from '@/hooks/useOpenPosts';
+import { usePhotoActions } from '@/hooks/usePhotoActions';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { formatPostTime } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
+import { goBack } from '@/lib/nav';
 import { useUserId } from '@/store/session';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
@@ -37,6 +39,7 @@ export default function CompletionScreen() {
   const post = useCompletion(id);
   const comments = useComments(id);
   const safety = useSafetyActions();
+  const photoOptions = usePhotoActions(() => goBack());
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
 
@@ -97,7 +100,11 @@ export default function CompletionScreen() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <ModalHeader title={item?.title ?? t('comments.title')} />
+          <ModalHeader title={item?.title ?? t('comments.title')} right={item?.is_own ? (
+            <IconButton icon={<MoreHorizontal size={22} color={colors.text} />} accessibilityLabel={t('photo.optionsA11y')}
+              onPress={() => safety.openMenu(undefined, photoOptions(item))} />
+          ) : null} />
+          {item?.archived ? <AppText variant="secondary">{t('archive.note')}</AppText> : null}
           {item ? (
             <ProofPhoto closesAt={item.is_own ? undefined : postClosesAt(item.created_at)} backPath={item.back} frontPath={item.front} questTitle={item.title} />
           ) : null}
@@ -137,7 +144,7 @@ export default function CompletionScreen() {
           )}
         </ScrollView>
 
-        {item ? <View style={styles.inputRow}>
+        {item && !item.archived ? <View style={styles.inputRow}>
           <View style={styles.flex}>
             <TextField
               label={t('comments.inputLabel')}

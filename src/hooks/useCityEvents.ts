@@ -6,6 +6,7 @@ import { calendars, eventEnd, fetchCalendar, type Listing } from '@/api/calendar
 import { fetchSubmittedEvents } from '@/api/eventSubmissions';
 import type { CityId } from '@/api/types';
 import { dayKey } from '@/api/vienna';
+import { eventKey, HOUR } from '@/lib/events';
 
 // Below two sources a week would often be empty. Such a city gets no events tab.
 const MIN_SOURCES = 2;
@@ -41,13 +42,20 @@ export function useCityEvents(city: CityId) {
     .filter((e) => (e.dayOnly ? dayKey(e.time) >= dayKey(now) : eventEnd(e) > now))
     .sort((a, b) => a.time - b.time)
     .filter((e) => {
-      const key = (e.dayOnly ? dayKey(e.time) : e.time) + e.title.toLowerCase().replace(/\s+/g, '');
+      const key = eventKey(e);
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
+  // Someone wants to go, but the calendar no longer has it. Calendars list the next days
+  // completely, what comes later may only be on their next page.
+  const isGone = (e: Listing) => {
+    const rows = results[sources.findIndex((s) => s.url === e.source.url)]?.data;
+    return !!rows?.length && !rows.some((r) => r.saved) && e.time > now && e.time < now + 48 * HOUR && !seen.has(eventKey(e));
+  };
   return {
     events,
+    isGone,
     now,
     loading: results.some((r) => r.isPending),
     failed: results.length > 0 && results.every((r) => r.isError),

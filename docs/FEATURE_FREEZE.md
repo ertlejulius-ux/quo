@@ -7,17 +7,18 @@ Stand: 23. Dezember 2026. Der Satz dazu: **Erst raus, dann Insta.** Zuerst für 
 - Drei Quests zur Auswahl, höchstens zwei am Tag, Foto und Selfie, weg von zu Hause
 - Zeit pro Quest, Wochenziel als Ring, freie Tage
 - Feed mit Ende, Freunde und Gruppen, Karte mit den eigenen Fotos
-- Höchstens fünf Events pro Woche
+- Events: ein Tipp, vier weitere nach Tagen, eine Seite mit allen, „Ich geh hin“ mit Erinnerung, Freunde sehen es nur auf Wunsch
+- Eigene Fotos archivieren und löschen
 - Apps sperren auf dem iPhone, bis eine Quest gemacht ist, dazu feste Sperrzeiten und „Komplett sperren“
 - Die Woche in Fotos zum Teilen
 - Eine Seite „Deine Regeln“
-- Höchstens eine Erinnerung am Tag, Uhrzeit selbst gewählt, und ein Hinweis fünf Minuten vor Schluss
+- Höchstens eine Erinnerung am Tag, Uhrzeit selbst gewählt, ein Hinweis fünf Minuten vor Schluss und einer vor Events, zu denen man geht
 - Erklärung mit Pfeilen direkt in der App
 
 ## Ist weg
 
 XP, Level, Rangliste, Duelle, Streak, Eigenschaften, Abzeichen, Würfeln, Stories, Selfie-Antworten, Emoji-Auswahl,
-Rätsel, Shop, Quest-Vorschläge, Fotojournal, eigene Events, Merken und Kalender-Export.
+Rätsel, Shop, Quest-Vorschläge, Fotojournal, eigene Events und Kalender-Export.
 Der alte Code liegt im Branch `backup/vor-umbau-2026-12-23`. Die Tabellen und Funktionen dafür gibt es in der
 Datenbank noch, weil ältere Versionen der App sie benutzen.
 

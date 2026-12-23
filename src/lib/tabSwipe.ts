@@ -18,7 +18,8 @@ const ORDER = ['/', '/friends', '/map', '/events'];
 // With Apple's own tab bar (iOS 26) the tabs cannot slide as pages. Instead the page
 // follows the finger a little and fades, then the next tab opens. Vertical scrolling
 // wins as soon as the finger moves up or down first.
-export function useTabSwipe(allowed = true) {
+// `allowed` as a number: only the top of the page, that many points high.
+export function useTabSwipe(allowed: boolean | number = true) {
   const pathname = usePathname();
   const showEvents = useEventsTab();
   const { width } = useWindowDimensions();
@@ -29,8 +30,10 @@ export function useTabSwipe(allowed = true) {
     const tabs = ORDER.filter((path) => showEvents || path !== '/events');
     const at = tabs.indexOf(pathname);
     const target = (dx: number) => tabs[at + (dx < 0 ? 1 : -1)];
-    return Gesture.Pan()
-      .enabled(nativeGlass && allowed && at >= 0)
+    const pan = Gesture.Pan();
+    if (typeof allowed === 'number') pan.hitSlop({ top: 0, height: allowed });
+    return pan
+      .enabled(nativeGlass && !!allowed && at >= 0)
       .runOnJS(true)
       .activeOffsetX([-16, 16])
       .failOffsetY([-14, 14])
