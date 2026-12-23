@@ -10,7 +10,7 @@ Stand: 23. Dezember 2026. Was zur App gehört: `docs/FEATURE_FREEZE.md`.
    - `at.tagesquest.app.ActivityMonitor`
    - `at.tagesquest.app.ShieldAction`
    - `at.tagesquest.app.ShieldConfiguration`
-2. Datenbank: `npx supabase db push`. Vor dem Bestätigen prüfen, dass **Quo** dasteht.
+2. Datenbank: `npx supabase db push --remote`. Vor dem Bestätigen prüfen, dass **Quo** dasteht.
 3. Konto löschen: `npx supabase functions deploy delete-account`. Damit dabei auch die Verbindung zu Apple endet, braucht die Funktion
    einen Schlüssel: developer.apple.com → **Keys** → neuer Schlüssel mit **Sign in with Apple** für `at.tagesquest.app`. Dann im Supabase-Dashboard
    (Quo → Edge Functions → Secrets) `APPLE_TEAM_ID`, `APPLE_KEY_ID` und `APPLE_PRIVATE_KEY` (ganzer Inhalt der .p8-Datei) eintragen.

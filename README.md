@@ -40,7 +40,7 @@ Alles dazu in **[`docs/ADMIN.md`](docs/ADMIN.md)**.
    ```bash
    npx supabase login
    npx supabase link --project-ref <DEINE_PROJECT_REF>
-   npx supabase db push                       # legt Tabellen, RLS, Funktionen, Storage an
+   npx supabase db push --remote                       # legt Tabellen, RLS, Funktionen, Storage an
    psql "<CONNECTION_STRING>" -f supabase/seed.sql   # 20 Start-Quests
    ```
 
