@@ -33,7 +33,7 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 
 ### 3.3 Profil
 - **Daten:** Anzeigename, Benutzername, Stadt, optional Profilbild und wie viele Quests du gemacht hast.
-- **Wer es sieht:** Name, Benutzername und Profilbild können andere Mitglieder finden (zum Beispiel über die Freundessuche oder in einer gemeinsamen Gruppe). Weitere Angaben sehen deine Freunde.
+- **Wer es sieht:** Name, Benutzername und Profilbild können andere Mitglieder finden (zum Beispiel über die Freundessuche oder in einer gemeinsamen Gruppe). Freunden deiner Freunde schlagen wir dich mit deinem Namen vor und zeigen dazu, wie viele gemeinsame Freunde ihr habt. Weitere Angaben sehen deine Freunde.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 
 ### 3.4 Quest-Fotos, Kommentare und Reaktionen

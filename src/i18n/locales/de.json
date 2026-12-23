@@ -243,6 +243,7 @@
     "remove": "Als Freund entfernen",
     "removeConfirm": "{{name}} als Freund entfernen?",
     "removed": "{{name}} ist jetzt kein Freund mehr.",
+    "hideSuggestion": "{{name}} nicht mehr vorschlagen",
     "suggestions": "Kennst du die?"
   },
   "feed": {
@@ -534,6 +535,8 @@
   "admin": {
     "title": "Admin",
     "open": "Admin-Bereich öffnen",
+    "likeEveryone": "Wie ein normaler Nutzer",
+    "likeEveryoneText": "Eingeschaltet gelten für dich alle Regeln: drei Würfe am Tag, und Quests für draußen zählen nur weg von zu Hause. Ausgeschaltet kannst du alles ohne Grenzen testen.",
     "roleAdmin": "Du bist Admin: Du kannst alles einstellen.",
     "roleModerator": "Du bist Moderator: Meldungen und Nutzer.",
     "tools": "Werkzeuge",

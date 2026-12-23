@@ -33,7 +33,7 @@ We have not appointed a data protection officer.
 
 ### 3.3 Profile
 - **Data:** display name, username, city, an optional profile picture and how many quests you have done.
-- **Who sees it:** other members can find your name, username and profile picture, for example through friend search or in a group you share. Your friends see the other details.
+- **Who sees it:** other members can find your name, username and profile picture, for example through friend search or in a group you share. We suggest you to friends of your friends by name and show them how many friends you have in common. Your friends see the other details.
 - **Legal basis:** contract (point b).
 
 ### 3.4 Quest photos, comments and reactions

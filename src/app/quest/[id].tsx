@@ -31,7 +31,7 @@ import { useHome } from '@/lib/home';
 import { goBack } from '@/lib/nav';
 import { OWN_QUEST, resultOf, withVisits } from '@/lib/visit';
 import { finishVisit } from '@/store/outbox';
-import { useConfig, useFlag, useStaffRole } from '@/store/remote';
+import { useConfig, useFlag } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { useSettingsStore } from '@/store/settings';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
@@ -49,7 +49,6 @@ export default function ProofScreen() {
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ id: string; title?: string; startsAt?: string; endsAt?: string; place?: string }>();
   const day = useChoices();
-  const isAdmin = useStaffRole() === 'admin';
   const [started, setStarted] = useState(false);
   const [camera, askCamera] = useCameraPermissions();
   const [position] = useForegroundPermissions();
@@ -77,7 +76,7 @@ export default function ProofScreen() {
   if (!camera || !position) return <LoadingView />;
 
   const outside = task.kind === 'event' || !task.quest.indoor;
-  const needsPosition = outside && !isAdmin;
+  const needsPosition = outside && !day.data?.test_mode;
   // Without a home nobody can tell whether someone is outside.
   if (needsPosition && !home) {
     return (

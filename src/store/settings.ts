@@ -31,6 +31,7 @@ type SettingsState = {
   remindersAsked: boolean; // offered once, after the first quest
   guide: Record<string, number>; // by account: the step of the explanation someone is at
   ownQuest: Record<string, { day: string; title: string }>; // by account: made up for this day, not done yet
+  hiddenPeople: Record<string, string[]>; // by account: suggestions someone does not want to see again
   asked: Record<string, Asked>; // by account: questions that came up later
   homes: Record<string, HomePosition>; // by account. Never leaves the phone.
   oldHomes: Record<string, HomePosition & { until: number }>; // also counts until midnight after moving
@@ -48,6 +49,7 @@ type SettingsState = {
   setReminderHour: (hour: number) => void;
   setAsked: (userId: string, next: Asked) => void;
   setOwnQuest: (userId: string, own: { day: string; title: string } | null) => void;
+  hidePerson: (userId: string, person: string) => void;
   forgetUser: (userId: string) => void;
 };
 
@@ -66,6 +68,7 @@ export const useSettingsStore = create<SettingsState>()(
       guide: {},
       asked: {},
       ownQuest: {},
+      hiddenPeople: {},
       homes: {},
       oldHomes: {},
       homeMeters: 300,
@@ -96,14 +99,15 @@ export const useSettingsStore = create<SettingsState>()(
       setReminderHour: (reminderHour) => set({ reminderHour }),
       setAsked: (userId, next) => set(({ asked }) => ({ asked: { ...asked, [userId]: { ...asked[userId], ...next } } })),
       setOwnQuest: (userId, own) => set(({ ownQuest: { [userId]: _old, ...others } }) => ({ ownQuest: own ? { ...others, [userId]: own } : others })),
+      hidePerson: (userId, person) => set(({ hiddenPeople }) => ({ hiddenPeople: { ...hiddenPeople, [userId]: [...(hiddenPeople[userId] ?? []), person] } })),
       // The account is gone: so is everything this phone knew about it.
-      forgetUser: (userId) => set(({ homes: { [userId]: _h, ...homes }, oldHomes: { [userId]: _o, ...oldHomes }, guide: { [userId]: _g, ...guide }, asked: { [userId]: _a, ...asked }, ownQuest: { [userId]: _q, ...ownQuest } }) => (
-        { homes, oldHomes, guide, asked, ownQuest, shareWithFriends: true, shareWithGroups: [] })),
+      forgetUser: (userId) => set(({ homes: { [userId]: _h, ...homes }, oldHomes: { [userId]: _o, ...oldHomes }, guide: { [userId]: _g, ...guide }, asked: { [userId]: _a, ...asked }, ownQuest: { [userId]: _q, ...ownQuest }, hiddenPeople: { [userId]: _p, ...hiddenPeople } }) => (
+        { homes, oldHomes, guide, asked, ownQuest, hiddenPeople, shareWithFriends: true, shareWithGroups: [] })),
     }),
     {
       name: 'quo-settings',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked, guide: s.guide, asked: s.asked, ownQuest: s.ownQuest, reminderHour: s.reminderHour, stamps: s.stamps, homes: s.homes, oldHomes: s.oldHomes, homeMeters: s.homeMeters, shareWithFriends: s.shareWithFriends, shareWithGroups: s.shareWithGroups }),
+      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked, guide: s.guide, asked: s.asked, ownQuest: s.ownQuest, hiddenPeople: s.hiddenPeople, reminderHour: s.reminderHour, stamps: s.stamps, homes: s.homes, oldHomes: s.oldHomes, homeMeters: s.homeMeters, shareWithFriends: s.shareWithFriends, shareWithGroups: s.shareWithGroups }),
       onRehydrateStorage: () => (state) => {
         if (state) {
           applyLanguage(state.language);

@@ -243,6 +243,7 @@
     "remove": "Remove friend",
     "removeConfirm": "Remove {{name}} as a friend?",
     "removed": "You and {{name}} aren't friends anymore.",
+    "hideSuggestion": "Don't suggest {{name}} again",
     "suggestions": "Know them?"
   },
   "feed": {
@@ -534,6 +535,8 @@
   "admin": {
     "title": "Admin",
     "open": "Open admin area",
+    "likeEveryone": "Like a normal user",
+    "likeEveryoneText": "When this is on, all the rules apply to you: three rolls a day, and outdoor quests only count away from home. When it is off, you can test everything without limits.",
     "roleAdmin": "You are an admin: you can change everything.",
     "roleModerator": "You are a moderator: reports and users.",
     "tools": "Tools",

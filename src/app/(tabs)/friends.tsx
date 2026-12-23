@@ -13,6 +13,7 @@ import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { FeedCard } from '@/components/FeedCard';
+import { FriendSuggestions } from '@/components/FriendSuggestions';
 import { IconButton } from '@/components/IconButton';
 import { RevealMark } from '@/components/marks';
 import { Pressable } from '@/components/Pressable';
@@ -98,7 +99,7 @@ export default function FeedScreen() {
   return (
     <Screen
       title={t('tabs.friends')}
-      onRefresh={() => Promise.all([feed.refetch(), friends.refetch(), groups.refetch()])}
+      onRefresh={() => Promise.all([feed.refetch(), friends.refetch(), groups.refetch(), queryClient.invalidateQueries({ queryKey: ['suggestions'] })])}
       headerRight={
         <>
           <IconButton icon={<UsersRound size={24} color={colors.text} />} onPress={() => router.push('/groups')} accessibilityLabel={t('groups.title')} />
@@ -131,6 +132,8 @@ export default function FeedScreen() {
           <Button title={t('friends.decline')} variant="ghost" onPress={() => onRespond(r.friendship_id, false)} style={styles.small} />
         </View>
       ))}
+
+      {group ? null : <FriendSuggestions />}
 
       {feed.isPending ? <LoadingView />
         : feed.isError && !items.length ? <ErrorView error={feed.error} onRetry={() => feed.refetch()} />

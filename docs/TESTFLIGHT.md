@@ -63,6 +63,8 @@ Sperre (geht nur in der echten App, nicht in Expo Go):
 24. Quest fertig, „Teilen“: Look, Farbe und Selfie ändern, dann in Instagram als Story öffnen. Das Bild sieht genauso aus wie die Vorschau und ist scharf. Dasselbe mit „Deine Woche“.
 25. Dreimal würfeln, dann „Eigene Quest“: aufschreiben, starten, abbrechen. Sie steht groß auf Heute und lässt sich ändern. Danach fertig machen.
 26. Nach den Fotos auf die blasse Frage tippen und schreiben: Die Tastatur verdeckt das Feld nicht, „Fertig“ auf der Tastatur schließt sie. Im Feed steht der Text unter dem Foto.
+27. Als Admin im Admin-Bereich „Wie ein normaler Nutzer“ einschalten: Neben dem Würfel steht wieder „noch 3×“, daheim zählt keine Quest für draußen.
+28. Feed mit einem Konto, das Freunde von Freunden hat: Oben steht „Kennst du die?“. Hinzufügen und mit dem Kreuz ausblenden.
 
 Rest: Anmelden mit Apple, Google und E-Mail-Code, unter 18 wird blockiert, Kamera mit Zoom und Blitz, Quest daheim wird
 abgelehnt, Feed mit Freunden und Gruppen, Melden und Blockieren, Beitrag nach 24 Stunden weg, Konto löschen.

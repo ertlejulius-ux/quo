@@ -1,3 +1,4 @@
+import { useMutation } from '@tanstack/react-query';
 import { type Href, router } from 'expo-router';
 import {
   Award,
@@ -17,17 +18,20 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react-native';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { fetchDashboard } from '@/api/admin';
+import { fetchDashboard, setLikeEveryone } from '@/api/admin';
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { AdminRow } from '@/components/admin/AdminRow';
 import { AdminScreen } from '@/components/admin/AdminScreen';
 import { useAdminQuery } from '@/components/admin/useAdmin';
+import { SettingsRow } from '@/components/SettingsRow';
 import { ErrorView, LoadingView } from '@/components/StateViews';
+import { useChoices } from '@/hooks/choices';
 import { formatDate, formatNumber } from '@/i18n/format';
+import { errorMessage } from '@/lib/errors';
 import { useStaffRole } from '@/store/remote';
 import { fonts, makeStyles, radius, spacing, useColors } from '@/theme';
 
@@ -67,6 +71,7 @@ export default function AdminHome() {
       <AppText variant="secondary">
         {t(role === 'admin' ? 'admin.roleAdmin' : 'admin.roleModerator')}
       </AppText>
+      {role === 'admin' ? <LikeEveryone /> : null}
 
       {dash.isPending ? (
         <LoadingView />
@@ -163,6 +168,30 @@ export default function AdminHome() {
         {t('admin.footer')}
       </AppText>
     </AdminScreen>
+  );
+}
+
+// On: the dice, the distance from home and everything else work as for other people.
+function LikeEveryone() {
+  const { t } = useTranslation();
+  const day = useChoices();
+  const save = useMutation({
+    mutationFn: async (on: boolean) => {
+      await setLikeEveryone(on);
+      await day.refetch();
+    },
+    onError: (e) => Alert.alert(errorMessage(e)),
+  });
+  if (!day.data) return null;
+  return (
+    <Card>
+      <SettingsRow
+        label={t('admin.likeEveryone')}
+        description={t('admin.likeEveryoneText')}
+        value={save.isPending ? save.variables : !day.data.test_mode}
+        onValueChange={(on) => { if (!save.isPending) save.mutate(on); }}
+      />
+    </Card>
   );
 }
 

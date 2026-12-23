@@ -83,7 +83,7 @@ Zur Auswahl stehen immer genau drei. Die Datenbank hat eigene Quests für 62 St�
   zwei Monate nicht wieder, was du nur gesehen hast, drei Wochen.
 - **Würfel:** dreimal am Tag kannst du eine andere Quest würfeln. Die Quest für die Stadt bleibt stehen.
 - **Eigene Quest:** Passt auch nach dem dritten Wurf nichts, schreibst du selbst auf, was du machst, zum Beispiel „Kaffee mit Mia“.
-  Weg von zu Hause, Foto und Selfie gelten wie immer, und die Zeit ist dieselbe. Admins sehen den Knopf immer.
+  Weg von zu Hause, Foto und Selfie gelten wie immer, und die Zeit ist dieselbe. Admins sehen den Knopf immer, außer sie schalten im Admin-Bereich „Wie ein normaler Nutzer“ ein.
 - **Etwas dazuschreiben:** Unter den beiden Fotos steht blass eine Frage, die zur Quest passt. Wer mag, schreibt bis zu 140 Zeichen.
   Der Text steht im Feed unter dem Foto.
 - **Geht heute nicht:** Eine Freunde-Quest kann man ablehnen, ohne Nachteil.
@@ -142,6 +142,7 @@ Fotos macht man direkt in der App, aus der Galerie geht nichts.
 - Fotos sind **24 Stunden** lang sichtbar. Der Feed hat ein Ende („Das war's für heute.“).
 - Man kann ein Herz geben (auch mit Doppeltipp) und kommentieren.
 - **Freunde** findet man über den Benutzernamen, einen Einladungscode oder Vorschläge.
+- **„Kennst du die?“:** Oben im Feed stehen Freunde von Freunden, mit einem Knopf zum Hinzufügen. Das Kreuz blendet jemanden dauerhaft aus.
 - **Private Gruppen** kann jeder machen, man kommt mit einem Code hinein.
 - **Stadtgruppen** legen wir an, jeder aus der Stadt kann beitreten. Dort erscheint ein Foto erst nach 3 Stunden und ohne Uhrzeit,
   damit Fremde nicht sehen, wo jemand gerade ist.

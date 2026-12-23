@@ -21,6 +21,9 @@ async function selectAll<T>(table: string, order: string, ascending = false): Pr
   return (data ?? []) as T[];
 }
 
+// The same limits as for everyone else, for the admin who is signed in.
+export const setLikeEveryone = (on: boolean) => rpc<void>('admin_like_everyone', { p_on: on });
+
 // ---------- Dashboard ----------
 
 export type Dashboard = {
