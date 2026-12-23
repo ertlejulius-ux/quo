@@ -1,11 +1,15 @@
 // Edge Function: deletes the signed-in user's account (GDPR).
 // 1. checks who is calling (from their login token)
-// 2. deletes all their photos from Storage
-// 3. deletes the auth user -> the database removes all their rows (ON DELETE CASCADE)
+// 2. ends "Sign in with Apple" for the app (only when the Apple key is set, see below)
+// 3. deletes all their photos from Storage
+// 4. deletes the auth user -> the database removes all their rows (ON DELETE CASCADE)
 //
 // The service role key is only available here on the server, never in the app.
+// Secrets for step 2: APPLE_TEAM_ID, APPLE_KEY_ID, APPLE_PRIVATE_KEY (content of the .p8 file).
+// Without them everything else is still deleted.
 // Deploy: npx supabase functions deploy delete-account
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { importPKCS8, SignJWT } from 'npm:jose@5';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -17,6 +21,33 @@ function json(body: unknown, status = 200) {
     status,
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
+}
+
+const APPLE_CLIENT = 'at.tagesquest.app';
+
+// Swaps the one-time code from the phone for a token and hands that back to Apple.
+// Never stops the deletion: someone who wants to go must be able to go.
+async function revokeApple(code: string) {
+  const [team, kid, key] = ['APPLE_TEAM_ID', 'APPLE_KEY_ID', 'APPLE_PRIVATE_KEY'].map((name) => Deno.env.get(name));
+  if (!team || !kid || !key) return;
+  try {
+    const secret = await new SignJWT({})
+      .setProtectedHeader({ alg: 'ES256', kid })
+      .setIssuer(team).setSubject(APPLE_CLIENT).setAudience('https://appleid.apple.com')
+      .setIssuedAt().setExpirationTime('5m')
+      .sign(await importPKCS8(key.replace(/\\n/g, '\n'), 'ES256'));
+    const call = (path: string, values: Record<string, string>) => fetch(`https://appleid.apple.com/auth/${path}`, {
+      method: 'POST',
+      body: new URLSearchParams({ client_id: APPLE_CLIENT, client_secret: secret, ...values }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const answer = await call('token', { grant_type: 'authorization_code', code });
+    const token = answer.ok ? (await answer.json()).refresh_token : null;
+    const done = token ? await call('revoke', { token, token_type_hint: 'refresh_token' }) : null;
+    if (!done?.ok) console.error('Apple sign-in was not revoked', answer.status, done?.status);
+  } catch (e) {
+    console.error('Apple sign-in was not revoked', e instanceof Error ? e.message : 'unknown');
+  }
 }
 
 const BUCKETS = ['proofs', 'avatars', 'stories'];
@@ -37,6 +68,9 @@ Deno.serve(async (req) => {
   const { data: userData, error: userError } = await admin.auth.getUser(token);
   if (userError || !userData.user) return json({ error: 'NOT_AUTHENTICATED' }, 401);
   const userId = userData.user.id;
+
+  const { appleCode } = await req.json().catch(() => ({}));
+  if (typeof appleCode === 'string' && appleCode) await revokeApple(appleCode);
 
   // Delete all files in <bucket>/<userId>/ (in pages of 100).
   for (const bucket of BUCKETS) {

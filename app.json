@@ -75,7 +75,7 @@
           }
         }
       ],
-      "expo-localization",
+      ["expo-localization", { "supportsRTL": false }],
       "expo-web-browser",
       "expo-image",
       "expo-apple-authentication",

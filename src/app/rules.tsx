@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { router } from 'expo-router';
 import { Alert, Linking, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -14,10 +14,10 @@ import { ErrorView, LoadingView } from '@/components/StateViews';
 import { SubScreen } from '@/components/SubScreen';
 import { TimeWheel } from '@/components/TimeWheel';
 import { useRules, useSaveRules } from '@/hooks/choices';
-import { errorMessage } from '@/lib/errors';
 import { feedback } from '@/lib/haptics';
-import { HOME_RADIUS_M, useHome } from '@/lib/home';
+import { useHome } from '@/lib/home';
 import { requestLocationPermission } from '@/lib/location';
+import { homeDistances, type HomeMeters, useSettingsStore } from '@/store/settings';
 import { makeStyles, spacing } from '@/theme';
 
 const levels = ['1', '2', '3'] as const;
@@ -28,8 +28,8 @@ export default function RulesScreen() {
   const { t } = useTranslation();
   const rules = useRules();
   const save = useSaveRules().mutate;
-  const { home, saveHere, forget } = useHome();
-  const [locating, setLocating] = useState(false);
+  const { home, meters, save: saveHome } = useHome();
+  const setMeters = useSettingsStore((s) => s.setHomeMeters);
 
   if (!rules.data) {
     return (
@@ -39,18 +39,6 @@ export default function RulesScreen() {
     );
   }
   const r = rules.data;
-
-  async function onHome() {
-    setLocating(true);
-    try {
-      await saveHere();
-      feedback('success');
-    } catch (e) {
-      Alert.alert(errorMessage(e));
-    } finally {
-      setLocating(false);
-    }
-  }
 
   async function onNearby(on: boolean) {
     if (on && !(await requestLocationPermission())) {
@@ -99,9 +87,12 @@ export default function RulesScreen() {
 
       <View style={styles.section}>
         <AppText variant="heading" accessibilityRole="header">{t('home.title')}</AppText>
-        <AppText variant="secondary">{t(home ? 'home.saved' : 'home.text', { meters: HOME_RADIUS_M })}</AppText>
-        <Button title={t(home ? 'home.move' : 'home.save')} variant="secondary" loading={locating} onPress={onHome} />
-        {home ? <Button title={t('home.forget')} variant="ghost" onPress={forget} /> : null}
+        <AppText variant="secondary">{t(home ? 'home.saved' : 'home.missing')}</AppText>
+        <Button title={t(home ? 'home.move' : 'home.set')} variant="secondary" onPress={() => router.push('/home')} />
+        {home ? <Button title={t('home.forget')} variant="ghost" onPress={() => saveHome(null)} /> : null}
+        <AppText variant="bodyStrong">{t('home.metersTitle')}</AppText>
+        <SegmentedControl options={homeDistances.map((m) => ({ value: String(m), label: t('home.metersOption', { meters: m }) }))}
+          value={String(meters)} onChange={(m) => { feedback('tick'); setMeters(Number(m) as HomeMeters); }} />
       </View>
 
       <View style={styles.section}>

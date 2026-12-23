@@ -24,6 +24,7 @@ import { useOpenPosts } from '@/hooks/useOpenPosts';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
 import { errorMessage } from '@/lib/errors';
 import { feedback } from '@/lib/haptics';
+import { TODAY } from '@/lib/nav';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 // Photos of the last 24 hours, from friends or from one group. The feed has an end.
@@ -135,7 +136,7 @@ export default function FeedScreen() {
         : (
           <>
             {items.map((item) => (
-              <FeedCard key={item.completion_id} item={item} onReact={(glyph) => onReact(item, glyph)}
+              <FeedCard key={item.completion_id} item={item} hideTime={group?.kind === 'city' && !item.is_own} onReact={(glyph) => onReact(item, glyph)}
                 onOpenComments={() => openComments(item)} onOpenMenu={() => onOpenMenu(item)} />
             ))}
             {feed.isFetchNextPageError ? <ErrorView error={feed.error} onRetry={() => feed.fetchNextPage()} />
@@ -145,7 +146,7 @@ export default function FeedScreen() {
                   <RevealMark size={36} color={colors.accent} />
                   <AppText variant="heading" style={styles.centered}>{t('feed.end')}</AppText>
                   <AppText variant="secondary" style={styles.centered}>{t(outToday ? 'feed.endDone' : 'feed.endOpen')}</AppText>
-                  {outToday ? null : <Button title={t('feed.toQuests')} variant="secondary" onPress={() => router.navigate('/')} />}
+                  {outToday ? null : <Button title={t('feed.toQuests')} variant="secondary" onPress={() => router.navigate(TODAY)} />}
                 </View>
               )}
           </>

@@ -11,7 +11,7 @@ import { OnboardingLayout } from '@/components/OnboardingLayout';
 import { TextField } from '@/components/TextField';
 import { useMyProfile } from '@/hooks/queries';
 import { toIsoDate } from '@/lib/date';
-import { useOnboardingSteps } from '@/lib/onboardingSteps';
+import { onboardingSteps } from '@/lib/onboardingSteps';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
 import { makeStyles, spacing } from '@/theme';
@@ -21,7 +21,6 @@ export default function AgeScreen() {
   const styles = useStyles();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const { goNext } = useOnboardingSteps();
   const profile = useMyProfile();
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
@@ -47,7 +46,7 @@ export default function AgeScreen() {
       const result = await setBirthdate(iso);
       // Reloading the profile lets the root layout show the "blocked" screen if under 18.
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
-      if (result === 'ok') goNext('age');
+      if (result === 'ok') onboardingSteps.goNext('age');
     } catch (e) {
       setError(errorMessage(e));
     } finally {

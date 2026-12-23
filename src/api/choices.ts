@@ -34,7 +34,9 @@ export type Choices = {
   max: number;
   bad_weather: boolean | null;
   sick: boolean;
-  sick_left: number;
+  dark?: boolean; // the sun is down in the city
+  month?: number; // days outside this month
+  offline?: boolean; // the last known list, there was no internet
   free_day: boolean;
   free_left: number;
   week: RingWeek;
@@ -56,8 +58,8 @@ export type VisitResult = {
   invite_code: string | null;
 };
 
-type Audience = { friends: boolean; groups: string[] };
-type Proof = {
+export type Audience = { friends: boolean; groups: string[] };
+export type Proof = {
   photoBackPath: string;
   photoFrontPath: string;
   latitude: number | null;
@@ -66,6 +68,8 @@ type Proof = {
   away: boolean;
   audience: Audience;
   lang: string;
+  doneAt: string;
+  clientId: string; // the same photos sent twice count once
 };
 
 async function call<T>(name: string, args?: Record<string, unknown>): Promise<T> {
@@ -105,6 +109,8 @@ const proofArgs = (p: Proof) => ({
   p_for_friends: p.audience.friends,
   p_group_ids: p.audience.groups,
   p_lang: p.lang,
+  p_done_at: p.doneAt,
+  p_client_id: p.clientId,
 });
 
 export const completeChoice = (questId: string, accuracy: number | null, tagged: string[], proof: Proof) =>
@@ -129,3 +135,6 @@ export type PhotoPlace = { completion_id: string; latitude: number; longitude: n
 export type PhotoMap = { city_id: CityId; places_in_city: number; places: PhotoPlace[] };
 
 export const fetchPhotoMap = (lang: string) => call<PhotoMap>('get_photo_map', { p_lang: lang });
+
+// Files of uploads that were cut off, a few days old.
+export const fetchLoosePhotos = () => call<string[]>('my_loose_photos');

@@ -29,7 +29,7 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
         accessibilityLabel={label}
         accessibilityHint={hint}
         placeholderTextColor={colors.muted}
-        maxFontSizeMultiplier={1.8}
+        maxFontSizeMultiplier={2}
         {...rest}
         style={[styles.input, glass && { backgroundColor: 'transparent', borderColor: 'transparent' }, error ? styles.inputError : null, style]}
       />

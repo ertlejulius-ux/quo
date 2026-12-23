@@ -38,15 +38,16 @@ We have not appointed a data protection officer.
 
 ### 3.4 Quest photos, comments and reactions
 - **Data:** the photo and the selfie you take to complete a quest, the date, the quest, friends you tag, comments and reactions.
-- **Who sees it:** the people you choose when you send it: your friends, individual groups of yours, both or nobody. They see the post for 24 hours. Every member of the app can join city groups, so people you do not know see it there too. After that, only you can see the post with its photos and comments. Our moderation team can review reported posts. If you share something yourself, for example as a picture to another app, that is your decision.
+- **Who sees it:** the people you choose when you send it: your friends, individual groups of yours, both or nobody. They see the post for 24 hours. Every member of the app can join city groups, so people you do not know see it there too. That is why it only appears there after 3 hours and without the time. After the 24 hours, only you can see the post with its photos and comments. Our moderation team can review reported posts. If you share something yourself, for example as a picture to another app, that is your decision.
+- **Without internet:** the photos stay on your phone until they are uploaded, for at most 4 days. The app then deletes them there. Together with the photos it tells us when you did the quest.
 - **Storage:** photos are kept in non-public storage and are only delivered through links that expire after one hour.
 - **Legal basis:** contract (point b).
 - **Please note:** strangers may only appear in the background of photos (see the terms of use).
 
 ### 3.5 Location
 - **When:** when you start and complete an outdoor quest or arrive at an event, and only if you have allowed location access in your phone settings. Quests for home work without location. We never access your location in the background.
-- **Why:** outdoor quests count when you are at least 300 metres away from home. Your photo also appears at this place on your own map.
-- **Your home** is stored on your phone only. The phone does the comparison and only tells us whether you are away from home.
+- **Why:** outdoor quests count when you are far enough away from home. This is 300 metres at first, and you can also set 100 or 200. Your photo also appears at this place on your own map.
+- **Your home** is something you set on a map. It is stored on your phone only. If you change it, the phone remembers the old one until midnight. The phone does the comparison and only tells us whether you are away from home.
 - **What we store:** for quests with a fixed place, the place of the quest. For all other outdoor quests and for events, the place where you complete them, rounded to about 100 metres, and the district if known. For quests at home we store no place.
 - **Who sees it:** you, on your own map. Your friends only if you turn on "Share places with friends". They then see a point rounded to about 500 metres, the day and the difficulty of the quest. Places appear no earlier than 24 hours after the quest and for at most 90 days. Turning it off hides them immediately.
 - **Legal basis:** checking whether you are outside: contract (point b). Your own map and sharing with friends: your consent (point a). You can withdraw it at any time by turning off location access in your phone settings or sharing in the app.
@@ -69,7 +70,7 @@ We have not appointed a data protection officer.
 ### 3.8 Your rules and reminders
 - **Data:** time per quest, weekly goal, interests, how open you are to quests with strangers, whether you want to lock apps, which quests you were given, days off and days you stay home.
 - **Purpose:** choosing quests and events that suit you and working out how much time you have. Other members do not see this.
-- **Reminder:** if you want, your phone reminds you once a day. We send nothing from our servers for this.
+- **Reminder:** if you want, your phone reminds you once a day. You pick the time, and it stays on the phone. We send nothing from our servers for this.
 - **Legal basis:** contract (point b).
 
 **Locking apps (iPhone only):** If you want, the app locks other apps that you choose yourself until you have done a quest. For this it asks you for access to Apple's "Screen Time". We do not learn which apps you chose. Apple only gives the app encrypted placeholders without names and the number of apps you chose. This, and how much of your time is used up, stays on your iPhone and is not sent to us. We only store whether you want the lock. We do not use this data for advertising and do not pass it on. Legal basis: your consent (point a). You can withdraw it at any time by turning the lock off in the app or by removing the access under "Screen Time" in the iPhone settings.
@@ -108,7 +109,7 @@ The app is meant for people in Europe, and our database is in the EU. Some of th
 ## 5. How long we keep data
 
 - As long as your account exists.
-- If you delete your account in the settings, we immediately delete your profile, photos, comments, friendships, places and all other data linked to your account. Remnants can stay in backups for up to 7 days and are then overwritten.
+- If you delete your account in the settings, we immediately delete your profile, photos, comments, friendships, places and all other data linked to your account. If you signed in with Apple, we also end the connection to your Apple account. If that fails, you can end it yourself in the iPhone settings under "Sign in with Apple". Remnants can stay in backups for up to 7 days and are then overwritten.
 - Reports you submitted are deleted with your account.
 - We keep bans for violations as long as the account exists. They are deleted with the account.
 - We keep records of moderation decisions as long as they are needed to be able to understand those decisions.
@@ -123,7 +124,7 @@ You can lodge a complaint with the Austrian data protection authority: Österrei
 
 ## 7. Minimum age
 
-The app is only for people aged 18 and over. We do not knowingly process data of minors. If we learn that an account belongs to a minor, we delete it.
+The app is only for people aged 18 and over. We do not knowingly process data of minors. If someone enters an age under 18, we block the account. It can then be deleted directly in the app. If we learn that an account belongs to a minor, we delete it.
 
 ## 8. Security
 

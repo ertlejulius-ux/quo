@@ -11,7 +11,11 @@ Stand: 23. Dezember 2026. Was zur App gehört: `docs/FEATURE_FREEZE.md`.
    - `at.tagesquest.app.ShieldAction`
    - `at.tagesquest.app.ShieldConfiguration`
 2. Datenbank: `npx supabase db push`. Vor dem Bestätigen prüfen, dass **Quo** dasteht.
-3. Die neuen Rechtstexte online stellen (unten, „Rechtliche Seiten“).
+3. Konto löschen: `npx supabase functions deploy delete-account`. Damit dabei auch die Verbindung zu Apple endet, braucht die Funktion
+   einen Schlüssel: developer.apple.com → **Keys** → neuer Schlüssel mit **Sign in with Apple** für `at.tagesquest.app`. Dann im Supabase-Dashboard
+   (Quo → Edge Functions → Secrets) `APPLE_TEAM_ID`, `APPLE_KEY_ID` und `APPLE_PRIVATE_KEY` (ganzer Inhalt der .p8-Datei) eintragen.
+   Ohne die drei wird das Konto trotzdem gelöscht.
+4. Die neuen Rechtstexte online stellen (unten, „Rechtliche Seiten“).
 
 ## Build
 
@@ -25,7 +29,7 @@ Profile anlegen muss:
 ## Hinweis für die Prüfung bei Apple
 
 > Obliko locks apps the user picks (Family Controls, individual authorization) until they have done a small task outdoors.
-> To test without going outside: finish onboarding, open "Your rules" (tap the ring on Today, then "Your rules"), turn on
+> To test without going outside: finish sign-up, tap "Skip" on the explanation, open "Your rules" (tap the ring on Today, then "Your rules"), turn on
 > "Lock apps" and pick an app. To unlock without a quest, turn the switch off and type the sentence shown.
 > The chosen apps never leave the device.
 
@@ -33,7 +37,7 @@ Profile anlegen muss:
 
 Sperre (geht nur in der echten App, nicht in Expo Go):
 
-1. Onboarding: „Ja, sperr sie“, Zugriff erlauben, zwei Apps auswählen. Am Ende sind beide zu.
+1. Nach der Erklärung: Zuhause festlegen, „Ja, sperr sie“, Zugriff erlauben, zwei Apps auswählen. Am Ende sind beide zu.
 2. Gesperrte App öffnen: grüne Seite mit „Okay“ und „Quests ansehen“. Der zweite Knopf schickt eine Mitteilung, die Obliko öffnet.
 3. Zeit auf 5 Minuten stellen, Quest machen: Apps sind offen. 5 Minuten benutzen, dann gehen sie zu, auch wenn Obliko geschlossen ist.
 4. Nach der Quest eine Stunde lang keine der Apps benutzen: Die Zeit bleibt.
@@ -45,6 +49,9 @@ Sperre (geht nur in der echten App, nicht in Expo Go):
 10. Flugmodus und Obliko neu starten: Hinweis und „Gesperrte Apps öffnen“.
 11. Abmelden und App löschen: Alle Apps sind offen.
 12. Event mit Foto: Zeit kommt erst nach dem Ende.
+13. Erklärung: Der Pfeil muss bei Feed, Karte und Events genau auf das Symbol in Apples Leiste zeigen.
+14. Quest im Flugmodus fertig machen: Apps gehen sofort auf. Obliko schließen, Flugmodus aus, Obliko öffnen: Die Fotos kommen an.
+15. Zuhause auf der Karte verschieben und speichern. Zu nah dran: Die Quest zählt nicht.
 
 Rest: Anmelden mit Apple, Google und E-Mail-Code, unter 18 wird blockiert, Kamera mit Zoom und Blitz, Quest daheim wird
 abgelehnt, Feed mit Freunden und Gruppen, Melden und Blockieren, Beitrag nach 24 Stunden weg, Konto löschen.

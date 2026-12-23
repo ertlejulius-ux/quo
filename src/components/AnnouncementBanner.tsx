@@ -1,10 +1,11 @@
-import { router, type Href } from 'expo-router';
+import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { BadgeExclamationPoint, Info, Megaphone, PartyPopper, X } from 'lucide-react-native';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Announcement } from '@/api/types';
+import { inAppHref } from '@/lib/nav';
 import { useRemoteStore } from '@/store/remote';
 import { makeStyles, spacing, useColors } from '@/theme';
 
@@ -28,7 +29,7 @@ export function AnnouncementBanner({ announcement, index = 0 }: { announcement: 
   function onCta() {
     if (!a.cta_url) return;
     if (/^https?:\/\//.test(a.cta_url)) WebBrowser.openBrowserAsync(a.cta_url).catch(() => {});
-    else router.push(a.cta_url.replace(/^tagesquest:\/\//, '/') as Href);
+    else router.navigate(inAppHref(a.cta_url));
   }
 
   return (

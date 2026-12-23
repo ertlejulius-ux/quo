@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Heart, MessageCircle, MoreHorizontal } from 'lucide-react-native';
 import { Animated, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
+import { useReducedMotion } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
 import type { FeedItem } from '@/api/types';
@@ -20,6 +21,7 @@ import { ProofPhoto } from './ProofPhoto';
 
 type Props = {
   item: FeedItem;
+  hideTime?: boolean; // groups with strangers: nobody needs to know when someone was where
   onReact: (glyph: string | null) => Promise<void>;
   onOpenComments: () => void;
   onOpenMenu: () => void;
@@ -27,7 +29,7 @@ type Props = {
 
 const HEART = '❤️'; // how the server stores a like
 
-export function FeedCard({ item, onReact, onOpenComments, onOpenMenu }: Props) {
+export function FeedCard({ item, hideTime, onReact, onOpenComments, onOpenMenu }: Props) {
   const [busy, setBusy] = useState(false);
   const liked = item.i_reacted || !!item.reactions?.some((r) => r.mine);
   async function like(on: boolean) {
@@ -36,13 +38,14 @@ export function FeedCard({ item, onReact, onOpenComments, onOpenMenu }: Props) {
     try { await onReact(on ? HEART : null); }
     finally { setBusy(false); }
   }
+  const calm = useReducedMotion();
   const [burst] = useState(() => new Animated.Value(0));
   // Double tap on the photo: like it (never unlikes) with a short heart.
   function likeByTap() {
     feedback('reaction');
-    burst.setValue(0);
+    burst.setValue(calm ? 1 : 0);
     Animated.sequence([
-      Animated.spring(burst, { toValue: 1, friction: 5, tension: 120, useNativeDriver: true }),
+      calm ? Animated.delay(120) : Animated.spring(burst, { toValue: 1, friction: 5, tension: 120, useNativeDriver: true }),
       Animated.timing(burst, { toValue: 0, duration: 260, delay: 280, useNativeDriver: true }),
     ]).start();
     if (!liked) void like(true);
@@ -65,9 +68,9 @@ export function FeedCard({ item, onReact, onOpenComments, onOpenMenu }: Props) {
             <AppText variant="bodyStrong" numberOfLines={1}>
               {item.is_own ? t('feed.you') : item.display_name}
             </AppText>
-            <AppText variant="label" style={{ color: colors.muted }}>
-              {formatPostTime(item.created_at)}
-            </AppText>
+            {hideTime ? null : (
+              <AppText variant="label" style={{ color: colors.muted }}>{formatPostTime(item.created_at)}</AppText>
+            )}
           </View>
         </Pressable>
         <IconButton

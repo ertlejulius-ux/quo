@@ -4,26 +4,27 @@ import { feedback, stopHaptics } from '@/lib/haptics';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { useState } from 'react';
 import { Alert, Linking, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { setPlaceSharing, shareDelayHours, usePlaceSharing } from '@/api/places';
 import { refreshAfterCityChange, setTravelMode, useTravelMode } from '@/api/travel';
-import { deleteMyAccount, updateMyProfile } from '@/api/profile';
+import { updateMyProfile } from '@/api/profile';
 import { useQueryClient } from '@tanstack/react-query';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { ReminderHour } from '@/components/ReminderHour';
 import { SettingsRow } from '@/components/SettingsRow';
 import { SubScreen } from '@/components/SubScreen';
+import { useDeleteAccount } from '@/hooks/useDeleteAccount';
 import i18n from '@/i18n';
 import { versionLabel } from '@/lib/appInfo';
 import { signOut } from '@/lib/auth';
-import { errorMessage } from '@/lib/errors';
 import { requestLocationPermission } from '@/lib/location';
-import { cancelAllReminders, requestNotificationPermission } from '@/lib/notifications';
+import { TODAY } from '@/lib/nav';
+import { requestNotificationPermission } from '@/lib/notifications';
 import { useFlag, useLinks, useStaffRole } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { type LanguageSetting, type ThemeMode, useSettingsStore } from '@/store/settings';
@@ -45,7 +46,8 @@ export default function SettingsScreen() {
   const setThemeMode = useSettingsStore((s) => s.setThemeMode);
   const remindersEnabled = useSettingsStore((s) => s.remindersEnabled);
   const setRemindersEnabled = useSettingsStore((s) => s.setRemindersEnabled);
-  const [deleting, setDeleting] = useState(false);
+  const setGuide = useSettingsStore((s) => s.setGuide);
+  const { ask: onDeleteAccount, deleting } = useDeleteAccount();
   const links = useLinks();
   const staffRole = useStaffRole();
   const invitesEnabled = useFlag('invites');
@@ -97,31 +99,8 @@ export default function SettingsScreen() {
       }
       setRemindersEnabled(true); // the Today screen schedules them
     } else {
-      setRemindersEnabled(false);
-      await cancelAllReminders();
+      setRemindersEnabled(false); // and takes them away again
     }
-  }
-
-  function onDeleteAccount() {
-    Alert.alert(t('settings.deleteTitle'), t('settings.deleteText'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      {
-        text: t('settings.deleteConfirm'),
-        style: 'destructive',
-        onPress: async () => {
-          setDeleting(true);
-          try {
-            await deleteMyAccount();
-            await cancelAllReminders();
-            await signOut();
-          } catch (e) {
-            Alert.alert(errorMessage(e));
-          } finally {
-            setDeleting(false);
-          }
-        },
-      },
-    ]);
   }
 
   return (
@@ -199,6 +178,7 @@ export default function SettingsScreen() {
           value={remindersEnabled}
           onValueChange={onToggleReminders}
         />
+        {remindersEnabled ? <ReminderHour /> : null}
       </Card>
 
       {staffRole ? (
@@ -220,7 +200,7 @@ export default function SettingsScreen() {
         </AppText>
         <SettingsRow label={t('settings.terms')} onPress={() => WebBrowser.openBrowserAsync(links.terms)} />
         <SettingsRow label={t('settings.privacy')} onPress={() => WebBrowser.openBrowserAsync(links.privacy)} />
-        <SettingsRow label={t('tour.again')} onPress={() => router.push('/tour')} />
+        <SettingsRow label={t('guide.again')} onPress={() => { if (userId) setGuide(userId, 0); router.dismissTo(TODAY); }} />
         <SettingsRow label={t('settings.support')} onPress={() => Linking.openURL(links.support)} />
       </Card>
 

@@ -3,21 +3,23 @@ import { useTranslation } from 'react-i18next';
 
 import { errorMessage, getErrorCode } from '@/lib/errors';
 import { distanceMeters } from '@/lib/geo';
-import { metersToGo, useHome } from '@/lib/home';
+import { homesNow, metersToGo } from '@/lib/home';
 import { type CheckInLocation, getCheckInLocation } from '@/lib/location';
 import { useConfig } from '@/store/remote';
+import { useUserId } from '@/store/session';
+import { useSettingsStore } from '@/store/settings';
 
 type Place = { latitude: number; longitude: number; radius: number } | null;
 export type AwayState =
   | { status: 'checking' }
-  | { status: 'ok'; location: CheckInLocation | null }
+  | { status: 'ok'; location: CheckInLocation | null; at: number }
   | { status: 'blocked'; reason: 'denied' | 'near' | 'far' | 'other'; message: string };
 
 // Looks once where the phone is: far enough from home and, for a few quests, at the right place.
 // It runs while the camera is already open. `needed` off: a quest at home, or an admin testing.
 export function useAwayCheck({ needed, place }: { needed: boolean; place: Place }) {
   const { t } = useTranslation();
-  const { home } = useHome();
+  const userId = useUserId();
   const minAccuracy = useConfig<number>('location.min_accuracy_m', 100);
   const maxBonus = useConfig<number>('location.max_accuracy_bonus_m', 50);
   const [state, setState] = useState<AwayState>({ status: 'checking' });
@@ -27,20 +29,20 @@ export function useAwayCheck({ needed, place }: { needed: boolean; place: Place 
     let gone = false;
     const done = (next: AwayState) => { if (!gone) setState(next); };
     getCheckInLocation(needed).then((here) => {
-      if (!needed || !here) return done({ status: 'ok', location: here });
+      if (!needed || !here) return done({ status: 'ok', location: here, at: Date.now() });
       if (here.accuracy !== null && here.accuracy > minAccuracy) {
         return done({ status: 'blocked', reason: 'other', message: t('errors.LOCATION_INACCURATE') });
       }
-      const missing = metersToGo(home, here);
+      const missing = metersToGo(homesNow(userId), here, useSettingsStore.getState().homeMeters);
       if (missing) return done({ status: 'blocked', reason: 'near', message: t('home.near', { meters: missing }) });
       if (place) {
         const far = distanceMeters(here.latitude, here.longitude, place.latitude, place.longitude)
           - place.radius - Math.min(here.accuracy ?? 0, maxBonus);
         if (far > 0) return done({ status: 'blocked', reason: 'far', message: t('proof.tooFar', { meters: Math.round(far) }) });
       }
-      done({ status: 'ok', location: here });
+      done({ status: 'ok', location: here, at: Date.now() });
     }).catch((e) => {
-      if (!needed) return done({ status: 'ok', location: null });
+      if (!needed) return done({ status: 'ok', location: null, at: Date.now() });
       done({ status: 'blocked', reason: getErrorCode(e) === 'LOCATION_DENIED' ? 'denied' : 'other', message: errorMessage(e) });
     });
     return () => { gone = true; };

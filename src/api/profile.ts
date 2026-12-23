@@ -71,7 +71,7 @@ export async function updateMyProfile(
 }
 
 // Calls the Edge Function that deletes all data and photos (GDPR).
-export async function deleteMyAccount() {
-  const { error } = await supabase.functions.invoke('delete-account', { method: 'POST' });
+export async function deleteMyAccount(appleCode?: string) {
+  const { error } = await supabase.functions.invoke('delete-account', { method: 'POST', body: { appleCode } });
   if (error) throw error;
 }

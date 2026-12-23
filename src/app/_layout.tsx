@@ -119,7 +119,6 @@ function RootNavigator() {
           <Stack.Screen name="quest/[id]" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="quest/success" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
           <Stack.Screen name="completion/[id]" options={{ presentation: 'modal' }} />
-          <Stack.Screen name="tour" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="map-full" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="friends/add" options={{ presentation: 'modal' }} />
           <Stack.Screen name="settings/index" />
@@ -129,6 +128,8 @@ function RootNavigator() {
           <Stack.Screen name="user/[id]" />
           <Stack.Screen name="profile" />
           <Stack.Screen name="rules" />
+          <Stack.Screen name="home" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="setup" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="groups/index" />
           <Stack.Screen name="groups/[id]" />
           <Stack.Screen name="invite-friends" options={{ presentation: 'modal' }} />

@@ -43,7 +43,8 @@ export function FriendsStack({ day }: { day: string | undefined }) {
   const { t } = useTranslation();
   const list = useFriendsToday(day ?? '');
   const [open, setOpen] = useState(false);
-  if (!list?.length) return null; // nobody yet: say nothing
+  // In the evening it would only make people feel bad.
+  if (!list?.length || new Date().getHours() >= 18) return null; // nobody yet: say nothing
 
   const label = list.length === 1
     ? t('today.friendsOne', { name: list[0].name })

@@ -1,37 +1,31 @@
 import { useUserId } from '@/store/session';
-import { useSettingsStore } from '@/store/settings';
+import { type HomePosition, useSettingsStore } from '@/store/settings';
 
-import { AppError } from './errors';
 import { distanceMeters } from './geo';
-import { getCheckInLocation } from './location';
 
 // Home is saved on this phone only. The server just hears "away" or not.
-export const HOME_RADIUS_M = 300;
-
 export function useHome() {
   const userId = useUserId();
   const home = useSettingsStore((s) => (userId ? s.homes[userId] : undefined)) ?? null;
+  const meters = useSettingsStore((s) => s.homeMeters);
   const setHome = useSettingsStore((s) => s.setHome);
-  return {
-    home,
-    // Takes the current position as home.
-    saveHere: async () => {
-      if (!userId) return;
-      const here = await getCheckInLocation(true);
-      if (!here) throw new AppError('LOCATION_UNAVAILABLE');
-      if (here.accuracy !== null && here.accuracy > 200) throw new AppError('LOCATION_INACCURATE');
-      setHome(userId, { latitude: here.latitude, longitude: here.longitude });
-    },
-    forget: () => { if (userId) setHome(userId, null); },
-  };
+  return { home, meters, save: (next: HomePosition | null) => { if (userId) setHome(userId, next); } };
+}
+
+// The places someone has to be away from right now. Empty: no home saved yet.
+export function homesNow(userId: string | null, now = Date.now()): HomePosition[] {
+  const { homes, oldHomes } = useSettingsStore.getState();
+  const home = userId ? homes[userId] : undefined;
+  const old = userId ? oldHomes[userId] : undefined;
+  if (!home) return [];
+  return old && old.until > now ? [home, old] : [home];
 }
 
 // Metres that are still missing until someone counts as away. 0 = away.
-export function metersToGo(
-  home: { latitude: number; longitude: number } | null,
-  here: { latitude: number; longitude: number; accuracy: number | null },
-) {
-  if (!home) return 0;
-  const distance = distanceMeters(home.latitude, home.longitude, here.latitude, here.longitude);
-  return Math.max(0, Math.round(HOME_RADIUS_M - distance - Math.min(here.accuracy ?? 0, 50)));
+export function metersToGo(homes: HomePosition[], here: { latitude: number; longitude: number; accuracy: number | null }, meters: number) {
+  if (!homes.length) return meters;
+  return Math.max(...homes.map((home) => {
+    const distance = distanceMeters(home.latitude, home.longitude, here.latitude, here.longitude);
+    return Math.max(0, Math.round(meters - distance - Math.min(here.accuracy ?? 0, 50)));
+  }));
 }

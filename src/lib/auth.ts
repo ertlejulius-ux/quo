@@ -44,6 +44,24 @@ export async function signInWithApple(): Promise<boolean> {
   }
 }
 
+// Before deleting an account: a fresh code, with which the server can end "Sign in with Apple"
+// as well. Undefined when it does not apply or Apple does not answer; deleting still works then.
+export async function usesApple() {
+  const { data } = await supabase.auth.getSession();
+  const providers = (data.session?.user.app_metadata.providers ?? []) as string[];
+  return providers.includes('apple') && (await isAppleSignInAvailable());
+}
+
+export async function getAppleCode(): Promise<string | 'cancelled' | undefined> {
+  if (!(await usesApple())) return undefined;
+  try {
+    return (await AppleAuthentication.signInAsync()).authorizationCode ?? undefined;
+  } catch (e) {
+    if (e && typeof e === 'object' && 'code' in e && e.code === 'ERR_REQUEST_CANCELED') return 'cancelled';
+    return undefined;
+  }
+}
+
 // ---------- Google (via browser, works in Expo Go) ----------
 
 // Returns false if the user closed the browser.

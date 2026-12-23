@@ -4,13 +4,14 @@ Stand: 23. Dezember 2026. Der Satz dazu: **Erst raus, dann Insta.** Zuerst für 
 
 ## Gehört dazu
 
-- Drei Quests zur Auswahl, höchstens zwei am Tag, Foto und Selfie, 300 Meter weg von zu Hause
+- Drei Quests zur Auswahl, höchstens zwei am Tag, Foto und Selfie, weg von zu Hause
 - Zeit pro Quest, Wochenziel als Ring, freie Tage
 - Feed mit Ende, Freunde und Gruppen, Karte mit den eigenen Fotos
 - Höchstens fünf Events pro Woche
 - Apps sperren auf dem iPhone, bis eine Quest gemacht ist
 - Eine Seite „Deine Regeln“
-- Höchstens eine Erinnerung am Tag
+- Höchstens eine Erinnerung am Tag, Uhrzeit selbst gewählt
+- Erklärung mit Pfeilen direkt in der App
 
 ## Ist weg
 

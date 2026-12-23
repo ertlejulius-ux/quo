@@ -38,15 +38,16 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 
 ### 3.4 Quest-Fotos, Kommentare und Reaktionen
 - **Daten:** das Foto und das Selfie zum Abschluss einer Quest, Datum, die Quest, Markierungen von Freunden, Kommentare und Reaktionen.
-- **Wer es sieht:** die Leute, die du beim Abschicken auswählst, also deine Freunde, einzelne deiner Gruppen, beide oder niemand. Sie sehen den Beitrag 24 Stunden lang. In Stadtgruppen kann jedes Mitglied der App beitreten, dort sehen ihn also auch Leute, die du nicht kennst. Danach siehst nur noch du den Beitrag mit Fotos und Kommentaren. Unser Moderationsteam kann gemeldete Beiträge prüfen. Wenn du einen Inhalt teilst (zum Beispiel als Bild in eine andere App), entscheidest du das selbst.
+- **Wer es sieht:** die Leute, die du beim Abschicken auswählst, also deine Freunde, einzelne deiner Gruppen, beide oder niemand. Sie sehen den Beitrag 24 Stunden lang. In Stadtgruppen kann jedes Mitglied der App beitreten, dort sehen ihn also auch Leute, die du nicht kennst. Deshalb erscheint er dort erst nach 3 Stunden und ohne Uhrzeit. Nach den 24 Stunden siehst nur noch du den Beitrag mit Fotos und Kommentaren. Unser Moderationsteam kann gemeldete Beiträge prüfen. Wenn du einen Inhalt teilst (zum Beispiel als Bild in eine andere App), entscheidest du das selbst.
+- **Ohne Internet:** Die Fotos bleiben auf deinem Handy, bis sie hochgeladen sind, höchstens 4 Tage. Danach löscht die App sie dort. Mit den Fotos schickt sie uns, wann du die Quest gemacht hast.
 - **Speicherung:** Fotos liegen in einem nicht öffentlichen Speicher und werden nur über Links ausgeliefert, die nach einer Stunde ablaufen.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 - **Bitte beachte:** Auf Fotos dürfen fremde Menschen höchstens im Hintergrund zu sehen sein (siehe Nutzungsbedingungen).
 
 ### 3.5 Standort
 - **Wann:** wenn du eine Quest für draußen startest und abschließt oder bei einem Event ankommst, und nur, wenn du den Standort in den Einstellungen deines Handys erlaubt hast. Quests für daheim gehen ohne Standort. Im Hintergrund fragen wir den Standort nie ab.
-- **Wozu:** Quests für draußen zählen, wenn du mindestens 300 Meter von zu Hause weg bist. Außerdem erscheint dein Foto an diesem Ort auf deiner eigenen Karte.
-- **Dein Zuhause** speichert die App nur auf deinem Handy. Das Handy vergleicht selbst und schickt uns nur, ob du weg von zu Hause bist.
+- **Wozu:** Quests für draußen zählen, wenn du weit genug von zu Hause weg bist. Am Anfang sind das 300 Meter, du kannst auch 100 oder 200 einstellen. Außerdem erscheint dein Foto an diesem Ort auf deiner eigenen Karte.
+- **Dein Zuhause** legst du auf einer Karte fest. Die App speichert es nur auf deinem Handy. Änderst du es, merkt sich das Handy das alte noch bis Mitternacht. Das Handy vergleicht selbst und schickt uns nur, ob du weg von zu Hause bist.
 - **Was wir speichern:** bei Quests mit festem Ort den Ort der Quest. Bei allen anderen Quests für draußen und bei Events den Ort, an dem du sie abschließt, auf etwa 100 Meter gerundet. Dazu, soweit bekannt, den Bezirk. Bei Quests für daheim speichern wir keinen Ort.
 - **Wer es sieht:** du auf deiner eigenen Karte. Deine Freunde nur, wenn du „Orte mit Freunden teilen“ einschaltest. Sie sehen dann einen Punkt, der auf etwa 500 Meter gerundet ist, den Tag und die Schwierigkeit der Quest. Orte erscheinen frühestens 24 Stunden nach der Quest und höchstens 90 Tage lang. Ausschalten blendet sie sofort wieder aus.
 - **Rechtsgrundlage:** Prüfung, ob du draußen bist: Vertrag (lit. b). Eigene Karte und Teilen mit Freunden: deine Einwilligung (lit. a). Du kannst sie jederzeit widerrufen, indem du den Standort in den Handy-Einstellungen oder das Teilen in der App ausschaltest.
@@ -69,7 +70,7 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 ### 3.8 Deine Regeln und Erinnerungen
 - **Daten:** Zeit pro Quest, Wochenziel, Interessen, wie offen du für Quests mit fremden Leuten bist, ob du Apps sperren willst, welche Quests du bekommen hast, freie Tage und Tage, an denen du daheim bleibst.
 - **Zweck:** passende Quests und Events aussuchen und ausrechnen, wie viel Zeit du hast. Andere Mitglieder sehen das nicht.
-- **Erinnerung:** Wenn du willst, erinnert dich dein Handy einmal am Tag. Dafür schicken wir nichts von unseren Servern.
+- **Erinnerung:** Wenn du willst, erinnert dich dein Handy einmal am Tag. Die Uhrzeit suchst du aus, sie bleibt auf dem Handy. Dafür schicken wir nichts von unseren Servern.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 
 **Apps sperren (nur iPhone):** Wenn du willst, sperrt die App andere Apps, die du selbst aussuchst, bis du eine Quest gemacht hast. Dafür fragt sie dich nach dem Zugriff auf „Bildschirmzeit“ von Apple. Welche Apps du ausgewählt hast, erfahren wir nicht. Apple gibt der App nur verschlüsselte Platzhalter ohne Namen und die Anzahl der ausgewählten Apps. Das und wie viel von deiner Zeit verbraucht ist, bleibt auf deinem iPhone und wird nicht an uns geschickt. Wir speichern nur, ob du die Sperre haben willst. Wir benutzen diese Daten nicht für Werbung und geben sie nicht weiter. Rechtsgrundlage: deine Einwilligung (lit. a). Du kannst sie jederzeit widerrufen, indem du die Sperre in der App ausschaltest oder den Zugriff in den iPhone-Einstellungen unter „Bildschirmzeit“ entziehst.
@@ -108,7 +109,7 @@ Die App richtet sich an Menschen in Europa, und unsere Datenbank liegt in der EU
 ## 5. Wie lange wir Daten speichern
 
 - Solange dein Konto besteht.
-- Wenn du dein Konto in den Einstellungen löschst, löschen wir Profil, Fotos, Kommentare, Freundschaften, Orte und alle übrigen Daten zu deinem Konto sofort. In Sicherungskopien können Reste noch bis zu 7 Tage liegen, danach werden sie überschrieben.
+- Wenn du dein Konto in den Einstellungen löschst, löschen wir Profil, Fotos, Kommentare, Freundschaften, Orte und alle übrigen Daten zu deinem Konto sofort. Hast du dich mit Apple angemeldet, beenden wir dabei auch die Verbindung zu deinem Apple-Konto. Falls das nicht klappt, kannst du sie in den iPhone-Einstellungen unter „Mit Apple anmelden“ selbst beenden. In Sicherungskopien können Reste noch bis zu 7 Tage liegen, danach werden sie überschrieben.
 - Meldungen, die du selbst abgegeben hast, werden mit deinem Konto gelöscht.
 - Sperren wegen Verstößen speichern wir, solange das Konto besteht. Sie werden mit dem Konto gelöscht.
 - Protokolle des Moderationsteams (wer welche Entscheidung getroffen hat) bewahren wir auf, solange sie nötig sind, um Entscheidungen nachvollziehen zu können.
@@ -123,7 +124,7 @@ Du kannst dich bei der Österreichischen Datenschutzbehörde beschweren: Barichg
 
 ## 7. Mindestalter
 
-Die App ist nur für Personen ab 18 Jahren. Wir verarbeiten wissentlich keine Daten von Minderjährigen. Wenn wir erfahren, dass ein Konto einer minderjährigen Person gehört, löschen wir es.
+Die App ist nur für Personen ab 18 Jahren. Wir verarbeiten wissentlich keine Daten von Minderjährigen. Gibt jemand ein Alter unter 18 an, sperren wir das Konto. Man kann es dann direkt in der App löschen. Wenn wir erfahren, dass ein Konto einer minderjährigen Person gehört, löschen wir es.
 
 ## 8. Sicherheit
 

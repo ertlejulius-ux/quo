@@ -8,7 +8,13 @@ Schreib an ertlejulius@gmail.com. Am meisten hilft uns, wenn du dazuschreibst, w
 Schau im Spam-Ordner nach und prüf, ob du die Adresse richtig geschrieben hast. Du kannst dich auch mit Apple oder Google anmelden. Damit kann aber ein neues Konto entstehen, wenn du dich vorher mit einer anderen Adresse angemeldet hast.
 
 ### Ich kann eine Quest nicht abschließen
-Die App braucht dafür die Kamera. Bei Quests für draußen prüft sie auch, ob du mindestens 300 Meter von zu Hause weg bist. Schau in den Einstellungen deines Handys nach, ob Kamera und Standort für die App erlaubt sind.
+Die App braucht dafür die Kamera. Bei Quests für draußen prüft sie auch, ob du weit genug von zu Hause weg bist. Wie weit, stellst du in „Deine Regeln“ ein. Dort kannst du auch dein Zuhause ändern. Schau in den Einstellungen deines Handys nach, ob Kamera und Standort für die App erlaubt sind.
+
+### Ich habe draußen kein Internet
+Mach die Quest trotzdem. Sie zählt sofort, und die App schickt die Fotos ab, sobald du wieder Internet hast. Öffne die App dafür in den nächsten drei Tagen noch einmal.
+
+### Ich kann heute nicht raus
+Tipp auf „Heute“ oben auf den Kreis und dann auf „Ich bleib heute daheim“. Du bekommst dann Quests für daheim. Wenn es draußen dunkel ist, steht auch so eine dabei.
 
 ### Wie öffne ich meine gesperrten Apps ohne Quest?
 Geh auf „Deine Regeln“ und schalte „Apps sperren“ aus. Du musst dafür einen Satz abschreiben. Danach kannst du die Apps bis Mitternacht öffnen oder die Sperre ganz ausschalten. Kommst du nicht in die App, kannst du ihr in den iPhone-Einstellungen unter „Bildschirmzeit“ den Zugriff entziehen.
@@ -17,7 +23,7 @@ Geh auf „Deine Regeln“ und schalte „Apps sperren“ aus. Du musst dafür e
 Nein. Das weiß nur dein iPhone.
 
 ### Wer sieht meine Fotos?
-Du wählst bei jedem Foto aus, ob es deine Freunde, einzelne Gruppen oder niemand sieht. Nach 24 Stunden siehst nur noch du es. In Stadtgruppen sind auch Leute, die du nicht kennst.
+Du wählst bei jedem Foto aus, ob es deine Freunde, einzelne Gruppen oder niemand sieht. Nach 24 Stunden siehst nur noch du es. In Stadtgruppen sind auch Leute, die du nicht kennst. Dort erscheint es erst nach 3 Stunden.
 
 ### Sehen Freunde, wo ich bin?
 Nur, wenn du „Orte mit Freunden teilen“ einschaltest. Auch dann sehen sie den Ort erst 24 Stunden später und nur ungefähr. In den Einstellungen kannst du es jederzeit ausschalten.

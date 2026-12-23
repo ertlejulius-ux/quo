@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 // Spacing always in steps of 4. Use `spacing.md` instead of `16`.
 export const spacing = {
   xs: 4,
@@ -23,6 +25,6 @@ export const radius = {
 
 export const layout = {
   screenPadding: 20, // left/right margin of every screen
-  minTouchSize: 44, // minimum size of anything tappable
+  minTouchSize: Platform.OS === 'android' ? 48 : 44, // minimum size of anything tappable
   buttonHeight: 50, // primary button height (52-56)
 } as const;

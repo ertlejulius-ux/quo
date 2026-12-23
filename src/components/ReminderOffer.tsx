@@ -8,6 +8,7 @@ import { makeStyles, radius, spacing } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
+import { ReminderHour } from './ReminderHour';
 
 // Asked once, after the first quest, when it is clear what the reminder is for.
 // Later it can be changed in the settings.
@@ -38,6 +39,7 @@ export function ReminderOffer() {
     <View style={styles.box}>
       <AppText variant="bodyStrong">{t('onboarding.reminders.title')}</AppText>
       <AppText variant="secondary">{t('onboarding.reminders.subtitle')}</AppText>
+      <ReminderHour />
       <Button title={t('onboarding.reminders.allow')} variant="secondary" loading={busy} onPress={onAllow} />
       <Button title={t('onboarding.reminders.notNow')} variant="ghost" disabled={busy} onPress={setAsked} />
     </View>

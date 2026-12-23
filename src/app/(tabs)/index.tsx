@@ -2,8 +2,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
-import { useState } from 'react';
-import { Alert, ScrollView, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Alert, ScrollView, View, type ViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { type Choices, declineFriendsQuest, resetChoices, setSickDay, takeFreeDay } from '@/api/choices';
@@ -12,6 +12,7 @@ import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { LockEscape } from '@/components/LockEscape';
+import { OutboxNote } from '@/components/OutboxNote';
 import { NotificationBell } from '@/components/NotificationBell';
 import { Pressable } from '@/components/Pressable';
 import { QuestStack } from '@/components/QuestStack';
@@ -27,6 +28,7 @@ import { errorMessage } from '@/lib/errors';
 import { freeTime } from '@/lib/freeTime';
 import { feedback } from '@/lib/haptics';
 import { useHome } from '@/lib/home';
+import { guideRef, setGuideScroll } from '@/store/guide';
 import { lockSupported } from '@/store/lock';
 import { useAnnouncements, useFlag, useRemoteStore } from '@/store/remote';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
@@ -38,12 +40,12 @@ export default function TodayScreen() {
   const profile = useMyProfile().data;
   const unread = useProgress().data?.unread_notifications ?? 0;
   const inboxEnabled = useFlag('notifications_inbox');
-  useReminderSync();
+  useReminderSync(day.data);
 
   const header = (
     <View style={styles.header}>
       {inboxEnabled ? <NotificationBell unread={unread} /> : null}
-      <Pressable accessibilityRole="button" accessibilityLabel={t('tabs.profile')} hitSlop={6} onPress={() => router.push('/profile')}
+      <Pressable ref={guideRef('profile')} accessibilityRole="button" accessibilityLabel={t('tabs.profile')} hitSlop={6} onPress={() => router.push('/profile')}
         style={({ pressed }) => pressed && { opacity: 0.6 }}>
         <Avatar name={profile?.display_name ?? '?'} path={profile?.avatar_path} size={36} />
       </Pressable>
@@ -76,10 +78,25 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
 
   const full = data.done >= data.max;
   // Both done: only what was done stays. Otherwise the first one that is still open is up.
-  const cards = full ? data.cards.filter((c) => c.done) : data.cards;
+  // Five would be too many to choose from: the braver one goes first.
+  const shown = data.cards.length > 4 ? data.cards.filter((c) => c.kind !== 'brave' || c.done) : data.cards;
+  const cards = full ? data.cards.filter((c) => c.done) : shown;
   const current = cards.find((c) => c.quest.id === picked) ?? cards.find((c) => !c.done) ?? cards[0];
   const { minutes, later } = freeTime(data.time);
   const earns = data.rules.minutes;
+
+  // The guide may point at a card that is further down on a small phone.
+  const stage = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const scrolled = useRef(0);
+  useEffect(() => {
+    setGuideScroll((box) => {
+      (stage.current as unknown as ViewInstance | null)?.measureInWindow((_x, top, _w, height) => {
+        const by = box.y + box.height > top + height ? box.y + box.height - top - height + 8 : box.y < top ? box.y - top - 8 : 0;
+        if (by) stage.current?.scrollTo({ y: scrolled.current + by, animated: false });
+      });
+    });
+    return () => setGuideScroll(null);
+  }, []);
 
   async function run(action: () => Promise<Choices>, then?: () => void) {
     setBusy(true);
@@ -108,7 +125,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
     }
   }
 
-  const note = data.sick ? t('choice.sick') : data.bad_weather ? t('choice.badWeather') : null;
+  const note = data.sick ? t('choice.sick') : data.bad_weather ? t('choice.badWeather') : data.dark ? t('choice.dark') : null;
   const locked = lock.on && lock.status !== 'lost';
   // With the lock on, the phone knows what is really left.
   const timeLine = lock.status === 'paused' ? t('lock.paused')
@@ -118,13 +135,13 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
     : full ? (locked && earns ? t('lock.usedUp') : null)
     : earns ? t('time.earn', { count: earns }) : null;
   // One thing at a time, the most important first.
-  const missing = lock.status === 'lost' ? t('lock.lost')
-    : lockSupported && !lock.on && data.rules.lock_wanted ? t('lock.missing')
-    : !note && !home ? t('home.missing') : null;
+  const missing = lock.status === 'lost' ? { text: t('lock.lost'), to: '/rules' as const }
+    : !home ? { text: t('home.missing'), to: '/setup' as const }
+    : lockSupported && !lock.on && data.rules.lock_wanted ? { text: t('lock.missing'), to: '/rules' as const } : null;
 
   return (
     <>
-      <Pressable accessibilityRole="button" accessibilityHint={t('ring.title')} onPress={() => setWeek(true)}
+      <Pressable ref={guideRef('week')} accessibilityRole="button" accessibilityHint={t('ring.title')} onPress={() => setWeek(true)}
         style={({ pressed }) => [styles.week, pressed && { opacity: 0.6 }]}>
         <WeekRing goal={data.week.goal} done={data.week.done} size={48} />
         <View style={styles.flex}>
@@ -135,12 +152,14 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
       </Pressable>
 
       {/* Fits on the page. Only a long quest on a small phone can be scrolled. */}
-      <ScrollView style={styles.flex} contentContainerStyle={styles.stage} alwaysBounceVertical={false} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={stage} onScroll={(e) => { scrolled.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={32}
+        style={styles.flex} contentContainerStyle={styles.stage} alwaysBounceVertical={false} showsVerticalScrollIndicator={false}>
+        <OutboxNote />
         {announcements.map((a) => <AnnouncementBanner key={a.id} announcement={a} />)}
         {note ? <AppText variant="secondary">{note}</AppText> : null}
         {missing ? (
-          <Pressable accessibilityRole="button" onPress={() => router.push('/rules')} style={({ pressed }) => [styles.hint, pressed && { opacity: 0.6 }]}>
-            <AppText variant="secondary" style={styles.flex}>{missing}</AppText>
+          <Pressable ref={home ? undefined : guideRef('setup')} accessibilityRole="button" onPress={() => router.push(missing.to)} style={({ pressed }) => [styles.hint, pressed && { opacity: 0.6 }]}>
+            <AppText variant="secondary" style={styles.flex}>{missing.text}</AppText>
             <ChevronRight size={16} color={colors.muted} />
           </Pressable>
         ) : null}

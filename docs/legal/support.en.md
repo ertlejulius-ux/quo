@@ -8,7 +8,13 @@ Write to ertlejulius@gmail.com. It helps us most if you tell us which phone you 
 Check your spam folder and make sure you typed the address correctly. You can also sign in with Apple or Google. This can create a new account if you signed in with a different address before.
 
 ### I cannot complete a quest
-The app needs the camera for this. For outdoor quests it also checks whether you are at least 300 metres away from home. Check in your phone settings that the app may use the camera and your location.
+The app needs the camera for this. For outdoor quests it also checks whether you are far enough away from home. You set the distance in "Your rules". You can change your home there too. Check in your phone settings that the app may use the camera and your location.
+
+### I have no internet outside
+Do the quest anyway. It counts right away, and the app sends the photos as soon as you are back online. Open the app again within the next three days for this.
+
+### I cannot go outside today
+On "Today", tap the circle at the top and then "I'm staying home today". You then get quests for home. When it is dark outside, there is always one of those too.
 
 ### How do I open my locked apps without a quest?
 Go to "Your rules" and turn off "Lock apps". You need to copy out a sentence for this. Then you can open the apps until midnight or turn the lock off completely. If you cannot get into the app, you can remove its access under "Screen Time" in the iPhone settings.
@@ -17,7 +23,7 @@ Go to "Your rules" and turn off "Lock apps". You need to copy out a sentence for
 No. Only your iPhone knows that.
 
 ### Who sees my photos?
-For every photo you choose whether your friends, individual groups or nobody can see it. After 24 hours, only you can see it. City groups also include people you do not know.
+For every photo you choose whether your friends, individual groups or nobody can see it. After 24 hours, only you can see it. City groups also include people you do not know. It only appears there after 3 hours.
 
 ### Can friends see where I am?
 Only if you turn on "Share places with friends". Even then, they see the place 24 hours later and only roughly. You can turn it off in the settings at any time.

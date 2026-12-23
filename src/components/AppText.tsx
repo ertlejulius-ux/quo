@@ -8,8 +8,8 @@ type Props = TextProps & {
 };
 
 // Use <AppText> instead of <Text>, so every text has the right font and color.
-// System font size settings are respected; above 1.8x we stop growing so layouts don't break.
-export function AppText({ variant = 'body', style, maxFontSizeMultiplier = 1.8, ...rest }: Props) {
+// System font size settings are respected; above 2x we stop growing so layouts don't break.
+export function AppText({ variant = 'body', style, maxFontSizeMultiplier = 2, ...rest }: Props) {
   const colors = useColors();
   const textStyles = useMemo(() => getTextStyles(colors), [colors]);
   return (

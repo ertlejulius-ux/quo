@@ -34,6 +34,7 @@ export function WeekSheet({ visible, data, busy, onClose, onFreeDay, onSick, onR
         <View style={styles.ring}>
           <WeekRing goal={goal} done={done} size={168} showCount />
           <AppText variant="body" style={styles.centered}>{t('ring.progress', { done, count: goal })}</AppText>
+          {data.month ? <AppText variant="secondary" style={styles.centered}>{t('ring.month', { count: data.month })}</AppText> : null}
         </View>
         <View style={styles.days}>
           {days.map((day) => <Day key={day.date} day={day} today={data.date} />)}
@@ -43,8 +44,8 @@ export function WeekSheet({ visible, data, busy, onClose, onFreeDay, onSick, onR
             text={data.free_day ? t('ring.freeOn') : t('ring.freeLeft', { count: data.free_left })}
             disabled={busy || data.free_day || data.free_left === 0 || data.done > 0} onPress={onFreeDay} />
           <Row icon={<House size={20} color={colors.text} />} title={t('ring.sick')}
-            text={data.sick ? t('ring.sickOn') : t('ring.sickLeft', { count: data.sick_left })}
-            disabled={busy || data.sick || data.sick_left === 0} onPress={onSick} />
+            text={data.sick ? t('ring.sickOn') : t('ring.sickText')}
+            disabled={busy || data.sick} onPress={onSick} />
           <Row icon={<SlidersHorizontal size={20} color={colors.text} />} title={t('rules.title')} text={t('ring.rulesText')} onPress={onRules} />
         </View>
       </ScrollView>

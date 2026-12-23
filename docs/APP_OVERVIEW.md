@@ -23,12 +23,15 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 ## Regeln für Quests
 
 - **Karten:** eine für alle in der Stadt, eine nach Interessen, eine mutigere (`openness`). Dazu eine für daheim, wenn das
-  Wetter schlecht ist oder jemand daheim bleibt, und eine mit Freunden, wenn wirklich jemand in der Nähe ist.
+  Wetter schlecht ist, es dunkel ist oder jemand daheim bleibt, und eine mit Freunden, wenn wirklich jemand in der Nähe ist.
 - **Mit Freunden:** nur wenn beide es eingeschaltet haben, befreundet sind und in den letzten 3 Stunden höchstens 3 km
   auseinander waren. Mit „Geht heute nicht“ ist sie weg, ohne Nachteil.
 - **Höchstens zwei am Tag** geben Zeit (`complete_choice`, `complete_event`).
-- **Weg von zu Hause:** 300 m, das Handy prüft es selbst (`src/lib/home.ts`). Der Server erfährt nur ja oder nein.
-- **Daheim bleiben:** dreimal im Monat (`quests.sick_days_per_month`).
+- **Weg von zu Hause:** 300 m, einstellbar auf 100 oder 200. Das Handy prüft es selbst (`src/lib/home.ts`), der Server erfährt nur ja
+  oder nein. Ohne gespeichertes Zuhause fragt die App vor der ersten Quest für draußen danach (`HomeSetup`).
+- **Ohne Internet:** Die Quest zählt sofort und die Apps gehen auf. Die Fotos warten auf dem Handy (`src/store/outbox.ts`) und
+  gehen später raus. Der Server nimmt sie bis zu drei Tage danach, jede nur einmal (`p_client_id`).
+- **Daheim bleiben:** so oft man will.
 - **Freie Tage:** 7 minus Wochenziel. Zeit ohne Quest. Montag beginnt alles neu.
 - **Events:** Foto vor Ort, Zeit ab dem Ende des Events bis zum nächsten Abend.
 - **Wetter:** `src/lib/weather.ts`, MET Norway, nur Koordinaten der Stadtmitte.
@@ -48,7 +51,8 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 ## Gruppen
 
 Private Gruppen kann jeder machen, man kommt mit einem Code hinein. Stadtgruppen legen wir an, dort kann jeder beitreten.
-Bei jedem Foto wählt man, ob Freunde und welche Gruppen es sehen. Melden und Blockieren gilt auch in Gruppen.
+Bei jedem Foto wählt man, ob Freunde und welche Gruppen es sehen. In Stadtgruppen erscheint es erst nach 3 Stunden und ohne
+Uhrzeit (`groups.city_delay_hours`), damit Fremde nicht sehen, wo jemand gerade ist. Melden und Blockieren gilt auch in Gruppen.
 
 ## Kamera
 
@@ -57,8 +61,9 @@ oder an, beim Selfie leuchtet der Bildschirm, Selbstauslöser mit 3 Sekunden.
 
 ## Onboarding
 
-Geburtstag, Stadt, Name und Benutzername, Interessen, Zeit und Wochenziel, Sperre, Orte teilen, Einladungscode, Zustimmung.
-Danach die kurze Erklärung (`src/app/tour.tsx`).
+Anmelden, dann vier Fragen: Geburtstag, Stadt, Interessen, Name mit Zustimmung. Danach zeigt die App sich selbst: `src/components/Guide.tsx`
+legt sich über die echten Seiten und zeigt in neun Schritten mit einem Pfeil auf das, worum es geht. Am Ende richtet man Zuhause, Sperre und Zeit ein
+(`src/app/setup.tsx`). Überspringen geht immer, in den Einstellungen kann man die Erklärung noch einmal starten.
 
 ## Design
 
@@ -69,3 +74,4 @@ Schwarz als Standard, Waldgrün als Akzent, keine Verläufe, keine Emojis, Lucid
 
 Jede Tabelle hat Row Level Security. Die neuen Tabellen sind ganz gesperrt, die App benutzt nur Datenbank-Funktionen.
 Fotos liegen in einem privaten Speicher und kommen über Links, die ablaufen.
+Konto löschen geht auch für gesperrte Konten unter 18 und beendet die Verbindung zu Apple (`supabase/functions/delete-account`).

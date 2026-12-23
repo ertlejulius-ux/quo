@@ -1,24 +1,40 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { Redirect } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useRef, useState } from 'react';
-import type { TextInputInstance } from 'react-native';
+import { Alert, type TextInputInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { isUsernameAvailable } from '@/api/profile';
+import { saveRules } from '@/api/choices';
+import { completeOnboarding, isUsernameAvailable } from '@/api/profile';
+import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { Checkbox } from '@/components/Checkbox';
 import { OnboardingLayout } from '@/components/OnboardingLayout';
 import { TextField } from '@/components/TextField';
-import { useOnboardingSteps } from '@/lib/onboardingSteps';
+import i18n from '@/i18n';
+import { errorMessage } from '@/lib/errors';
+import { queryKeys } from '@/lib/queryClient';
 import { useOnboardingStore } from '@/store/onboarding';
+import { useLinks } from '@/store/remote';
+import { useUserId } from '@/store/session';
+import { makeStyles } from '@/theme';
 
 const USERNAME_PATTERN = /^[a-z0-9_.]{3,20}$/;
+// Everyone starts in the middle; "openness" can be changed under "your rules".
+const START_LEVEL = 2;
 
-// First name and username on one page.
+// Last step: name, username and the terms. Then everything is sent in one go.
 export default function NameScreen() {
+  const styles = useStyles();
   const { t } = useTranslation();
-  const { goNext } = useOnboardingSteps();
-  const displayName = useOnboardingStore((s) => s.displayName);
-  const setDisplayName = useOnboardingStore((s) => s.setDisplayName);
-  const username = useOnboardingStore((s) => s.username);
-  const setUsername = useOnboardingStore((s) => s.setUsername);
+  const userId = useUserId();
+  const queryClient = useQueryClient();
+  const links = useLinks();
+  const { cityId, interests, displayName, username, set, reset } = useOnboardingStore();
+  const [accepted, setAccepted] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
   const second = useRef<TextInputInstance>(null);
 
   // Check the username while typing (with a short pause, to save requests).
@@ -33,7 +49,7 @@ export default function NameScreen() {
         const free = await isUsernameAvailable(wanted);
         if (!gone) setChecked({ name: wanted, free });
       } catch {
-        // ignore: we check again on the next change
+        // Unknown: the server checks again at the end.
       }
     }, 400);
     return () => {
@@ -42,25 +58,59 @@ export default function NameScreen() {
     };
   }, [wanted, formatOk]);
 
+  // Nothing chosen yet (the app was opened on this page).
+  if (!cityId && !busy) return <Redirect href="/city" />;
+
   const known = checked?.name === wanted ? checked.free : null;
   const error = wanted && !formatOk ? t('profileSetup.usernameInvalid') : known === false ? t('profileSetup.usernameTaken') : null;
-  const ready = displayName.trim().length > 0 && formatOk && known === true;
+  const name = displayName.trim();
+  const nameOk = /\p{L}/u.test(name);
+  const ready = nameOk && formatOk && known !== false && accepted;
 
+  async function onFinish() {
+    if (!userId || !cityId) return;
+    setBusy(true);
+    setProblem(null);
+    try {
+      await completeOnboarding({
+        username: wanted, displayName: name, courageLevel: START_LEVEL, cityId, language: i18n.language, acceptTerms: accepted,
+      });
+      if (interests.length) {
+        const kept = await saveRules({ interests }).catch(() => saveRules({ interests })).then(() => true, () => false);
+        if (!kept) Alert.alert(t('rules.notSaved'));
+      }
+      // The root layout sees the finished sign-up and opens the app.
+      await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
+      reset();
+    } catch (e) {
+      setProblem(errorMessage(e));
+      setBusy(false);
+    }
+  }
+
+  const link = (text: string, url: string) => (
+    <AppText variant="secondary" style={styles.link} accessibilityRole="link" onPress={() => WebBrowser.openBrowserAsync(url)}>{text}</AppText>
+  );
   return (
     <OnboardingLayout
       step="name"
       title={t('onboarding.name.title')}
       subtitle={t('onboarding.name.subtitle')}
-      footer={<Button title={t('common.continue')} onPress={() => goNext('name')} disabled={!ready} />}
+      footer={
+        <>
+          {problem ? <AppText variant="secondary" style={styles.error} accessibilityLiveRegion="polite">{problem}</AppText> : null}
+          <Button title={t('profileSetup.finish')} onPress={onFinish} loading={busy} disabled={!ready} />
+        </>
+      }
     >
       <TextField
         label={t('profileSetup.displayName')}
         value={displayName}
-        onChangeText={setDisplayName}
+        onChangeText={(v) => set({ displayName: v })}
+        error={name && !nameOk ? t('profileSetup.nameInvalid') : null}
         maxLength={40}
-        autoFocus
-        autoComplete="name"
-        textContentType="name"
+        autoComplete="given-name"
+        textContentType="givenName"
         returnKeyType="next"
         onSubmitEditing={() => second.current?.focus()}
       />
@@ -68,13 +118,24 @@ export default function NameScreen() {
         ref={second}
         label={t('profileSetup.username')}
         value={username}
-        onChangeText={(v) => setUsername(v.toLowerCase().replace(/\s/g, ''))}
+        onChangeText={(v) => set({ username: v.toLowerCase().replace(/\s/g, '') })}
         autoCapitalize="none"
         autoCorrect={false}
         maxLength={20}
         hint={known ? t('profileSetup.usernameFree') : t('profileSetup.usernameHint')}
         error={error}
       />
+      <Checkbox checked={accepted} onChange={setAccepted} accessibilityLabel={t('profileSetup.termsA11y')}>
+        <AppText variant="secondary">
+          {t('profileSetup.termsBefore')}{link(t('profileSetup.terms'), links.terms)}{t('profileSetup.termsMiddle')}
+          {link(t('profileSetup.privacy'), links.privacy)}{t('profileSetup.termsAfter')}
+        </AppText>
+      </Checkbox>
     </OnboardingLayout>
   );
 }
+
+const useStyles = makeStyles((colors) => ({
+  link: { color: colors.text, textDecorationLine: 'underline' },
+  error: { color: colors.warm, textAlign: 'center' },
+}));

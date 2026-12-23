@@ -42,9 +42,20 @@
     "profile": "Profile"
   },
   "welcome": {
-    "headline": "One quest a day",
-    "text": "Every day you take a photo and a selfie to go with it. Your friends can see both for {{hours}} hours.",
-    "start": "Let's go"
+    "headline": "A quest in your city every day",
+    "text": "Pick one, go outside and take a photo. Your friends see it for {{hours}} hours.",
+    "start": "Let's go",
+    "lock": "If you like, Instagram and TikTok stay closed until you've been outside.",
+    "examples": {
+      "graz": "The four rivers",
+      "vienna": "Above the roofs of Vienna",
+      "anywhere": "Give someone a compliment"
+    },
+    "where": {
+      "graz": "Hauptplatz, Graz",
+      "vienna": "Freyung, Vienna",
+      "anywhere": "Works anywhere"
+    }
   },
   "signIn": {
     "title": "Sign in",
@@ -76,21 +87,11 @@
       "title": "What's your name?",
       "subtitle": "Friends and groups see your name. They find you by your username, which you can't change later."
     },
-    "invite": {
-      "title": "Did someone invite you?",
-      "subtitle": "With the code you are friends right away.",
-      "label": "Invite code",
-      "none": "I don't have a code"
-    },
     "reminders": {
       "title": "Do you want a reminder?",
-      "subtitle": "Once a day at 10. The app sends nothing else.",
+      "subtitle": "Once a day, as long as you haven't done a quest yet. The app sends nothing else.",
       "allow": "Yes, remind me",
       "notNow": "Not now"
-    },
-    "terms": {
-      "title": "One last thing",
-      "subtitle": "Your first quest comes right after this."
     },
     "interests": {
       "title": "What do you like?",
@@ -106,11 +107,9 @@
       "subtitle": "Obliko can lock Instagram, TikTok and other apps until you have been out.",
       "closed": "You choose which apps are closed.",
       "out": "You go out and do a quest.",
-      "open_one": "Then they open for {{count}} minute.",
-      "open_other": "Then they open for {{count}} minutes.",
-      "openZero": "They stay closed because you chose 0 minutes.",
       "yes": "Yes, lock them",
-      "no": "No, without the lock"
+      "no": "No, without the lock",
+      "open": "After that they open for a while. You choose how long on the next page."
     }
   },
   "age": {
@@ -147,11 +146,12 @@
     "termsMiddle": " and the ",
     "privacy": "privacy policy",
     "termsAfter": ".",
-    "finish": "Go to my first quest"
+    "finish": "Done",
+    "nameInvalid": "It needs at least one letter."
   },
   "blocked": {
     "title": "18+ only",
-    "text": "You're not 18 yet, so you can't use the app for now."
+    "text": "You're not 18 yet, so you can't use the app. You can delete your account here."
   },
   "tiers": {
     "easy": "Easy",
@@ -203,8 +203,6 @@
     "shutterSelfie": "Take selfie",
     "send": "Done",
     "statusLocation": "Checking your location …",
-    "statusUpload": "Uploading photos …",
-    "statusSaving": "Saving …",
     "tooFar": "You're still about {{meters}} m away.",
     "a11yBackCamera": "Camera preview, back camera",
     "a11yFrontCamera": "Camera preview, selfie camera",
@@ -214,9 +212,6 @@
     "progress": "{{step}} of 2",
     "retakePlace": "Retake place",
     "retakeSelfie": "Retake selfie",
-    "checking": "Hang on, checking that everything went through.",
-    "checkFailed": "We can't tell right now if your quest went through. Your photos are still here.",
-    "checkAgain": "Check again",
     "backToToday": "Back to Today",
     "hintStrangers": "Please don't photograph strangers.",
     "hintHome": "Take your photo"
@@ -353,7 +348,7 @@
     },
     "notifications": "Notifications",
     "reminders": "Daily reminder",
-    "remindersText": "Once a day at 10. The app sends nothing else.",
+    "remindersText": "Once a day, as long as you haven't done a quest yet. The app sends nothing else.",
     "remindersDenied": "Notifications are turned off in your phone settings.",
     "helpAndLegal": "Help and legal",
     "terms": "Terms",
@@ -379,7 +374,8 @@
     "sharePlacesText": "Your friends see roughly where you were (within 500 m), {{hours}} hours later.",
     "sharePlacesFailed": "That didn't work. Try again later.",
     "colorTitle": "App colour",
-    "weather": "Weather data from MET Norway (CC BY 4.0)"
+    "weather": "Weather data from MET Norway (CC BY 4.0)",
+    "deleteApple": "Apple will ask you to confirm it's you. That also removes the sign-in with Apple."
   },
   "notifications": {
     "channelName": "Reminders",
@@ -435,19 +431,19 @@
     "CANNOT_CHANGE_OWN_ROLE": "You can't change your own role.",
     "QUEST_NOT_FOUND": "This quest doesn't exist.",
     "LOCATION_DENIED": "Location is off for this app. You can allow it in the settings.",
-    "LOCATION_UNAVAILABLE": "Your phone can't find your location. Are location services on?",
+    "LOCATION_UNAVAILABLE": "Your phone can't find a location right now. Take a few steps outside and try again.",
     "LOCATION_INACCURATE": "GPS is still too inaccurate. It works better outside.",
     "EVENT_DATE": "That date does not work. It has to be within the next 120 days.",
     "EVENT_LIMIT": "Five of your events are still being checked. After that you can suggest more.",
     "TOO_CLOSE_TO_HOME": "You are still too close to home.",
     "DAY_FULL": "You have done two quests today. More tomorrow.",
-    "NO_SICK_DAYS_LEFT": "This only works three times a month.",
     "NO_FREE_DAYS_LEFT": "You have no days off left this week.",
     "EVENT_NOT_NOW": "This works from one hour before the event until one hour after it.",
     "GROUP_NOT_FOUND": "This group doesn't exist. Did you mistype the code?",
     "GROUP_NAME": "The name needs 2 to 40 characters.",
     "GROUP_LIMIT": "You are already in a lot of groups. Leave one first.",
-    "GROUP_FULL": "The group is full."
+    "GROUP_FULL": "The group is full.",
+    "TOO_LATE": "That quest was too long ago."
   },
   "boost": {
     "title": "{{multiplier}}× XP"
@@ -923,22 +919,6 @@
       "tomorrow": "Tomorrow"
     }
   },
-  "places": {
-    "title": "Share places with friends?",
-    "subtitle": "You can change this later in the settings.",
-    "whatTitle": "What do they see?",
-    "what": "Roughly where you were (within 500 m), on which day, and how hard the quest was.",
-    "whoTitle": "Who sees it?",
-    "who": "Your friends in the app and nobody else.",
-    "whenTitle": "From when?",
-    "when": "{{hours}} hours after the quest.",
-    "offTitle": "What if I change my mind?",
-    "off": "Turn it off and your places disappear from their map right away.",
-    "yes": "Yes, share",
-    "no": "No",
-    "note": "Even if you say no, you can see places from friends who share.",
-    "notSaved": "Your choice to share places wasn't saved. Turn it on again in the settings."
-  },
   "events": {
     "openLink": "Open website",
     "weekTitle": "This week",
@@ -956,34 +936,6 @@
     "title": "Something broke",
     "text": "Reload. If it happens again, close the app and open it again.",
     "reload": "Reload"
-  },
-  "tour": {
-    "skip": "Close the tour",
-    "done": "Let's go",
-    "again": "How the app works",
-    "stepA11y": "Page {{step}} of {{total}}",
-    "example": {
-      "quest": "Find a red door",
-      "flea": "Flea market",
-      "concert": "Concert in the park",
-      "film": "Film night"
-    },
-    "today": {
-      "title": "Today",
-      "text": "There are three quests here every day. Pick one, go out and take a photo and a selfie."
-    },
-    "feed": {
-      "title": "Feed",
-      "text": "Here you see photos from friends and your groups. They are gone after {{hours}} hours."
-    },
-    "map": {
-      "title": "Map",
-      "text": "Your photos stick where you took them. You only see friends' places if they switched on sharing, and only after {{hours}} hours."
-    },
-    "events": {
-      "title": "Events",
-      "text": "Up to five events for this week. Going there counts as a quest."
-    }
   },
   "rules": {
     "title": "Your rules",
@@ -1038,7 +990,8 @@
     "start": "Start quest",
     "decline": "Not today",
     "badWeather": "The weather is bad, so there is a quest for home today too.",
-    "sick": "A quest at home is enough today."
+    "sick": "A quest at home is enough today.",
+    "dark": "It's already dark outside. You can also do a quest at home today."
   },
   "ring": {
     "title": "Your week",
@@ -1053,8 +1006,6 @@
     "freeYes": "Take it off",
     "sick": "I'm staying home today",
     "sickOn": "You have quests for home today.",
-    "sickLeft_one": "{{count}} more time this month",
-    "sickLeft_other": "{{count}} more times this month",
     "sickAsk": "Are you staying home today?",
     "sickAskText": "Then you get quests you can do at home today.",
     "sickYes": "Yes, I'm staying home",
@@ -1063,7 +1014,10 @@
       "done": "quest done",
       "free": "day off",
       "sick": "at home"
-    }
+    },
+    "sickText": "You'll get quests for home then.",
+    "month_one": "You did a quest on {{count}} day this month.",
+    "month_other": "You did a quest on {{count}} days this month."
   },
   "time": {
     "minutes_one": "{{count}} minute",
@@ -1082,18 +1036,28 @@
   },
   "home": {
     "title": "Home",
-    "missing": "Save your home so the app knows when you are out.",
-    "text": "Tap the button while you are at home. Outdoor quests then count from {{meters}} metres away. The place stays on this phone.",
-    "saved": "Saved. Outdoor quests count from {{meters}} metres away. The place stays on this phone.",
-    "save": "I'm at home right now",
-    "move": "Move home to this place",
+    "missing": "Set where you live. Quests outside only count after that.",
+    "saved": "Saved, on this phone only. If you change it, the old home still counts until midnight.",
+    "move": "Change your home",
     "forget": "Delete home",
     "rule": "You have to be at least {{meters}} metres away from home.",
     "nearTitle": "You are still too close to home",
     "near": "Walk about {{meters}} metres further, then the quest counts.",
     "farTitle": "You are not there yet",
     "unknownTitle": "Your location is missing",
-    "again": "Check again"
+    "again": "Check again",
+    "set": "Set your home",
+    "setupTitle": "Where do you live?",
+    "setupText": "A quest outside counts when you are at least {{meters}} metres from here. The place stays on your phone, we can't see it.",
+    "pinHint": "Tap the map where you live.",
+    "pinReady": "Is the pin in the right place? You can still move the map.",
+    "confirm": "I live here",
+    "atHome": "I'm at home right now",
+    "later": "Later",
+    "mapA11y": "Map to choose your home",
+    "noLocation": "The app can't see your location. You can also tap on the map where you live.",
+    "metersTitle": "How far away do you have to be?",
+    "metersOption": "{{meters}} m"
   },
   "lock": {
     "title": "Lock apps",
@@ -1155,7 +1119,7 @@
     "title": "Who should see this?",
     "hours": "They see it for {{hours}} hours.",
     "nobody": "Only you see it.",
-    "strangers": "“{{name}}” also has people you don't know.",
+    "strangers": "There are people in “{{name}}” you don't know. They only see your photo after 3 hours.",
     "tag": "Tag friends"
   },
   "groups": {
@@ -1189,5 +1153,60 @@
     "leaveAsk": "Leave “{{name}}”?",
     "leaveText": "Your photos then disappear from the group.",
     "leaveOwner": "Your photos then disappear from the group. Whoever has been there longest takes over."
+  },
+  "outbox": {
+    "later": "We'll send the photos as soon as you're back online.",
+    "failed": "The photos for “{{quest}}” didn't arrive",
+    "drop": "Delete photos",
+    "dropAsk": "Delete the photos?",
+    "dropText": "The quest won't count any more."
+  },
+  "reminders": {
+    "a11y": "Reminder at {{hour}}:00"
+  },
+  "guide": {
+    "again": "How the app works",
+    "step": "{{step}} of {{total}}",
+    "stepA11y": "Explanation {{step}} of {{total}}",
+    "skip": "Skip",
+    "done": "Got it",
+    "quest": {
+      "title": "This is a quest",
+      "text": "A task for today, usually outside. You take a photo there and then a selfie."
+    },
+    "others": {
+      "title": "Pick one",
+      "text": "Tap another quest to open it. One a day is enough."
+    },
+    "start": {
+      "title": "Start here",
+      "text": "Tap it when you want to go. Then you'll see the way and the camera."
+    },
+    "week": {
+      "title": "Your week",
+      "text": "The circle fills up with every quest. Tap it if you want a day off or need to stay home."
+    },
+    "friends": {
+      "title": "Feed",
+      "text": "Here you see photos from friends and your groups. They disappear after {{hours}} hours."
+    },
+    "map": {
+      "title": "Map",
+      "text": "Your photos stick to the places where you took them. Friends only see your places if you turn that on."
+    },
+    "events": {
+      "title": "Events",
+      "text": "Up to five events for this week. Going to one counts as a quest."
+    },
+    "profile": {
+      "title": "Your profile",
+      "text": "Your photos, your rules and the settings are here. You can also replay this explanation there."
+    },
+    "setup": {
+      "title": "Almost done",
+      "text": "Set where you live. Then you can do your first quest.",
+      "textLock": "Set where you live and which apps should stay closed. Then you can do your first quest.",
+      "go": "Set up"
+    }
   }
 }

@@ -3,6 +3,7 @@ import { Appearance } from 'react-native';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { nextMidnight } from '@/lib/lock/plan';
 import { changeLanguage, getDeviceLanguage, type LanguageCode } from '@/i18n';
 
 export type LanguageSetting = 'system' | LanguageCode;
@@ -11,6 +12,10 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 export type HapticMode = 'strong' | 'soft' | 'off';
 
 export type HomePosition = { latitude: number; longitude: number };
+export const homeDistances = [100, 200, 300] as const;
+export type HomeMeters = (typeof homeDistances)[number];
+
+export const guideDone = 99;
 
 type SettingsState = {
   haptics: HapticMode;
@@ -18,18 +23,25 @@ type SettingsState = {
   language: LanguageSetting;
   themeMode: ThemeMode;
   remindersEnabled: boolean;
+  reminderHour: number;
+  stamps: number; // finished quests on this phone: the stamp gets shorter after the first few
   remindersAsked: boolean; // offered once, after the first quest
-  tourSeenBy: string | null; // account that has seen the tour on this phone
+  guide: Record<string, number>; // by account: the step of the explanation someone is at
   homes: Record<string, HomePosition>; // by account. Never leaves the phone.
+  oldHomes: Record<string, HomePosition & { until: number }>; // also counts until midnight after moving
+  homeMeters: HomeMeters; // how far away a quest outside has to be
   shareWithFriends: boolean; // the last choice in the photo review
   shareWithGroups: string[]; // private groups only, city groups are chosen every time
   setHome: (userId: string, home: HomePosition | null) => void;
+  setHomeMeters: (meters: HomeMeters) => void;
   setAudience: (friends: boolean, groups: string[]) => void;
   setLanguage: (language: LanguageSetting) => void;
   setThemeMode: (mode: ThemeMode) => void;
   setRemindersEnabled: (enabled: boolean) => void;
   setRemindersAsked: () => void;
-  setTourSeen: (userId: string) => void;
+  setGuide: (userId: string, step: number) => void;
+  setReminderHour: (hour: number) => void;
+  forgetUser: (userId: string) => void;
 };
 
 // Small settings saved on the phone (survive app restarts).
@@ -41,15 +53,25 @@ export const useSettingsStore = create<SettingsState>()(
       language: 'system',
       themeMode: 'dark',
       remindersEnabled: false,
+      reminderHour: 10,
+      stamps: 0,
       remindersAsked: false,
-      tourSeenBy: null,
+      guide: {},
       homes: {},
+      oldHomes: {},
+      homeMeters: 300,
       shareWithFriends: true,
       shareWithGroups: [],
-      setHome: (userId, home) => set(({ homes }) => {
-        const { [userId]: _old, ...others } = homes;
-        return { homes: home ? { ...others, [userId]: home } : others };
+      // Moving home does not open anything today: the old place counts as well until midnight.
+      setHome: (userId, home) => set(({ homes, oldHomes }) => {
+        const { [userId]: old, ...others } = homes;
+        const before = oldHomes[userId];
+        const now = Date.now();
+        const keep = before && before.until > now ? before : old ? { ...old, until: nextMidnight(now) } : undefined;
+        const { [userId]: _before, ...rest } = oldHomes;
+        return { homes: home ? { ...others, [userId]: home } : others, oldHomes: keep ? { ...rest, [userId]: keep } : rest };
       }),
+      setHomeMeters: (homeMeters) => set({ homeMeters }),
       setAudience: (shareWithFriends, shareWithGroups) => set({ shareWithFriends, shareWithGroups }),
       setLanguage: (language) => {
         set({ language });
@@ -61,12 +83,16 @@ export const useSettingsStore = create<SettingsState>()(
       },
       setRemindersEnabled: (remindersEnabled) => set({ remindersEnabled }),
       setRemindersAsked: () => set({ remindersAsked: true }),
-      setTourSeen: (tourSeenBy) => set({ tourSeenBy }),
+      setGuide: (userId, step) => set(({ guide }) => ({ guide: { ...guide, [userId]: step } })),
+      setReminderHour: (reminderHour) => set({ reminderHour }),
+      // The account is gone: so is everything this phone knew about it.
+      forgetUser: (userId) => set(({ homes: { [userId]: _h, ...homes }, oldHomes: { [userId]: _o, ...oldHomes }, guide: { [userId]: _g, ...guide } }) => (
+        { homes, oldHomes, guide, shareWithFriends: true, shareWithGroups: [] })),
     }),
     {
       name: 'quo-settings',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked, tourSeenBy: s.tourSeenBy, homes: s.homes, shareWithFriends: s.shareWithFriends, shareWithGroups: s.shareWithGroups }),
+      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked, guide: s.guide, reminderHour: s.reminderHour, stamps: s.stamps, homes: s.homes, oldHomes: s.oldHomes, homeMeters: s.homeMeters, shareWithFriends: s.shareWithFriends, shareWithGroups: s.shareWithGroups }),
       onRehydrateStorage: () => (state) => {
         if (state) {
           applyLanguage(state.language);

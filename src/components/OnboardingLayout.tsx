@@ -5,7 +5,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { type OnboardingStep, useOnboardingSteps } from '@/lib/onboardingSteps';
+import { type OnboardingStep, onboardingSteps } from '@/lib/onboardingSteps';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
@@ -26,7 +26,7 @@ export function OnboardingLayout({ step, title, subtitle, children, footer }: Pr
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
-  const { indexOf, total } = useOnboardingSteps();
+  const { indexOf, total } = onboardingSteps;
   const position = Math.max(0, indexOf(step));
   const canGoBack = position > 0 && router.canGoBack();
 

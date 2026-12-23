@@ -1,4 +1,3 @@
-import { useQueryClient } from '@tanstack/react-query';
 import { useCameraPermissions } from 'expo-camera';
 import { useForegroundPermissions } from 'expo-location';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -8,12 +7,13 @@ import { Alert, Linking, Platform, ScrollView, useWindowDimensions, View } from 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { type ChoiceQuest, completeChoice, completeEvent, fetchChoices } from '@/api/choices';
-import { deleteFiles, resizeImage, uploadJpeg } from '@/api/storage';
+import type { ChoiceQuest } from '@/api/choices';
+import { resizeImage } from '@/api/storage';
 import { AppText } from '@/components/AppText';
 import { type Audience, AudiencePicker } from '@/components/AudiencePicker';
 import { Button } from '@/components/Button';
 import { FriendTagPicker } from '@/components/FriendTagPicker';
+import { HomeSetup } from '@/components/HomeSetup';
 import { IconButton } from '@/components/IconButton';
 import { RevealMark } from '@/components/marks';
 import { PhotoPair } from '@/components/PhotoPair';
@@ -24,18 +24,19 @@ import { useFriends, useLanguage, useMyProfile } from '@/hooks/queries';
 import { useAwayCheck } from '@/hooks/useAwayCheck';
 import { cities } from '@/lib/cities';
 import { walkingRoute } from '@/lib/directions';
-import { errorMessage, getErrorCode } from '@/lib/errors';
+import { errorMessage } from '@/lib/errors';
 import { findDistrict } from '@/lib/geo';
-import { feedback } from '@/lib/haptics';
-import { HOME_RADIUS_M } from '@/lib/home';
+import { useHome } from '@/lib/home';
 import { goBack } from '@/lib/nav';
-import { queryKeys } from '@/lib/queryClient';
+import { resultOf, withVisits } from '@/lib/visit';
+import { finishVisit } from '@/store/outbox';
 import { useConfig, useFlag, useStaffRole } from '@/store/remote';
 import { useUserId } from '@/store/session';
 import { useSettingsStore } from '@/store/settings';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
 const PHOTO_MAX_WIDTH = 1080;
+const CHECK_AGAIN = 10 * 60_000; // the position may be this old when the photos are taken
 
 // A quest of today, or an event someone went to. Both end in the same two photos.
 type Task =
@@ -52,7 +53,13 @@ export default function ProofScreen() {
   const [camera, askCamera] = useCameraPermissions();
   const [position] = useForegroundPermissions();
 
-  const quest = day.data?.cards.find((c) => c.quest.id === params.id)?.quest;
+  const { home } = useHome();
+
+  // The list may change while someone is on the way. The quest they started stays.
+  const found = day.data?.cards.find((c) => c.quest.id === params.id)?.quest;
+  const [kept, setKept] = useState<ChoiceQuest>();
+  if (found && !kept) setKept(found);
+  const quest = kept ?? found;
   const task: Task | null = params.id === 'event' && params.title && params.startsAt
     ? { kind: 'event', title: params.title, description: t('events.photoText'), place: params.place ?? null, startsAt: params.startsAt, endsAt: params.endsAt ?? null }
     : quest ? { kind: 'quest', quest, title: quest.title, description: quest.description, place: quest.place ?? null } : null;
@@ -70,6 +77,15 @@ export default function ProofScreen() {
 
   const outside = task.kind === 'event' || !task.quest.indoor;
   const needsPosition = outside && !isAdmin;
+  // Without a home nobody can tell whether someone is outside.
+  if (needsPosition && !home) {
+    return (
+      <SafeAreaView style={styles.page}>
+        <TopBar />
+        <HomeSetup onDone={() => {}} />
+      </SafeAreaView>
+    );
+  }
   // Straight to the camera when there is nothing left to explain or to walk to.
   const skip = camera.granted && (!needsPosition || position.granted) && !task.place && !(task.kind === 'quest' && task.quest.latitude != null);
   if (!started && !skip) return <Intro task={task} outside={outside} onStart={() => setStarted(true)} />;
@@ -88,10 +104,22 @@ export default function ProofScreen() {
   return <ProofFlow task={task} needsPosition={needsPosition} />;
 }
 
+function TopBar() {
+  const styles = useStyles();
+  const colors = useColors();
+  const { t } = useTranslation();
+  return (
+    <View style={styles.topBar}>
+      <IconButton icon={<X size={24} color={colors.text} />} onPress={goBack} accessibilityLabel={t('common.close')} />
+    </View>
+  );
+}
+
 function Intro({ task, outside, onStart }: { task: Task; outside: boolean; onStart: () => void }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
+  const { meters } = useHome();
   const city = useMyProfile().data?.city_id;
   const [onTheWay, setOnTheWay] = useState(false);
   const exact = task.kind === 'quest' && task.quest.latitude != null && task.quest.longitude != null;
@@ -111,9 +139,7 @@ function Intro({ task, outside, onStart }: { task: Task; outside: boolean; onSta
 
   return (
     <SafeAreaView style={styles.page}>
-      <View style={styles.topBar}>
-        <IconButton icon={<X size={24} color={colors.text} />} onPress={goBack} accessibilityLabel={t('common.close')} />
-      </View>
+      <TopBar />
       <ScrollView contentContainerStyle={styles.intro}>
         <RevealMark size={40} />
         <AppText variant="title" style={styles.centered} accessibilityRole="header">{task.title}</AppText>
@@ -122,7 +148,7 @@ function Intro({ task, outside, onStart }: { task: Task; outside: boolean; onSta
           <AppText variant="secondary" style={styles.centered}>{t('proof.introPhotos')}</AppText>
           {outside ? (
             <AppText variant="secondary" style={styles.centered}>
-              {exact ? t('proof.locationNote') : t('home.rule', { meters: HOME_RADIUS_M })}
+              {exact ? t('proof.locationNote') : t('home.rule', { meters })}
             </AppText>
           ) : null}
         </View>
@@ -136,14 +162,11 @@ function Intro({ task, outside, onStart }: { task: Task; outside: boolean; onSta
   );
 }
 
-type Problem = { kind: 'stale' | 'unknown' | 'other'; message: string };
-
 function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean }) {
   const styles = useStyles();
-  const colors = useColors();
   const { t } = useTranslation();
   const { height } = useWindowDimensions();
-  const queryClient = useQueryClient();
+  const day = useChoices().data;
   const userId = useUserId();
   const cityId = useMyProfile().data?.city_id;
   const lang = useLanguage();
@@ -164,17 +187,14 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
   const [backUri, setBackUri] = useState<string | null>(null);
   const [frontUri, setFrontUri] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState<string | null>(null);
-  const [problem, setProblem] = useState<Problem | null>(null);
-  // A second tap in the same frame must not start a second upload.
+  const [problem, setProblem] = useState<string | null>(null);
+  // A second tap in the same frame must not finish the quest twice.
   const lock = useRef(false);
-  // Already uploaded photos stay after an unknown result: a retry does not upload twice, and a
-  // quest that did arrive keeps its photos.
-  const uploaded = useRef<{ back: string; front: string } | null>(null);
 
   function onPhoto(uri: string) {
     setProblem(null);
-    uploaded.current = null;
+    // Checked long ago: look again, so nobody takes the photos back at home.
+    if (needsPosition && away.status === 'ok' && Date.now() - away.at > CHECK_AGAIN) again();
     if (step === 'back') {
       setBackUri(uri);
       setStep(frontUri ? 'review' : 'front');
@@ -184,92 +204,43 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
     }
   }
 
-  function refresh() {
-    for (const key of ['choices', 'feed', 'photoMap', 'myPhotos', 'groups', 'progress', 'profile', 'friends', 'invite', 'notifications']) {
-      void queryClient.invalidateQueries({ queryKey: [key] });
-    }
-  }
-
-  // Did it arrive although no answer came back? true / false / null (cannot tell).
-  async function arrived(before: number): Promise<boolean | null> {
-    try {
-      const fresh = await queryClient.fetchQuery({ queryKey: queryKeys.choices(lang), queryFn: () => fetchChoices(lang, null), staleTime: 0 });
-      return task.kind === 'quest' ? !!fresh.cards.find((c) => c.quest.id === task.quest.id)?.done : fresh.done > before;
-    } catch {
-      return null;
-    }
-  }
-
+  // Counts at once. The photos follow on their own, also when there is no internet right now.
   async function onSubmit() {
     if (lock.current || !userId || !backUri || !frontUri || away.status !== 'ok') return;
     lock.current = true;
     setSubmitting(true);
     setProblem(null);
-    const before = queryClient.getQueryData<{ done: number }>(queryKeys.choices(lang))?.done ?? 0;
-    let saving = false;
     try {
-      if (!uploaded.current) {
-        setStatus(t('proof.statusUpload'));
-        const [backSmall, frontSmall] = await Promise.all([resizeImage(backUri, PHOTO_MAX_WIDTH), resizeImage(frontUri, PHOTO_MAX_WIDTH / 2)]);
-        const back = await uploadJpeg('proofs', userId, backSmall);
-        const front = await uploadJpeg('proofs', userId, frontSmall).catch((e) => {
-          deleteFiles('proofs', [back]).catch(() => {});
-          throw e;
-        });
-        uploaded.current = { back, front };
-      }
-      setStatus(t('proof.statusSaving'));
-      saving = true;
+      const [back, front] = await Promise.all([resizeImage(backUri, PHOTO_MAX_WIDTH), resizeImage(frontUri, PHOTO_MAX_WIDTH / 2)]);
       const known = groups.map((g) => g.id);
       const chosen = { friends: audience.friends, groups: audience.groups.filter((id) => known.includes(id)) };
       const here = away.location;
-      const proof = {
-        photoBackPath: uploaded.current.back,
-        photoFrontPath: uploaded.current.front,
-        latitude: here?.latitude ?? null,
-        longitude: here?.longitude ?? null,
-        districtId: here && cityId ? findDistrict(cityId, here.latitude, here.longitude) : null,
-        away: needsPosition,
-        audience: chosen,
-        lang,
-      };
-      const result = task.kind === 'quest'
-        ? await completeChoice(task.quest.id, here?.accuracy ?? null, tagged, proof)
-        : await completeEvent(task, proof);
-      uploaded.current = null;
+      const visit = await finishVisit(userId, {
+        questId: task.kind === 'quest' ? task.quest.id : null,
+        event: task.kind === 'event' ? { startsAt: task.startsAt, endsAt: task.endsAt } : null,
+        title: task.title,
+        minutes: day?.rules.minutes ?? 0,
+        accuracy: here?.accuracy ?? null,
+        tagged,
+        proof: {
+          latitude: here?.latitude ?? null,
+          longitude: here?.longitude ?? null,
+          districtId: here && cityId ? findDistrict(cityId, here.latitude, here.longitude) : null,
+          away: needsPosition,
+          audience: chosen,
+          lang,
+        },
+        back,
+        front,
+      });
       // Groups with strangers are never chosen again on their own.
       useSettingsStore.getState().setAudience(chosen.friends, chosen.groups.filter((id) => groups.find((g) => g.id === id)?.kind === 'private'));
-      refresh();
-      router.replace({ pathname: '/quest/success', params: { result: JSON.stringify(result), photo: backUri } });
+      const result = resultOf(visit, day && withVisits(day, [visit]));
+      router.replace({ pathname: '/quest/success', params: { id: visit.id, result: JSON.stringify(result), photo: backUri } });
     } catch (e) {
-      const code = getErrorCode(e);
-      if (saving && (code === 'NETWORK' || code === null)) {
-        // No answer from the server: find out what happened before saying anything.
-        setStatus(t('proof.checking'));
-        const there = await arrived(before);
-        if (there) {
-          feedback('success');
-          uploaded.current = null;
-          refresh();
-          router.dismissAll();
-          return;
-        }
-        if (there === null) {
-          setProblem({ kind: 'unknown', message: t('proof.checkFailed') });
-          return;
-        }
-      }
-      if (uploaded.current && code !== 'NETWORK') {
-        deleteFiles('proofs', [uploaded.current.back, uploaded.current.front]).catch(() => {});
-        uploaded.current = null;
-      }
-      const stale = code === 'ALREADY_COMPLETED' || code === 'QUEST_NOT_ASSIGNED' || code === 'DAY_FULL' || code === 'EVENT_NOT_NOW';
-      if (stale) refresh();
-      setProblem({ kind: stale ? 'stale' : 'other', message: errorMessage(e) });
-    } finally {
+      setProblem(errorMessage(e));
       lock.current = false;
       setSubmitting(false);
-      setStatus(null);
     }
   }
 
@@ -298,9 +269,9 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
         title={task.title}
         hint={t(front ? 'proof.hintSelfie' : task.kind === 'quest' && task.quest.indoor ? 'proof.hintHome' : 'proof.hintPlace')}
         note={front || (task.kind === 'quest' && task.quest.indoor) ? undefined : t('proof.hintStrangers')}
-        problem={problem?.message}
+        problem={problem ?? undefined}
         onPhoto={onPhoto}
-        onError={(e) => setProblem({ kind: 'other', message: errorMessage(e) })}
+        onError={(e) => setProblem(errorMessage(e))}
         onClose={goBack}
       />
     );
@@ -309,9 +280,7 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
   const retake = (which: 'back' | 'front') => { setProblem(null); setStep(which); };
   return (
     <SafeAreaView style={styles.page}>
-      <View style={styles.topBar}>
-        <IconButton icon={<X size={24} color={colors.text} />} onPress={goBack} accessibilityLabel={t('common.close')} />
-      </View>
+      <TopBar />
       <ScrollView contentContainerStyle={styles.review} keyboardShouldPersistTaps="handled">
         <AppText variant="heading" style={styles.centered} accessibilityRole="header">{task.title}</AppText>
         <View style={{ alignSelf: 'center', width: '100%', maxWidth: Math.max(184, (height - 500) * 0.8) }}>
@@ -328,12 +297,9 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
         ) : null}
       </ScrollView>
       <View style={[styles.footer, styles.line]}>
-        {problem ? <AppText variant="bodyStrong" accessibilityLiveRegion="assertive">{problem.message}</AppText> : null}
-        {status ? <AppText variant="secondary" accessibilityLiveRegion="polite">{status}</AppText> : null}
-        {problem?.kind === 'stale' ? <Button title={t('proof.backToToday')} onPress={() => router.dismissAll()} /> : (
-          <Button title={t(problem?.kind === 'unknown' ? 'proof.checkAgain' : away.status === 'checking' ? 'proof.statusLocation' : 'proof.send')}
-            onPress={onSubmit} loading={submitting} disabled={away.status !== 'ok'} />
-        )}
+        {problem ? <AppText variant="bodyStrong" accessibilityLiveRegion="assertive">{problem}</AppText> : null}
+        <Button title={t(away.status === 'checking' ? 'proof.statusLocation' : 'proof.send')}
+          onPress={onSubmit} loading={submitting} disabled={away.status !== 'ok'} />
       </View>
     </SafeAreaView>
   );

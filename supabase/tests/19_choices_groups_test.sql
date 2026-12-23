@@ -2,6 +2,14 @@
 \set ON_ERROR_STOP 1
 reset role;
 select private.tag_quests(); -- the seed quests come after the migrations here
+do $$ begin
+  assert private.is_dark('vienna', '2026-12-23 17:00+01') and not private.is_dark('vienna', '2026-12-23 15:30+01');
+  assert private.is_dark('graz', '2026-06-21 22:00+02') and not private.is_dark('graz', '2026-06-21 20:30+02');
+  assert private.is_dark('graz', '2026-06-21 03:00+02') and not private.is_dark('graz', '2026-06-21 05:30+02');
+end $$;
+-- From here on the tests decide themselves whether it is dark.
+create or replace function private.is_dark(p_city text, p_at timestamptz default now()) returns boolean
+language sql stable set search_path = '' as $$ select coalesce(current_setting('t.dark', true), '') = 'yes' $$;
 
 insert into auth.users (id, email)
 select ('9c000000-0000-0000-0000-00000000000' || n)::uuid, 'c' || n || '@test.local' from generate_series(1, 5) n;
@@ -43,7 +51,7 @@ do $$
 declare r jsonb;
 begin
   r := public.get_my_rules();
-  assert (r ->> 'minutes')::int = 30 and (r ->> 'weekly_goal')::int = 5 and (r ->> 'openness')::int = 2, r::text;
+  assert (r ->> 'minutes')::int = 30 and (r ->> 'weekly_goal')::int = 3 and (r ->> 'openness')::int = 2, r::text;
   r := public.set_my_rules(p_minutes => 45, p_weekly_goal => 4, p_interests => array['nature', 'music', 'nature']);
   assert (r ->> 'minutes')::int = 45 and r -> 'interests' = '["music", "nature"]', r::text;
   r := public.set_my_rules(p_openness => 3);
@@ -168,6 +176,22 @@ begin
   assert (public.get_today('de') -> 'main') is not null;
 end $$;
 
+-- Strangers in a city group see a photo three hours later.
+do $$
+declare city uuid := (select v from ids where k = 'city'); post uuid := (select v from ids where k = 'post');
+begin
+  perform pg_temp.act_as(3);
+  assert (select count(*) from public.get_group_feed(city)) = 0;
+  assert not private.can_view_proof(pg_temp.pic(1,'b',1)) and not private.can_view_completion(post);
+  perform pg_temp.fails(format('select public.get_completion(%L)', post), 'NOT_FOUND');
+  perform pg_temp.act_as(1);
+  assert (select count(*) from public.get_group_feed(city)) = 1, 'one sees the own photo at once';
+  perform set_config('t.post', post::text, false);
+end $$;
+reset role;
+update public.quest_completions set created_at = now() - interval '3 hours 1 minute' where id = current_setting('t.post')::uuid;
+set role authenticated;
+
 -- Who sees what
 do $$
 declare city uuid := (select v from ids where k = 'city'); priv uuid := (select v from ids where k = 'private');
@@ -203,7 +227,6 @@ begin
   assert (select count(*) from public.get_group_feed(priv)) = 1;
   perform public.block_user('9c000000-0000-0000-0000-000000000001');
   assert (select count(*) from public.get_group_feed(priv)) = 0 and not private.can_view_proof(pg_temp.pic(1,'b',2));
-  delete from public.blocks where blocker_id = '9c000000-0000-0000-0000-000000000003';
 end $$;
 reset role;
 delete from public.blocks where blocker_id = '9c000000-0000-0000-0000-000000000003';
@@ -237,26 +260,24 @@ begin
   c := public.get_choices('de', true);
   assert (pg_temp.card(c, 'home') ->> 'indoor')::boolean and jsonb_array_length(c -> 'cards') = 4, 'one for bad weather';
   c := public.set_sick_day('de');
-  assert jsonb_array_length(c -> 'cards') = 3 and (c ->> 'sick_left')::int = 2
+  assert jsonb_array_length(c -> 'cards') = 3
     and not exists (select 1 from jsonb_array_elements(c -> 'cards') x where x ->> 'kind' <> 'home'), c::text;
-  assert (public.set_sick_day('de') ->> 'sick_left')::int = 2, 'twice a day counts once';
+  assert (public.set_sick_day('de') ->> 'sick')::boolean, 'twice changes nothing';
   q := pg_temp.card(c, 'home') ->> 'id';
   r := public.complete_choice(q, pg_temp.pic(4,'b',1), pg_temp.pic(4,'f',1), 47.07, 15.44, 10);
   assert not (r ->> 'on_map')::boolean and (r -> 'time' ->> 'minutes')::int = 30, 'home needs no way out and shows no home on the map';
   perform pg_temp.act_as(5);
   c := public.take_free_day('de');
-  assert (c ->> 'free_day')::boolean and (c ->> 'free_left')::int = 1 and c -> 'time' -> 0 ->> 'source' = 'free';
+  assert (c ->> 'free_day')::boolean and (c ->> 'free_left')::int = 3 and c -> 'time' -> 0 ->> 'source' = 'free';
   assert jsonb_array_length(public.take_free_day('de') -> 'time') = 1, 'only once a day';
 end $$;
 reset role;
 insert into public.daily_choices (user_id, quest_date, city_id, sick)
-select '9c000000-0000-0000-0000-000000000005', date_trunc('month', private.today())::date + n, 'graz', true
-from generate_series(0, 3) n where date_trunc('month', private.today())::date + n <> private.today() limit 3
-on conflict do nothing;
+select '9c000000-0000-0000-0000-000000000005', private.today() - n, 'graz', true from generate_series(1, 9) n;
 set role authenticated;
 do $$ begin
   perform pg_temp.act_as(5);
-  perform pg_temp.fails('select public.set_sick_day()', 'NO_SICK_DAYS_LEFT');
+  assert (public.set_sick_day() ->> 'sick')::boolean, 'as often as someone needs it';
 end $$;
 
 -- Events

@@ -2,6 +2,8 @@ import * as Location from 'expo-location';
 
 import { AppError } from './errors';
 
+const WAIT_MS = 12_000; // underground there may never be an answer
+
 export type CheckInLocation = { latitude: number; longitude: number; accuracy: number | null };
 
 // Gets the current position ONCE for the check-in. We never track the user.
@@ -16,9 +18,11 @@ export async function getCheckInLocation(required: boolean): Promise<CheckInLoca
   }
 
   try {
-    const position = await Location.getCurrentPositionAsync({
-      accuracy: Location.Accuracy.High,
-    });
+    const position = await Promise.race([
+      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High }),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), WAIT_MS)),
+    ]) ?? (await Location.getLastKnownPositionAsync({ maxAge: 2 * 60_000, requiredAccuracy: 100 }));
+    if (!position) throw new AppError('LOCATION_UNAVAILABLE');
     // Android tells us when a fake-GPS app is used.
     if (position.mocked) throw new AppError('MOCK_LOCATION');
     return {

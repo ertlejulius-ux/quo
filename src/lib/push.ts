@@ -6,6 +6,8 @@ import * as WebBrowser from 'expo-web-browser';
 import { unregisterPushToken } from '@/api/growth';
 import type { AppNotification, NotificationType } from '@/api/types';
 
+import { inAppHref, TODAY } from './nav';
+
 // The app sends one local reminder a day and nothing else (src/lib/notifications.ts).
 // Older versions signed the phone up for push messages. This signs it off again.
 
@@ -50,9 +52,7 @@ export function openNotificationTarget(n: NotificationTarget | AppNotification) 
     WebBrowser.openBrowserAsync(target).catch(() => {});
     return;
   }
-  if (typeof target === 'string' && target.startsWith('tagesquest://')) {
-    router.push(target.replace('tagesquest://', '/') as Href);
-    return;
-  }
-  router.push(target as Href);
+  const href = typeof target === 'string' ? inAppHref(target) : target;
+  if (href === TODAY) router.navigate(href);
+  else router.push(href);
 }

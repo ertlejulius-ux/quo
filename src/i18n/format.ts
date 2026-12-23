@@ -1,14 +1,17 @@
 import i18n from './index';
 
+// German here is Austrian German: "Jänner".
+const locale = () => (i18n.language.startsWith('de') ? 'de-AT' : i18n.language);
+
 // Formats dates and numbers in the user's language,
 // e.g. de: "17. Dezember 2026", "1.250" / en: "December 17, 2026", "1,250".
 
 export function formatDate(date: Date, options: Intl.DateTimeFormatOptions = { dateStyle: 'long' }) {
-  return new Intl.DateTimeFormat(i18n.language, { timeZone: 'Europe/Vienna', ...options }).format(date);
+  return new Intl.DateTimeFormat(locale(), { timeZone: 'Europe/Vienna', ...options }).format(date);
 }
 
 export function formatNumber(value: number, options?: Intl.NumberFormatOptions) {
-  return new Intl.NumberFormat(i18n.language, options).format(value);
+  return new Intl.NumberFormat(locale(), options).format(value);
 }
 
 // "14:05" for today, "gestern 14:05" / "yesterday 2:05 PM", else "12. Dez." / "Dec 12".

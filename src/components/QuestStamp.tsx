@@ -9,7 +9,8 @@ import { useColors } from '@/theme';
 export const StampIcons = [Check, Star, Zap, Compass, Crown];
 
 // One timeline for the seal, its impression and the final ring.
-export function QuestStamp({ level = false }: { level?: boolean }) {
+// `short`: after the first few it only pops up, without the wait.
+export function QuestStamp({ level = false, short = false }: { level?: boolean; short?: boolean }) {
   const colors = useColors();
   const Icon = StampIcons[usePersonal('stamp')] ?? Check;
   const [time] = useState(() => new Animated.Value(0));
@@ -32,19 +33,20 @@ export function QuestStamp({ level = false }: { level?: boolean }) {
     const timer = setTimeout(async () => {
       const reduced = await AccessibilityInfo.isReduceMotionEnabled().catch(() => true);
       if (cancelled || AppState.currentState !== 'active') return;
-      feedback(level ? 'level' : 'quest');
+      feedback(level ? 'level' : short ? 'success' : 'quest');
       if (reduced) time.setValue(finish);
+      else if (short) Animated.timing(time, { toValue: finish, duration: 260, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
       else Animated.timing(time, {
         toValue: finish, duration: finish, easing: Easing.linear, useNativeDriver: true,
       }).start();
-    }, 160);
+    }, short ? 60 : 160);
     return () => {
       clearTimeout(timer);
       motion.remove();
       state.remove();
       stop();
     };
-  }, [level, time, finish]);
+  }, [level, short, time, finish]);
 
   const at = (inputRange: number[], outputRange: number[]) =>
     time.interpolate({ inputRange, outputRange, extrapolate: 'clamp' });

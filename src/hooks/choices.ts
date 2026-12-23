@@ -1,12 +1,16 @@
 import { type QueryClient, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback } from 'react';
 import { Alert } from 'react-native';
 
 import { type Choices, fetchChoices, fetchPhotoMap, fetchRules, type Rules, saveRules, sendNearbyPosition } from '@/api/choices';
 import { fetchGroup, fetchGroupFeed, fetchGroups } from '@/api/groups';
-import { errorMessage } from '@/lib/errors';
+import { errorMessage, getErrorCode } from '@/lib/errors';
+import { lastDay, rememberDay } from '@/lib/lastDay';
 import { getRoughLocation } from '@/lib/location';
 import { queryKeys } from '@/lib/queryClient';
+import { withVisits } from '@/lib/visit';
 import { badWeatherIn } from '@/lib/weather';
+import { useOutbox } from '@/store/outbox';
 import { useUserId } from '@/store/session';
 
 import { useLanguage, useMyProfile } from './queries';
@@ -36,14 +40,28 @@ const within = <T,>(work: Promise<T>, ms: number) =>
 export function useChoices() {
   const lang = useLanguage();
   const client = useQueryClient();
+  const user = useUserId();
   const city = useMyProfile().data?.city_id;
+  // Quests whose photos are still on the way count already.
+  const waiting = useOutbox((s) => s.waiting);
+  const select = useCallback((data: Choices) => withVisits(data, waiting.filter((w) => w.userId === user)), [waiting, user]);
   return useQuery({
     queryKey: queryKeys.choices(lang),
     enabled: !!city,
+    select,
     queryFn: async () => {
       // Weather and position may take a moment. The quests do not wait longer than that.
       const [bad] = await Promise.all([badWeatherIn(city), within(shareNearby(client), 3000)]);
-      return fetchChoices(lang, bad);
+      try {
+        const data = await fetchChoices(lang, bad);
+        void rememberDay(user, lang, data);
+        return data;
+      } catch (e) {
+        // Opened underground: today's list from before is better than an error page.
+        const known = getErrorCode(e) === 'NETWORK' ? await lastDay(user, lang) : null;
+        if (known) return known;
+        throw e;
+      }
     },
   });
 }

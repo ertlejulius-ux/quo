@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useSignedUrl } from '@/hooks/queries';
 import { formatDate } from '@/i18n/format';
+import { TODAY } from '@/lib/nav';
 import { posterText } from '@/lib/tierColors';
 import { makeStyles, radius, spacing, useColors } from '@/theme';
 
@@ -29,7 +30,7 @@ export function PhotoDay({ day, photo, caption, open = false }: Props) {
   const short = caption === 'weekday' ? formatDate(date, { weekday: 'short' }).replace('.', '') : formatDate(date, { day: 'numeric', month: 'short' });
   const onPress = photo
     ? () => router.push({ pathname: '/completion/[id]', params: { id: photo.id } })
-    : open ? () => router.navigate('/') : undefined;
+    : open ? () => router.navigate(TODAY) : undefined;
   return (
     <Pressable
       disabled={!onPress}

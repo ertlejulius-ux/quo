@@ -1,12 +1,15 @@
-import { type Href, router, usePathname } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Animated, useWindowDimensions } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
+
+import { useReducedMotion } from 'react-native-reanimated';
 
 import { useEventsTab } from '@/hooks/useEventsTab';
 
 import { nativeGlass } from './glass';
 import { feedback } from './haptics';
+import { inAppHref } from './nav';
 import { swipeEnded, swipeStarted } from './swipeGuard';
 
 // Left to right, as in the tab bar.
@@ -19,6 +22,7 @@ export function useTabSwipe(allowed = true) {
   const pathname = usePathname();
   const showEvents = useEventsTab();
   const { width } = useWindowDimensions();
+  const calm = useReducedMotion();
   const [x] = useState(() => new Animated.Value(0));
 
   const gesture = useMemo(() => {
@@ -33,6 +37,7 @@ export function useTabSwipe(allowed = true) {
       .onStart(swipeStarted)
       .onFinalize(swipeEnded)
       .onUpdate((e) => {
+        if (calm) return;
         // Resistance at the outer ends, where there is no next tab.
         x.setValue(e.translationX * (target(e.translationX) ? 0.4 : 0.08));
       })
@@ -41,16 +46,17 @@ export function useTabSwipe(allowed = true) {
         const far = Math.abs(e.translationX) > 70 || Math.abs(e.velocityX) > 550;
         if (next && far) {
           feedback('tick');
+          if (calm) return router.navigate(inAppHref(next));
           Animated.timing(x, { toValue: (e.translationX < 0 ? -1 : 1) * width * 0.3, duration: 110, useNativeDriver: true })
             .start(() => {
-              router.navigate(next as Href);
+              router.navigate(inAppHref(next));
               x.setValue(0);
             });
         } else {
           Animated.spring(x, { toValue: 0, friction: 7, tension: 90, useNativeDriver: true }).start();
         }
       });
-  }, [allowed, pathname, showEvents, width, x]);
+  }, [allowed, calm, pathname, showEvents, width, x]);
 
   const style = {
     transform: [{ translateX: x }],

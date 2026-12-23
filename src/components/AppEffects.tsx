@@ -9,6 +9,7 @@ import { useLockSync } from '@/hooks/useLock';
 import { getErrorCode } from '@/lib/errors';
 import { openNotificationTarget, unregisterForPush } from '@/lib/push';
 import { useInviteStore } from '@/store/invite';
+import { cleanLoosePhotos, sendWaiting } from '@/store/outbox';
 import { useFlag } from '@/store/remote';
 
 // Background jobs that run while the main app is open (logged in + onboarded):
@@ -33,6 +34,13 @@ export function AppEffects() {
     });
     return () => sub.remove();
   }, [queryClient]);
+
+  // Photos that could not be sent yet.
+  useEffect(() => {
+    void sendWaiting(true).then(cleanLoosePhotos).catch(() => {});
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') void sendWaiting(true); });
+    return () => sub.remove();
+  }, []);
 
   // Phones that were signed up by an older version.
   useEffect(() => { unregisterForPush().catch(() => {}); }, []);

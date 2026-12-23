@@ -8,14 +8,16 @@ import { CalendarDays, Map, House, PanelsTopLeft } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Keyboard, PanResponder, Platform, useWindowDimensions, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
+import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
+import { Guide, useGuiding } from '@/components/Guide';
 import { useEventsTab } from '@/hooks/useEventsTab';
-import { useTour } from '@/hooks/useTour';
 import { useTravelCity } from '@/hooks/useTravelCity';
 import { swipeEnded, swipeStarted } from '@/lib/swipeGuard';
+import { type GuideId, guideRef, setGuideBox } from '@/store/guide';
 import { useColors } from '@/theme';
 
 // Left to right: Today, feed, map, events. The quest comes first, then the photos of it, then
@@ -38,6 +40,7 @@ type BarProps = {
 function PillBar({ state, descriptors, emitter, navigateToTab, position, sidebar }: BarProps & { sidebar?: boolean }) {
   const colors = useColors();
   const glass = useGlassEnabled();
+  const calm = useReducedMotion();
   const insets = useSafeAreaInsets();
   const [width, setWidth] = useState(0);
   const [left, setLeft] = useState(0);
@@ -60,10 +63,10 @@ function PillBar({ state, descriptors, emitter, navigateToTab, position, sidebar
 
   useEffect(() => {
     if (position) return;
-    const animation = Animated.timing(still, { toValue: current, duration: 185, useNativeDriver: true });
+    const animation = Animated.timing(still, { toValue: current, duration: calm ? 0 : 185, useNativeDriver: true });
     animation.start();
     return () => animation.stop();
-  }, [current, position, still]);
+  }, [calm, current, position, still]);
 
   function select(index: number) {
     const target = state.routes[Math.min(count - 1, Math.max(0, index))];
@@ -99,7 +102,7 @@ function PillBar({ state, descriptors, emitter, navigateToTab, position, sidebar
         const selected = i === current;
         const color = selected ? colors.onDeep : colors.text;
         return (
-          <Pressable key={route.key} accessibilityRole="tab" accessibilityState={{ selected }}
+          <Pressable key={route.key} ref={route.name === 'index' ? undefined : guideRef(route.name as GuideId)} accessibilityRole="tab" accessibilityState={{ selected }}
             onPress={() => select(i)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14,
               borderRadius: 28, backgroundColor: selected ? colors.brand : 'transparent' }}>
             <Icon size={20} color={color} />
@@ -140,7 +143,7 @@ function PillBar({ state, descriptors, emitter, navigateToTab, position, sidebar
           {state.routes.map((route, i) => {
             const Icon = icons[route.name as keyof typeof icons];
             return (
-              <Pressable key={route.key} accessibilityRole="tab"
+              <Pressable key={route.key} ref={route.name === 'index' ? undefined : guideRef(route.name as GuideId)} accessibilityRole="tab"
                 accessibilityLabel={descriptors[route.key].options.title}
                 accessibilityState={{ selected: current === i }}
                 onPress={() => select(i)}
@@ -154,6 +157,21 @@ function PillBar({ state, descriptors, emitter, navigateToTab, position, sidebar
       </View>
     </View>
   );
+}
+
+// Apple does not tell where the buttons of its tab bar are. They share the floating bar
+// evenly, so the guide can work it out closely enough for a circle around the icon.
+function useAppleBarPlaces(showEvents: boolean) {
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  useEffect(() => {
+    if (!nativeGlass) return;
+    const tabs: (GuideId | null)[] = [null, 'friends', 'map', ...(showEvents ? ['events' as const] : [])];
+    const cell = Math.min(92, (width - 50) / tabs.length);
+    tabs.forEach((id, i) => {
+      if (id) setGuideBox(id, { x: width / 2 + (i + 0.5 - tabs.length / 2) * cell - 26, y: height - (insets.bottom ? 52 : 40) - 22, width: 52, height: 44 });
+    });
+  }, [width, height, insets.bottom, showEvents]);
 }
 
 function TabNavigator({ showEvents }: { showEvents: boolean }) {
@@ -226,7 +244,16 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
 
 export default function TabsLayout() {
   useTravelCity();
-  useTour();
-  return <TabNavigator showEvents={useEventsTab()} />;
+  const showEvents = useEventsTab();
+  const guiding = useGuiding();
+  useAppleBarPlaces(showEvents);
+  return (
+    <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 }} importantForAccessibility={guiding ? 'no-hide-descendants' : 'auto'}>
+        <TabNavigator showEvents={showEvents} />
+      </View>
+      <Guide />
+    </View>
+  );
 }
 

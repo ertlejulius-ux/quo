@@ -42,9 +42,20 @@
     "profile": "Profil"
   },
   "welcome": {
-    "headline": "Jeden Tag eine Quest",
-    "text": "Du machst jeden Tag ein Foto und ein Selfie dazu. Deine Freunde sehen beides {{hours}} Stunden lang.",
-    "start": "Los geht's"
+    "headline": "Jeden Tag eine Quest in deiner Stadt",
+    "text": "Such dir eine aus, geh raus und mach ein Foto. Deine Freunde sehen es {{hours}} Stunden lang.",
+    "start": "Los geht's",
+    "lock": "Wenn du willst, bleiben Instagram und TikTok zu, bis du draußen warst.",
+    "examples": {
+      "graz": "Die vier Flüsse",
+      "vienna": "Über den Dächern Wiens",
+      "anywhere": "Mach jemandem ein Kompliment"
+    },
+    "where": {
+      "graz": "Hauptplatz, Graz",
+      "vienna": "Freyung, Wien",
+      "anywhere": "Geht überall"
+    }
   },
   "signIn": {
     "title": "Anmelden",
@@ -76,21 +87,11 @@
       "title": "Wie heißt du?",
       "subtitle": "Deinen Namen sehen Freunde und Gruppen. Über den Benutzernamen finden sie dich, den kannst du später nicht ändern."
     },
-    "invite": {
-      "title": "Hat dich jemand eingeladen?",
-      "subtitle": "Mit dem Code seid ihr gleich befreundet.",
-      "label": "Einladungscode",
-      "none": "Ich habe keinen Code"
-    },
     "reminders": {
       "title": "Willst du eine Erinnerung?",
-      "subtitle": "Einmal am Tag um 10 Uhr. Mehr schickt die App nicht.",
+      "subtitle": "Einmal am Tag, solange du noch keine Quest gemacht hast. Mehr schickt die App nicht.",
       "allow": "Ja, erinner mich",
       "notNow": "Nicht jetzt"
-    },
-    "terms": {
-      "title": "Noch kurz zustimmen",
-      "subtitle": "Danach kommt deine erste Quest."
     },
     "interests": {
       "title": "Was magst du?",
@@ -106,11 +107,9 @@
       "subtitle": "Obliko kann Instagram, TikTok und andere Apps sperren, bis du draußen warst.",
       "closed": "Du suchst aus, welche Apps zu sind.",
       "out": "Du gehst raus und machst eine Quest.",
-      "open_one": "Dann sind sie {{count}} Minute offen.",
-      "open_other": "Dann sind sie {{count}} Minuten offen.",
-      "openZero": "Sie bleiben zu, weil du 0 Minuten eingestellt hast.",
       "yes": "Ja, sperr sie",
-      "no": "Nein, ohne Sperre"
+      "no": "Nein, ohne Sperre",
+      "open": "Danach sind sie eine Zeit lang offen. Wie lang, stellst du gleich ein."
     }
   },
   "age": {
@@ -147,11 +146,12 @@
     "termsMiddle": " und der ",
     "privacy": "Datenschutzerklärung",
     "termsAfter": " zu.",
-    "finish": "Zur ersten Quest"
+    "finish": "Fertig",
+    "nameInvalid": "Da fehlt noch ein Buchstabe."
   },
   "blocked": {
     "title": "Erst ab 18",
-    "text": "Du bist noch keine 18, deshalb kannst du die App noch nicht benutzen."
+    "text": "Du bist noch keine 18, deshalb kannst du die App noch nicht benutzen. Du kannst dein Konto hier löschen."
   },
   "tiers": {
     "easy": "Leicht",
@@ -203,8 +203,6 @@
     "shutterSelfie": "Selfie aufnehmen",
     "send": "Fertig",
     "statusLocation": "Standort wird geprüft …",
-    "statusUpload": "Fotos werden hochgeladen …",
-    "statusSaving": "Wird gespeichert …",
     "tooFar": "Du bist noch etwa {{meters}} m weg.",
     "a11yBackCamera": "Kamera-Vorschau, Rückkamera",
     "a11yFrontCamera": "Kamera-Vorschau, Selfie-Kamera",
@@ -214,9 +212,6 @@
     "progress": "{{step}} von 2",
     "retakePlace": "Ortsfoto neu",
     "retakeSelfie": "Selfie neu",
-    "checking": "Kurz warten, wir schauen, ob alles angekommen ist.",
-    "checkFailed": "Wir wissen gerade nicht, ob deine Quest angekommen ist. Deine Fotos sind noch da.",
-    "checkAgain": "Nochmal schauen",
     "backToToday": "Zurück zu Heute",
     "hintStrangers": "Bitte keine fremden Leute fotografieren.",
     "hintHome": "Mach dein Foto"
@@ -353,7 +348,7 @@
     },
     "notifications": "Benachrichtigungen",
     "reminders": "Tägliche Erinnerung",
-    "remindersText": "Einmal am Tag um 10 Uhr. Mehr schickt die App nicht.",
+    "remindersText": "Einmal am Tag, solange du noch keine Quest gemacht hast. Mehr schickt die App nicht.",
     "remindersDenied": "Du hast Mitteilungen in den Handy-Einstellungen ausgeschaltet.",
     "helpAndLegal": "Hilfe und Rechtliches",
     "terms": "AGB",
@@ -379,7 +374,8 @@
     "sharePlacesText": "Deine Freunde sehen {{hours}} Stunden später ungefähr, wo du warst (auf 500 m genau).",
     "sharePlacesFailed": "Hat nicht geklappt. Versuch es später nochmal.",
     "colorTitle": "Farbe der App",
-    "weather": "Wetterdaten von MET Norway (CC BY 4.0)"
+    "weather": "Wetterdaten von MET Norway (CC BY 4.0)",
+    "deleteApple": "Apple fragt dich danach noch einmal, ob du das bist. So wird auch die Anmeldung mit Apple entfernt."
   },
   "notifications": {
     "channelName": "Erinnerungen",
@@ -435,19 +431,19 @@
     "CANNOT_CHANGE_OWN_ROLE": "Du kannst deine eigene Rolle nicht ändern.",
     "QUEST_NOT_FOUND": "Diese Quest gibt es nicht.",
     "LOCATION_DENIED": "Dein Standort ist für die App ausgeschaltet. Du kannst ihn in den Einstellungen erlauben.",
-    "LOCATION_UNAVAILABLE": "Dein Handy findet gerade keinen Standort. Sind die Ortungsdienste an?",
+    "LOCATION_UNAVAILABLE": "Dein Handy findet gerade keinen Standort. Geh ein paar Schritte ins Freie und probier es nochmal.",
     "LOCATION_INACCURATE": "Das GPS ist noch zu ungenau. Draußen geht es besser.",
     "EVENT_DATE": "Das Datum passt nicht. Es muss in den nächsten 120 Tagen liegen.",
     "EVENT_LIMIT": "Fünf Events von dir werden noch geprüft. Danach kannst du neue vorschlagen.",
     "TOO_CLOSE_TO_HOME": "Du bist noch zu nah an zu Hause.",
     "DAY_FULL": "Du hast heute schon zwei Quests gemacht. Morgen geht es weiter.",
-    "NO_SICK_DAYS_LEFT": "Das geht nur dreimal im Monat.",
     "NO_FREE_DAYS_LEFT": "Du hast diese Woche keine freien Tage mehr.",
     "EVENT_NOT_NOW": "Das geht ab einer Stunde vor dem Event bis eine Stunde danach.",
     "GROUP_NOT_FOUND": "Diese Gruppe gibt es nicht. Hast du dich beim Code vertippt?",
     "GROUP_NAME": "Der Name braucht 2 bis 40 Zeichen.",
     "GROUP_LIMIT": "Du bist schon in sehr vielen Gruppen. Verlass zuerst eine.",
-    "GROUP_FULL": "Die Gruppe ist voll."
+    "GROUP_FULL": "Die Gruppe ist voll.",
+    "TOO_LATE": "Die Quest ist schon zu lange her."
   },
   "boost": {
     "title": "{{multiplier}}× XP"
@@ -923,22 +919,6 @@
       "tomorrow": "Morgen"
     }
   },
-  "places": {
-    "title": "Orte mit Freunden teilen?",
-    "subtitle": "Du kannst das später in den Einstellungen ändern.",
-    "whatTitle": "Was sehen sie?",
-    "what": "Wo du ungefähr warst (auf 500 m genau), an welchem Tag und wie schwer die Quest war.",
-    "whoTitle": "Wer sieht das?",
-    "who": "Deine Freunde in der App, sonst niemand.",
-    "whenTitle": "Ab wann?",
-    "when": "{{hours}} Stunden nach der Quest.",
-    "offTitle": "Und wenn ich es mir anders überlege?",
-    "off": "Dann schaltest du es aus und deine Orte verschwinden sofort von ihrer Karte.",
-    "yes": "Ja, teilen",
-    "no": "Nein",
-    "note": "Auch wenn du Nein sagst, siehst du die Orte von Freunden, die teilen.",
-    "notSaved": "Deine Auswahl zum Teilen von Orten wurde nicht gespeichert. Schalte es in den Einstellungen nochmal ein."
-  },
   "events": {
     "openLink": "Zur Website",
     "weekTitle": "Diese Woche",
@@ -956,34 +936,6 @@
     "title": "Hier ist was kaputt",
     "text": "Lad neu. Wenn es nochmal passiert, mach die App zu und wieder auf.",
     "reload": "Neu laden"
-  },
-  "tour": {
-    "skip": "Erklärung schließen",
-    "done": "Los geht's",
-    "again": "So funktioniert die App",
-    "stepA11y": "Seite {{step}} von {{total}}",
-    "example": {
-      "quest": "Such eine rote Tür",
-      "flea": "Flohmarkt",
-      "concert": "Konzert im Park",
-      "film": "Filmabend"
-    },
-    "today": {
-      "title": "Heute",
-      "text": "Jeden Tag stehen hier drei Quests. Du suchst dir eine aus, gehst raus und machst ein Foto und ein Selfie."
-    },
-    "feed": {
-      "title": "Feed",
-      "text": "Hier siehst du die Fotos von Freunden und aus deinen Gruppen. Nach {{hours}} Stunden sind sie wieder weg."
-    },
-    "map": {
-      "title": "Karte",
-      "text": "Deine Fotos kleben hier dort, wo du sie gemacht hast. Orte von Freunden siehst du nur, wenn sie das Teilen eingeschaltet haben, und erst nach {{hours}} Stunden."
-    },
-    "events": {
-      "title": "Events",
-      "text": "Bis zu fünf Events für diese Woche. Wenn du hingehst, zählt das als Quest."
-    }
   },
   "rules": {
     "title": "Deine Regeln",
@@ -1038,7 +990,8 @@
     "start": "Quest starten",
     "decline": "Geht heute nicht",
     "badWeather": "Das Wetter ist schlecht, darum ist heute auch eine Quest für daheim dabei.",
-    "sick": "Heute reicht eine Quest für daheim."
+    "sick": "Heute reicht eine Quest für daheim.",
+    "dark": "Draußen ist es schon dunkel. Du kannst heute auch eine Quest daheim machen."
   },
   "ring": {
     "title": "Deine Woche",
@@ -1053,8 +1006,6 @@
     "freeYes": "Freinehmen",
     "sick": "Ich bleib heute daheim",
     "sickOn": "Heute hast du Quests für daheim.",
-    "sickLeft_one": "Geht diesen Monat noch {{count}} Mal",
-    "sickLeft_other": "Geht diesen Monat noch {{count}} Mal",
     "sickAsk": "Bleibst du heute daheim?",
     "sickAskText": "Dann bekommst du heute Quests, die du zu Hause machen kannst.",
     "sickYes": "Ja, ich bleib daheim",
@@ -1063,7 +1014,10 @@
       "done": "Quest gemacht",
       "free": "frei",
       "sick": "daheim"
-    }
+    },
+    "sickText": "Du bekommst dann Quests für daheim.",
+    "month_one": "Diesen Monat hast du an {{count}} Tag eine Quest gemacht.",
+    "month_other": "Diesen Monat hast du an {{count}} Tagen eine Quest gemacht."
   },
   "time": {
     "minutes_one": "{{count}} Minute",
@@ -1082,18 +1036,28 @@
   },
   "home": {
     "title": "Zuhause",
-    "missing": "Speicher dein Zuhause, damit die App weiß, wann du draußen bist.",
-    "text": "Tipp auf den Knopf, wenn du gerade daheim bist. Quests für draußen zählen dann ab {{meters}} Metern Entfernung. Der Ort bleibt auf diesem Handy.",
-    "saved": "Gespeichert. Quests für draußen zählen ab {{meters}} Metern Entfernung. Der Ort bleibt auf diesem Handy.",
-    "save": "Ich bin gerade zu Hause",
-    "move": "Zuhause hierher verlegen",
+    "missing": "Leg fest, wo du wohnst. Erst dann zählen Quests für draußen.",
+    "saved": "Gespeichert, nur auf diesem Handy. Wenn du es änderst, gilt das alte Zuhause noch bis Mitternacht mit.",
+    "move": "Zuhause ändern",
     "forget": "Zuhause löschen",
     "rule": "Du musst dafür mindestens {{meters}} Meter von zu Hause weg sein.",
     "nearTitle": "Du bist noch zu nah an zu Hause",
     "near": "Geh noch etwa {{meters}} Meter weiter, dann zählt die Quest.",
     "farTitle": "Du bist noch nicht dort",
     "unknownTitle": "Dein Standort fehlt",
-    "again": "Nochmal prüfen"
+    "again": "Nochmal prüfen",
+    "set": "Zuhause festlegen",
+    "setupTitle": "Wo wohnst du?",
+    "setupText": "Eine Quest für draußen zählt, wenn du mindestens {{meters}} Meter von hier weg bist. Der Ort bleibt auf deinem Handy, wir sehen ihn nicht.",
+    "pinHint": "Tipp auf der Karte dorthin, wo du wohnst.",
+    "pinReady": "Steht die Nadel richtig? Du kannst die Karte noch verschieben.",
+    "confirm": "Hier wohne ich",
+    "atHome": "Ich bin gerade daheim",
+    "later": "Später",
+    "mapA11y": "Karte, auf der du dein Zuhause aussuchst",
+    "noLocation": "Die App darf deinen Standort nicht sehen. Du kannst auch auf der Karte tippen, wo du wohnst.",
+    "metersTitle": "Wie weit musst du weg sein?",
+    "metersOption": "{{meters}} m"
   },
   "lock": {
     "title": "Apps sperren",
@@ -1155,7 +1119,7 @@
     "title": "Wer soll das sehen?",
     "hours": "Sie sehen es {{hours}} Stunden lang.",
     "nobody": "Nur du siehst es.",
-    "strangers": "In „{{name}}“ sind auch Leute, die du nicht kennst.",
+    "strangers": "In „{{name}}“ sind auch Leute, die du nicht kennst. Sie sehen dein Foto erst in 3 Stunden.",
     "tag": "Freunde markieren"
   },
   "groups": {
@@ -1189,5 +1153,60 @@
     "leaveAsk": "„{{name}}“ verlassen?",
     "leaveText": "Deine Fotos verschwinden dann aus der Gruppe.",
     "leaveOwner": "Deine Fotos verschwinden dann aus der Gruppe. Verwalten kann sie danach, wer am längsten dabei ist."
+  },
+  "outbox": {
+    "later": "Die Fotos schicken wir ab, sobald du wieder Internet hast.",
+    "failed": "Die Fotos zu „{{quest}}“ sind nicht angekommen",
+    "drop": "Fotos löschen",
+    "dropAsk": "Fotos löschen?",
+    "dropText": "Die Quest zählt dann nicht mehr."
+  },
+  "reminders": {
+    "a11y": "Erinnerung um {{hour}} Uhr"
+  },
+  "guide": {
+    "again": "So funktioniert die App",
+    "step": "{{step}} von {{total}}",
+    "stepA11y": "Erklärung {{step}} von {{total}}",
+    "skip": "Überspringen",
+    "done": "Alles klar",
+    "quest": {
+      "title": "Das ist eine Quest",
+      "text": "Eine Aufgabe für heute, meistens draußen. Du machst dort ein Foto und danach ein Selfie."
+    },
+    "others": {
+      "title": "Such dir eine aus",
+      "text": "Tipp auf eine andere Quest, dann geht sie auf. Eine am Tag reicht."
+    },
+    "start": {
+      "title": "Hier geht's los",
+      "text": "Tipp drauf, wenn du losgehen willst. Dann siehst du den Weg und die Kamera."
+    },
+    "week": {
+      "title": "Deine Woche",
+      "text": "Mit jeder Quest füllt sich der Kreis. Tipp drauf, wenn du heute freinehmen oder daheim bleiben willst."
+    },
+    "friends": {
+      "title": "Feed",
+      "text": "Hier siehst du die Fotos von Freunden und aus deinen Gruppen. Nach {{hours}} Stunden sind sie wieder weg."
+    },
+    "map": {
+      "title": "Karte",
+      "text": "Deine Fotos kleben hier dort, wo du sie gemacht hast. Freunde sehen deine Orte nur, wenn du das einschaltest."
+    },
+    "events": {
+      "title": "Events",
+      "text": "Hier stehen bis zu fünf Events für diese Woche. Wenn du hingehst, zählt das als Quest."
+    },
+    "profile": {
+      "title": "Dein Profil",
+      "text": "Hier sind deine Fotos, deine Regeln und die Einstellungen. Dort kannst du dir das alles nochmal erklären lassen."
+    },
+    "setup": {
+      "title": "Fast fertig",
+      "text": "Leg fest, wo du wohnst. Danach kannst du deine erste Quest machen.",
+      "textLock": "Leg fest, wo du wohnst und welche Apps zu sein sollen. Danach kannst du deine erste Quest machen.",
+      "go": "Einrichten"
+    }
   }
 }
