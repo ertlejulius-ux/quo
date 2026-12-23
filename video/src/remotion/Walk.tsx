@@ -50,7 +50,7 @@ export function Walk({ start, dur, zoom = [1.5, 1.05] as [number, number] }: { s
           <circle cx={me[0]} cy={me[1]} r={17} fill={c.brand} />
         </svg>
         <Up x={home[0]} y={home[1]} s={s} tilt={tilt}>
-          <div style={{ position: 'absolute', right: 48, bottom: -6, padding: '12px 22px', borderRadius: 16, background: c.surface, border: `1.5px solid ${c.line}`, fontFamily: TEXT, fontWeight: 600, fontSize: 32, whiteSpace: 'nowrap' }}>Zuhause</div>
+          <div style={{ position: 'absolute', right: 48, bottom: -6, padding: '12px 22px', borderRadius: 16, background: c.surface, border: `1.5px solid ${c.line}`, fontFamily: TEXT, fontWeight: 600, fontSize: 32, whiteSpace: 'nowrap', opacity: interpolate(airMeters(me), [85, 120], [1, 0], clamp) }}>Zuhause</div>
         </Up>
         <Up x={place[0]} y={place[1]} s={s} tilt={tilt}>
           <svg width={74} height={92} viewBox="0 0 37 46" style={{ position: 'absolute', left: -37, top: -92, overflow: 'visible' }}>
