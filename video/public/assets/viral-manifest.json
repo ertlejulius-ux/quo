@@ -1,0 +1,109 @@
+{
+  "composition": "OblikoViral",
+  "music": null,
+  "music_note": "No music inside. Add a song in Instagram or TikTok when posting.",
+  "broll": [
+    {
+      "file": "video/scroll-hoodie.mp4",
+      "type": "video",
+      "title": "Man using a smartphone in the dark",
+      "photographer": "VAZHNIK",
+      "source_url": "https://www.pexels.com/video/man-using-a-smartphone-in-the-dark-7942761/",
+      "query": "person using smartphone in the dark",
+      "note": "Cropped below the chin, so nobody can be recognised. 25 to 30 frames per second.",
+      "source": "Pexels",
+      "license": "Pexels License (free for commercial use, no credit needed)",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    {
+      "file": "video/scroll-bed.mp4",
+      "type": "video",
+      "title": "People Browsing on their Phone",
+      "photographer": "SHVETS production",
+      "source_url": "https://www.pexels.com/video/people-browsing-on-their-phone-7987510/",
+      "query": "scrolling phone in bed at night",
+      "note": "Cropped to the hand and the phone.",
+      "source": "Pexels",
+      "license": "Pexels License (free for commercial use, no credit needed)",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    {
+      "file": "video/friends-town.mp4",
+      "type": "video",
+      "title": "Back View of a Couple Walking",
+      "photographer": "Kampus Production",
+      "source_url": "https://www.pexels.com/video/back-view-of-a-couple-walking-6180867/",
+      "query": "friends walking in the city from behind",
+      "note": "From behind only.",
+      "source": "Pexels",
+      "license": "Pexels License (free for commercial use, no credit needed)",
+      "license_url": "https://www.pexels.com/license/"
+    },
+    {
+      "file": "photo/friends-sunset.jpg",
+      "type": "photo",
+      "title": "Silhouette of Friends Walking in a Park at Sunset",
+      "photographer": "Vitaly Gariev",
+      "source_url": "https://www.pexels.com/photo/silhouette-of-friends-walking-in-a-park-at-sunset-36763443/",
+      "query": "friends silhouette sunset",
+      "note": "Silhouettes from behind.",
+      "source": "Pexels",
+      "license": "Pexels License (free for commercial use, no credit needed)",
+      "license_url": "https://www.pexels.com/license/"
+    }
+  ],
+  "photos_inside_app_screens": [
+    {
+      "title": "Silhouette Photo of Person During Golden Hour",
+      "photographer": "mododeolhar",
+      "source_url": "https://www.pexels.com/photo/silhouette-photo-of-person-during-golden-hour-2475138/",
+      "source": "Pexels",
+      "license": "Pexels License (free for commercial use, no credit needed)",
+      "license_url": "https://www.pexels.com/license/"
+    }
+  ],
+  "app_screens": [
+    {
+      "file": "drawn in src/remotion/ui.tsx (LockPage)",
+      "app_code": "src/lib/lock/phone.ts",
+      "note": "iOS draws this page, so it cannot be captured in a browser. Colours and texts are the ones the app sends to iOS."
+    },
+    {
+      "file": "screens/today.png",
+      "app_code": "src/app/(tabs)/index.tsx"
+    },
+    {
+      "file": "screens/cam_back.png",
+      "app_code": "src/components/ProofCamera.tsx"
+    },
+    {
+      "file": "screens/cam_front.png",
+      "app_code": "src/components/ProofCamera.tsx"
+    },
+    {
+      "file": "screens/success4.png",
+      "app_code": "src/app/quest/success.tsx"
+    }
+  ],
+  "map": {
+    "file": "map/kaisermuehlen.png",
+    "type": "map data",
+    "source": "OpenStreetMap contributors, Overture Maps Foundation",
+    "source_url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "credit_needed": "Yes. \"© OpenStreetMap, Overture Maps\" is in the picture and has to stay there."
+  },
+  "sound": {
+    "file": "sfx/viral.wav",
+    "source": "made in scripts/sfx.py, no samples",
+    "license": "own work"
+  },
+  "fonts": [
+    {
+      "name": "Inter and Inter Display",
+      "license": "SIL Open Font License 1.1",
+      "source_url": "https://github.com/rsms/inter"
+    }
+  ],
+  "demo_content": "Names, groups and numbers inside the app screens (Lena, Omar, Paul, Mia, WG Neubau, Neu in Wien) are examples, not real users."
+}

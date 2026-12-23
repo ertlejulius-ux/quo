@@ -1,0 +1,23 @@
+{
+  "name": "obliko-videos",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/remotion/index.ts",
+    "viral": "remotion render src/remotion/index.ts OblikoViral out/obliko-viral-4k.mp4",
+    "explainer": "remotion render src/remotion/index.ts OblikoExplainer out/obliko-explainer-4k.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "lucide-react": "^1.96.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}
