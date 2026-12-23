@@ -1,7 +1,8 @@
 import * as Clipboard from 'expo-clipboard';
+import Constants from 'expo-constants';
 import * as Sharing from 'expo-sharing';
 import type { RefObject } from 'react';
-import { Share, type ViewInstance } from 'react-native';
+import { Platform, Share, type ViewInstance } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import type { InviteInfo } from '@/api/types';
@@ -24,22 +25,18 @@ export async function copyToClipboard(text: string) {
   await Clipboard.setStringAsync(text);
 }
 
-// Takes a picture of a view (the share card) and opens the share sheet
-// (Instagram story, WhatsApp, ...). Falls back to sharing text.
-export async function shareViewAsImage(
-  view: RefObject<ViewInstance | null>,
-  fallbackMessage: string,
-): Promise<void> {
-  try {
-    if (!view.current) throw new Error('no view');
-    const uri = await captureRef(view, { format: 'png', quality: 1, result: 'tmpfile' });
-    if (!(await Sharing.isAvailableAsync())) throw new Error('sharing unavailable');
-    await Sharing.shareAsync(uri, {
-      mimeType: 'image/png',
-      dialogTitle: i18n.t('share.dialogTitle'),
-      UTI: 'public.png',
-    });
-  } catch {
-    await Share.share({ message: fallbackMessage });
+// Up to build 3 the app may not write to the photo library, and "Save image" in the share
+// sheet would close it. From the next build on the permission text is there (app.json).
+const canSave = Number(Constants.platform?.ios?.buildNumber ?? 0) > 3;
+const hidden = ['AssignToContact', ...(canSave ? [] : ['SaveToCameraRoll'])].map((name) => `com.apple.UIKit.activity.${name}`);
+
+// Takes a picture of a view and opens the share sheet (Instagram, WhatsApp, ...).
+export async function shareViewAsImage(view: RefObject<ViewInstance | null>): Promise<void> {
+  const uri = await captureRef(view, { format: 'jpg', quality: 0.95, result: 'tmpfile' });
+  if (Platform.OS !== 'ios') {
+    await Sharing.shareAsync(uri, { mimeType: 'image/jpeg' });
+    return;
   }
+  // Not awaited: iOS gives no answer when someone picks an app and then changes their mind there.
+  Share.share({ url: uri.startsWith('file:') ? uri : `file://${uri}` }, { excludedActivityTypes: hidden }).catch(() => undefined);
 }

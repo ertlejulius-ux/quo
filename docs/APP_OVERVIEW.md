@@ -61,10 +61,16 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 Auf „Deine Regeln“ gilt eine Änderung erst mit „Speichern“. Der Schalter für die Sperre selbst wirkt sofort. Wer nie nach Sperrzeiten oder Interessen
 gefragt wurde, bekommt die Fragen einmal beim nächsten Öffnen (`src/lib/questions.ts`), Interessen noch einmal im Events-Tab.
 
-## Rückblick
+## Teilen: dein Tag und deine Woche
 
-Sonntag und Montag steht auf Heute ein Hinweis auf die Woche in Fotos, sonst findet man sie unter dem Wochenring (`src/app/review.tsx`).
-Das Bild zeigt nur Fotos vom Ort, keine Selfies, keine Karte und keine Namen.
+Eine Seite (`src/app/share.tsx`) mit Vorschau in Story-Größe. Oben wählt man „Dein Tag“ oder „Deine Woche“, daneben den Look
+(Foto, Plakat, Abzug, für die Woche Plakat und Abzug), die Farbe und ob das Selfie mit drauf ist. Geteilt wird genau das, was man sieht.
+
+- **Tag:** nach einer Quest, auf Heute bei einer fertigen Quest und bei jedem eigenen Foto über die drei Punkte. Geht auch, solange die Fotos noch hochladen.
+- **Woche:** Sonntag und Montag steht auf Heute ein Hinweis, sonst unter dem Wochenring.
+- Auf dem Bild stehen nur Quest, Stadt oder Datum und Obliko. Nie eine Karte, ein genauer Ort oder Namen. Das Selfie ist am Anfang aus.
+- „Bild sichern“ gibt es im Teilen-Menü erst ab Build 4, weil Apple dafür einen Berechtigungstext im Build verlangt (`src/lib/share.ts`).
+- Der Schalter `share_cards` im Admin schaltet das Teilen aus.
 
 ## Gruppen
 

@@ -459,12 +459,24 @@
   },
   "share": {
     "title": "Teilen",
-    "button": "Story teilen",
-    "dialogTitle": "App teilen",
-    "cardInvite": "Mach mit · Code {{code}}",
-    "inviteMessage": "Hier kriegst du jeden Tag kleine Aufgaben in deiner Stadt. Mach mit: {{link}} (Code: {{code}}) {{hashtag}}",
-    "withPhoto": "Mit meinem Foto",
-    "resultMessage": "Heute gemacht: {{quest}}. Mach mit, mein Code ist {{code}}"
+    "button": "Teilen",
+    "day": "Dein Tag",
+    "week": "Deine Woche",
+    "today": "Heute in {{city}}",
+    "todayOnly": "Heute",
+    "color": "Farbe",
+    "selfie": "Selfie",
+    "other": "Anderes Foto",
+    "preview": "Vorschau: {{look}}",
+    "looks": {
+      "photo": "Foto",
+      "poster": "Plakat",
+      "print": "Abzug"
+    },
+    "emptyDay": "Heute hast du noch kein Foto",
+    "emptyDayText": "Mach eine Quest, dann kannst du sie hier teilen.",
+    "noPhoto": "Das Foto lädt gerade nicht. Schau, ob du Internet hast, und mach die Seite noch einmal auf.",
+    "inviteMessage": "Hier kriegst du jeden Tag kleine Aufgaben in deiner Stadt. Mach mit: {{link}} (Code: {{code}}) {{hashtag}}"
   },
   "invite": {
     "title": "Freunde einladen",
@@ -1318,8 +1330,6 @@
     "days_one": "An {{count}} Tag unterwegs",
     "days_other": "An {{count}} Tagen unterwegs",
     "empty": "Diese Woche hast du noch keine Fotos",
-    "emptyText": "Mach eine Quest, dann ist sie hier dabei.",
-    "message_one": "Ich hab diese Woche {{count}} Quest mit Obliko gemacht.",
-    "message_other": "Ich hab diese Woche {{count}} Quests mit Obliko gemacht."
+    "emptyText": "Mach eine Quest, dann ist sie hier dabei."
   }
 }

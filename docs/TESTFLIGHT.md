@@ -60,6 +60,7 @@ Sperre (geht nur in der echten App, nicht in Expo Go):
 21. Heute: Auf eine Zeile tippen, sie tauscht mit der großen Quest. Dreimal würfeln, danach geht es erst morgen wieder. Keine Quest steht doppelt da.
 22. Eigenes Foto archivieren, im Profil unter „Archiv“ zurückholen, dann ein anderes löschen. Die Zeit und der Wochenring bleiben gleich.
 23. Event mit „Ich geh hin“: Es steht oben, die Mitteilung kommt zwei Stunden vorher. Mit „Freunden zeigen“ sieht es ein zweites Konto, das befreundet ist.
+24. Quest fertig, „Teilen“: Look, Farbe und Selfie ändern, dann in Instagram als Story öffnen. Das Bild sieht genauso aus wie die Vorschau und ist scharf. Dasselbe mit „Deine Woche“.
 
 Rest: Anmelden mit Apple, Google und E-Mail-Code, unter 18 wird blockiert, Kamera mit Zoom und Blitz, Quest daheim wird
 abgelehnt, Feed mit Freunden und Gruppen, Melden und Blockieren, Beitrag nach 24 Stunden weg, Konto löschen.

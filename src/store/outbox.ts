@@ -170,7 +170,7 @@ async function settle(entry: Waiting) {
     q.state.dataUpdatedAt >= before && q.state.data && !(q.state.data as Choices).offline);
   if (!fresh) return wait(entry, { sent: true });
   remove(entry);
-  for (const key of ['feed', 'photoMap', 'myPhotos', 'groups', 'progress', 'profile', 'friends', 'invite', 'notifications']) {
+  for (const key of ['feed', 'photoMap', 'myPhotos', 'weekReview', 'groups', 'progress', 'profile', 'friends', 'invite', 'notifications']) {
     void queryClient.invalidateQueries({ queryKey: [key] });
   }
 }

@@ -5,6 +5,7 @@
     "NSLocationWhenInUseUsageDescription": "Used to check that you're away from home or at the quest location, and to put your quests on your map. Travel mode uses it to find your city. Friends only see something if you turn that on in the app.",
     "NSPhotoLibraryUsageDescription": "So you can pick a profile picture.",
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Used to check that you're away from home while the app is open.",
-    "NSLocationAlwaysUsageDescription": "Used to check that you're away from home while the app is open."
+    "NSLocationAlwaysUsageDescription": "Used to check that you're away from home while the app is open.",
+    "NSPhotoLibraryAddUsageDescription": "So you can save the pictures you share to Photos."
   }
 }

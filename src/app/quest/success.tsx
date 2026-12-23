@@ -1,7 +1,7 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { MapPin, Share2 } from 'lucide-react-native';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, ScrollView, Switch, View, type ViewInstance } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { AccessibilityInfo, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -10,14 +10,11 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { QuestStamp } from '@/components/QuestStamp';
 import { ReminderOffer } from '@/components/ReminderOffer';
-import { ShareCard } from '@/components/ShareCard';
-import { Sheet } from '@/components/Sheet';
 import { WeekRing } from '@/components/WeekRing';
 import { useLock } from '@/hooks/useLock';
 import { formatDate } from '@/i18n/format';
 import { untilWords } from '@/lib/lock/words';
 import { closeAll } from '@/lib/nav';
-import { shareViewAsImage } from '@/lib/share';
 import { useOutbox } from '@/store/outbox';
 import { useFlag } from '@/store/remote';
 import { useSettingsStore } from '@/store/settings';
@@ -27,7 +24,7 @@ export default function SuccessScreen() {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
-  const params = useLocalSearchParams<{ id?: string; result: string; photo?: string }>();
+  const params = useLocalSearchParams<{ id?: string; result: string; back?: string; front?: string }>();
   const local = useMemo(() => JSON.parse(params.result ?? '{}') as Partial<VisitResult>, [params.result]);
   // The server's answer adds the place on the map as soon as the photos have arrived.
   const answer = useOutbox((s) => (params.id ? s.results[params.id] : undefined));
@@ -36,11 +33,6 @@ export default function SuccessScreen() {
   const shareEnabled = useFlag('share_cards');
   const lock = useLock();
   const locked = lock.on && lock.status !== 'lost';
-  const invitesEnabled = useFlag('invites');
-  const cardRef = useRef<ViewInstance>(null);
-  const [sharing, setSharing] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [withPhoto, setWithPhoto] = useState(false);
 
   const [short] = useState(() => useSettingsStore.getState().stamps >= 5);
   useEffect(() => { useSettingsStore.setState((s) => ({ stamps: s.stamps + 1 })); }, []);
@@ -58,15 +50,6 @@ export default function SuccessScreen() {
     AccessibilityInfo.announceForAccessibility(`${t('success.title')}. ${headline}. ${text ?? ''}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  async function onShare() {
-    setSharing(true);
-    try {
-      await shareViewAsImage(cardRef, t('share.resultMessage', { quest: result.title ?? '', code: result.invite_code ?? '' }));
-    } finally {
-      setSharing(false);
-    }
-  }
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
@@ -97,23 +80,11 @@ export default function SuccessScreen() {
       </ScrollView>
       <View style={styles.footer}>
         <Button title={t('common.done')} onPress={closeAll} />
-        {shareEnabled && answer ? <Button title={t('share.title')} variant="ghost" icon={<Share2 size={18} color={colors.text} />} onPress={() => setOpen(true)} /> : null}
+        {shareEnabled && params.id && params.back && params.front ? (
+          <Button title={t('share.title')} variant="secondary" icon={<Share2 size={18} color={colors.text} />}
+            onPress={() => router.push({ pathname: '/share', params: { visit: params.id, title: result.title ?? '', back: params.back, front: params.front } })} />
+        ) : null}
       </View>
-
-      <Sheet visible={open} title={t('share.title')} onClose={() => setOpen(false)}>
-        <ScrollView contentContainerStyle={styles.share}>
-          <ShareCard ref={cardRef} title={result.title ?? ''} city={city} inviteCode={invitesEnabled ? result.invite_code : null}
-            photoUri={withPhoto ? params.photo : null} />
-          {params.photo ? (
-            <View style={styles.fact}>
-              <AppText variant="body" style={styles.flex}>{t('share.withPhoto')}</AppText>
-              <Switch value={withPhoto} onValueChange={setWithPhoto} accessibilityLabel={t('share.withPhoto')}
-                trackColor={{ true: colors.accent, false: colors.line }} thumbColor={colors.surface} />
-            </View>
-          ) : null}
-          <Button title={t('share.button')} onPress={onShare} loading={sharing} />
-        </ScrollView>
-      </Sheet>
     </SafeAreaView>
   );
 }
@@ -131,6 +102,5 @@ const useStyles = makeStyles((colors) => ({
   fact: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   icon: { width: 44, alignItems: 'center' },
   flex: { flex: 1 },
-  footer: { width: '100%', maxWidth: 480, alignSelf: 'center', paddingHorizontal: layout.screenPadding, paddingVertical: spacing.md, gap: spacing.xs },
-  share: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xxl, gap: spacing.xl },
+  footer: { width: '100%', maxWidth: 480, alignSelf: 'center', paddingHorizontal: layout.screenPadding, paddingVertical: spacing.md, gap: spacing.sm },
 }));

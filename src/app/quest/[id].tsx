@@ -236,7 +236,7 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
       // Groups with strangers are never chosen again on their own.
       useSettingsStore.getState().setAudience(chosen.friends, chosen.groups.filter((id) => groups.find((g) => g.id === id)?.kind === 'private'));
       const result = resultOf(visit, day && withVisits(day, [visit]));
-      router.replace({ pathname: '/quest/success', params: { id: visit.id, result: JSON.stringify(result), photo: backUri } });
+      router.replace({ pathname: '/quest/success', params: { id: visit.id, result: JSON.stringify(result), back: backUri, front: frontUri } });
     } catch (e) {
       setProblem(errorMessage(e));
       lock.current = false;

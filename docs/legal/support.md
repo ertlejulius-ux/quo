@@ -39,6 +39,9 @@ Du wählst bei jedem Foto aus, ob es deine Freunde, einzelne Gruppen oder nieman
 ### Wie lösche ich ein Foto?
 Tipp beim Foto auf die drei Punkte. Mit „Archivieren“ siehst nur noch du es, und du kannst es im Profil unter „Archiv“ zurückholen. Mit „Foto löschen“ ist es für immer weg. Die Quest zählt in beiden Fällen weiter.
 
+### Wie teile ich meine Quest auf Instagram?
+Tipp nach der Quest auf „Teilen“, oder später bei deinem Foto auf die drei Punkte. Du siehst zuerst eine Vorschau und kannst Look und Farbe ändern. Dein Selfie ist nur dabei, wenn du es einschaltest. Danach tippst du auf „Teilen“ und wählst Instagram oder eine andere App. Mit „Deine Woche“ teilst du die Fotos der ganzen Woche.
+
 ### Was passiert, wenn ich bei einem Event auf „Ich geh hin“ tippe?
 Das Event steht dann ganz oben, und dein Handy erinnert dich zwei Stunden vorher. Hat das Event keine Uhrzeit, kommt die Mitteilung am selben Tag um 10 Uhr. Deine Freunde sehen es nur, wenn du „Freunden zeigen“ einschaltest.
 

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Dices, MapPin } from 'lucide-react-native';
+import { ArrowUpRight, Check, Dices, MapPin, Share2 } from 'lucide-react-native';
 import { type ReactNode, useEffect, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, Easing, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
@@ -26,6 +26,7 @@ type Props = {
   day: string;
   note: string | null; // why there is a quest for home today
   onStart: (questId: string) => void;
+  onShare?: (title: string) => void; // a finished quest as a picture
   onDecline: () => void;
   declining: boolean;
   full: boolean; // both quests of today are done
@@ -117,7 +118,7 @@ function Appear({ moves, children }: { moves: boolean; children: ReactNode }) {
 
 type CardProps = Omit<Props, 'cards' | 'rolls' | 'unlimited' | 'onRolled'> & { card: ChoiceCard };
 
-function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onDecline, declining }: CardProps) {
+function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onShare, onDecline, declining }: CardProps) {
   const styles = useStyles();
   const poster = usePosterStyles();
   const { t } = useTranslation();
@@ -142,9 +143,12 @@ function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onD
         {kind === 'city' ? <FriendsStack day={day} /> : null}
       </View>
       {done ? (
-        <View style={styles.done}>
-          <Check size={18} color={posterText.strong} strokeWidth={2.5} />
-          <AppText variant="bodyStrong" style={styles.strong}>{t('today.done')}</AppText>
+        <View>
+          <View style={styles.done}>
+            <Check size={18} color={posterText.strong} strokeWidth={2.5} />
+            <AppText variant="bodyStrong" style={styles.strong}>{t('today.done')}</AppText>
+          </View>
+          {onShare ? <Button variant="light" title={t('share.title')} icon={<Share2 size={18} color={color} />} onPress={() => onShare(quest.title)} /> : null}
         </View>
       ) : full ? null : (
         <View>

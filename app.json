@@ -25,6 +25,7 @@
           "en"
         ],
         "CFBundleDevelopmentRegion": "de",
+        "NSPhotoLibraryAddUsageDescription": "Damit kannst du deine geteilten Bilder in Fotos sichern.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "Damit wird geprüft, ob du von zu Hause weg bist, solange du die App offen hast.",
         "NSLocationAlwaysUsageDescription": "Damit wird geprüft, ob du von zu Hause weg bist, solange du die App offen hast."
       },

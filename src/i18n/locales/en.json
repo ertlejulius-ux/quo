@@ -459,12 +459,24 @@
   },
   "share": {
     "title": "Share",
-    "button": "Share story",
-    "dialogTitle": "Share the app",
-    "cardInvite": "Join me · code {{code}}",
-    "inviteMessage": "You get small tasks in your city every day. Join in: {{link}} (code: {{code}}) {{hashtag}}",
-    "withPhoto": "With my photo",
-    "resultMessage": "Done today: {{quest}}. Join in, my code is {{code}}"
+    "button": "Share",
+    "day": "Your day",
+    "week": "Your week",
+    "today": "Today in {{city}}",
+    "todayOnly": "Today",
+    "color": "Colour",
+    "selfie": "Selfie",
+    "other": "Other photo",
+    "preview": "Preview: {{look}}",
+    "looks": {
+      "photo": "Photo",
+      "poster": "Poster",
+      "print": "Print"
+    },
+    "emptyDay": "No photo from today yet",
+    "emptyDayText": "Do a quest and you can share it here.",
+    "noPhoto": "The photo won't load. Check your internet and open this page again.",
+    "inviteMessage": "You get small tasks in your city every day. Join in: {{link}} (code: {{code}}) {{hashtag}}"
   },
   "invite": {
     "title": "Invite friends",
@@ -1318,8 +1330,6 @@
     "days_one": "Out on {{count}} day",
     "days_other": "Out on {{count}} days",
     "empty": "No photos this week yet",
-    "emptyText": "Do a quest and it shows up here.",
-    "message_one": "I did {{count}} quest with Obliko this week.",
-    "message_other": "I did {{count}} quests with Obliko this week."
+    "emptyText": "Do a quest and it shows up here."
   }
 }

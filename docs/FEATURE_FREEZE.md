@@ -10,7 +10,7 @@ Stand: 23. Dezember 2026. Der Satz dazu: **Erst raus, dann Insta.** Zuerst für 
 - Events: ein Tipp, vier weitere nach Tagen, eine Seite mit allen, „Ich geh hin“ mit Erinnerung, Freunde sehen es nur auf Wunsch
 - Eigene Fotos archivieren und löschen
 - Apps sperren auf dem iPhone, bis eine Quest gemacht ist, dazu feste Sperrzeiten und „Komplett sperren“
-- Die Woche in Fotos zum Teilen
+- Den Tag und die Woche als Bild teilen, mit Vorschau
 - Eine Seite „Deine Regeln“
 - Höchstens eine Erinnerung am Tag, Uhrzeit selbst gewählt, ein Hinweis fünf Minuten vor Schluss und einer vor Events, zu denen man geht
 - Erklärung mit Pfeilen direkt in der App

@@ -73,6 +73,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
   const lock = useLock();
   const [week, setWeek] = useState(false);
   const [busy, setBusy] = useState(false);
+  const shareEnabled = useFlag('share_cards');
   const announcements = useAnnouncements();
   const updateAvailable = useRemoteStore((s) => s.bootstrap?.update_available ?? false);
   const storeUrl = useRemoteStore((s) => s.bootstrap?.store_url ?? null);
@@ -175,6 +176,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
             unlimited={data.test_mode}
             onRolled={setChoices}
             onStart={(id) => router.push({ pathname: '/quest/[id]', params: { id } })}
+            onShare={shareEnabled ? (quest) => router.push({ pathname: '/share', params: { quest } }) : undefined}
             onDecline={() => run(() => declineFriendsQuest(lang))}
           />
         ) : (
@@ -193,7 +195,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
         onFreeDay={() => confirm(t('ring.freeAsk'), t('ring.freeAskText', { count: earns }), t('ring.freeYes'), () => run(() => takeFreeDay(lang)))}
         onSick={() => confirm(t('ring.sickAsk'), t('ring.sickAskText'), t('ring.sickYes'), () => run(() => setSickDay(lang), () => setWeek(false)))}
         onRules={() => { setWeek(false); router.push('/rules'); }}
-        onReview={() => { setWeek(false); router.push('/review'); }}
+        onReview={() => { setWeek(false); router.push({ pathname: '/share', params: { tab: 'week' } }); }}
       />
     </>
   );

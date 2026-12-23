@@ -23,7 +23,7 @@ function Hint({ week }: { week: string | null }) {
   const review = useWeekReview(week).data;
   if (!review?.quests) return null;
   return (
-    <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/review', params: week ? { week } : {} })}
+    <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/share', params: { tab: 'week', ...(week ? { week } : {}) } })}
       style={({ pressed }) => [styles.hint, pressed && { opacity: 0.6 }]}>
       <AppText variant="secondary" style={styles.flex}>{t(week ? 'review.hintLast' : 'review.hint')}</AppText>
       <ChevronRight size={16} color={colors.muted} />

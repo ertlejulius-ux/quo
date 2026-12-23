@@ -39,6 +39,9 @@ For every photo you choose whether your friends, individual groups or nobody can
 ### How do I delete a photo?
 Tap the three dots on the photo. With "Archive", only you can see it, and you can bring it back in your profile under "Archive". With "Delete photo", it is gone for good. The quest still counts either way.
 
+### How do I share my quest on Instagram?
+Tap "Share" after the quest, or later the three dots on your photo. You see a preview first and can change the look and the colour. Your selfie is only included if you turn it on. Then tap "Share" and pick Instagram or another app. With "Your week" you share the photos of the whole week.
+
 ### What happens when I tap "I'm going" on an event?
 The event then stands at the top, and your phone reminds you two hours before. If the event has no time, the notification comes on that day at 10 am. Your friends only see it if you turn on "Show friends".
 
