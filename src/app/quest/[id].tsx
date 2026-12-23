@@ -18,6 +18,7 @@ import { IconButton } from '@/components/IconButton';
 import { RevealMark } from '@/components/marks';
 import { PhotoPair } from '@/components/PhotoPair';
 import { ProofCamera } from '@/components/ProofCamera';
+import { NoteField } from '@/components/NoteField';
 import { LoadingView } from '@/components/StateViews';
 import { useChoices, useGroups } from '@/hooks/choices';
 import { useFriends, useLanguage, useMyProfile } from '@/hooks/queries';
@@ -28,7 +29,7 @@ import { errorMessage } from '@/lib/errors';
 import { findDistrict } from '@/lib/geo';
 import { useHome } from '@/lib/home';
 import { goBack } from '@/lib/nav';
-import { resultOf, withVisits } from '@/lib/visit';
+import { OWN_QUEST, resultOf, withVisits } from '@/lib/visit';
 import { finishVisit } from '@/store/outbox';
 import { useConfig, useFlag, useStaffRole } from '@/store/remote';
 import { useUserId } from '@/store/session';
@@ -62,7 +63,7 @@ export default function ProofScreen() {
   const quest = kept ?? found;
   const task: Task | null = params.id === 'event' && params.title && params.startsAt
     ? { kind: 'event', title: params.title, description: t('events.photoText'), place: params.place ?? null, startsAt: params.startsAt, endsAt: params.endsAt ?? null }
-    : quest ? { kind: 'quest', quest, title: quest.title, description: quest.description, place: quest.place ?? null } : null;
+    : quest ? { kind: 'quest', quest, title: quest.title, description: quest.id === OWN_QUEST ? t('own.text') : quest.description, place: quest.place ?? null } : null;
 
   if (!task) {
     if (day.isPending) return <LoadingView />;
@@ -176,6 +177,7 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
   const maxTags = useConfig<number>('coop.max_tags', 3);
   const saved = useSettingsStore.getState();
   const [audience, setAudience] = useState<Audience>({ friends: saved.shareWithFriends, groups: saved.shareWithGroups });
+  const [note, setNote] = useState('');
   const [tagged, setTagged] = useState<string[]>([]);
   const [tagging, setTagging] = useState(task.kind === 'quest' && task.quest.needs_company);
 
@@ -229,12 +231,14 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
           away: needsPosition,
           audience: chosen,
           lang,
+          note: note.trim() || undefined,
         },
         back,
         front,
       });
       // Groups with strangers are never chosen again on their own.
       useSettingsStore.getState().setAudience(chosen.friends, chosen.groups.filter((id) => groups.find((g) => g.id === id)?.kind === 'private'));
+      if (task.kind === 'quest' && task.quest.id === OWN_QUEST) useSettingsStore.getState().setOwnQuest(userId, null);
       const result = resultOf(visit, day && withVisits(day, [visit]));
       router.replace({ pathname: '/quest/success', params: { id: visit.id, result: JSON.stringify(result), back: backUri, front: frontUri } });
     } catch (e) {
@@ -281,11 +285,13 @@ function ProofFlow({ task, needsPosition }: { task: Task; needsPosition: boolean
   return (
     <SafeAreaView style={styles.page}>
       <TopBar />
-      <ScrollView contentContainerStyle={styles.review} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.review} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         <AppText variant="heading" style={styles.centered} accessibilityRole="header">{task.title}</AppText>
         <View style={{ alignSelf: 'center', width: '100%', maxWidth: Math.max(184, (height - 500) * 0.8) }}>
           <PhotoPair backUri={backUri} frontUri={frontUri} label={task.title} />
         </View>
+        <NoteField value={note} onChange={setNote} disabled={submitting}
+          question={task.kind === 'event' ? t('note.event') : task.quest.question ?? t('note.other')} />
         <View style={styles.row}>
           <Button title={t('proof.retakePlace')} variant="ghost" onPress={() => retake('back')} disabled={submitting} style={styles.flex} />
           <Button title={t('proof.retakeSelfie')} variant="ghost" onPress={() => retake('front')} disabled={submitting} style={styles.flex} />

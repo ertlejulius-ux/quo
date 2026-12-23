@@ -1046,7 +1046,8 @@
       "friends": "Mit Freunden",
       "city": "Für alle in {{city}}",
       "own": "Für dich",
-      "brave": "Etwas mutiger"
+      "brave": "Etwas mutiger",
+      "mine": "Deine Idee"
     },
     "atHome": "Geht zu Hause",
     "start": "Quest starten",
@@ -1061,9 +1062,24 @@
     "button": "Andere Quest würfeln",
     "hint": "Du bekommst eine neue Quest statt der für dich",
     "left": "noch {{count}}×",
-    "none": "Morgen kannst du wieder würfeln.",
     "rolling": "Es wird gewürfelt",
     "landed": "Deine neue Quest: {{title}}"
+  },
+  "own": {
+    "button": "Eigene Quest",
+    "hint": "Schreib selbst auf, was du heute machst",
+    "label": "Was machst du?",
+    "placeholder": "z. B. Kaffee mit Mia",
+    "text": "Geh raus und fotografier, wo du bist.",
+    "rule": "Geh mindestens {{meters}} m von zu Hause weg und mach dort dein Foto. Die Zeit bekommst du wie bei jeder anderen Quest.",
+    "change": "Ändern"
+  },
+  "note": {
+    "label": "Schreib was dazu",
+    "event": "Wie ist die Stimmung?",
+    "other": "Wie war's?",
+    "left_one": "Noch {{count}} Zeichen",
+    "left_other": "Noch {{count}} Zeichen"
   },
   "ring": {
     "title": "Deine Woche",

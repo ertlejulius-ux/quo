@@ -16,6 +16,7 @@ export type CompletionPhoto = {
   is_own: boolean;
   archived?: boolean; // only the owner ever gets one of these
   title: string;
+  note?: string | null; // what the person wrote about it
   back: string;
   front: string;
 };

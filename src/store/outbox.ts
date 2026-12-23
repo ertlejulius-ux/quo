@@ -3,12 +3,12 @@ import * as Crypto from 'expo-crypto';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { type Choices, completeChoice, completeEvent, fetchLoosePhotos, type Proof, type VisitResult } from '@/api/choices';
+import { type Choices, completeChoice, completeEvent, completeOwn, fetchLoosePhotos, type Proof, type VisitResult } from '@/api/choices';
 import { deleteFiles, uploadJpeg } from '@/api/storage';
 import { dropFiles, fileUri, hasFile, keepFile } from '@/lib/draftFiles';
 import { type ErrorCode, getErrorCode } from '@/lib/errors';
 import { queryClient } from '@/lib/queryClient';
-import { KEEP_DAYS, type Visit, waitAfter } from '@/lib/visit';
+import { KEEP_DAYS, OWN_QUEST, type Visit, waitAfter } from '@/lib/visit';
 
 import { useSessionStore } from './session';
 
@@ -139,6 +139,7 @@ async function send(entry: Waiting) {
     };
     const result = entry.event
       ? await completeEvent({ title: entry.title, ...entry.event }, proof)
+      : entry.questId === OWN_QUEST ? await completeOwn(entry.title, entry.accuracy, entry.tagged, proof)
       : await completeChoice(entry.questId!, entry.accuracy, entry.tagged, proof);
     useOutbox.setState((s) => ({ results: { ...s.results, [entry.id]: result } }));
     change(entry.id, { sent: true });

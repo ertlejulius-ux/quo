@@ -82,6 +82,7 @@ export type ReportGroup = {
     username: string;
     display_name: string;
     quest_title?: string;
+    note?: string | null;
     photo_back_path?: string;
     photo_front_path?: string;
     body?: string;

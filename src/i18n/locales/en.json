@@ -1046,7 +1046,8 @@
       "friends": "With friends",
       "city": "For everyone in {{city}}",
       "own": "For you",
-      "brave": "A bit braver"
+      "brave": "A bit braver",
+      "mine": "Your idea"
     },
     "atHome": "Works at home",
     "start": "Start quest",
@@ -1061,9 +1062,24 @@
     "button": "Roll another quest",
     "hint": "You get a new quest instead of the one for you",
     "left": "{{count}} left",
-    "none": "You can roll again tomorrow.",
     "rolling": "Rolling",
     "landed": "Your new quest: {{title}}"
+  },
+  "own": {
+    "button": "My own quest",
+    "hint": "Write down what you are doing today",
+    "label": "What are you doing?",
+    "placeholder": "e.g. coffee with Mia",
+    "text": "Go out and take a photo of where you are.",
+    "rule": "Go at least {{meters}} m away from home and take your photo there. You get your time like with any other quest.",
+    "change": "Change"
+  },
+  "note": {
+    "label": "Write something about it",
+    "event": "What is it like there?",
+    "other": "How was it?",
+    "left_one": "{{count}} character left",
+    "left_other": "{{count}} characters left"
   },
   "ring": {
     "title": "Your week",

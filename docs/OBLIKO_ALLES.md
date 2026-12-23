@@ -82,6 +82,10 @@ Zur Auswahl stehen immer genau drei. Die Datenbank hat eigene Quests für 62 St�
 - **Keine Doppelten:** Dieselbe Aufgabe kommt nie zweimal am Tag, auch nicht an einem anderen Ort. Was du gemacht hast, kommt
   zwei Monate nicht wieder, was du nur gesehen hast, drei Wochen.
 - **Würfel:** dreimal am Tag kannst du eine andere Quest würfeln. Die Quest für die Stadt bleibt stehen.
+- **Eigene Quest:** Passt auch nach dem dritten Wurf nichts, schreibst du selbst auf, was du machst, zum Beispiel „Kaffee mit Mia“.
+  Weg von zu Hause, Foto und Selfie gelten wie immer, und die Zeit ist dieselbe. Admins sehen den Knopf immer.
+- **Etwas dazuschreiben:** Unter den beiden Fotos steht blass eine Frage, die zur Quest passt. Wer mag, schreibt bis zu 140 Zeichen.
+  Der Text steht im Feed unter dem Foto.
 - **Geht heute nicht:** Eine Freunde-Quest kann man ablehnen, ohne Nachteil.
 - **Quests mit Freunden:** beide müssen es eingeschaltet haben, befreundet sein und in den letzten 3 Stunden höchstens 3 km
   auseinander gewesen sein.
@@ -237,7 +241,7 @@ Wichtige Schalter: `share_cards` (Teilen), `invites`, `coop_tags` (Freunde marki
 - „Bild sichern“ im Teilen-Menü gibt es erst ab Build 4.
 
 ### Am iPhone noch zu testen
-Archivieren und löschen, Event-Erinnerung und „Freunden zeigen“, Würfel, Regeln speichern, 0 Minuten, komplett sperren,
+Archivieren und löschen, Event-Erinnerung und „Freunden zeigen“, Würfel, eigene Quest, etwas dazuschreiben, Regeln speichern, 0 Minuten, komplett sperren,
 Hinweis fünf Minuten vor Schluss, Teilen als Instagram-Story. Die ganze Liste steht in `docs/TESTFLIGHT.md`.
 
 ### Noch zu erledigen

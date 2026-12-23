@@ -18,6 +18,7 @@ export const cardColors: Record<CardKind, string> = {
   brave: '#7A1D38',
   friends: '#45268A',
   home: '#8A4B12',
+  mine: '#2B4778',
 };
 
 // Text on the poster. Brighter than the generic muted text so it also passes on the lighter colours.

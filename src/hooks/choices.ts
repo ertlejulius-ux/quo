@@ -8,10 +8,11 @@ import { errorMessage, getErrorCode } from '@/lib/errors';
 import { lastDay, rememberDay } from '@/lib/lastDay';
 import { getRoughLocation } from '@/lib/location';
 import { queryKeys } from '@/lib/queryClient';
-import { withVisits } from '@/lib/visit';
+import { withOwn, withVisits } from '@/lib/visit';
 import { badWeatherIn } from '@/lib/weather';
 import { capWaiting, useOutbox } from '@/store/outbox';
 import { useUserId } from '@/store/session';
+import { useSettingsStore } from '@/store/settings';
 
 import { useLanguage, useMyProfile } from './queries';
 
@@ -44,7 +45,8 @@ export function useChoices() {
   const city = useMyProfile().data?.city_id;
   // Quests whose photos are still on the way count already.
   const waiting = useOutbox((s) => s.waiting);
-  const select = useCallback((data: Choices) => withVisits(data, waiting.filter((w) => w.userId === user)), [waiting, user]);
+  const own = useSettingsStore((s) => (user ? s.ownQuest[user] : undefined));
+  const select = useCallback((data: Choices) => withOwn(withVisits(data, waiting.filter((w) => w.userId === user)), own), [waiting, user, own]);
   return useQuery({
     queryKey: queryKeys.choices(lang),
     enabled: !!city,

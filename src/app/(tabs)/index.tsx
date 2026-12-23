@@ -175,12 +175,13 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
             rolls={data.offline ? null : data.rolls_left ?? null}
             unlimited={data.test_mode}
             onRolled={setChoices}
+            onOwn={data.test_mode || data.rolls_left === 0 ? () => router.push('/quest/new') : undefined}
             onStart={(id) => router.push({ pathname: '/quest/[id]', params: { id } })}
             onShare={shareEnabled ? (quest) => router.push({ pathname: '/share', params: { quest } }) : undefined}
             onDecline={() => run(() => declineFriendsQuest(lang))}
           />
         ) : (
-          <View style={styles.empty}><AppText variant="body">{t('errors.NO_QUESTS_AVAILABLE')}</AppText></View>
+          <View style={styles.empty}><AppText variant="body">{t(full ? 'today.allDone' : 'errors.NO_QUESTS_AVAILABLE')}</AppText></View>
         )}
         {full ? <Button title={t('today.openFeed')} onPress={() => router.navigate('/friends')} /> : null}
         {updateAvailable && storeUrl ? <Button title={t('gate.updateButton')} variant="secondary" onPress={() => Linking.openURL(storeUrl)} /> : null}

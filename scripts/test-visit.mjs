@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { arrowPath, bubbleTop } from '../src/lib/guidePath.ts';
 import { regionFor } from '../src/lib/mapRegion.ts';
 import { lastWeek, pickPhotos, reviewDay, rowsFor } from '../src/lib/review.ts';
-import { creditOf, resultOf, viennaDay, viennaMidnight, waitAfter, withVisits } from '../src/lib/visit.ts';
+import { creditOf, OWN_QUEST, resultOf, viennaDay, viennaMidnight, waitAfter, withOwn, withVisits } from '../src/lib/visit.ts';
 
 const visit = (next = {}) => ({ id: 'v1', at: '2027-01-20T14:00:00.000Z', questId: 'q1', title: 'Quest', minutes: 45, event: null, ...next });
 const day = (next = {}) => ({
@@ -99,4 +99,16 @@ test('the week in photos: Sunday and Monday, at most six photos, first and last 
   assert.equal(new Set(picked).size, 6);
   assert.deepEqual([picked[0], picked[5]], [0, 13]);
   for (let n = 1; n <= 6; n++) assert.equal(rowsFor(n).reduce((a, b) => a + b, 0), n);
+});
+
+test('a quest someone made up: planned first, then done, and it counts', () => {
+  const own = { day: '2027-01-20', title: 'Kaffee' };
+  const planned = withOwn(day(), own);
+  assert.deepEqual([planned.cards[0].kind, planned.cards[0].done, planned.cards.length, planned.done], ['mine', false, 3, 0]);
+  assert.equal(withOwn(day({ date: '2027-01-21' }), own).cards.length, 2); // only on its day
+  assert.equal(withOwn(day(), undefined).cards.length, 2);
+  const after = withVisits(day(), [visit({ questId: OWN_QUEST, title: 'Kaffee' })], at);
+  assert.deepEqual([after.cards.length, after.cards[2].done, after.cards[2].quest.title, after.done, after.week.done], [3, true, 'Kaffee', 1, 2]);
+  // Two of them on one day are two quests.
+  assert.equal(withVisits(day(), [visit({ questId: OWN_QUEST }), visit({ id: 'v2', questId: OWN_QUEST })], at).done, 2);
 });

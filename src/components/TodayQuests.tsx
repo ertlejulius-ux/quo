@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Dices, MapPin, Share2 } from 'lucide-react-native';
+import { ArrowUpRight, Check, Dices, MapPin, PencilLine, Share2 } from 'lucide-react-native';
 import { type ReactNode, useEffect, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, Easing, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
@@ -33,11 +33,12 @@ type Props = {
   rolls: number | null; // how often the dice can still be rolled today, null: not at all
   unlimited: boolean;
   onRolled: (next: Choices) => void;
+  onOwn?: () => void; // write down a quest of one's own, or change it. Missing while the dice can still be rolled.
 };
 
 // One quest is big, the others are lines below it. A tap makes one of them the big one.
 // Nothing for today? Then the dice give another one.
-export function TodayQuests({ cards, rolls, unlimited, onRolled, ...card }: Props) {
+export function TodayQuests({ cards, rolls, unlimited, onRolled, onOwn, ...card }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -47,6 +48,7 @@ export function TodayQuests({ cards, rolls, unlimited, onRolled, ...card }: Prop
   const { rolling, roll, ...dice } = useDice();
   const big = cards.find((c) => c.quest.id === picked) ?? cards[0];
   const others = cards.filter((c) => c !== big);
+  const planned = cards.some((c) => c.kind === 'mine' && !c.done);
 
   function onPick(id: string) {
     feedback('tick');
@@ -71,9 +73,9 @@ export function TodayQuests({ cards, rolls, unlimited, onRolled, ...card }: Prop
   return (
     <View style={styles.wrap}>
       {rolling ? <DiceStage {...dice} /> : (
-        <Appear key={big.quest.id} moves={moved}><Card {...card} card={big} /></Appear>
+        <Appear key={big.quest.id} moves={moved}><Card {...card} card={big} onOwn={onOwn} /></Appear>
       )}
-      {others.length || (!card.full && rolls !== null) ? (
+      {others.length || (!card.full && (rolls !== null || onOwn)) ? (
         <View ref={guideRef('others')} collapsable={false}>
           {others.length && !card.full ? <AppText variant="label" style={styles.or}>{t('choice.or')}</AppText> : null}
           {others.map((c) => (
@@ -85,14 +87,21 @@ export function TodayQuests({ cards, rolls, unlimited, onRolled, ...card }: Prop
                 : c.quest.duration_minutes ? <AppText variant="secondary">{t('choice.min', { count: c.quest.duration_minutes })}</AppText> : null}
             </Pressable>
           ))}
-          {card.full || rolls === null ? null : rolls > 0 ? (
+          {card.full || !rolls ? null : (
             <Pressable accessibilityRole="button" accessibilityHint={t('roll.hint')} disabled={rolling} onPress={onRoll}
               style={({ pressed }) => [styles.line, (pressed || rolling) && { opacity: 0.6 }]}>
               <Dices size={20} color={colors.accent} />
               <AppText variant="bodyStrong" style={[styles.flex, { color: colors.accent }]}>{t('roll.button')}</AppText>
               {unlimited ? null : <AppText variant="secondary">{t('roll.left', { count: rolls })}</AppText>}
             </Pressable>
-          ) : <View style={styles.line}><AppText variant="secondary">{t('roll.none')}</AppText></View>}
+          )}
+          {card.full || planned || !onOwn ? null : (
+            <Pressable accessibilityRole="button" accessibilityHint={t('own.hint')} disabled={rolling} onPress={onOwn}
+              style={({ pressed }) => [styles.line, pressed && { opacity: 0.6 }]}>
+              <PencilLine size={20} color={colors.accent} />
+              <AppText variant="bodyStrong" style={[styles.flex, { color: colors.accent }]}>{t('own.button')}</AppText>
+            </Pressable>
+          )}
         </View>
       ) : null}
     </View>
@@ -118,7 +127,7 @@ function Appear({ moves, children }: { moves: boolean; children: ReactNode }) {
 
 type CardProps = Omit<Props, 'cards' | 'rolls' | 'unlimited' | 'onRolled'> & { card: ChoiceCard };
 
-function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onShare, onDecline, declining }: CardProps) {
+function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onShare, onDecline, declining, onOwn }: CardProps) {
   const styles = useStyles();
   const poster = usePosterStyles();
   const { t } = useTranslation();
@@ -133,7 +142,7 @@ function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onS
         <View ref={guideRef('quest')} collapsable={false} style={styles.texts}>
           <AppText variant="label" style={poster.soft}>{t(`choice.kind.${kind}`, { city })}</AppText>
           <AppText style={poster.headline} accessibilityRole="header">{quest.title}</AppText>
-          <AppText variant="body" style={poster.description}>{quest.description}</AppText>
+          <AppText variant="body" style={poster.description}>{kind === 'mine' ? t('own.text') : quest.description}</AppText>
         </View>
         <View style={poster.facts}>
           <PosterFact icon={<MapPin size={13} color={posterText.soft} />} text={place} />
@@ -157,6 +166,8 @@ function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onS
           </View>
           {kind === 'friends' ? (
             <Button variant="ghostLight" title={t('choice.decline')} loading={declining} onPress={onDecline} style={styles.decline} />
+          ) : kind === 'mine' && onOwn ? (
+            <Button variant="ghostLight" title={t('own.change')} onPress={onOwn} style={styles.decline} />
           ) : null}
         </View>
       )}

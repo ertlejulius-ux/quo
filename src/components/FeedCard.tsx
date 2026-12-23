@@ -117,6 +117,7 @@ export function FeedCard({ item, hideTime, onReact, onOpenComments, onOpenMenu }
           </Pressable>
         </View>
       </View>
+      {item.note ? <AppText variant="body" style={styles.note}>{item.note}</AppText> : null}
     </View>
   );
 }
@@ -169,6 +170,7 @@ const useStyles = makeStyles((colors) => ({
   count: {
     fontVariant: ['tabular-nums'],
   },
+  note: { marginTop: -spacing.sm },
   pressed: {
     opacity: 0.6,
   },

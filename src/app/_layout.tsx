@@ -117,6 +117,7 @@ function RootNavigator() {
         <Stack.Protected guard={inApp}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="quest/[id]" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="quest/new" options={{ presentation: 'modal' }} />
           <Stack.Screen name="quest/success" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
           <Stack.Screen name="completion/[id]" options={{ presentation: 'modal' }} />
           <Stack.Screen name="map-full" options={{ presentation: 'fullScreenModal' }} />

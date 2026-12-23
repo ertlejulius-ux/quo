@@ -1,4 +1,4 @@
-import type { Choices, TimeCredit, VisitResult } from '@/api/choices';
+import type { ChoiceCard, Choices, TimeCredit, VisitResult } from '@/api/choices';
 
 // A finished quest counts on the phone at once; the photos follow when there is internet.
 // These are the same rules as on the server (complete_choice, complete_event), as plain
@@ -11,7 +11,7 @@ export const KEEP_DAYS = 3; // the server takes nothing older
 export type Visit = {
   id: string; // made on the phone, also the id of the earned time
   at: string; // when the photos were taken
-  questId: string | null; // null: an event
+  questId: string | null; // null: an event, OWN_QUEST: made up by the person
   title: string;
   minutes: number;
   event: { startsAt: string; endsAt: string | null } | null;
@@ -40,6 +40,22 @@ export function creditOf(visit: Visit): TimeCredit {
   return { id: visit.id, source: 'event', minutes: visit.minutes, starts_at: new Date(over).toISOString(), ends_at: midnightAfter(over, 2) };
 }
 
+export const OWN_QUEST = 'own';
+export const OWN_LENGTH = 60;
+export const NOTE_LENGTH = 140;
+
+export const ownCard = (id: string, title: string, done: boolean): ChoiceCard => ({
+  kind: 'mine', done,
+  quest: {
+    id, tier: 'explore', xp: 0, latitude: null, longitude: null, radius_m: null, district_id: null, district_name: null,
+    title, description: '', duration_minutes: null, indoor: false, needs_company: false, interests: [],
+  },
+});
+
+// The quest someone made up for today and has not done yet comes first.
+export const withOwn = (data: Choices, own: { day: string; title: string } | undefined): Choices =>
+  own?.day === data.date ? { ...data, cards: [ownCard(OWN_QUEST, own.title, false), ...data.cards] } : data;
+
 // Today as it will be once the waiting visits have arrived.
 export function withVisits(data: Choices, visits: Visit[], now = Date.now()): Choices {
   return visits.reduce((sum, visit) => {
@@ -51,7 +67,9 @@ export function withVisits(data: Choices, visits: Visit[], now = Date.now()): Ch
     const already = sum.cards.some((c) => c.quest.id === visit.questId && c.done);
     return {
       ...sum,
-      cards: sameDay ? sum.cards.map((c) => (c.quest.id === visit.questId ? { ...c, done: true } : c)) : sum.cards,
+      cards: !sameDay ? sum.cards
+        : visit.questId === OWN_QUEST ? [...sum.cards, ownCard(visit.id, visit.title, true)]
+        : sum.cards.map((c) => (c.quest.id === visit.questId ? { ...c, done: true } : c)),
       done: sum.done + (sameDay && !already ? 1 : 0),
       month: (sum.month ?? 0) + (sameDay && !already && sum.done === 0 ? 1 : 0),
       week: inWeek && !already ? {

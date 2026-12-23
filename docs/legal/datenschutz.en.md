@@ -37,10 +37,10 @@ We have not appointed a data protection officer.
 - **Legal basis:** contract (point b).
 
 ### 3.4 Quest photos, comments and reactions
-- **Data:** the photo and the selfie you take to complete a quest, the date, the quest, friends you tag, comments and reactions.
+- **Data:** the photo and the selfie you take to complete a quest, the date, the quest, anything you write about it (including the name of a quest of your own), friends you tag, comments and reactions.
 - **Who sees it:** the people you choose when you send it: your friends, individual groups of yours, both or nobody. They see the post for 24 hours. Every member of the app can join city groups, so people you do not know see it there too. That is why it only appears there after 3 hours and without the time. After the 24 hours, only you can see the post with its photos and comments. Our moderation team can review reported posts. If you share something yourself, for example as a picture to another app, that is your decision.
 - **Without internet:** the photos stay on your phone until they are uploaded, for at most 4 days. The app then deletes them there. Together with the photos it tells us when you did the quest.
-- **Archiving and deleting:** you can do both with each of your photos through the three dots. Only you can see an archived photo, and you can bring it back. If you delete it, we immediately delete the photo, the selfie, the place, the comments and the reactions. We only keep that you did this quest on that day, so that your weekly goal and your time stay correct. You can only delete a reported photo once we have reviewed the report.
+- **Archiving and deleting:** you can do both with each of your photos through the three dots. Only you can see an archived photo, and you can bring it back. If you delete it, we immediately delete the photo, the selfie, your text, the place, the comments and the reactions. We only keep that you did a quest on that day and which one. If it was a quest of your own, we delete its name too. We keep this so that your weekly goal and your time stay correct. You can only delete a reported photo once we have reviewed the report.
 - **Storage:** photos are kept in non-public storage and are only delivered through links that expire after one hour.
 - **Legal basis:** contract (point b).
 - **Please note:** strangers may only appear in the background of photos (see the terms of use).

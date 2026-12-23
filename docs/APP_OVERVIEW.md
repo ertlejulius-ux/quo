@@ -32,6 +32,9 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 - **Auswahl:** immer genau drei (`threeOf`). Dieselbe Aufgabe an einem anderen Ort gilt als dieselbe Quest (`private.task_of`): nie zweimal am Tag,
   2 Monate nach dem Machen und 3 Wochen nach dem Sehen nicht wieder. Die Quest für die Stadt ist für alle gleich.
 - **Würfel:** dreimal am Tag (`quests.rolls_per_day`) eine neue Quest statt der für dich, an Tagen daheim statt einer für daheim (`roll_choice`).
+- **Eigene Quest:** erst wenn die Würfe weg sind (Admins immer). `/quest/new`, der Titel bleibt bis zum Foto auf dem Handy (`ownQuest` in `settings.ts`),
+  danach geht er mit `complete_choice(p_title)` raus und steht in `event_title`. Quest `own-quest` ist nur ein Platzhalter.
+- **Text zum Foto:** `note`, höchstens 140 Zeichen (`NoteField`). Die Frage dazu kommt aus `private.task_questions`, sonst eine allgemeine (`private.question_for`).
 - **Ohne Internet:** Die Quest zählt sofort und die Apps gehen auf. Die Fotos warten auf dem Handy (`src/store/outbox.ts`) und
   gehen später raus. Der Server nimmt sie bis zu drei Tage danach, jede nur einmal (`p_client_id`).
 - **Daheim bleiben:** so oft man will.

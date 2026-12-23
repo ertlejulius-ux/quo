@@ -37,10 +37,10 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 
 ### 3.4 Quest-Fotos, Kommentare und Reaktionen
-- **Daten:** das Foto und das Selfie zum Abschluss einer Quest, Datum, die Quest, Markierungen von Freunden, Kommentare und Reaktionen.
+- **Daten:** das Foto und das Selfie zum Abschluss einer Quest, Datum, die Quest, was du selbst dazuschreibst (auch den Namen einer eigenen Quest), Markierungen von Freunden, Kommentare und Reaktionen.
 - **Wer es sieht:** die Leute, die du beim Abschicken auswählst, also deine Freunde, einzelne deiner Gruppen, beide oder niemand. Sie sehen den Beitrag 24 Stunden lang. In Stadtgruppen kann jedes Mitglied der App beitreten, dort sehen ihn also auch Leute, die du nicht kennst. Deshalb erscheint er dort erst nach 3 Stunden und ohne Uhrzeit. Nach den 24 Stunden siehst nur noch du den Beitrag mit Fotos und Kommentaren. Unser Moderationsteam kann gemeldete Beiträge prüfen. Wenn du einen Inhalt teilst (zum Beispiel als Bild in eine andere App), entscheidest du das selbst.
 - **Ohne Internet:** Die Fotos bleiben auf deinem Handy, bis sie hochgeladen sind, höchstens 4 Tage. Danach löscht die App sie dort. Mit den Fotos schickt sie uns, wann du die Quest gemacht hast.
-- **Archivieren und löschen:** Beides geht bei jedem deiner Fotos über die drei Punkte. Ein archiviertes Foto siehst nur noch du, und du kannst es zurückholen. Löschst du es, löschen wir Foto, Selfie, Ort, Kommentare und Reaktionen sofort. Gespeichert bleibt nur, dass du an dem Tag diese Quest gemacht hast, damit dein Wochenziel und deine Zeit stimmen. Ein gemeldetes Foto kannst du erst löschen, wenn wir die Meldung geprüft haben.
+- **Archivieren und löschen:** Beides geht bei jedem deiner Fotos über die drei Punkte. Ein archiviertes Foto siehst nur noch du, und du kannst es zurückholen. Löschst du es, löschen wir Foto, Selfie, deinen Text dazu, Ort, Kommentare und Reaktionen sofort. Gespeichert bleibt nur, dass du an dem Tag eine Quest gemacht hast und welche. Bei einer eigenen Quest löschen wir auch den Namen. Das behalten wir, damit dein Wochenziel und deine Zeit stimmen. Ein gemeldetes Foto kannst du erst löschen, wenn wir die Meldung geprüft haben.
 - **Speicherung:** Fotos liegen in einem nicht öffentlichen Speicher und werden nur über Links ausgeliefert, die nach einer Stunde ablaufen.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 - **Bitte beachte:** Auf Fotos dürfen fremde Menschen höchstens im Hintergrund zu sehen sein (siehe Nutzungsbedingungen).

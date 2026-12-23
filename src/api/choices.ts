@@ -7,10 +7,10 @@ import type { CityId, Quest } from './types';
 
 export const interests = ['music', 'food', 'art', 'sport', 'nature', 'party', 'free', 'creative'] as const;
 export type Interest = (typeof interests)[number];
-export type CardKind = 'home' | 'friends' | 'city' | 'own' | 'brave';
+export type CardKind = 'home' | 'friends' | 'city' | 'own' | 'brave' | 'mine'; // mine: made up by the person
 export type Openness = 1 | 2 | 3;
 
-export type ChoiceQuest = Quest & { indoor: boolean; needs_company: boolean; interests: Interest[] };
+export type ChoiceQuest = Quest & { indoor: boolean; needs_company: boolean; interests: Interest[]; question?: string };
 export type ChoiceCard = { kind: CardKind; done: boolean; quest: ChoiceQuest };
 
 export type Rules = {
@@ -82,6 +82,7 @@ export type Proof = {
   lang: string;
   doneAt: string;
   clientId: string; // the same photos sent twice count once
+  note?: string; // what someone wrote about it
 };
 
 async function call<T>(name: string, args?: Record<string, unknown>): Promise<T> {
@@ -125,12 +126,23 @@ const proofArgs = (p: Proof) => ({
   p_lang: p.lang,
   p_done_at: p.doneAt,
   p_client_id: p.clientId,
+  ...(p.note ? { p_note: p.note } : null),
 });
 
 export const completeChoice = (questId: string, accuracy: number | null, tagged: string[], proof: Proof) =>
   call<VisitResult>('complete_choice', {
     ...proofArgs(proof),
     p_quest_id: questId,
+    p_accuracy_m: accuracy,
+    p_tagged_user_ids: tagged.length ? tagged : null,
+  });
+
+// A quest someone made up. Counts like the others, once the dice are used up.
+export const completeOwn = (title: string, accuracy: number | null, tagged: string[], proof: Proof) =>
+  call<VisitResult>('complete_choice', {
+    ...proofArgs(proof),
+    p_quest_id: null,
+    p_title: title,
     p_accuracy_m: accuracy,
     p_tagged_user_ids: tagged.length ? tagged : null,
   });

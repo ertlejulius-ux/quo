@@ -108,6 +108,7 @@ export default function CompletionScreen() {
           {item ? (
             <ProofPhoto closesAt={item.is_own ? undefined : postClosesAt(item.created_at)} backPath={item.back} frontPath={item.front} questTitle={item.title} />
           ) : null}
+          {item?.note ? <AppText variant="body">{item.note}</AppText> : null}
 
           {post.isError || closed ? null : (
             <AppText variant="heading" accessibilityRole="header">

@@ -5,6 +5,7 @@ Stand: 23. Dezember 2026. Der Satz dazu: **Erst raus, dann Insta.** Zuerst für 
 ## Gehört dazu
 
 - Genau drei Quests zur Auswahl, dreimal am Tag würfeln, höchstens zwei am Tag, Foto und Selfie, weg von zu Hause
+- Eine eigene Quest, wenn auch nach dem letzten Wurf nichts passt, und ein kurzer Text zum Foto
 - Zeit pro Quest, Wochenziel als Ring, freie Tage
 - Feed mit Ende, Freunde und Gruppen, Karte mit den eigenen Fotos
 - Events: ein Tipp, vier weitere nach Tagen, eine Seite mit allen, „Ich geh hin“ mit Erinnerung, Freunde sehen es nur auf Wunsch

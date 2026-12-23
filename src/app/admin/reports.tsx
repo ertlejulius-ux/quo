@@ -88,6 +88,7 @@ export default function ReportsScreen() {
                 {g.target_type === 'completion' && g.preview.photo_back_path && g.preview.photo_front_path ? (
                   <>
                     <AppText variant="body">{g.preview.quest_title}</AppText>
+                    {g.preview.note ? <AppText variant="body">“{g.preview.note}”</AppText> : null}
                     <ProofPhoto
                       backPath={g.preview.photo_back_path}
                       frontPath={g.preview.photo_front_path}

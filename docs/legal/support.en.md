@@ -14,7 +14,10 @@ The app needs the camera for this. For outdoor quests it also checks whether you
 Do the quest anyway. It counts right away, and the app sends the photos as soon as you are back online. Open the app again within the next three days for this.
 
 ### I don't like any of today's quests
-Tap "Roll another quest" at the bottom of "Today". You can do this three times a day. The quest for everyone in your city stays.
+Tap "Roll another quest" at the bottom of "Today". You can do this three times a day. The quest for everyone in your city stays. If you still don't like any of them, tap "My own quest" and write down what you are doing instead. You have to be just as far from home as usual.
+
+### Can I write something about my photo?
+Yes, if you want to. After you have taken both photos, tap the pale question below them and start writing. Only the people who see your photo can read it.
 
 ### I cannot go outside today
 On "Today", tap the circle at the top and then "I'm staying home today". You then get quests for home. When it is dark outside, there is always one of those too.

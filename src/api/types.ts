@@ -166,6 +166,7 @@ export type FeedItem = {
   display_name: string;
   avatar_path: string | null;
   quest_title: string;
+  note?: string | null; // what the person wrote about it
   tier: QuestTier;
   xp_awarded: number;
   location_verified: boolean;
