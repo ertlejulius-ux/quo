@@ -85,7 +85,7 @@ Der Reihe nach. Der Test kann auch ohne endgültigen Namen starten. Arbeitstitel
 3. [x] Neutrale Bundle-ID `at.tagesquest.app` eingestellt. Sie bleibt für immer, der sichtbare Name nicht
 4. [ ] Domain kaufen, eigene Kontaktadresse anlegen
 5. [ ] E-Mail-Versand von Gmail auf Brevo umstellen (vor dem Test mit Uni-Leuten), danach Abschnitt 4 der Datenschutzerklärung anpassen
-6. [ ] Vertrag zur Auftragsverarbeitung (DPA) im Supabase-Dashboard abschließen
+6. [x] Vertrag zur Auftragsverarbeitung (DPA) mit Supabase abgeschlossen
 7. [ ] Aufbewahrung der Backups in Supabase prüfen (im Text stehen 7 Tage, das ist eine Annahme)
 8. [ ] Rechtstexte prüfen lassen, Entwurfs-Hinweise entfernen, online stellen, Links im Admin unter Konfiguration > `links` eintragen
 9. [ ] Klären, welche Adresse öffentlich stehen muss (WKO Gründerservice)
@@ -103,4 +103,4 @@ Noch zu entscheiden oder zu klären:
 
 Online: https://ertlejulius-ux.github.io/obliko/ (Repository `ertlejulius-ux.github.io`, Ordner `obliko`).
 
-Die Texte liegen in `docs/legal` (Deutsch und Englisch). Nach einer Änderung `python3 scripts/build-pages.py` ausführen und die Dateien aus `website/pages` in den Ordner `obliko` kopieren. Der DPA mit Supabase muss abgeschlossen sein, weil der Text ihn nennt.
+Die Texte liegen in `docs/legal` (Deutsch und Englisch). Nach einer Änderung `python3 scripts/build-pages.py` ausführen und die Dateien aus `website/pages` in den Ordner `obliko` kopieren. Der DPA mit Supabase, den der Text nennt, ist abgeschlossen.
