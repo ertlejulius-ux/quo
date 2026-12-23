@@ -236,7 +236,7 @@ function Soon() {
         <div style={{ position: 'absolute', left: 184, top: 97, fontWeight: 500, fontSize: 34, letterSpacing: -0.6, color: '#3B3B38' }}>Dann gehen deine Apps wieder zu.</div>
         <div style={{ position: 'absolute', right: 40, top: 50, fontWeight: 500, fontSize: 27, color: day.muted }}>jetzt</div>
       </div>
-      <Say look={day} at={26} title={['Bevor Schluss ist, sagt Obliko dir Bescheid.']} text={['So geht keine App mitten im Video zu.']} x={0} y={700} width={KW} align="center" size={70} />
+      <Say look={day} at={26} title={['Bevor Schluss ist, sagt Obliko dir Bescheid.']} text={['Dann kannst du das Video noch fertig schauen.']} x={0} y={700} width={KW} align="center" size={70} />
     </>
   );
 }
