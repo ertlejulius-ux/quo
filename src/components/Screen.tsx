@@ -19,7 +19,7 @@ type Props = {
   onRefresh?: () => Promise<unknown>; // pull down to reload
   scroll?: boolean; // false: a fixed page that does not scroll
   bleed?: boolean; // fixed page whose content goes down to just above the tab bar (map)
-  swipeTabs?: boolean | number; // a number: only that much below the top edge switches tabs, the rest swipes on its own
+  swipeTabs?: boolean; // false: sideways swipes belong to the page (event cards); edges still switch tabs
 };
 
 // Base layout for every tab screen: the same top everywhere (mark left, actions right),
@@ -34,7 +34,7 @@ export function Screen({ title, subtitle, headerRight, children, onRefresh, scro
   // Apple's tab bar insets the scroll view itself; our floating bar needs room.
   const barSpace = useTabBarSpace();
   const tabSpace = nativeGlass ? 0 : barSpace;
-  const swipe = useTabSwipe(typeof swipeTabs === 'number' ? insets.top + swipeTabs : swipeTabs);
+  const swipe = useTabSwipe(swipeTabs);
 
   const header = (
     <View style={styles.header}>

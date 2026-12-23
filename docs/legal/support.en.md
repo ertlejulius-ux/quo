@@ -13,6 +13,9 @@ The app needs the camera for this. For outdoor quests it also checks whether you
 ### I have no internet outside
 Do the quest anyway. It counts right away, and the app sends the photos as soon as you are back online. Open the app again within the next three days for this.
 
+### I don't like any of today's quests
+Tap "Roll another quest" at the bottom of "Today". You can do this three times a day. The quest for everyone in your city stays.
+
 ### I cannot go outside today
 On "Today", tap the circle at the top and then "I'm staying home today". You then get quests for home. When it is dark outside, there is always one of those too.
 

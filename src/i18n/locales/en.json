@@ -412,7 +412,7 @@
     "BANNED": "Your account is suspended.",
     "FORBIDDEN": "You're not allowed to do that.",
     "FEATURE_DISABLED": "This feature is switched off right now.",
-    "NO_REROLLS_LEFT": "You've already rolled today.",
+    "NO_REROLLS_LEFT": "You've rolled enough for today. You can roll again tomorrow.",
     "TOO_MANY_TAGS": "You can't tag that many friends.",
     "ALREADY_NUDGED": "You already did that today.",
     "NUDGE_LIMIT": "You can't nudge anyone else today.",
@@ -1041,7 +1041,17 @@
     "decline": "Not today",
     "badWeather": "The weather is bad. You can do this one at home.",
     "dark": "It's already dark outside. You can do this one at home.",
-    "position": "Quest {{at}} of {{count}}"
+    "or": "Or this one",
+    "min": "{{count}} min",
+    "swapHint": "Tap to see this quest in full"
+  },
+  "roll": {
+    "button": "Roll another quest",
+    "hint": "You get a new quest instead of the one for you",
+    "left": "{{count}} left",
+    "none": "You can roll again tomorrow.",
+    "rolling": "Rolling",
+    "landed": "Your new quest: {{title}}"
   },
   "ring": {
     "title": "Your week",
@@ -1263,7 +1273,7 @@
     },
     "others": {
       "title": "Pick one",
-      "text": "Swipe the quest sideways to see the next one. One a day is enough."
+      "text": "Tap another one if you like it better. If you like none of them, roll a new one. One a day is enough."
     },
     "start": {
       "title": "Start here",

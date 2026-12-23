@@ -23,6 +23,16 @@ export type Rules = {
   nearby: boolean;
 };
 
+// Never more than three to choose from. What is done stays, then the braver one goes first
+// and after that the one for the city.
+export function threeOf(cards: ChoiceCard[]) {
+  let left = cards;
+  for (const kind of ['brave', 'city', 'own'] as const) {
+    if (left.length > 3) left = left.filter((c) => c.kind !== kind || c.done);
+  }
+  return left;
+}
+
 export type RingDay = { date: string; done: number; free: boolean; sick: boolean };
 export type RingWeek = { goal: number; done: number; days: RingDay[] };
 export type TimeCredit = { id?: string; source: 'quest' | 'event' | 'free'; minutes: number; starts_at: string; ends_at: string };
@@ -36,6 +46,7 @@ export type Choices = {
   bad_weather: boolean | null;
   sick: boolean;
   dark?: boolean; // the sun is down in the city
+  rolls_left?: number; // the dice, today
   month?: number; // days outside this month
   offline?: boolean; // the last known list, there was no internet
   free_day: boolean;
@@ -82,6 +93,8 @@ async function call<T>(name: string, args?: Record<string, unknown>): Promise<T>
 export const fetchChoices = (lang: string, badWeather: boolean | null) =>
   call<Choices>('get_choices', { p_lang: lang, p_bad_weather: badWeather });
 export const declineFriendsQuest = (lang: string) => call<Choices>('decline_friends_quest', { p_lang: lang });
+// Another quest instead of the personal one. `rolled` is its id.
+export const rollChoice = (lang: string) => call<Choices & { rolled: string }>('roll_choice', { p_lang: lang });
 export const setSickDay = (lang: string) => call<Choices>('set_sick_day', { p_lang: lang });
 export const takeFreeDay = (lang: string) => call<Choices>('take_free_day', { p_lang: lang });
 export const resetChoices = () => call<void>('admin_reset_choices');

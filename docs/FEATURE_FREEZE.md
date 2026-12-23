@@ -4,7 +4,7 @@ Stand: 23. Dezember 2026. Der Satz dazu: **Erst raus, dann Insta.** Zuerst für 
 
 ## Gehört dazu
 
-- Drei Quests zur Auswahl, höchstens zwei am Tag, Foto und Selfie, weg von zu Hause
+- Genau drei Quests zur Auswahl, dreimal am Tag würfeln, höchstens zwei am Tag, Foto und Selfie, weg von zu Hause
 - Zeit pro Quest, Wochenziel als Ring, freie Tage
 - Feed mit Ende, Freunde und Gruppen, Karte mit den eigenen Fotos
 - Events: ein Tipp, vier weitere nach Tagen, eine Seite mit allen, „Ich geh hin“ mit Erinnerung, Freunde sehen es nur auf Wunsch
@@ -17,7 +17,7 @@ Stand: 23. Dezember 2026. Der Satz dazu: **Erst raus, dann Insta.** Zuerst für 
 
 ## Ist weg
 
-XP, Level, Rangliste, Duelle, Streak, Eigenschaften, Abzeichen, Würfeln, Stories, Selfie-Antworten, Emoji-Auswahl,
+XP, Level, Rangliste, Duelle, Streak, Eigenschaften, Abzeichen, Stories, Selfie-Antworten, Emoji-Auswahl,
 Rätsel, Shop, Quest-Vorschläge, Fotojournal, eigene Events und Kalender-Export.
 Der alte Code liegt im Branch `backup/vor-umbau-2026-12-23`. Die Tabellen und Funktionen dafür gibt es in der
 Datenbank noch, weil ältere Versionen der App sie benutzen.

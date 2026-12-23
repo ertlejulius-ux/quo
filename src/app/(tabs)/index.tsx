@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, ScrollView, View, type ViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { type Choices, declineFriendsQuest, resetChoices, setSickDay, takeFreeDay } from '@/api/choices';
+import { type Choices, declineFriendsQuest, resetChoices, setSickDay, takeFreeDay, threeOf } from '@/api/choices';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
@@ -15,10 +15,10 @@ import { LockEscape } from '@/components/LockEscape';
 import { OutboxNote } from '@/components/OutboxNote';
 import { NotificationBell } from '@/components/NotificationBell';
 import { Pressable } from '@/components/Pressable';
-import { QuestPager } from '@/components/QuestPager';
 import { Screen } from '@/components/Screen';
 import { ReviewHint } from '@/components/ReviewHint';
 import { ErrorView, LoadingView } from '@/components/StateViews';
+import { TodayQuests } from '@/components/TodayQuests';
 import { WeekRing } from '@/components/WeekRing';
 import { WeekSheet } from '@/components/WeekSheet';
 import { useChoices, useSetChoices } from '@/hooks/choices';
@@ -34,9 +34,6 @@ import { guideRef, setGuideScroll } from '@/store/guide';
 import { lockSupported } from '@/store/lock';
 import { useAnnouncements, useFlag, useRemoteStore } from '@/store/remote';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
-
-// Sideways swipes on a quest show the next quest. Above that, on the week, they switch tabs.
-const WEEK_HEIGHT = 120;
 
 export default function TodayScreen() {
   const { t } = useTranslation();
@@ -57,7 +54,7 @@ export default function TodayScreen() {
     </View>
   );
   return (
-    <Screen title={t('today.title')} headerRight={header} scroll={false} swipeTabs={WEEK_HEIGHT}>
+    <Screen title={t('today.title')} headerRight={header} scroll={false}>
       {day.data ? <Day data={day.data} onReload={() => day.refetch()} />
         : day.isError ? <><ErrorView error={day.error} onRetry={() => day.refetch()} /><LockEscape /></>
         : <LoadingView />}
@@ -82,8 +79,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
 
   const full = data.done >= data.max;
   // Both done: only what was done stays. Otherwise the ones that are still open come first.
-  // Five would be too many to choose from: the braver one goes first.
-  const shown = data.cards.length > 4 ? data.cards.filter((c) => c.kind !== 'brave' || c.done) : data.cards;
+  const shown = threeOf(data.cards);
   const cards = full ? data.cards.filter((c) => c.done) : [...shown.filter((c) => !c.done), ...shown.filter((c) => c.done)];
   const { minutes, later } = freeTime(data.time);
   const earns = data.rules.minutes;
@@ -168,14 +164,16 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
         ) : null}
         <ReviewHint />
         {cards.length ? (
-          <QuestPager
-            key={cards.map((c) => c.quest.id).join()} // other quests: start at the first one again
+          <TodayQuests
             cards={cards}
             note={note}
             city={t(`cities.${data.city_id}`)}
             day={data.date}
             full={full}
             declining={busy}
+            rolls={data.offline ? null : data.rolls_left ?? null}
+            unlimited={data.test_mode}
+            onRolled={setChoices}
             onStart={(id) => router.push({ pathname: '/quest/[id]', params: { id } })}
             onDecline={() => run(() => declineFriendsQuest(lang))}
           />
@@ -205,9 +203,8 @@ const useStyles = makeStyles((colors) => ({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
   week: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, minHeight: 56 },
-  // As wide as the screen, so that the next quest can come in from the edge.
-  scroll: { flex: 1, marginHorizontal: -layout.screenPadding },
-  stage: { flexGrow: 1, gap: spacing.md, paddingHorizontal: layout.screenPadding },
+  scroll: { flex: 1 },
+  stage: { flexGrow: 1, gap: spacing.md },
   hint: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: layout.minTouchSize,
     paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderRadius: radius.control, backgroundColor: colors.tint,

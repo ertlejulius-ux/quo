@@ -15,7 +15,7 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 
 | Tab | Inhalt |
 | --- | --- |
-| Heute | Wochenring, drei Quests, Glocke, Profilbild (führt zum Profil) |
+| Heute | Wochenring, eine große Quest, die zwei anderen als Zeilen, Würfel, Glocke, Profilbild (führt zum Profil) |
 | Feed | Fotos von Freunden oder einer Gruppe, 24 Stunden lang. Am Ende steht „Das war's für heute.“ |
 | Karte | Die eigenen Fotos an ihrem Ort, dazu die Orte von Freunden, die das erlauben |
 | Events | Oben ein Tipp nach Interessen und Freunden, darunter vier weitere nach Tagen, dazu eine Seite mit allen der Woche. Nur in Städten mit mindestens zwei Kalendern |
@@ -29,6 +29,9 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 - **Höchstens zwei am Tag** geben Zeit (`complete_choice`, `complete_event`).
 - **Weg von zu Hause:** 300 m, einstellbar auf 100 oder 200. Das Handy prüft es selbst (`src/lib/home.ts`), der Server erfährt nur ja
   oder nein. Ohne gespeichertes Zuhause fragt die App vor der ersten Quest für draußen danach (`HomeSetup`).
+- **Auswahl:** immer genau drei (`threeOf`). Dieselbe Aufgabe an einem anderen Ort gilt als dieselbe Quest (`private.task_of`): nie zweimal am Tag,
+  2 Monate nach dem Machen und 3 Wochen nach dem Sehen nicht wieder. Die Quest für die Stadt ist für alle gleich.
+- **Würfel:** dreimal am Tag (`quests.rolls_per_day`) eine neue Quest statt der für dich, an Tagen daheim statt einer für daheim (`roll_choice`).
 - **Ohne Internet:** Die Quest zählt sofort und die Apps gehen auf. Die Fotos warten auf dem Handy (`src/store/outbox.ts`) und
   gehen später raus. Der Server nimmt sie bis zu drei Tage danach, jede nur einmal (`p_client_id`).
 - **Daheim bleiben:** so oft man will.

@@ -13,6 +13,9 @@ Die App braucht dafür die Kamera. Bei Quests für draußen prüft sie auch, ob 
 ### Ich habe draußen kein Internet
 Mach die Quest trotzdem. Sie zählt sofort, und die App schickt die Fotos ab, sobald du wieder Internet hast. Öffne die App dafür in den nächsten drei Tagen noch einmal.
 
+### Mir gefällt heute keine Quest
+Tipp auf „Heute“ unten auf „Andere Quest würfeln“. Das geht dreimal am Tag. Die Quest für alle in deiner Stadt bleibt dabei stehen.
+
 ### Ich kann heute nicht raus
 Tipp auf „Heute“ oben auf den Kreis und dann auf „Ich bleib heute daheim“. Du bekommst dann Quests für daheim. Wenn es draußen dunkel ist, steht auch so eine dabei.
 

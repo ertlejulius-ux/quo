@@ -3,6 +3,9 @@
 reset role;
 insert into auth.users (id, email)
 select ('9d000000-0000-0000-0000-00000000000' || n)::uuid, 'd' || n || '@test.local' from generate_series(1, 2) n;
+-- These tests stand at one spot. Quests with a fixed place would sometimes be too far away.
+update public.quests set active = false where latitude is not null;
+
 set role authenticated;
 do $$ begin
   for n in 1..2 loop

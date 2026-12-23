@@ -412,7 +412,7 @@
     "BANNED": "Dein Konto ist gesperrt.",
     "FORBIDDEN": "Das darfst du nicht.",
     "FEATURE_DISABLED": "Diese Funktion ist gerade ausgeschaltet.",
-    "NO_REROLLS_LEFT": "Du hast heute schon gewürfelt.",
+    "NO_REROLLS_LEFT": "Du hast heute schon oft genug gewürfelt. Morgen geht es wieder.",
     "TOO_MANY_TAGS": "So viele Freunde kannst du nicht markieren.",
     "ALREADY_NUDGED": "Das hast du heute schon gemacht.",
     "NUDGE_LIMIT": "Heute kannst du niemanden mehr anstupsen.",
@@ -1041,7 +1041,17 @@
     "decline": "Geht heute nicht",
     "badWeather": "Das Wetter ist schlecht. Die Quest hier geht auch daheim.",
     "dark": "Draußen ist es schon dunkel. Die Quest hier geht auch daheim.",
-    "position": "Quest {{at}} von {{count}}"
+    "or": "Oder lieber",
+    "min": "{{count}} Min.",
+    "swapHint": "Tippen, um die Quest groß zu sehen"
+  },
+  "roll": {
+    "button": "Andere Quest würfeln",
+    "hint": "Du bekommst eine neue Quest statt der für dich",
+    "left": "noch {{count}}×",
+    "none": "Morgen kannst du wieder würfeln.",
+    "rolling": "Es wird gewürfelt",
+    "landed": "Deine neue Quest: {{title}}"
   },
   "ring": {
     "title": "Deine Woche",
@@ -1263,7 +1273,7 @@
     },
     "others": {
       "title": "Such dir eine aus",
-      "text": "Wisch die Quest zur Seite, dann kommt die nächste. Eine am Tag reicht."
+      "text": "Tipp auf eine andere, wenn dir die lieber ist. Gefällt dir keine, würfelst du eine neue. Eine am Tag reicht."
     },
     "start": {
       "title": "Hier geht's los",

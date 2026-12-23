@@ -57,7 +57,7 @@ Sperre (geht nur in der echten App, nicht in Expo Go):
 18. Feste Sperrzeit in einer Viertelstunde anfangen lassen, vorher Zeit holen: Die Apps gehen zu, danach mit den übrigen Minuten wieder auf.
 19. Karte, „Freunde“: Alle Orte sind zu sehen. Herauszoomen geht bis ganz Europa.
 20. Zuhause auf der Karte verschieben und speichern. Zu nah dran: Die Quest zählt nicht.
-21. Heute: Quests seitlich wischen, die Punkte gehen mit. Der Tab wechselt dabei nicht.
+21. Heute: Auf eine Zeile tippen, sie tauscht mit der großen Quest. Dreimal würfeln, danach geht es erst morgen wieder. Keine Quest steht doppelt da.
 22. Eigenes Foto archivieren, im Profil unter „Archiv“ zurückholen, dann ein anderes löschen. Die Zeit und der Wochenring bleiben gleich.
 23. Event mit „Ich geh hin“: Es steht oben, die Mitteilung kommt zwei Stunden vorher. Mit „Freunden zeigen“ sieht es ein zweites Konto, das befreundet ist.
 
