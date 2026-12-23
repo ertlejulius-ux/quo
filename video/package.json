@@ -5,7 +5,8 @@
     "studio": "remotion studio src/remotion/index.ts",
     "viral": "remotion render src/remotion/index.ts OblikoViral out/obliko-viral-4k.mp4",
     "explainer": "remotion render src/remotion/index.ts OblikoExplainer out/obliko-explainer-4k.mp4",
-    "ugc": "python3 scripts/sfx_ugc.py && remotion render src/remotion/index.ts OblikoUgc out/obliko-ugc-4k.mp4 --scale=2"
+    "ugc": "python3 scripts/sfx_ugc.py && remotion render src/remotion/index.ts OblikoUgc out/obliko-ugc-4k.mp4 --scale=2",
+    "keynote": "python3 scripts/sfx_keynote.py && remotion render src/remotion/index.ts OblikoKeynote out/obliko-keynote-4k.mp4 --scale=2 --crf=17"
   },
   "dependencies": {
     "@fontsource/tiktok-sans": "^5.3.1",

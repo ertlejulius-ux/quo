@@ -92,7 +92,8 @@ function StatusBar({ time, light = '#fff' }: { time: string; light?: string }) {
   );
 }
 
-export function Phone({ width, children, time = '17:32', style, glow = 0 }: { width: number; children: ReactNode; time?: string; style?: CSSProperties; glow?: number }) {
+// `light`: the page behind the status bar is light, so clock and home bar are dark. `lift`: the shadow below the phone.
+export function Phone({ width, children, time = '17:32', style, glow = 0, light = false, lift = '0 40px 90px rgba(0,0,0,.55)' }: { width: number; children: ReactNode; time?: string; style?: CSSProperties; glow?: number; light?: boolean; lift?: string }) {
   const s = width / (PT_W + 22);
   return (
     <div style={{ position: 'absolute', width, height: (PT_H + 22) * s, ...style }}>
@@ -102,13 +103,13 @@ export function Phone({ width, children, time = '17:32', style, glow = 0 }: { wi
         <div key={i} style={{ position: 'absolute', left: x, top: y, width: 3.5, height: h, borderRadius: 2, background: '#8E9190' }} />
       ))}
       {/* aluminium rim, black border, glass */}
-      <div style={{ position: 'absolute', inset: 0, borderRadius: RADIUS + 11, background: 'linear-gradient(105deg,#C9CCCB 0%,#7F8382 18%,#A9ADAC 50%,#6D7170 82%,#BFC3C2 100%)', boxShadow: glow ? `0 0 ${90 * glow}px ${26 * glow}px rgba(146,187,170,${0.38 * glow})` : '0 40px 90px rgba(0,0,0,.55)' }} />
+      <div style={{ position: 'absolute', inset: 0, borderRadius: RADIUS + 11, background: 'linear-gradient(105deg,#C9CCCB 0%,#7F8382 18%,#A9ADAC 50%,#6D7170 82%,#BFC3C2 100%)', boxShadow: glow ? `0 0 ${90 * glow}px ${26 * glow}px rgba(146,187,170,${0.38 * glow})` : lift }} />
       <div style={{ position: 'absolute', inset: 2.8, borderRadius: RADIUS + 8.5, background: '#050505' }} />
       <div style={{ position: 'absolute', left: 11, top: 11, width: PT_W, height: PT_H, borderRadius: RADIUS, overflow: 'hidden', background: c.bg, isolation: 'isolate' }}>
         {children}
-        <StatusBar time={time} />
+        <StatusBar time={time} light={light ? '#0B0B0B' : '#fff'} />
         <div style={{ position: 'absolute', left: (PT_W - 125) / 2, top: 14, width: 125, height: 37, borderRadius: 19, background: '#000', zIndex: 6 }} />
-        <div style={{ position: 'absolute', left: (PT_W - 140) / 2, bottom: 8, width: 140, height: 5, borderRadius: 3, background: 'rgba(255,255,255,.88)', zIndex: 6 }} />
+        <div style={{ position: 'absolute', left: (PT_W - 140) / 2, bottom: 8, width: 140, height: 5, borderRadius: 3, background: light ? 'rgba(0,0,0,.86)' : 'rgba(255,255,255,.88)', zIndex: 9 }} />
       </div>
     </div>
     </div>

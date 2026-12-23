@@ -25,3 +25,13 @@ npm run explainer   # out/obliko-explainer-4k.mp4  (2160x3840)
 - `public/assets/ugc/0*.png`: the five photos from Julius. Their C2PA data says they were made with OpenAI image generation. Label the video as AI content when posting, or replace them with real photos (the screen corners in `UgcAd.tsx` and the hand cut-outs belong to these photos).
 - `public/assets/ugc/app_*.png`: screens recorded from the real app with demo data. The lock screen is rebuilt from `src/lib/lock/phone.ts`.
 - Caption font: TikTok Sans (SIL Open Font License).
+
+## Keynote (16:9, 3:16 min)
+
+`npm run keynote` renders `OblikoKeynote` in 3840 x 2160. It explains every feature, one thought at a time. There is no music on purpose, only a few quiet sounds from `scripts/sfx_keynote.py`, which reads the scene lengths from `Keynote.tsx`.
+
+- `src/remotion/Keynote.tsx` holds the scenes and, in `SCENES`, their order and length. `keynote-ui.tsx` holds text, phone, sheet, keyboard and touch.
+- `public/assets/keynote/` are pages of the real app with made-up people, groups and events. Their photos are listed in the two manifests.
+- Redrawn, because iOS draws them and they cannot be filmed here: the lock page, the keyboard, the notification and the maps.
+- `walk.webp` and the maps in the app pages: map data (c) OpenStreetMap contributors, Overture Maps Foundation, ODbL. The credit is on screen in both scenes.
+- Facts come from `docs/OBLIKO_ALLES.md` on `main`. If a rule of the app changes, change the text here too.
