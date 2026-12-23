@@ -8,6 +8,7 @@ Stand: 23. Dezember 2026. Der Satz dazu: **Erst raus, dann Insta.** Zuerst für 
 - Zeit pro Quest, Wochenziel als Ring, freie Tage
 - Feed mit Ende, Freunde und Gruppen, Karte mit den eigenen Fotos
 - Höchstens fünf Events pro Woche
+- Apps sperren auf dem iPhone, bis eine Quest gemacht ist
 - Eine Seite „Deine Regeln“
 - Höchstens eine Erinnerung am Tag
 
@@ -20,9 +21,8 @@ Datenbank noch, weil ältere Versionen der App sie benutzen.
 
 ## Kommt später
 
-1. Apps wirklich sperren. Braucht die Erlaubnis von Apple (Family Controls) und einen neuen Build.
-2. Ein Freund kann die Sperre für dich aufmachen.
-3. Öffentliche Gruppen, die jeder erstellen kann.
+1. Ein Freund kann die Sperre für dich aufmachen.
+2. Öffentliche Gruppen, die jeder erstellen kann.
 
 Alles andere erst, wenn die Leute im Test wirklich rausgehen.
 

@@ -7,7 +7,7 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { GoalPicker } from '@/components/GoalPicker';
 import { InterestPills } from '@/components/InterestPills';
-import { LockSheet } from '@/components/LockSheet';
+import { LockSection } from '@/components/LockSection';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { SettingsRow } from '@/components/SettingsRow';
 import { ErrorView, LoadingView } from '@/components/StateViews';
@@ -30,7 +30,6 @@ export default function RulesScreen() {
   const save = useSaveRules().mutate;
   const { home, saveHere, forget } = useHome();
   const [locating, setLocating] = useState(false);
-  const [unlocking, setUnlocking] = useState(false);
 
   if (!rules.data) {
     return (
@@ -73,12 +72,7 @@ export default function RulesScreen() {
       </View>
 
       <View style={styles.section}>
-        <SettingsRow
-          label={t('lock.title')}
-          description={t('lock.soon')}
-          value={r.lock_wanted === true}
-          onValueChange={(on) => (on ? save({ lock_wanted: true }) : setUnlocking(true))}
-        />
+        <LockSection onWanted={(lock_wanted) => save({ lock_wanted })} />
       </View>
 
       <View style={styles.section}>
@@ -113,9 +107,6 @@ export default function RulesScreen() {
       <View style={styles.section}>
         <SettingsRow label={t('rules.nearby')} description={t('rules.nearbyText')} value={r.nearby} onValueChange={onNearby} />
       </View>
-
-      <LockSheet visible={unlocking} onClose={() => setUnlocking(false)}
-        onUnlock={() => { save({ lock_wanted: false }); setUnlocking(false); }} />
     </SubScreen>
   );
 }

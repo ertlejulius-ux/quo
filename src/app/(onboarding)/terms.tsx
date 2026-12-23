@@ -15,6 +15,7 @@ import { OnboardingLayout } from '@/components/OnboardingLayout';
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
 import { useInviteStore } from '@/store/invite';
+import { turnLockOn } from '@/store/lock';
 import { useOnboardingStore } from '@/store/onboarding';
 import { useFlag, useLinks } from '@/store/remote';
 import { useUserId } from '@/store/session';
@@ -69,6 +70,8 @@ export default function TermsScreen() {
       const rules = { interests, minutes, weekly_goal: weeklyGoal, lock_wanted: lockWanted === true };
       const kept = await saveRules(rules).catch(() => saveRules(rules)).then(() => true, () => false);
       if (!kept) Alert.alert(t('rules.notSaved'));
+      // From now on the chosen apps are closed.
+      if (lockWanted) await turnLockOn().catch(() => {});
       // The root layout sees the finished onboarding and opens the app.
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
     } catch (e) {

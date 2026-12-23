@@ -2,13 +2,9 @@
   "ios": {
     "CFBundleDisplayName": "Obliko",
     "NSCameraUsageDescription": "You use it to photograph your quests.",
-    "NSLocationWhenInUseUsageDescription": "Used to check that you're at the quest location and to show your quests on your map. Travel mode uses it to find your city. Your friends see roughly where you were if you turn that on in the app.",
+    "NSLocationWhenInUseUsageDescription": "Used to check that you're away from home or at the quest location, and to put your quests on your map. Travel mode uses it to find your city. Friends only see something if you turn that on in the app.",
     "NSPhotoLibraryUsageDescription": "So you can pick a profile picture.",
-    "NSCalendarsUsageDescription": "So you can add saved events to your calendar.",
-    "NSCalendarsFullAccessUsageDescription": "So you can add saved events to your calendar.",
-    "NSLocationAlwaysAndWhenInUseUsageDescription": "Used to check that you're at the quest location while the app is open.",
-    "NSLocationAlwaysUsageDescription": "Used to check that you're at the quest location while the app is open.",
-    "NSRemindersUsageDescription": "The app only adds events to your calendar. It doesn't read your reminders.",
-    "NSRemindersFullAccessUsageDescription": "The app only adds events to your calendar. It doesn't read your reminders."
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Used to check that you're away from home while the app is open.",
+    "NSLocationAlwaysUsageDescription": "Used to check that you're away from home while the app is open."
   }
 }

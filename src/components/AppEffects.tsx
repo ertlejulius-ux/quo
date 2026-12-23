@@ -5,6 +5,7 @@ import { Alert, AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { redeemInvite } from '@/api/growth';
+import { useLockSync } from '@/hooks/useLock';
 import { getErrorCode } from '@/lib/errors';
 import { openNotificationTarget, unregisterForPush } from '@/lib/push';
 import { useInviteStore } from '@/store/invite';
@@ -20,6 +21,7 @@ export function AppEffects() {
   const setPendingCode = useInviteStore((s) => s.setPendingCode);
   const lastResponse = Notifications.useLastNotificationResponse();
   const handled = useRef<string | null>(null);
+  useLockSync();
 
   // Back from the background (maybe after midnight): reload today's quests and progress,
   // so the choice and the week are never a day old.

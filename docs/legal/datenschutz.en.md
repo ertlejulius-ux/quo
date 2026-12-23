@@ -72,6 +72,8 @@ We have not appointed a data protection officer.
 - **Reminder:** if you want, your phone reminds you once a day. We send nothing from our servers for this.
 - **Legal basis:** contract (point b).
 
+**Locking apps (iPhone only):** If you want, the app locks other apps that you choose yourself until you have done a quest. For this it asks you for access to Apple's "Screen Time". We do not learn which apps you chose. Apple only gives the app encrypted placeholders without names and the number of apps you chose. This, and how much of your time is used up, stays on your iPhone and is not sent to us. We only store whether you want the lock. We do not use this data for advertising and do not pass it on. Legal basis: your consent (point a). You can withdraw it at any time by turning the lock off in the app or by removing the access under "Screen Time" in the iPhone settings.
+
 ### 3.9 Reports and moderation
 - **Data:** who reported what, the reason, an optional note, the decision of the moderation team and any ban.
 - **Purpose:** protecting the community and removing illegal content.

@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppEffects } from '@/components/AppEffects';
 import { Button } from '@/components/Button';
+import { LockEscape } from '@/components/LockEscape';
 import { RemoteGate } from '@/components/RemoteGate';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { useMyProfile } from '@/hooks/queries';
@@ -80,6 +81,7 @@ function RootNavigator() {
     return (
       <View style={styles.errorScreen}>
         <ErrorView error={profile.error} onRetry={() => profile.refetch()} />
+        <LockEscape />
         <Button title={t('settings.signOut')} variant="ghost" onPress={signOut} />
       </View>
     );

@@ -5,11 +5,15 @@ import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { OnboardingLayout } from '@/components/OnboardingLayout';
+import { useAppPicker } from '@/hooks/useAppPicker';
+import { dropDraft, total } from '@/lib/lock/phone';
 import { useOnboardingSteps } from '@/lib/onboardingSteps';
+import { lockSupported, saveChosenApps } from '@/store/lock';
 import { useOnboardingStore } from '@/store/onboarding';
 import { makeStyles, spacing, useColors } from '@/theme';
 
-// Offers the app lock. "No" is one tap, just like "yes".
+// Offers the app lock. "No" is one tap, just like "yes". The chosen apps close at the end
+// of the sign-up (see terms.tsx), not before someone can do a quest.
 export default function LockScreen() {
   const styles = useStyles();
   const colors = useColors();
@@ -18,6 +22,10 @@ export default function LockScreen() {
   const minutes = useOnboardingStore((s) => s.minutes);
   const setLockWanted = useOnboardingStore((s) => s.setLockWanted);
   const choose = (wanted: boolean) => { setLockWanted(wanted); goNext('lock'); };
+  const { pick, picker, asking } = useAppPicker(({ count }) => {
+    if (!total(count)) return dropDraft(); // nothing ticked: stay here
+    void saveChosenApps().then(() => choose(true), () => choose(false));
+  });
 
   const rows = [
     { icon: Lock, text: t('onboarding.lock.closed') },
@@ -30,10 +38,12 @@ export default function LockScreen() {
       title={t('onboarding.lock.title')}
       subtitle={t('onboarding.lock.subtitle')}
       footer={
-        <>
-          <Button title={t('onboarding.lock.yes')} onPress={() => choose(true)} />
-          <Button title={t('onboarding.lock.no')} variant="secondary" onPress={() => choose(false)} />
-        </>
+        lockSupported ? (
+          <>
+            <Button title={t('onboarding.lock.yes')} onPress={() => void pick()} loading={asking} />
+            <Button title={t('onboarding.lock.no')} variant="secondary" onPress={() => choose(false)} disabled={asking} />
+          </>
+        ) : <Button title={t('common.continue')} onPress={() => choose(false)} />
       }
     >
       <View style={styles.list}>
@@ -44,7 +54,7 @@ export default function LockScreen() {
           </View>
         ))}
       </View>
-      <AppText variant="secondary">{t('lock.soon')}</AppText>
+      {lockSupported ? picker : <AppText variant="secondary">{t('lock.none')}</AppText>}
     </OnboardingLayout>
   );
 }

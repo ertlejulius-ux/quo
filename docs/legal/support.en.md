@@ -10,6 +10,12 @@ Check your spam folder and make sure you typed the address correctly. You can al
 ### I cannot complete a quest
 The app needs the camera for this. For outdoor quests it also checks whether you are at least 300 metres away from home. Check in your phone settings that the app may use the camera and your location.
 
+### How do I open my locked apps without a quest?
+Go to "Your rules" and turn off "Lock apps". You need to copy out a sentence for this. Then you can open the apps until midnight or turn the lock off completely. If you cannot get into the app, you can remove its access under "Screen Time" in the iPhone settings.
+
+### Can you see which apps I lock?
+No. Only your iPhone knows that.
+
 ### Who sees my photos?
 For every photo you choose whether your friends, individual groups or nobody can see it. After 24 hours, only you can see it. City groups also include people you do not know.
 

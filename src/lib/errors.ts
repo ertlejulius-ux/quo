@@ -82,7 +82,7 @@ export function getErrorCode(error: unknown): ErrorCode | null {
         : '';
   const found = KNOWN_CODES.find((code) => message.includes(code));
   if (found) return found;
-  if (/network request failed|fetch failed/i.test(message)) return 'NETWORK';
+  if (/network request failed|fetch failed|failed to fetch/i.test(message)) return 'NETWORK';
   return null;
 }
 

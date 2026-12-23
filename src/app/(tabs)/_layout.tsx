@@ -18,7 +18,8 @@ import { useTravelCity } from '@/hooks/useTravelCity';
 import { swipeEnded, swipeStarted } from '@/lib/swipeGuard';
 import { useColors } from '@/theme';
 
-// Left to right: feed, map, Today, events. The profile opens from the corner of Today.
+// Left to right: Today, feed, map, events. The quest comes first, then the photos of it, then
+// where they were taken. The profile opens from the corner of Today.
 export const unstable_settings = { initialRouteName: 'index' };
 
 const icons = { index: House, friends: PanelsTopLeft, map: Map, events: CalendarDays };
@@ -165,6 +166,10 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
   if (nativeGlass) {
     return (
         <NativeTabs tintColor={colors.accent}>
+          <NativeTabs.Trigger name="index">
+            <NativeTabs.Trigger.Label hidden>{t('tabs.today')}</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} />
+          </NativeTabs.Trigger>
           <NativeTabs.Trigger name="friends">
             <NativeTabs.Trigger.Label hidden>{t('tabs.friends')}</NativeTabs.Trigger.Label>
             <NativeTabs.Trigger.Icon sf={{ default: 'rectangle.stack', selected: 'rectangle.stack.fill' }} />
@@ -172,10 +177,6 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
           <NativeTabs.Trigger name="map">
             <NativeTabs.Trigger.Label hidden>{t('tabs.map')}</NativeTabs.Trigger.Label>
             <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} />
-          </NativeTabs.Trigger>
-          <NativeTabs.Trigger name="index">
-            <NativeTabs.Trigger.Label hidden>{t('tabs.today')}</NativeTabs.Trigger.Label>
-            <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} />
           </NativeTabs.Trigger>
           <NativeTabs.Trigger name="events" hidden={!showEvents}>
             <NativeTabs.Trigger.Label hidden>{t('tabs.events')}</NativeTabs.Trigger.Label>
@@ -190,9 +191,9 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
     return (
       <Tabs backBehavior="initialRoute" tabBar={props => <PillBar {...(props as unknown as BarProps)} sidebar />}
         screenOptions={{ tabBarPosition: 'left', headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}>
+        <Tabs.Screen name="index" options={{ title: t('tabs.today') }} />
         <Tabs.Screen name="friends" options={{ title: t('tabs.friends') }} />
         <Tabs.Screen name="map" options={{ title: t('tabs.map') }} />
-        <Tabs.Screen name="index" options={{ title: t('tabs.today') }} />
         <Tabs.Screen name="events" options={{ title: t('tabs.events'), href: showEvents ? undefined : null }} />
       </Tabs>
     );
@@ -212,10 +213,10 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
         lazyPreloadDistance: 1,
         sceneStyle: { backgroundColor: colors.bg },
       }}>
+      <TopTabs.Screen name="index" options={{ title: t('tabs.today') }} />
       <TopTabs.Screen name="friends" options={{ title: t('tabs.friends') }} />
       {/* The map tab shows a small preview; the real map opens full screen on tap. */}
       <TopTabs.Screen name="map" options={{ title: t('tabs.map') }} />
-      <TopTabs.Screen name="index" options={{ title: t('tabs.today') }} />
       <TopTabs.Protected guard={showEvents}>
         <TopTabs.Screen name="events" options={{ title: t('tabs.events') }} />
       </TopTabs.Protected>

@@ -72,6 +72,8 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 - **Erinnerung:** Wenn du willst, erinnert dich dein Handy einmal am Tag. Dafür schicken wir nichts von unseren Servern.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 
+**Apps sperren (nur iPhone):** Wenn du willst, sperrt die App andere Apps, die du selbst aussuchst, bis du eine Quest gemacht hast. Dafür fragt sie dich nach dem Zugriff auf „Bildschirmzeit“ von Apple. Welche Apps du ausgewählt hast, erfahren wir nicht. Apple gibt der App nur verschlüsselte Platzhalter ohne Namen und die Anzahl der ausgewählten Apps. Das und wie viel von deiner Zeit verbraucht ist, bleibt auf deinem iPhone und wird nicht an uns geschickt. Wir speichern nur, ob du die Sperre haben willst. Wir benutzen diese Daten nicht für Werbung und geben sie nicht weiter. Rechtsgrundlage: deine Einwilligung (lit. a). Du kannst sie jederzeit widerrufen, indem du die Sperre in der App ausschaltest oder den Zugriff in den iPhone-Einstellungen unter „Bildschirmzeit“ entziehst.
+
 ### 3.9 Meldungen und Moderation
 - **Daten:** wer was gemeldet hat, der Grund, eine optionale Notiz, die Entscheidung des Moderationsteams und ggf. eine Sperre.
 - **Zweck:** die Gemeinschaft schützen und rechtswidrige Inhalte entfernen.

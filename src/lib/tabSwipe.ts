@@ -10,7 +10,7 @@ import { feedback } from './haptics';
 import { swipeEnded, swipeStarted } from './swipeGuard';
 
 // Left to right, as in the tab bar.
-const ORDER = ['/friends', '/map', '/', '/events'];
+const ORDER = ['/', '/friends', '/map', '/events'];
 
 // With Apple's own tab bar (iOS 26) the tabs cannot slide as pages. Instead the page
 // follows the finger a little and fades, then the next tab opens. Vertical scrolling

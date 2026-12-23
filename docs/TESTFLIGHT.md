@@ -1,64 +1,53 @@
-# Weg zur ersten TestFlight-Version (MVP)
+# TestFlight
 
-Stand: Dezember 2026. Ziel: eine Version, die 20 bis 100 Leute aus Freundeskreis und Uni über TestFlight testen.
+Stand: 23. Dezember 2026. Was zur App gehört: `docs/FEATURE_FREEZE.md`.
 
-## MVP-Umfang (eingefroren)
+## Einmal vor dem ersten Build mit Sperre
 
-Drin: Anmelden (Apple, Google, E-Mail-Code), Onboarding ab 18, Quest des Tages mit Foto-Paar und Ortsprüfung, Würfel-Alternative, Streak und Woche, Freunde und Feed (nur Freunde), Kommentare, Melden und Blockieren, Karte mit eigenen Orten (Freunde nur mit Zustimmung), Events (wenn Flag an), Profil, Einstellungen, Konto löschen, Admin-Bereich.
+1. Auf developer.apple.com unter **Identifiers** müssen alle vier da sein und **Family Controls (Distribution)** und
+   **App Groups** (`group.at.tagesquest.app`) eingeschaltet haben:
+   - `at.tagesquest.app`
+   - `at.tagesquest.app.ActivityMonitor`
+   - `at.tagesquest.app.ShieldAction`
+   - `at.tagesquest.app.ShieldConfiguration`
+2. Datenbank: `npx supabase db push`. Vor dem Bestätigen prüfen, dass **Quo** dasteht.
+3. Die neuen Rechtstexte online stellen (unten, „Rechtliche Seiten“).
 
-Aus (Flags): Stories, Selfie-Antworten, Emoji-Reaktionen, Quest-Ideen, Rätsel, XP-Shop, weitere Städte, Erinnerungen.
+## Build
 
-Regel bis zum Test: keine neuen Funktionen, nur Fehler beheben.
+Der erste Build mit Sperre muss am Mac laufen, weil EAS sich bei Apple anmelden und für die drei Erweiterungen eigene
+Profile anlegen muss:
 
-## Was im Code erledigt ist
+`npx eas-cli@latest build --platform ios --profile production --auto-submit`
 
-- Bundle-ID `at.tagesquest.app`, Version 1.0.0, Build-Nummer zählt EAS automatisch hoch.
-- Sign in with Apple ist eingebaut (Pflicht, weil es Google-Login gibt).
-- Konto löschen in den Einstellungen (Pflicht bei Apple).
-- Melden, Blockieren, Moderation im Admin (Pflicht für Apps mit Nutzerfotos).
-- Berechtigungstexte auf Deutsch und passend zu dem, was die App wirklich tut.
-- Keine Verschlüsselung außer HTTPS (`usesNonExemptEncryption: false`).
+`runtimeVersion` ist jetzt `2`. Updates über Expo gehen damit nur an Builds mit Sperre, ältere bekommen sie nicht.
 
-## Was noch fehlt (Blocker)
+## Hinweis für die Prüfung bei Apple
 
-| # | Aufgabe | Wer | Warum |
-|---|---|---|---|
-| 1 | Apple Developer Program (99 € pro Jahr) | Julius | Ohne kein TestFlight |
-| 2 | App in App Store Connect anlegen | Julius | Name, Bundle-ID, Sprache Deutsch |
-| 3 | Datenschutzerklärung, Nutzungsbedingungen, Impressum online stellen | Julius + Jurist:in | Pflicht für externe Tester; Entwürfe in `docs/legal/` |
-| 4 | Echte Links im Admin unter Konfiguration > `links` eintragen | Julius | Aktuell stehen Platzhalter (example.com) drin |
-| 5 | Supabase-Schlüssel als EAS-Umgebungsvariablen | Julius | Sonst startet der Build ohne Backend |
-| 6 | Support-E-Mail | Julius | App Store Connect verlangt eine Kontaktadresse |
-| 7 | App-Icon final prüfen (1024 × 1024, ohne Transparenz) | Julius | Apple lehnt Icons mit Transparenz ab |
-| 8 | Supabase: Auth-Weiterleitungen und Apple-Login für die echte Bundle-ID | Julius | Login muss in der echten App gehen, nicht nur in Expo Go |
+> Obliko locks apps the user picks (Family Controls, individual authorization) until they have done a small task outdoors.
+> To test without going outside: finish onboarding, open "Your rules" (tap the ring on Today, then "Your rules"), turn on
+> "Lock apps" and pick an app. To unlock without a quest, turn the switch off and type the sentence shown.
+> The chosen apps never leave the device.
 
-## Schritte (in dieser Reihenfolge)
+## Auf dem iPhone testen
 
-1. `npm install -g eas-cli` und `eas login`
-2. `eas init` (verknüpft das Projekt mit Expo)
-3. Schlüssel hinterlegen:
-   `eas env:create --environment production --name EXPO_PUBLIC_SUPABASE_URL --value <URL> --visibility plaintext`
-   `eas env:create --environment production --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <anon key> --visibility sensitive`
-4. `npx expo-doctor` (muss ohne Fehler durchlaufen)
-5. `eas build --platform ios --profile production` (EAS fragt nach Apple-Login und legt Zertifikate selbst an)
-6. `eas submit --platform ios --latest`
-7. In App Store Connect > TestFlight: interne Tester (bis 100, ohne Prüfung) einladen.
-8. Für externe Tester: Testinformationen und Datenschutz-Link ausfüllen, Beta-Prüfung abwarten (meist 1 bis 2 Tage).
+Sperre (geht nur in der echten App, nicht in Expo Go):
 
-## Testplan für die erste Woche
+1. Onboarding: „Ja, sperr sie“, Zugriff erlauben, zwei Apps auswählen. Am Ende sind beide zu.
+2. Gesperrte App öffnen: grüne Seite mit „Okay“ und „Quests ansehen“. Der zweite Knopf schickt eine Mitteilung, die Obliko öffnet.
+3. Zeit auf 5 Minuten stellen, Quest machen: Apps sind offen. 5 Minuten benutzen, dann gehen sie zu, auch wenn Obliko geschlossen ist.
+4. Nach der Quest eine Stunde lang keine der Apps benutzen: Die Zeit bleibt.
+5. Zweite Quest: noch einmal Zeit. Danach nicht mehr.
+6. Satz abschreiben, bis Mitternacht öffnen. Am nächsten Morgen sind die Apps wieder zu.
+7. Eine App dazunehmen geht sofort, eine herausnehmen nur mit dem Satz.
+8. Zugriff in den iPhone-Einstellungen entziehen: Heute zeigt einen Hinweis.
+9. Handy neu starten: Die Sperre bleibt.
+10. Flugmodus und Obliko neu starten: Hinweis und „Gesperrte Apps öffnen“.
+11. Abmelden und App löschen: Alle Apps sind offen.
+12. Event mit Foto: Zeit kommt erst nach dem Ende.
 
-1. Anmelden mit Apple, Google und E-Mail-Code auf einem echten iPhone.
-2. Onboarding mit Geburtsdatum unter 18 (muss blockieren) und über 18.
-3. Quest abschließen: Kamera, Selfie, Ort (am Ort und nicht am Ort).
-4. Freund hinzufügen, Beitrag im Feed sehen, kommentieren, melden, blockieren.
-5. Push-Erinnerung kommt an.
-6. Wischen zwischen allen Tabs, Apple-Leiste auf iOS 26.
-7. Events: Tag und Kategorie wechseln, merken, Export in den Kalender.
-8. Nach der ersten Quest: Frage nach Erinnerungen erscheint genau einmal.
-9. Beitrag eines Freundes nach 24 Stunden: weg aus Feed und Profil, beim Besitzer noch da.
-10. Konto löschen und neu anmelden.
-
-Bisher wurde die App nie auf einem echten Gerät außerhalb von Expo Go getestet. Die erste TestFlight-Version ist genau dafür da.
+Rest: Anmelden mit Apple, Google und E-Mail-Code, unter 18 wird blockiert, Kamera mit Zoom und Blitz, Quest daheim wird
+abgelehnt, Feed mit Freunden und Gruppen, Melden und Blockieren, Beitrag nach 24 Stunden weg, Konto löschen.
 
 ## Merkliste: offen, sobald der Name feststeht (Stand 22. Dezember 2026)
 

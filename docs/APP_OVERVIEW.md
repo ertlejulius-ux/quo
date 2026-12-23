@@ -7,7 +7,7 @@ Was dazugehört und was nicht: `docs/FEATURE_FREEZE.md`.
 
 Deine Apps sind zu, bis du draußen in deiner Stadt warst. Jeden Tag stehen drei Quests zur Auswahl.
 Du gehst raus, machst ein Foto und ein Selfie, und dann hast du so viel Zeit am Handy, wie du selbst eingestellt hast.
-Die Sperre selbst kommt erst mit Apples Erlaubnis. Bis dahin zählt die App die Zeit nur mit.
+Die Sperre gibt es nur auf dem iPhone und nur in der echten App. In Expo Go und auf Android zählt die App die Zeit nur mit.
 
 Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18.
 
@@ -15,9 +15,9 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 
 | Tab | Inhalt |
 | --- | --- |
+| Heute | Wochenring, drei Quests, Glocke, Profilbild (führt zum Profil) |
 | Feed | Fotos von Freunden oder einer Gruppe, 24 Stunden lang. Am Ende steht „Das war's für heute.“ |
 | Karte | Die eigenen Fotos an ihrem Ort, dazu die Orte von Freunden, die das erlauben |
-| Heute | Wochenring, drei Quests, Glocke, Profilbild (führt zum Profil) |
 | Events | Diese Woche, höchstens fünf, nach Interessen. Nur in Städten mit mindestens zwei Kalendern |
 
 ## Regeln für Quests
@@ -32,6 +32,18 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 - **Freie Tage:** 7 minus Wochenziel. Zeit ohne Quest. Montag beginnt alles neu.
 - **Events:** Foto vor Ort, Zeit ab dem Ende des Events bis zum nächsten Abend.
 - **Wetter:** `src/lib/weather.ts`, MET Norway, nur Koordinaten der Stadtmitte.
+
+## Sperre (iPhone, ab iOS 16.4)
+
+- Benutzt Apples Screen Time API über `react-native-device-activity`. Drei Erweiterungen laufen neben der App:
+  `ActivityMonitor` (zählt und sperrt, auch wenn die App zu ist), `ShieldConfiguration` (Aussehen der Sperrseite) und
+  `ShieldAction` (ihre Knöpfe). `plugins/withLockTargets.js` legt sie bei jedem Build an.
+- **Rechnen:** `src/lib/lock/plan.ts` ist reine Logik mit Tests (`npm run test:lock`). `phone.ts` spricht mit iOS, `src/store/lock.ts` verbindet beides.
+- **Zeit:** iOS meldet in Schritten, wie lange die gesperrten Apps benutzt wurden. Meldet es viel zu früh (Fehler in
+  iOS 26), fängt die Zählung einmal neu an. Beim zweiten Mal läuft die Zeit nach der Uhr weiter.
+- **Ausschalten:** Satz abschreiben, dann bis Mitternacht offen oder ganz aus. Auch weniger Apps brauchen den Satz, mehr Apps nicht.
+- **Wenn die App nicht geht** (kein Internet, Wartung, Update nötig), kann man die Apps dort mit dem Satz öffnen. Abmelden macht alles auf.
+- Welche Apps gesperrt sind, weiß nur das iPhone. Auf dem Server steht nur `lock_wanted`.
 
 ## Gruppen
 

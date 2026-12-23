@@ -9,6 +9,7 @@ import { useSessionStore } from '@/store/session';
 
 import { Button } from './Button';
 import { GateScreen } from './GateScreen';
+import { LockEscape } from './LockEscape';
 
 // Loads the remote settings and blocks the app when the team says so:
 //   * this app version is too old -> update from the store
@@ -36,6 +37,7 @@ export function RemoteGate({ children }: { children: ReactNode }) {
         {bootstrap.store_url ? (
           <Button title={t('gate.updateButton')} variant="light" onPress={() => Linking.openURL(bootstrap.store_url!)} />
         ) : null}
+        <LockEscape onDark />
       </GateScreen>
     );
   }
@@ -44,6 +46,7 @@ export function RemoteGate({ children }: { children: ReactNode }) {
     return (
       <GateScreen title={t('gate.maintenanceTitle')} text={bootstrap.maintenance.message ?? t('gate.maintenanceText')}>
         <Button title={t('common.retry')} variant="light" onPress={() => refreshRemote(true)} />
+        <LockEscape onDark />
       </GateScreen>
     );
   }

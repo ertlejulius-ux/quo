@@ -16,6 +16,7 @@ import { WeekRing } from '@/components/WeekRing';
 import { formatDate } from '@/i18n/format';
 import { closeAll } from '@/lib/nav';
 import { shareViewAsImage } from '@/lib/share';
+import { useLockStore } from '@/store/lock';
 import { useFlag } from '@/store/remote';
 import { layout, makeStyles, spacing, useColors } from '@/theme';
 
@@ -26,6 +27,7 @@ export default function SuccessScreen() {
   const params = useLocalSearchParams<{ result: string; photo?: string }>();
   const result = useMemo(() => JSON.parse(params.result ?? '{}') as Partial<VisitResult>, [params.result]);
   const shareEnabled = useFlag('share_cards');
+  const locked = useLockStore((s) => s.on && s.allowed);
   const invitesEnabled = useFlag('invites');
   const cardRef = useRef<ViewInstance>(null);
   const [sharing, setSharing] = useState(false);
@@ -38,7 +40,7 @@ export default function SuccessScreen() {
   const text = !minutes ? result.title
     : result.time?.source === 'event'
       ? t('time.fromEvent', { time: formatDate(new Date(result.time.starts_at), { hour: '2-digit', minute: '2-digit' }) })
-      : t('time.untilMidnight');
+      : t(locked ? 'time.appsOpen' : 'time.untilMidnight');
 
   useEffect(() => {
     AccessibilityInfo.announceForAccessibility(`${t('success.title')}. ${headline}. ${text ?? ''}`);

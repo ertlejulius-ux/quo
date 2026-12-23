@@ -11,6 +11,7 @@ import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
+import { LockEscape } from '@/components/LockEscape';
 import { NotificationBell } from '@/components/NotificationBell';
 import { Pressable } from '@/components/Pressable';
 import { QuestStack } from '@/components/QuestStack';
@@ -20,11 +21,13 @@ import { WeekRing } from '@/components/WeekRing';
 import { WeekSheet } from '@/components/WeekSheet';
 import { useChoices, useSetChoices } from '@/hooks/choices';
 import { useLanguage, useMyProfile, useProgress } from '@/hooks/queries';
+import { useLock } from '@/hooks/useLock';
 import { useReminderSync } from '@/hooks/useReminderSync';
 import { errorMessage } from '@/lib/errors';
 import { freeTime } from '@/lib/freeTime';
 import { feedback } from '@/lib/haptics';
 import { useHome } from '@/lib/home';
+import { lockSupported } from '@/store/lock';
 import { useAnnouncements, useFlag, useRemoteStore } from '@/store/remote';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
@@ -49,7 +52,7 @@ export default function TodayScreen() {
   return (
     <Screen title={t('today.title')} headerRight={header} scroll={false}>
       {day.data ? <Day data={day.data} onReload={() => day.refetch()} />
-        : day.isError ? <ErrorView error={day.error} onRetry={() => day.refetch()} />
+        : day.isError ? <><ErrorView error={day.error} onRetry={() => day.refetch()} /><LockEscape /></>
         : <LoadingView />}
     </Screen>
   );
@@ -63,6 +66,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
   const queryClient = useQueryClient();
   const setChoices = useSetChoices();
   const { home } = useHome();
+  const lock = useLock();
   const [picked, setPicked] = useState<string>();
   const [week, setWeek] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -104,12 +108,19 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
     }
   }
 
-  const timeLine = later && !minutes
-    ? t('time.later', { count: later.minutes })
-    : minutes ? t('time.now', { count: minutes })
-    : full || !earns ? null
-    : t('time.earn', { count: earns });
   const note = data.sick ? t('choice.sick') : data.bad_weather ? t('choice.badWeather') : null;
+  const locked = lock.on && lock.status !== 'lost';
+  // With the lock on, the phone knows what is really left.
+  const timeLine = lock.status === 'paused' ? t('lock.paused')
+    : lock.status === 'open' ? t('time.left', { count: lock.left })
+    : !locked && minutes ? t('time.now', { count: minutes })
+    : later ? t('time.later', { count: later.minutes })
+    : full ? (locked && earns ? t('lock.usedUp') : null)
+    : earns ? t('time.earn', { count: earns }) : null;
+  // One thing at a time, the most important first.
+  const missing = lock.status === 'lost' ? t('lock.lost')
+    : lockSupported && !lock.on && data.rules.lock_wanted ? t('lock.missing')
+    : !note && !home ? t('home.missing') : null;
 
   return (
     <>
@@ -127,9 +138,9 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
       <ScrollView style={styles.flex} contentContainerStyle={styles.stage} alwaysBounceVertical={false} showsVerticalScrollIndicator={false}>
         {announcements.map((a) => <AnnouncementBanner key={a.id} announcement={a} />)}
         {note ? <AppText variant="secondary">{note}</AppText> : null}
-        {!note && !home ? (
+        {missing ? (
           <Pressable accessibilityRole="button" onPress={() => router.push('/rules')} style={({ pressed }) => [styles.hint, pressed && { opacity: 0.6 }]}>
-            <AppText variant="secondary" style={styles.flex}>{t('home.missing')}</AppText>
+            <AppText variant="secondary" style={styles.flex}>{missing}</AppText>
             <ChevronRight size={16} color={colors.muted} />
           </Pressable>
         ) : null}

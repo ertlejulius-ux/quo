@@ -17,10 +17,9 @@ import { useUserId } from '@/store/session';
 import { useSettingsStore } from '@/store/settings';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
-// In the order of the tab bar. The tour starts with Today and then goes left to right.
-const BAR = ['feed', 'map', 'today', 'events'] as const;
+// In the order of the tab bar.
 const ORDER = ['today', 'feed', 'map', 'events'] as const;
-type Tab = (typeof BAR)[number];
+type Tab = (typeof ORDER)[number];
 
 const icons = { today: House, feed: PanelsTopLeft, map: Map, events: CalendarDays };
 
@@ -95,7 +94,7 @@ export default function TourScreen() {
       <View style={styles.footer}>
         {/* The tab bar in small: shows where the page is, tap to jump. */}
         <View style={styles.bar}>
-          {BAR.filter(visible).map((tab) => {
+          {ORDER.filter(visible).map((tab) => {
             const Icon = icons[tab];
             const active = tab === current;
             return (

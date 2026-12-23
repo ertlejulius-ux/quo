@@ -18,9 +18,17 @@ import {
   searchUsers,
 } from '@/api/social';
 import { getSignedUrl, type Bucket } from '@/api/storage';
+import { AppError, getErrorCode } from '@/lib/errors';
 import { queryKeys } from '@/lib/queryClient';
+import { allowRenewal } from '@/lib/supabase';
 import { useFlag } from '@/store/remote';
 import { useUserId } from '@/store/session';
+
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new AppError('NETWORK')), ms); });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
 
 // One hook per kind of server data. Screens only use these hooks.
 
@@ -28,8 +36,13 @@ export function useMyProfile() {
   const userId = useUserId();
   return useQuery({
     queryKey: queryKeys.myProfile,
-    queryFn: () => fetchMyProfile(userId!),
+    queryFn: () => {
+      allowRenewal();
+      return withTimeout(fetchMyProfile(userId!), 8000);
+    },
     enabled: !!userId,
+    // The whole app waits for this one. Offline it says so instead of trying on and on.
+    retry: (failures, error) => failures < 1 && getErrorCode(error) !== 'NETWORK',
   });
 }
 

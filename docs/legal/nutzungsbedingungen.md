@@ -10,10 +10,11 @@ Anbieter: Julius Ertle, Richard-Wagner-Straße 12, 9500 Villach, Österreich, er
 4. **Keine Toleranz für unangemessene Inhalte.** Verboten sind Nacktheit und sexuelle Inhalte, Gewalt, Hassrede, Belästigung, Drohungen, Spam und rechtswidrige Inhalte. Verstöße führen zur Entfernung und können zur Sperre des Kontos führen.
 5. **Melden und Blockieren.** Du kannst Beiträge, Kommentare und Profile melden und Personen blockieren. Gemeldete Beiträge und Kommentare werden sofort ausgeblendet und von uns in der Regel innerhalb von 24 Stunden geprüft. Hältst du eine Entscheidung für falsch, schreib uns. Wir schauen sie uns dann nochmal an.
 6. **Sicherheit unterwegs.** Quests sind freiwillig. Achte auf Verkehr und Regeln vor Ort, betritt keine gesperrten oder privaten Bereiche und bring dich und andere nicht in Gefahr.
-7. **Deine Inhalte.** Deine Fotos und Texte bleiben deine. Du erlaubst uns, sie in der App so anzuzeigen, wie du es einstellst (Freunde, Gruppen, Karte), und sie zur Moderation zu prüfen.
-8. **Konto.** Du kannst dein Konto jederzeit in den Einstellungen löschen. Wir können Konten bei Verstößen sperren oder löschen.
-9. **Haftung.** Für Schäden an Leben, Körper und Gesundheit haften wir nach den gesetzlichen Regeln. Für andere Schäden haften wir nur bei Vorsatz und grober Fahrlässigkeit.
-10. **Änderungen.** Ändern wir diese Bedingungen wesentlich, sagen wir dir das vorher in der App. Bist du nicht einverstanden, kannst du dein Konto löschen.
-11. **Recht.** Es gilt österreichisches Recht. Zwingende Verbraucherschutzrechte bleiben unberührt.
+7. **Apps sperren.** Du entscheidest selbst, ob und welche Apps gesperrt werden, und kannst die Sperre jederzeit wieder ausschalten. Sperr keine Apps, die du im Notfall brauchst. Die Sperre benutzt eine Funktion von Apple. Wir können nicht garantieren, dass sie immer genau zur richtigen Zeit schließt oder öffnet.
+8. **Deine Inhalte.** Deine Fotos und Texte bleiben deine. Du erlaubst uns, sie in der App so anzuzeigen, wie du es einstellst (Freunde, Gruppen, Karte), und sie zur Moderation zu prüfen.
+9. **Konto.** Du kannst dein Konto jederzeit in den Einstellungen löschen. Wir können Konten bei Verstößen sperren oder löschen.
+10. **Haftung.** Für Schäden an Leben, Körper und Gesundheit haften wir nach den gesetzlichen Regeln. Für andere Schäden haften wir nur bei Vorsatz und grober Fahrlässigkeit.
+11. **Änderungen.** Ändern wir diese Bedingungen wesentlich, sagen wir dir das vorher in der App. Bist du nicht einverstanden, kannst du dein Konto löschen.
+12. **Recht.** Es gilt österreichisches Recht. Zwingende Verbraucherschutzrechte bleiben unberührt.
 
 Stand: 23. Dezember 2026

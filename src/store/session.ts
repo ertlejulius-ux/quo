@@ -1,7 +1,10 @@
 import type { Session } from '@supabase/supabase-js';
 import { create } from 'zustand';
 
-import { supabase } from '@/lib/supabase';
+import { queryClient } from '@/lib/queryClient';
+import { savedSession, supabase } from '@/lib/supabase';
+
+import { turnLockOff } from './lock';
 
 type SessionState = {
   session: Session | null;
@@ -15,11 +18,24 @@ export const useSessionStore = create<SessionState>(() => ({
 
 // Call once at app start: loads the saved login and listens for changes.
 export function startSessionListener() {
-  supabase.auth.getSession().then(({ data }) => {
-    useSessionStore.setState({ session: data.session, initialized: true });
+  // The saved login first: renewing an old one can take half a minute without internet.
+  // If the server turns it down later, SIGNED_OUT follows.
+  const start = (session: Session | null) => {
+    if (session || !useSessionStore.getState().initialized) useSessionStore.setState({ session, initialized: true });
+  };
+  void savedSession().then((saved) => {
+    if (saved) start(saved);
+    else supabase.auth.getSession().then(({ data }) => start(data.session), () => start(null));
   });
-  const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+  const { data } = supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'INITIAL_SESSION') return; // read above
+    // Nobody can do a quest while signed out, so nothing may stay locked.
+    if (event === 'SIGNED_OUT') turnLockOff().catch(() => {});
     useSessionStore.setState({ session, initialized: true });
+    // Back online: load again what failed before.
+    if (event === 'TOKEN_REFRESHED') {
+      void queryClient.invalidateQueries({ predicate: (q) => q.state.status === 'error' });
+    }
   });
   return () => data.subscription.unsubscribe();
 }

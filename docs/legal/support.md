@@ -10,6 +10,12 @@ Schau im Spam-Ordner nach und prüf, ob du die Adresse richtig geschrieben hast.
 ### Ich kann eine Quest nicht abschließen
 Die App braucht dafür die Kamera. Bei Quests für draußen prüft sie auch, ob du mindestens 300 Meter von zu Hause weg bist. Schau in den Einstellungen deines Handys nach, ob Kamera und Standort für die App erlaubt sind.
 
+### Wie öffne ich meine gesperrten Apps ohne Quest?
+Geh auf „Deine Regeln“ und schalte „Apps sperren“ aus. Du musst dafür einen Satz abschreiben. Danach kannst du die Apps bis Mitternacht öffnen oder die Sperre ganz ausschalten. Kommst du nicht in die App, kannst du ihr in den iPhone-Einstellungen unter „Bildschirmzeit“ den Zugriff entziehen.
+
+### Seht ihr, welche Apps ich sperre?
+Nein. Das weiß nur dein iPhone.
+
 ### Wer sieht meine Fotos?
 Du wählst bei jedem Foto aus, ob es deine Freunde, einzelne Gruppen oder niemand sieht. Nach 24 Stunden siehst nur noch du es. In Stadtgruppen sind auch Leute, die du nicht kennst.
 

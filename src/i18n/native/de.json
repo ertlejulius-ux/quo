@@ -2,13 +2,9 @@
   "ios": {
     "CFBundleDisplayName": "Obliko",
     "NSCameraUsageDescription": "Damit fotografierst du deine Quests.",
-    "NSLocationWhenInUseUsageDescription": "Damit wird geprüft, ob du am Ort der Quest bist, und deine Quests erscheinen auf deiner Karte. Im Reisemodus findet die App damit deine Stadt. Deine Freunde sehen ungefähr, wo du warst, wenn du das in der App einschaltest.",
+    "NSLocationWhenInUseUsageDescription": "Damit wird geprüft, ob du von zu Hause weg oder am Ort der Quest bist, und deine Quests kommen auf deine Karte. Im Reisemodus findet die App damit deine Stadt. Freunde sehen nur etwas davon, wenn du das in der App einschaltest.",
     "NSPhotoLibraryUsageDescription": "Damit du ein Profilbild aussuchen kannst.",
-    "NSCalendarsUsageDescription": "Damit du gemerkte Events in deinen Kalender eintragen kannst.",
-    "NSCalendarsFullAccessUsageDescription": "Damit du gemerkte Events in deinen Kalender eintragen kannst.",
-    "NSLocationAlwaysAndWhenInUseUsageDescription": "Damit wird geprüft, ob du am Ort der Quest bist, solange du die App offen hast.",
-    "NSLocationAlwaysUsageDescription": "Damit wird geprüft, ob du am Ort der Quest bist, solange du die App offen hast.",
-    "NSRemindersUsageDescription": "Die App trägt nur Events in deinen Kalender ein. Deine Erinnerungen liest sie nicht.",
-    "NSRemindersFullAccessUsageDescription": "Die App trägt nur Events in deinen Kalender ein. Deine Erinnerungen liest sie nicht."
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Damit wird geprüft, ob du von zu Hause weg bist, solange du die App offen hast.",
+    "NSLocationAlwaysUsageDescription": "Damit wird geprüft, ob du von zu Hause weg bist, solange du die App offen hast."
   }
 }

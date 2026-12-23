@@ -121,6 +121,6 @@ export function isValidEmail(email: string) {
 
 export async function signOut() {
   await unregisterForPush();
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: 'local' }); // this phone only, also without internet
   queryClient.clear(); // forget all cached data of this user
 }
