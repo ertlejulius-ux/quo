@@ -10,6 +10,8 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 
 export type HapticMode = 'strong' | 'soft' | 'off';
 
+export type HomePosition = { latitude: number; longitude: number };
+
 type SettingsState = {
   haptics: HapticMode;
   setHaptics: (haptics: HapticMode) => void;
@@ -18,6 +20,11 @@ type SettingsState = {
   remindersEnabled: boolean;
   remindersAsked: boolean; // offered once, after the first quest
   tourSeenBy: string | null; // account that has seen the tour on this phone
+  homes: Record<string, HomePosition>; // by account. Never leaves the phone.
+  shareWithFriends: boolean; // the last choice in the photo review
+  shareWithGroups: string[]; // private groups only, city groups are chosen every time
+  setHome: (userId: string, home: HomePosition | null) => void;
+  setAudience: (friends: boolean, groups: string[]) => void;
   setLanguage: (language: LanguageSetting) => void;
   setThemeMode: (mode: ThemeMode) => void;
   setRemindersEnabled: (enabled: boolean) => void;
@@ -36,6 +43,14 @@ export const useSettingsStore = create<SettingsState>()(
       remindersEnabled: false,
       remindersAsked: false,
       tourSeenBy: null,
+      homes: {},
+      shareWithFriends: true,
+      shareWithGroups: [],
+      setHome: (userId, home) => set(({ homes }) => {
+        const { [userId]: _old, ...others } = homes;
+        return { homes: home ? { ...others, [userId]: home } : others };
+      }),
+      setAudience: (shareWithFriends, shareWithGroups) => set({ shareWithFriends, shareWithGroups }),
       setLanguage: (language) => {
         set({ language });
         applyLanguage(language);
@@ -51,7 +66,7 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: 'quo-settings',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked, tourSeenBy: s.tourSeenBy }),
+      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked, tourSeenBy: s.tourSeenBy, homes: s.homes, shareWithFriends: s.shareWithFriends, shareWithGroups: s.shareWithGroups }),
       onRehydrateStorage: () => (state) => {
         if (state) {
           applyLanguage(state.language);

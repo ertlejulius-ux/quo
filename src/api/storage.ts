@@ -57,3 +57,10 @@ export async function getSignedUrl(bucket: Bucket, path: string, seconds = 60 * 
   if (error) throw error;
   return data.signedUrl;
 }
+
+// Many links in one request. Missing files are simply left out.
+export async function getSignedUrls(bucket: Bucket, paths: string[]): Promise<Record<string, string>> {
+  const { data, error } = await supabase.storage.from(bucket).createSignedUrls(paths, 60 * 60);
+  if (error) throw error;
+  return Object.fromEntries(data.flatMap((d) => (d.path && d.signedUrl ? [[d.path, d.signedUrl]] : [])));
+}

@@ -1,4 +1,4 @@
-import type { Calendar, Listing } from './calendars';
+import { type Calendar, cleanEnd, type Listing } from './calendars';
 import { cities } from '../lib/cities';
 import { dayKey } from './vienna';
 
@@ -25,7 +25,7 @@ function category(title:string, fallback:Calendar['kind']) {
   return fallback;
 }
 
-type Entry = {name?:string;startDate?:string;url?:string;eventStatus?:string;
+type Entry = {name?:string;startDate?:string;endDate?:string;url?:string;eventStatus?:string;
   location?:{name?:string;address?:{addressLocality?:string};geo?:{latitude?:string;longitude?:string}}};
 
 export function publicEvents(source: Calendar, body:string, now:number) {
@@ -59,14 +59,14 @@ export function publicEvents(source: Calendar, body:string, now:number) {
          (source.name==='Eventbrite' && /^eventbrite\.(com|de|ch|at|it|fr|co\.uk|es|nl|ie)$/.test(host)) ||
          (source.name==='stura-tuebingen.de' && host==='vs-tuebingen.de'))) url=target.href;
     } catch { /* use the source's home page */ }
-    out.push({time,title,url,source,dayOnly,kind:category(title,source.kind),
+    out.push({time,end:dayOnly || typeof event.endDate!=='string' || event.endDate.length===10 ? undefined : cleanEnd(time,localTime(event.endDate)),title,url,source,dayOnly,kind:category(title,source.kind),
       venue:typeof place?.name==='string'?place.name:undefined});
   }
   if(source.format==='tribe'){
     const page=JSON.parse(body);
     if(!Array.isArray(page.events)) throw Error('events');
     for(const ev of page.events) if(ev.status!=='cancelled' && ev.utc_start_date) accept({
-      name:ev.title,url:ev.url,startDate:ev.utc_start_date.replace(' ','T')+'Z',
+      name:ev.title,url:ev.url,startDate:ev.utc_start_date.replace(' ','T')+'Z',endDate:typeof ev.utc_end_date==='string'?ev.utc_end_date.replace(' ','T')+'Z':undefined,
       location:{name:ev.venue?.venue,address:{addressLocality:ev.venue?.city}},
     });
     return out;

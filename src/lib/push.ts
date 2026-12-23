@@ -63,18 +63,10 @@ export function routeForNotification(n: NotificationTarget): Href | string | nul
       return completionId ? { pathname: '/completion/[id]', params: { id: completionId } } : '/friends';
     case 'friend_request':
     case 'friend_accepted':
-    case 'duel_challenge':
-    case 'duel_accepted':
     case 'referral_joined':
       return '/friends';
     case 'nudge':
-    case 'challenge_reached':
       return '/';
-    case 'achievement':
-      return '/achievements';
-    case 'referral_reward':
-    case 'coop_bonus':
-      return '/profile';
     case 'broadcast':
       return typeof data.url === 'string' && data.url ? data.url : '/notifications';
     default:

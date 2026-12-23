@@ -1,3 +1,4 @@
+import type { CardKind } from '@/api/choices';
 import type { QuestTier } from '@/api/types';
 
 // Poster colours by difficulty. Deep, solid colours (no gradients). Light text
@@ -8,6 +9,15 @@ export const tierColors: Record<QuestTier, string> = {
   social_light: '#8A4B12', // ochre
   brave: '#7A1D38', // bordeaux
   boss: '#45268A', // violet
+};
+
+// The quests of the day by kind: the same deep colours, each card its own.
+export const cardColors: Record<CardKind, string> = {
+  city: '#17583C',
+  own: '#0C5563',
+  brave: '#7A1D38',
+  friends: '#45268A',
+  home: '#8A4B12',
 };
 
 // Text on the poster. Brighter than the generic muted text so it also passes on the lighter colours.

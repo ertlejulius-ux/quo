@@ -32,5 +32,5 @@ export function useTravelMode() {
 // Everything that depends on the city.
 export async function refreshAfterCityChange() {
   await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
-  await Promise.all(['map', 'outings', 'challenges', 'today', 'progress'].map((key) => queryClient.invalidateQueries({ queryKey: [key] })));
+  await Promise.all(['choices', 'photoMap', 'groups', 'progress'].map((key) => queryClient.invalidateQueries({ queryKey: [key] })));
 }

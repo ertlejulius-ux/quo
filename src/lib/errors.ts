@@ -3,6 +3,15 @@ import i18n from '@/i18n';
 // Our database functions raise short codes like 'USERNAME_TAKEN'.
 // This turns any error into a translated, friendly sentence.
 const KNOWN_CODES = [
+  'TOO_CLOSE_TO_HOME',
+  'DAY_FULL',
+  'NO_SICK_DAYS_LEFT',
+  'NO_FREE_DAYS_LEFT',
+  'EVENT_NOT_NOW',
+  'GROUP_NOT_FOUND', // before NOT_FOUND
+  'GROUP_NAME',
+  'GROUP_LIMIT',
+  'GROUP_FULL',
   'USERNAME_TAKEN',
   'AGE_NOT_CONFIRMED',
   'TERMS_NOT_ACCEPTED',

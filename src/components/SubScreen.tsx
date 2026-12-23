@@ -11,7 +11,7 @@ import { IconButton } from './IconButton';
 import { goBack } from '@/lib/nav';
 
 // Layout for screens you open from somewhere (settings etc.): back arrow + title.
-export function SubScreen({ title, children }: { title: string; children: ReactNode }) {
+export function SubScreen({ title, right, children }: { title: string; right?: ReactNode; children: ReactNode }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -26,6 +26,7 @@ export function SubScreen({ title, children }: { title: string; children: ReactN
         <AppText variant="heading" accessibilityRole="header" style={styles.title}>
           {title}
         </AppText>
+        {right}
       </View>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {children}

@@ -1,0 +1,131 @@
+import { supabase } from '@/lib/supabase';
+
+import type { CityId, Quest } from './types';
+
+// The day in one answer: the quests to choose from, the week, the time someone has
+// earned and their own rules. The server decides all of it, the app only shows it.
+
+export const interests = ['music', 'food', 'art', 'sport', 'nature', 'party', 'free', 'creative'] as const;
+export type Interest = (typeof interests)[number];
+export type CardKind = 'home' | 'friends' | 'city' | 'own' | 'brave';
+export type Openness = 1 | 2 | 3;
+
+export type ChoiceQuest = Quest & { indoor: boolean; needs_company: boolean; interests: Interest[] };
+export type ChoiceCard = { kind: CardKind; done: boolean; quest: ChoiceQuest };
+
+export type Rules = {
+  minutes: number; // how long one quest unlocks, 0 to 120
+  weekly_goal: number; // 2 to 7
+  interests: Interest[];
+  openness: Openness;
+  lock_wanted: boolean | null;
+  nearby: boolean;
+};
+
+export type RingDay = { date: string; done: number; free: boolean; sick: boolean };
+export type RingWeek = { goal: number; done: number; days: RingDay[] };
+export type TimeCredit = { id?: string; source: 'quest' | 'event' | 'free'; minutes: number; starts_at: string; ends_at: string };
+
+export type Choices = {
+  date: string;
+  city_id: CityId;
+  cards: ChoiceCard[];
+  done: number;
+  max: number;
+  bad_weather: boolean | null;
+  sick: boolean;
+  sick_left: number;
+  free_day: boolean;
+  free_left: number;
+  week: RingWeek;
+  time: TimeCredit[];
+  rules: Rules;
+  test_mode: boolean;
+};
+
+export type VisitResult = {
+  completion_id: string;
+  title: string;
+  time: TimeCredit | null;
+  week: RingWeek;
+  done: number;
+  max: number;
+  city_id: CityId;
+  places: number;
+  on_map: boolean;
+  invite_code: string | null;
+};
+
+type Audience = { friends: boolean; groups: string[] };
+type Proof = {
+  photoBackPath: string;
+  photoFrontPath: string;
+  latitude: number | null;
+  longitude: number | null;
+  districtId: string | null;
+  away: boolean;
+  audience: Audience;
+  lang: string;
+};
+
+async function call<T>(name: string, args?: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data as T;
+}
+
+export const fetchChoices = (lang: string, badWeather: boolean | null) =>
+  call<Choices>('get_choices', { p_lang: lang, p_bad_weather: badWeather });
+export const declineFriendsQuest = (lang: string) => call<Choices>('decline_friends_quest', { p_lang: lang });
+export const setSickDay = (lang: string) => call<Choices>('set_sick_day', { p_lang: lang });
+export const takeFreeDay = (lang: string) => call<Choices>('take_free_day', { p_lang: lang });
+export const resetChoices = () => call<void>('admin_reset_choices');
+
+export const fetchRules = () => call<Rules>('get_my_rules');
+export const saveRules = (changes: Partial<Rules>) =>
+  call<Rules>('set_my_rules', {
+    p_minutes: changes.minutes ?? null,
+    p_weekly_goal: changes.weekly_goal ?? null,
+    p_interests: changes.interests ?? null,
+    p_openness: changes.openness ?? null,
+    p_lock_wanted: changes.lock_wanted ?? null,
+    p_nearby: changes.nearby ?? null,
+  });
+
+export const sendNearbyPosition = (latitude: number, longitude: number) =>
+  call<void>('set_nearby_position', { p_latitude: latitude, p_longitude: longitude });
+
+const proofArgs = (p: Proof) => ({
+  p_photo_back_path: p.photoBackPath,
+  p_photo_front_path: p.photoFrontPath,
+  p_latitude: p.latitude,
+  p_longitude: p.longitude,
+  p_district_id: p.districtId,
+  p_away: p.away,
+  p_for_friends: p.audience.friends,
+  p_group_ids: p.audience.groups,
+  p_lang: p.lang,
+});
+
+export const completeChoice = (questId: string, accuracy: number | null, tagged: string[], proof: Proof) =>
+  call<VisitResult>('complete_choice', {
+    ...proofArgs(proof),
+    p_quest_id: questId,
+    p_accuracy_m: accuracy,
+    p_tagged_user_ids: tagged.length ? tagged : null,
+  });
+
+export const completeEvent = (event: { title: string; startsAt: string; endsAt: string | null }, proof: Proof) =>
+  call<VisitResult>('complete_event', {
+    ...proofArgs(proof),
+    p_title: event.title,
+    p_starts_at: event.startsAt,
+    p_ends_at: event.endsAt,
+  });
+
+// ---------- Photos on the city map ----------
+
+export type PhotoPlace = { completion_id: string; latitude: number; longitude: number; day: string; title: string; photo: string };
+export type PhotoMap = { city_id: CityId; places_in_city: number; places: PhotoPlace[] };
+
+export const fetchPhotoMap = (lang: string) => call<PhotoMap>('get_photo_map', { p_lang: lang });

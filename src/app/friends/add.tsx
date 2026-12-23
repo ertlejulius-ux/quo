@@ -183,7 +183,7 @@ export default function AddFriendScreen() {
                 <View style={styles.flex}>
                   <AppText variant="bodyStrong">{f.display_name}</AppText>
                   <AppText variant="label">
-                    {t('friends.friendMeta', { level: f.level, count: f.current_streak })}
+                    @{f.username}
                   </AppText>
                 </View>
                 <IconButton

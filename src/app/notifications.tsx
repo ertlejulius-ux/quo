@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { Award, Bell, Flame, Gift, Handshake, Megaphone, MessageCircle, Swords, Tag, UserPlus, Users } from 'lucide-react-native';
+import { Bell, Heart, Megaphone, MessageCircle, Tag, UserPlus, Users } from 'lucide-react-native';
 import type { TFunction } from 'i18next';
 import { useEffect } from 'react';
 import { View } from 'react-native';
@@ -18,16 +18,19 @@ import { formatPostTime } from '@/i18n/format';
 import { openNotificationTarget } from '@/lib/push';
 import { makeStyles, radius, spacing, useColors } from '@/theme';
 
-// The bell: everything that happened (flames, comments, nudges, news ...).
+// Left from the time with points and duels. Nobody needs to see these any more.
+const OLD = ['achievement', 'coop_bonus', 'referral_reward', 'duel_challenge', 'duel_accepted', 'challenge_reached'];
+
+// The bell: hearts, comments, friends and news.
 export default function NotificationsScreen() {
   const styles = useStyles();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const list = useNotifications();
-  const items = list.data?.pages.flat() ?? [];
+  const items = (list.data?.pages.flat() ?? []).filter((n) => !OLD.includes(n.type));
 
   // Opening the inbox marks everything as read.
-  const hasUnread = items.some((n) => !n.read);
+  const hasUnread = (list.data?.pages.flat() ?? []).some((n) => !n.read);
   useEffect(() => {
     if (!hasUnread) return;
     markNotificationsRead()
@@ -62,35 +65,24 @@ export default function NotificationsScreen() {
   );
 }
 
-const ICONS = {
+const ICONS: Partial<Record<AppNotification['type'], typeof Bell>> = {
   friend_request: UserPlus,
   friend_accepted: Users,
-  flame: Flame,
+  flame: Heart,
   comment: MessageCircle,
-  duel_challenge: Swords,
-  duel_accepted: Swords,
   nudge: Bell,
   tagged: Tag,
-  coop_bonus: Handshake,
-  referral_joined: Gift,
-  referral_reward: Gift,
-  achievement: Award,
-  challenge_reached: Users,
+  referral_joined: UserPlus,
   broadcast: Megaphone,
-} as const;
+};
 
 function notificationText(n: AppNotification, t: TFunction) {
   const name = n.actor?.display_name ?? '';
   switch (n.type) {
     case 'broadcast':
       return { title: n.data.title ?? '', body: n.data.body ?? '' };
-    case 'achievement':
-      return { title: t('inbox.types.achievement'), body: String(n.data.title ?? '') };
     case 'tagged':
       return { title: t('inbox.types.tagged', { name }), body: String(n.data.quest_title ?? '') };
-    case 'coop_bonus':
-    case 'referral_reward':
-      return { title: t(`inbox.types.${n.type}` as 'inbox.types.coop_bonus', { name, xp: n.data.xp ?? 0 }), body: '' };
     default:
       return { title: t(`inbox.types.${n.type}` as 'inbox.types.flame', { name }), body: '' };
   }

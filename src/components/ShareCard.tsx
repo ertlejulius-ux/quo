@@ -9,20 +9,19 @@ import { AppText } from './AppText';
 import { RevealMark } from './marks';
 
 type Props = {
-  xp: number;
-  streak: number;
-  headline?: string; // e.g. "30 days in a row"
+  title: string; // the quest
+  city: string;
   inviteCode?: string | null;
   // Only set when the person picked their own photo on purpose.
   photoUri?: string | null;
 };
 
 // The picture people can post. By default it holds no photo and no place:
-// the wordmark, the reward, the streak and the opening mark. A photo appears only
+// the opening mark, the quest and the city. A photo appears only
 // when it was chosen. Never a map, coordinates, names of friends or signed links.
 // Size 4:5 so it works for Instagram feed and stories.
 export const ShareCard = forwardRef<ViewInstance, Props>(function ShareCard(
-  { xp, streak, headline, inviteCode, photoUri },
+  { title, city, inviteCode, photoUri },
   ref,
 ) {
   const styles = useStyles();
@@ -40,12 +39,9 @@ export const ShareCard = forwardRef<ViewInstance, Props>(function ShareCard(
       <View style={styles.body}>
         <View style={styles.top}>
           <RevealMark size={26} color={colors.onDeep} />
-          {headline ? <AppText style={styles.headline}>{headline}</AppText> : null}
+          <AppText style={styles.headline}>{city}</AppText>
         </View>
-        <View style={styles.row}>
-          <AppText style={styles.xp}>+{xp} XP</AppText>
-          <AppText style={styles.streak}>{t('share.cardStreak', { count: streak })}</AppText>
-        </View>
+        <AppText style={styles.quest} numberOfLines={3}>{title}</AppText>
         {inviteCode ? <AppText style={styles.invite}>{t('share.cardInvite', { code: inviteCode })}</AppText> : null}
       </View>
     </View>
@@ -69,25 +65,12 @@ const useStyles = makeStyles((colors) => ({
     justifyContent: 'space-between',
   },
   top: { gap: spacing.xs },
-  brand: {
-    fontFamily: fonts.headingBold,
-    fontSize: 20,
-    lineHeight: 24,
-    color: colors.onDeep,
-  },
   headline: {
     fontFamily: fonts.bodyMedium,
     fontSize: 12,
     lineHeight: 16,
     color: colors.onDeepMuted,
   },
-  row: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  xp: {
-    fontFamily: fonts.headingBold,
-    fontSize: 32,
-    lineHeight: 38,
-    color: colors.onDeep,
-  },
-  streak: { fontFamily: fonts.bodySemiBold, fontSize: 14, lineHeight: 20, color: colors.onDeepMuted },
+  quest: { fontFamily: fonts.headingBold, fontSize: 24, lineHeight: 28, color: colors.onDeep },
   invite: { fontFamily: fonts.body, fontSize: 11, lineHeight: 14, color: colors.onDeepMuted },
 }));

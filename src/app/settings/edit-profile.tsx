@@ -1,18 +1,16 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { updateMyProfile } from '@/api/profile';
 import { useTravelMode } from '@/api/travel';
-import type { CityId, CourageLevel, MyProfile } from '@/api/types';
+import type { CityId, MyProfile } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { CityPicker } from '@/components/CityPicker';
-import { ChoiceCard } from '@/components/ChoiceCard';
 import { LoadingView } from '@/components/StateViews';
 import { SubScreen } from '@/components/SubScreen';
 import { TextField } from '@/components/TextField';
@@ -35,7 +33,6 @@ function EditProfileForm({ me }: { me: MyProfile }) {
   const queryClient = useQueryClient();
 
   const [displayName, setDisplayName] = useState(me.display_name ?? '');
-  const [courage, setCourage] = useState<CourageLevel>(me.courage_level ?? 1);
   const [city, setCity] = useState<CityId>(me.city_id ?? 'vienna');
   const travelling = useTravelMode().data === true;
   const [busy, setBusy] = useState<null | 'save' | 'avatar'>(null);
@@ -62,15 +59,13 @@ function EditProfileForm({ me }: { me: MyProfile }) {
     try {
       await updateMyProfile(me.id, {
         display_name: displayName.trim(),
-        courage_level: courage,
         ...(travelling ? null : { city_id: city }),
       });
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
       if (!travelling && city !== me.city_id) {
-        await Promise.all(['map', 'outings', 'challenges', 'today'].map(key =>
+        await Promise.all(['choices', 'groups', 'photoMap', 'friendsMap'].map(key =>
           queryClient.invalidateQueries({ queryKey: [key] })));
       }
-      // A new city/courage level applies from tomorrow's quest on.
       queryClient.invalidateQueries({ queryKey: ['progress'] });
       router.back();
     } catch (e) {
@@ -96,21 +91,6 @@ function EditProfileForm({ me }: { me: MyProfile }) {
       <TextField label={t('profileSetup.username')} value={`@${me.username ?? ''}`} editable={false} hint={t('settings.usernameFixed')} />
 
       <AppText variant="heading" accessibilityRole="header">
-        {t('courage.title')}
-      </AppText>
-      <View style={styles.choices}>
-        {([1, 2, 3] as CourageLevel[]).map((level) => (
-          <ChoiceCard
-            key={level}
-            badge={t('courage.levelBadge', { level })}
-            title={t(`courage.level${level}.title`)}
-            selected={courage === level}
-            onPress={() => setCourage(level)}
-          />
-        ))}
-      </View>
-
-      <AppText variant="heading" accessibilityRole="header">
         {t('city.title')}
       </AppText>
       <CityPicker value={travelling ? me.city_id : city} onChange={setCity} disabled={travelling} />
@@ -130,9 +110,6 @@ const useStyles = makeStyles((colors) => ({
   avatar: {
     alignSelf: 'center',
     alignItems: 'center',
-    gap: spacing.sm,
-  },
-  choices: {
     gap: spacing.sm,
   },
   error: {

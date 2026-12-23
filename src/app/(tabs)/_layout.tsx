@@ -4,7 +4,7 @@ import { NativeTabs } from 'expo-router/native-tabs';
 import { feedback } from '@/lib/haptics';
 import { Tabs } from 'expo-router/js-tabs';
 import { TopTabs, type MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
-import { CalendarDays, Map, House, User, PanelsTopLeft } from 'lucide-react-native';
+import { CalendarDays, Map, House, PanelsTopLeft } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Keyboard, PanResponder, Platform, useWindowDimensions, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
@@ -18,10 +18,10 @@ import { useTravelCity } from '@/hooks/useTravelCity';
 import { swipeEnded, swipeStarted } from '@/lib/swipeGuard';
 import { useColors } from '@/theme';
 
-// Left to right: feed, map, Today, events, profile. Today sits in the middle.
+// Left to right: feed, map, Today, events. The profile opens from the corner of Today.
 export const unstable_settings = { initialRouteName: 'index' };
 
-const icons = { index: House, friends: PanelsTopLeft, map: Map, events: CalendarDays, profile: User };
+const icons = { index: House, friends: PanelsTopLeft, map: Map, events: CalendarDays };
 
 // The little bit of the navigators' tab bar props that the pill needs. Both the pager and the
 // classic tabs fit it.
@@ -181,10 +181,6 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
             <NativeTabs.Trigger.Label hidden>{t('tabs.events')}</NativeTabs.Trigger.Label>
             <NativeTabs.Trigger.Icon sf={{ default: 'calendar.circle', selected: 'calendar.circle.fill' }} />
           </NativeTabs.Trigger>
-          <NativeTabs.Trigger name="profile">
-            <NativeTabs.Trigger.Label hidden>{t('tabs.profile')}</NativeTabs.Trigger.Label>
-            <NativeTabs.Trigger.Icon sf={{ default: 'person', selected: 'person.fill' }} />
-          </NativeTabs.Trigger>
         </NativeTabs>
     );
   }
@@ -198,7 +194,6 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
         <Tabs.Screen name="map" options={{ title: t('tabs.map') }} />
         <Tabs.Screen name="index" options={{ title: t('tabs.today') }} />
         <Tabs.Screen name="events" options={{ title: t('tabs.events'), href: showEvents ? undefined : null }} />
-        <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
       </Tabs>
     );
   }
@@ -224,7 +219,6 @@ function TabNavigator({ showEvents }: { showEvents: boolean }) {
       <TopTabs.Protected guard={showEvents}>
         <TopTabs.Screen name="events" options={{ title: t('tabs.events') }} />
       </TopTabs.Protected>
-      <TopTabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
     </TopTabs>
   );
 }

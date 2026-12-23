@@ -1,4 +1,3 @@
-import { EmojiSheet } from '@/components/EmojiSheet';
 import { inks, useEditStyle, usePersonal } from '@/store/style';
 import { Check } from 'lucide-react-native';
 import { feedback, stopHaptics } from '@/lib/haptics';
@@ -40,10 +39,7 @@ export default function SettingsScreen() {
   const language = useSettingsStore((s) => s.language);
   const setLanguage = useSettingsStore((s) => s.setLanguage);
   const edit = useEditStyle();
-  const quick = usePersonal('quick');
   const inkIndex = usePersonal('ink');
-  const [picking, setPicking] = useState(false);
-  const showStories = usePersonal('stories');
   const haptics = useSettingsStore(s => s.haptics);
   const themeMode = useSettingsStore((s) => s.themeMode);
   const setThemeMode = useSettingsStore((s) => s.setThemeMode);
@@ -56,9 +52,6 @@ export default function SettingsScreen() {
   const queryClient = useQueryClient();
   const sharing = usePlaceSharing();
   const travel = useTravelMode();
-  const shopEnabled = useFlag('xp_shop');
-  const emojiEnabled = useFlag('emoji_reactions');
-  const storiesEnabled = useFlag('stories');
 
   async function onChangeLanguage(value: LanguageSetting) {
     setLanguage(value);
@@ -137,8 +130,8 @@ export default function SettingsScreen() {
         <AppText variant="heading" accessibilityRole="header">
           {t('settings.profileSection')}
         </AppText>
-        {shopEnabled && <SettingsRow label={t('settings.shop')} onPress={() => router.push('/settings/shop')} />}
         <SettingsRow label={t('settings.editProfile')} onPress={() => router.push('/settings/edit-profile')} />
+        <SettingsRow label={t('rules.title')} onPress={() => router.push('/rules')} />
         <SettingsRow label={t('settings.blockedUsers')} onPress={() => router.push('/settings/blocked')} />
         <SettingsRow
           label={t('settings.sharePlaces')}
@@ -178,11 +171,6 @@ export default function SettingsScreen() {
             );
           })}
         </View>
-        {emojiEnabled && <SettingsRow label={t('settings.quickReaction') + '  ' + quick} onPress={()=>setPicking(true)} />}
-        {emojiEnabled && picking && <EmojiSheet selected={quick} close={()=>setPicking(false)} onSelect={glyph=>edit({quick:glyph})} />}
-        {storiesEnabled ? (
-          <SettingsRow label={t('settings.stories')} value={showStories} onValueChange={(v) => edit({ stories: v })} />
-        ) : null}
         <SettingsRow
           label={t('settings.haptics')}
           value={haptics !== 'off'}
@@ -210,11 +198,6 @@ export default function SettingsScreen() {
           description={t('settings.remindersText')}
           value={remindersEnabled}
           onValueChange={onToggleReminders}
-        />
-        <SettingsRow
-          label={t('settings.pushCategories')}
-          description={t('settings.pushCategoriesText')}
-          onPress={() => router.push('/settings/notifications')}
         />
       </Card>
 

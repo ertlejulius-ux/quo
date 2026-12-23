@@ -13,7 +13,7 @@ import { Button } from './Button';
 import { Card } from './Card';
 import { IconButton } from './IconButton';
 
-// "Invite friends, both get XP". Shows the personal code and a share button.
+// Shows the personal code and a share button.
 export function InviteCard({ index = 0, compact = false }: { index?: number; compact?: boolean }) {
   const styles = useStyles();
   const colors = useColors();
@@ -41,7 +41,7 @@ export function InviteCard({ index = 0, compact = false }: { index?: number; com
       </View>
       {!compact ? (
         <AppText variant="body" style={styles.soft}>
-          {t('invite.cardText', { xp: i.inviter_xp, friendXp: i.invitee_xp })}
+          {t('invite.cardText')}
         </AppText>
       ) : null}
       <View style={styles.codeRow}>
@@ -67,7 +67,7 @@ export function InviteCard({ index = 0, compact = false }: { index?: number; com
       />
       {i.invited > 0 ? (
         <AppText variant="label" style={styles.soft}>
-          {t('invite.stats', { count: i.invited, rewarded: i.rewarded })}
+          {t('invite.stats', { count: i.invited })}
         </AppText>
       ) : null}
     </Card>

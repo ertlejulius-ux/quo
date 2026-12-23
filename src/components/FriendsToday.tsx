@@ -38,18 +38,16 @@ const SHOWN = 5;
 
 // The stack of profile pictures inside the quest poster. Tap to see who it is
 // and to find more friends.
-export function FriendsStack({ day }: { day: string }) {
+export function FriendsStack({ day }: { day: string | undefined }) {
   const styles = useStyles();
   const { t } = useTranslation();
-  const list = useFriendsToday(day);
+  const list = useFriendsToday(day ?? '');
   const [open, setOpen] = useState(false);
-  if (!list) return null;
+  if (!list?.length) return null; // nobody yet: say nothing
 
-  const label = !list.length
-    ? t('today.friendsNone')
-    : list.length === 1
-      ? t('today.friendsOne', { name: list[0].name })
-      : t('today.friendsMore', { name: list[0].name, others: list.length - 1 });
+  const label = list.length === 1
+    ? t('today.friendsOne', { name: list[0].name })
+    : t('today.friendsMore', { name: list[0].name, others: list.length - 1 });
 
   return (
     <>
@@ -60,7 +58,6 @@ export function FriendsStack({ day }: { day: string }) {
         onPress={() => setOpen(true)}
         style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}
       >
-        {list.length > 0 ? (
           <View style={styles.stack}>
             {list.slice(0, SHOWN).map((p, i) => (
               <View key={p.id} style={[styles.ring, i > 0 && { marginLeft: -12 }]}>
@@ -68,7 +65,6 @@ export function FriendsStack({ day }: { day: string }) {
               </View>
             ))}
           </View>
-        ) : null}
         <AppText variant="secondary" style={styles.label}>{label}</AppText>
       </Pressable>
       {open ? <FriendsSheet people={list} onClose={() => setOpen(false)} /> : null}

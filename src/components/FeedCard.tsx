@@ -1,7 +1,4 @@
-import { useFlag } from '@/store/remote';
-import { usePersonal } from '@/store/style';
 import { useState } from 'react';
-import { EmojiSheet } from './EmojiSheet';
 import { router } from 'expo-router';
 import { Heart, MessageCircle, MoreHorizontal } from 'lucide-react-native';
 import { Animated, View } from 'react-native';
@@ -19,31 +16,24 @@ import { posterText } from '@/lib/tierColors';
 import { feedback } from '@/lib/haptics';
 
 import { IconButton } from './IconButton';
-import { SelfieReply } from './SelfieReply';
 import { ProofPhoto } from './ProofPhoto';
 
 type Props = {
   item: FeedItem;
-  hasReply: boolean;
-  index?: number;
   onReact: (glyph: string | null) => Promise<void>;
   onOpenComments: () => void;
   onOpenMenu: () => void;
 };
 
-export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }: Props) {
-  const [picking, setPicking] = useState(false);
+const HEART = '❤️'; // how the server stores a like
+
+export function FeedCard({ item, onReact, onOpenComments, onOpenMenu }: Props) {
   const [busy, setBusy] = useState(false);
-  const emojiEnabled = useFlag('emoji_reactions');
-  const repliesEnabled = useFlag('selfie_replies');
-  const personalQuick = usePersonal('quick');
-  const quick = emojiEnabled ? personalQuick : '❤️';
-  const mine = item.reactions?.find(r => r.mine)?.glyph ?? (item.i_reacted ? '❤️' : undefined);
-  const shown = mine;
-  async function react(glyph: string | null) {
+  const liked = item.i_reacted || !!item.reactions?.some((r) => r.mine);
+  async function like(on: boolean) {
     if (busy) return;
     setBusy(true);
-    try { await onReact(glyph === mine ? null : glyph); }
+    try { await onReact(on ? HEART : null); }
     finally { setBusy(false); }
   }
   const [burst] = useState(() => new Animated.Value(0));
@@ -55,7 +45,7 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
       Animated.spring(burst, { toValue: 1, friction: 5, tension: 120, useNativeDriver: true }),
       Animated.timing(burst, { toValue: 0, duration: 260, delay: 280, useNativeDriver: true }),
     ]).start();
-    if (!mine) void react(quick);
+    if (!liked) void like(true);
   }
   const styles = useStyles();
   const colors = useColors();
@@ -77,7 +67,6 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
             </AppText>
             <AppText variant="label" style={{ color: colors.muted }}>
               {formatPostTime(item.created_at)}
-              {item.streak && item.streak > 1 ? ` · ${t('feed.streakShort', { count: item.streak })}` : ''}
             </AppText>
           </View>
         </Pressable>
@@ -89,7 +78,7 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
       </View>
 
       <View style={styles.print}>
-        <ProofPhoto closesAt={item.is_own ? undefined : postClosesAt(item.created_at)} onDoubleTap={likeByTap} onLongPress={emojiEnabled ? () => setPicking(true) : undefined} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+        <ProofPhoto closesAt={item.is_own ? undefined : postClosesAt(item.created_at)} onDoubleTap={likeByTap} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
         <Animated.View pointerEvents="none" style={[styles.burst, { opacity: burst, transform: [{ scale: burst.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1.1] }) }] }]}>
           <Heart size={88} color={posterText.strong} fill={posterText.strong} strokeWidth={1.5} />
         </Animated.View>
@@ -105,20 +94,13 @@ export function FeedCard({ item, hasReply, onReact, onOpenComments, onOpenMenu }
           ) : null}
         </View>
         <View style={styles.actions}>
-          <Pressable disabled={busy} onLongPress={emojiEnabled ? () => setPicking(true) : undefined}
-            onPress={() => react(mine ? null : quick)}
-            accessibilityRole="button" accessibilityState={{ selected: !!mine }}
-            accessibilityLabel={(mine ?? quick) + ' · ' + item.flame_count}
+          <Pressable disabled={busy} onPress={() => like(!liked)}
+            accessibilityRole="button" accessibilityState={{ selected: liked }}
+            accessibilityLabel={t('feed.likeA11y', { count: item.flame_count })}
             style={({ pressed }) => [styles.action, pressed && styles.pressed]}>
-            {shown === '❤️' ? <Heart size={23} strokeWidth={1.8} color={colors.warm} fill={colors.warm} /> : shown ? <AppText style={{fontSize:20}}>{shown}</AppText> :
-              quick === '❤️' ? <Heart size={23} strokeWidth={1.8} color={colors.text}/> : <AppText>{quick}</AppText>}
-            {item.flame_count > 0 && <AppText variant="bodyStrong" style={styles.count}>
-              {item.reactions?.filter(r=>r.glyph!==(mine ?? quick)).slice(0,2).map(r=>r.glyph).join('')}{' '}{item.flame_count}
-            </AppText>}
+            <Heart size={23} strokeWidth={1.8} color={liked ? colors.warm : colors.text} fill={liked ? colors.warm : 'transparent'} />
+            {item.flame_count > 0 ? <AppText variant="bodyStrong" style={styles.count}>{item.flame_count}</AppText> : null}
           </Pressable>
-          {emojiEnabled && picking && <EmojiSheet reactions={item.reactions ?? []} selected={mine}
-            close={() => setPicking(false)} onSelect={react} />}
-          {repliesEnabled && <SelfieReply item={item} marked={hasReply} />}
           <Pressable
             onPress={onOpenComments}
             accessibilityRole="button"

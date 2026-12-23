@@ -8,19 +8,23 @@ export type OnboardingStep =
   | 'age'
   | 'city'
   | 'name'
-  | 'username'
+  | 'interests'
+  | 'time'
+  | 'lock'
   | 'invite'
   | 'places'
   | 'terms';
 
-// Photo and courage level are set later in the profile, reminders are offered after the first quest.
-const ORDER: OnboardingStep[] = ['age', 'city', 'name', 'username', 'places', 'invite', 'terms'];
+// The photo is set later in the profile, reminders are offered after the first quest.
+const ORDER: OnboardingStep[] = ['age', 'city', 'name', 'interests', 'time', 'lock', 'places', 'invite', 'terms'];
 
 const ROUTES: Record<OnboardingStep, Href> = {
   age: '/',
   city: '/city',
   name: '/name',
-  username: '/username',
+  interests: '/interests',
+  time: '/time',
+  lock: '/lock',
   invite: '/invite-code',
   places: '/places',
   terms: '/terms',

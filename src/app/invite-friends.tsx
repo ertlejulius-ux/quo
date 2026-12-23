@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Alert, ScrollView, View } from 'react-native';
+import { Alert, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -33,7 +33,7 @@ export default function InviteFriendsScreen() {
         queryClient.invalidateQueries({ queryKey: ['invite'] }),
         queryClient.invalidateQueries({ queryKey: ['friends'] }),
       ]);
-      Alert.alert(t('invite.redeemedTitle'), t('invite.redeemedText', { name: result.display_name, xp: result.reward_xp }));
+      Alert.alert(t('invite.redeemedTitle'), t('invite.redeemedText', { name: result.display_name }));
     } catch (e) {
       Alert.alert(errorMessage(e));
     } finally {
@@ -48,23 +48,6 @@ export default function InviteFriendsScreen() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <ModalHeader title={t('invite.title')} />
         <InviteCard />
-        {i ? (
-          <Card>
-            <AppText variant="heading" accessibilityRole="header">
-              {t('invite.howTitle')}
-            </AppText>
-            <Step n={1} text={t('invite.how1')} />
-            <Step n={2} text={t('invite.how2', { xp: i.invitee_xp })} />
-            <Step
-              n={3}
-              text={
-                i.inviter_freezes > 0
-                  ? t('invite.how3Freezes', { xp: i.inviter_xp, count: i.inviter_freezes })
-                  : t('invite.how3', { xp: i.inviter_xp })
-              }
-            />
-          </Card>
-        ) : null}
         {i?.can_redeem ? (
           <Card>
             <AppText variant="heading" accessibilityRole="header">
@@ -87,34 +70,7 @@ export default function InviteFriendsScreen() {
   );
 }
 
-function Step({ n, text }: { n: number; text: string }) {
-  const styles = useStyles();
-  return (
-    <View style={styles.step}>
-      <View style={styles.stepDot}>
-        <AppText variant="label" style={styles.stepNumber}>
-          {n}
-        </AppText>
-      </View>
-      <AppText variant="body" style={styles.flex}>
-        {text}
-      </AppText>
-    </View>
-  );
-}
-
 const useStyles = makeStyles((colors) => ({
   safe: { flex: 1, backgroundColor: colors.bg },
   content: { padding: layout.screenPadding, gap: spacing.lg },
-  step: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
-  stepDot: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: colors.text,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  stepNumber: { color: colors.bg },
-  flex: { flex: 1 },
 }));

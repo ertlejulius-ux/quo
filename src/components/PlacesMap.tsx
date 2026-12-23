@@ -1,57 +1,56 @@
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useMemo } from 'react';
-import { Alert, Linking, Platform, StyleSheet } from 'react-native';
+import { useQuery } from '@tanstack/react-query';
+import { Image } from 'expo-image';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useTranslation } from 'react-i18next';
 
+import type { PhotoPlace } from '@/api/choices';
 import { useFriendsMap } from '@/api/places';
-import { useMyMap, useMyProfile } from '@/hooks/queries';
+import { getSignedUrls } from '@/api/storage';
+import { usePhotoMap } from '@/hooks/choices';
+import { useMyProfile } from '@/hooks/queries';
 import { formatDate } from '@/i18n/format';
-import { campuses } from '@/lib/campus';
 import { cities } from '@/lib/cities';
-import { walkingRoute } from '@/lib/directions';
-import { useColors, useScheme } from '@/theme';
+import { makeStyles, useColors, useScheme } from '@/theme';
 
 export type MapLayer = 'all' | 'mine' | 'friends';
 
-// The city map with your places and, if they share them, your friends' places.
+const PICTURES = 60; // the newest ones as pictures, older ones as a dot
+const day = (date: string) => formatDate(new Date(date + 'T12:00:00Z'), { day: 'numeric', month: 'short' });
+
+// The city map with your photos where you took them and, if they share them, friends' places.
 // `interactive` off: a still preview that lets swipes and taps pass through.
 export function PlacesMap({ layer, interactive }: { layer: MapLayer; interactive: boolean }) {
   const colors = useColors();
   const scheme = useScheme();
   const { t } = useTranslation();
-  const profile = useMyProfile();
-  const map = useMyMap();
+  const cityId = useMyProfile().data?.city_id ?? 'vienna';
+  const map = usePhotoMap();
   const friendsMap = useFriendsMap();
-  const cityId = profile.data?.city_id ?? 'vienna';
-  const campus = campuses[cityId];
   const center = cities.get(cityId) ?? cities.get('vienna')!;
 
   // Reload when the screen is opened (e.g. right after a quest).
   const refetchMine = map.refetch;
   const refetchFriends = friendsMap.refetch;
-  useFocusEffect(
-    useCallback(() => {
-      refetchMine();
-      refetchFriends();
-    }, [refetchMine, refetchFriends]),
-  );
+  useFocusEffect(useCallback(() => { void refetchMine(); void refetchFriends(); }, [refetchMine, refetchFriends]));
 
   const mine = useMemo(() => (layer === 'friends' ? [] : (map.data?.places ?? [])), [layer, map.data?.places]);
   const friends = useMemo(() => (layer === 'mine' ? [] : (friendsMap.data ?? [])), [layer, friendsMap.data]);
+  const paths = useMemo(() => mine.slice(0, PICTURES).map((p) => p.photo), [mine]);
+  const urls = useQuery({
+    queryKey: ['mapPhotos', paths],
+    queryFn: () => getSignedUrls('proofs', paths),
+    enabled: paths.length > 0,
+    staleTime: 50 * 60_000,
+  }).data;
 
   // Start where the last quest was, or in the middle of the city.
-  const last = map.data?.places.find(
-    (p) => Math.abs(p.latitude - center.latitude) < 0.1 && Math.abs(p.longitude - center.longitude) < 0.14,
-  );
-  const initialRegion = {
-    latitude: last?.latitude ?? center.latitude,
-    longitude: last?.longitude ?? center.longitude,
-    latitudeDelta: last ? 0.04 : 0.12,
-    longitudeDelta: last ? 0.04 : 0.12,
-  };
-  const day = (date: string) => formatDate(new Date(date + 'T12:00:00Z'), { day: 'numeric', month: 'short' });
+  const last = map.data?.places.find((p) => Math.abs(p.latitude - center.latitude) < 0.1 && Math.abs(p.longitude - center.longitude) < 0.14);
+  const delta = last ? 0.04 : 0.12;
 
+  if (map.isPending) return null; // so the map can start at the right place
   return (
     <MapView
       key={cityId + (interactive ? '-full' : '-preview')}
@@ -61,43 +60,49 @@ export function PlacesMap({ layer, interactive }: { layer: MapLayer; interactive
       zoomEnabled={interactive}
       rotateEnabled={interactive}
       pitchEnabled={interactive}
-      initialRegion={initialRegion}
+      initialRegion={{ latitude: last?.latitude ?? center.latitude, longitude: last?.longitude ?? center.longitude, latitudeDelta: delta, longitudeDelta: delta }}
       showsPointsOfInterests={false}
       toolbarEnabled={false}
       userInterfaceStyle={scheme}
       accessibilityLabel={t('map.a11y')}
     >
-      {campus && (
-        <Marker
-          coordinate={{ latitude: campus.latitude, longitude: campus.longitude }}
-          title={campus.target}
-          description={t('directions.start')}
-          pinColor={colors.brand}
-          onCalloutPress={() =>
-            Linking.openURL(walkingRoute(campus.latitude + ',' + campus.longitude, Platform.OS === 'ios')).catch(() =>
-              Alert.alert(t('directions.failed')),
-            )
-          }
-        />
-      )}
-      {mine.map((p) => (
-        <Marker
-          key={p.completion_id}
-          coordinate={{ latitude: p.latitude, longitude: p.longitude }}
-          pinColor={colors.accent}
-          title={t(`tiers.${p.tier}`)}
-          description={day(p.quest_date)}
-        />
-      ))}
+      {mine.map((p) => <PhotoMarker key={p.completion_id} place={p} url={urls?.[p.photo]} />)}
       {friends.map((p) => (
         <Marker
           key={p.completion_id}
           coordinate={{ latitude: p.latitude, longitude: p.longitude }}
           pinColor={colors.warm}
           title={t('map.friendPlace', { name: p.display_name, date: day(p.quest_date) })}
-          description={t(`tiers.${p.tier}`) + ' · ' + t('map.approx')}
+          description={t('map.approx')}
         />
       ))}
     </MapView>
   );
 }
+
+function PhotoMarker({ place, url }: { place: PhotoPlace; url?: string }) {
+  const styles = useStyles();
+  // Android draws the marker once; it has to look again until the picture is there.
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <Marker
+      coordinate={{ latitude: place.latitude, longitude: place.longitude }}
+      anchor={{ x: 0.5, y: 0.5 }}
+      tracksViewChanges={!!url && !loaded}
+      accessibilityLabel={`${place.title}, ${day(place.day)}`}
+      onPress={() => router.push({ pathname: '/completion/[id]', params: { id: place.completion_id } })}
+    >
+      {url ? (
+        <View style={styles.photo}>
+          <Image source={{ uri: url }} style={styles.image} contentFit="cover" onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} />
+        </View>
+      ) : <View style={styles.dot} />}
+    </Marker>
+  );
+}
+
+const useStyles = makeStyles((colors) => ({
+  photo: { width: 52, height: 52, borderRadius: 14, padding: 3, backgroundColor: colors.onDeep },
+  image: { flex: 1, borderRadius: 11 },
+  dot: { width: 18, height: 18, borderRadius: 9, borderWidth: 3, borderColor: colors.onDeep, backgroundColor: colors.brand },
+}));

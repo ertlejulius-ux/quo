@@ -5,27 +5,6 @@
     "arrived": "I am here",
     "failed": "The maps app didn't open. Search there for"
   },
-  "together": {
-    "begin": "Start together",
-    "selfie": "Now all of you. Ask first who wants to be in it.",
-    "title": "Together",
-    "start": "Finish as a group",
-    "solo": "Back to solo",
-    "explain": "One phone is enough. After sending, show your friends a code so they can confirm they were there.",
-    "until": "Confirm by {{date}}",
-    "showTo": "Only show this code to {{name}}. They can enter it under Friends within 24 hours.",
-    "show": "Show code",
-    "hide": "Hide code",
-    "ask": "Were you there with {{name}}? Confirming adds your name to the post for their friends to see.",
-    "reward": "Counts as your daily quest for {{day}} · +{{xp}} XP",
-    "already": "You already completed that day’s quest. This confirms your tag only.",
-    "code": "Code from your friend’s phone",
-    "accept": "I was there",
-    "decline": "Decline",
-    "wrong": "Incorrect code. It expires after five failed attempts.",
-    "credit": "Completed together · +{{xp}} XP",
-    "confirmed": "Participation confirmed"
-  },
   "outings": {
     "welcome": "Welcome to campus",
     "complete": "Campus trail completed",
@@ -44,15 +23,6 @@
     "club": "Visit campus",
     "progress": "{{done}} of {{total}}"
   },
-  "memories": {
-    "open": "My photo journal",
-    "close": "Close journal",
-    "previous": "Previous month",
-    "next": "Next month",
-    "empty": "No entries this month.",
-    "guest": "Done together. The photo is on your friend's post.",
-    "more": "More memories"
-  },
   "common": {
     "back": "Back",
     "cancel": "Cancel",
@@ -68,7 +38,6 @@
     "today": "Today",
     "friends": "feed",
     "events": "events",
-    "emptyEvents": "We have no events for that right now.",
     "map": "Map",
     "profile": "Profile"
   },
@@ -103,30 +72,45 @@
   },
   "onboarding": {
     "stepOf": "Step {{step}} of {{total}}",
-    "skip": "Skip",
     "name": {
       "title": "What's your name?",
-      "subtitle": "Your friends will see it. A nickname is fine."
-    },
-    "username": {
-      "title": "Your username",
-      "subtitle": "Friends use it to find you. You can't change it later."
+      "subtitle": "Friends and groups see your name. They find you by your username, which you can't change later."
     },
     "invite": {
       "title": "Did someone invite you?",
-      "subtitle": "With their code you both get extra XP.",
+      "subtitle": "With the code you are friends right away.",
       "label": "Invite code",
       "none": "I don't have a code"
     },
     "reminders": {
-      "title": "Want reminders?",
-      "subtitle": "One at 10 am, and another in the evening if you're about to lose your streak.",
+      "title": "Do you want a reminder?",
+      "subtitle": "Once a day at 10. The app sends nothing else.",
       "allow": "Yes, remind me",
       "notNow": "Not now"
     },
     "terms": {
       "title": "One last thing",
       "subtitle": "Your first quest comes right after this."
+    },
+    "interests": {
+      "title": "What do you like?",
+      "subtitle": "We use this to pick quests and events for you.",
+      "none": "Skip"
+    },
+    "time": {
+      "title": "How much social media per quest?",
+      "subtitle": "This is how long your locked apps open once you have been out."
+    },
+    "lock": {
+      "title": "Out first, then Insta",
+      "subtitle": "Obliko can lock Instagram, TikTok and other apps until you have been out.",
+      "closed": "You choose which apps are closed.",
+      "out": "You go out and do a quest.",
+      "open_one": "Then they open for {{count}} minute.",
+      "open_other": "Then they open for {{count}} minutes.",
+      "openZero": "They stay closed because you chose 0 minutes.",
+      "yes": "Yes, lock them",
+      "no": "No, without the lock"
     }
   },
   "age": {
@@ -141,41 +125,16 @@
     "invalid": "That date doesn't exist.",
     "privacy": "We only use it to check your age. Other people can't see it."
   },
-  "courage": {
-    "title": "How brave are you?",
-    "subtitle": "This decides which quests you get.",
-    "levelBadge": "Courage level {{level}}",
-    "level1": {
-      "title": "Easygoing",
-      "description": "New places, and you don't have to talk to anyone."
-    },
-    "level2": {
-      "title": "A little brave",
-      "description": "Sometimes you'll have to talk to someone."
-    },
-    "level3": {
-      "title": "Very brave",
-      "description": "Quests you might want to get out of."
-    }
-  },
   "city": {
     "title": "Which city are you in?",
-    "subtitle": "That's where your quests will be.",
-    "notificationsTitle": "Daily reminder",
-    "notificationsText": "At 10 am, and again in the evening if you're about to lose your streak.",
-    "notificationsAllow": "Allow reminders",
-    "notificationsOn": "Reminders are on.",
-    "notificationsDenied": "You can turn them on later in the settings."
+    "subtitle": "That's where your quests will be."
   },
   "cities": {
     "vienna": "Vienna",
     "graz": "Graz"
   },
   "profileSetup": {
-    "title": "Your profile",
-    "subtitle": "Only your friends see this.",
     "avatar": "Choose profile picture",
-    "avatarOptional": "Profile picture (optional)",
     "displayName": "Display name",
     "username": "Username",
     "usernameHint": "3–20 characters: a–z, 0–9, dot and underscore",
@@ -188,9 +147,7 @@
     "termsMiddle": " and the ",
     "privacy": "privacy policy",
     "termsAfter": ".",
-    "finish": "Go to my first quest",
-    "inviteCode": "Invite code (optional)",
-    "inviteCodeHint": "It gets you both extra XP."
+    "finish": "Go to my first quest"
   },
   "blocked": {
     "title": "18+ only",
@@ -210,46 +167,18 @@
     "explorer": "Out and about"
   },
   "quest": {
-    "xp": "{{xp}} XP",
     "minutes_one": "{{count}} minute",
     "minutes_other": "{{count}} minutes",
     "fixedPlace": "Specific place",
-    "anywhere": "Anywhere",
-    "xpBoosted": "{{xp}} XP",
-    "featured": "Quest of the day",
-    "doneCount_one": "{{count}} person did it",
-    "doneCount_other": "{{count}} people did it",
-    "xpBoostedA11y": "{{xp}} XP instead of {{base}} XP",
-    "checkLocation": "Location check",
-    "boosted": "Double XP"
+    "anywhere": "Anywhere"
   },
   "today": {
     "title": "Today",
-    "startQuest": "Start quest",
-    "startThisQuest": "Do this quest",
-    "easyAlternative": "Alternative",
     "done": "Done",
     "allDone": "You're done for today.",
-    "streakAtRisk_one": "You're on a {{count}}-day streak. You still need a quest today.",
-    "streakAtRisk_other": "You're on a {{count}}-day streak. You still need a quest today.",
-    "bossTitle": "Boss of the week",
-    "thisWeek": "This week",
-    "dayDone": "done",
-    "dayOpen": "open",
-    "streakA11y_one": "Streak: {{count}} day",
-    "streakA11y_other": "Streak: {{count}} days",
-    "freezes_one": "{{count}} of {{max}} streak shields. Each one lets you skip a day.",
-    "freezes_other": "{{count}} of {{max}} streak shields. Each one lets you skip a day.",
-    "nextMilestone_one": "{{count}} more day and you hit {{days}}.",
-    "nextMilestone_other": "{{count}} more days and you hit {{days}}.",
-    "questOfTheDay": "Today's quest",
     "openFeed": "Open feed",
-    "switchQuest": "Roll a different quest",
-    "more": "More",
-    "backToQuest": "Back to quest",
     "friendsOne": "{{name}} already went out today",
     "friendsMore": "{{name}} and {{others}} more already went out today",
-    "friendsNone": "Nobody has been out yet today",
     "friendsA11y": "See today's friends",
     "friendsSheet": "Already out today",
     "friendsSheetEmpty": "Nobody has been out yet today.",
@@ -262,11 +191,6 @@
     "close": "Close",
     "testReset": "Test: reset today"
   },
-  "progress": {
-    "level": "Level {{level}}",
-    "xpToNext": "{{xp}} XP to level {{level}}",
-    "levelA11y": "Progress in level {{level}}"
-  },
   "proof": {
     "cameraTitle": "The app needs your camera",
     "cameraText": "You take the photo right here. Pictures from your gallery won't work.",
@@ -274,13 +198,8 @@
     "openSettings": "Open settings",
     "hintPlace": "Take a photo of the place",
     "hintSelfie": "Now a selfie",
-    "stepPlace": "Photo of the place",
-    "stepSelfie": "Selfie",
-    "stepCheckIn": "Location check-in",
-    "stepSend": "Send quest",
     "shutterPlace": "Take photo of the place",
     "shutterSelfie": "Take selfie",
-    "retake": "Retake",
     "send": "Done",
     "statusLocation": "Checking your location …",
     "statusUpload": "Uploading photos …",
@@ -288,15 +207,12 @@
     "tooFar": "You're still about {{meters}} m away.",
     "a11yBackCamera": "Camera preview, back camera",
     "a11yFrontCamera": "Camera preview, selfie camera",
-    "a11yPreview": "Preview of your first photo",
     "introCta": "Open camera",
     "introPhotos": "You take a photo of the place, then a selfie.",
     "locationNote": "This quest checks that you're really there.",
-    "audience": "Your friends can see this for {{hours}} hours.",
     "progress": "{{step}} of 2",
     "retakePlace": "Retake place",
     "retakeSelfie": "Retake selfie",
-    "coopExplain": "Tag each other today and you both get extra XP.",
     "checking": "Hang on, checking that everything went through.",
     "checkFailed": "We can't tell right now if your quest went through. Your photos are still here.",
     "checkAgain": "Check again",
@@ -304,41 +220,9 @@
     "hintStrangers": "Please don't photograph strangers."
   },
   "success": {
-    "detailsOnly": "Details",
-    "details": "Details & sharing",
-    "less": "Show less",
     "title": "Done",
-    "levelUp": "Level {{level}} reached",
-    "streakDays_one": "day in a row",
-    "streakDays_other": "days in a row",
-    "locationVerified": "You were there",
-    "statsTitle": "Your stats",
-    "duelTitle": "Up for a duel?",
-    "duelText": "Whoever makes more XP this week wins.",
-    "duelButton": "Go to friends",
-    "boost": "XP boost: {{multiplier}}×",
-    "coop": "+{{xp}} XP team bonus with {{names}}",
-    "referral": "+{{xp}} XP extra for your first quest",
-    "freezeUsed": "You skipped a day and your streak shield covered it.",
-    "milestone": "{{days}} days done: +{{xp}} XP",
-    "milestoneFreezes_one": "{{days}} days done: +{{xp}} XP and {{count}} streak shield",
-    "milestoneFreezes_other": "{{days}} days done: +{{xp}} XP and {{count}} streak shields",
-    "badgesTitle_one": "New badge",
-    "badgesTitle_other": "{{count}} new badges",
-    "dry": "See you tomorrow!",
-    "newCells_one": "{{count}} new cell uncovered",
-    "newCells_other": "{{count}} new cells uncovered",
-    "milestoneLead_one": "{{count}} day in a row",
-    "milestoneLead_other": "{{count}} days in a row",
-    "rowQuest": "Quest",
-    "rowBoost": "Boost ×{{multiplier}}",
-    "rowCoop": "Team bonus with {{names}}",
-    "rowReferral": "First quest",
-    "rowMilestone": "{{days}} days done",
-    "rowMilestoneFreezes_one": "{{days}} days done and {{count}} streak shield",
-    "rowMilestoneFreezes_other": "{{days}} days done and {{count}} streak shields",
-    "streakLine_one": "{{count}} day in a row",
-    "streakLine_other": "{{count}} days in a row"
+    "places_one": "{{count}} place in {{city}}",
+    "places_other": "{{count}} places in {{city}}"
   },
   "friends": {
     "title": "Friends",
@@ -352,40 +236,22 @@
     "decline": "Decline",
     "statusFriends": "Friends",
     "statusSent": "Requested",
-    "requests_one": "{{count}} friend request",
-    "requests_other": "{{count}} friend requests",
     "sentRequests": "Sent requests",
     "cancelRequest": "Withdraw",
     "myFriends_one": "{{count}} friend",
     "myFriends_other": "{{count}} friends",
     "noFriendsYet": "You don't have any friends here yet. You can search for usernames above.",
-    "friendMeta_one": "Level {{level}} · {{count}}-day streak",
-    "friendMeta_other": "Level {{level}} · {{count}}-day streak",
     "optionsA11y": "Options for {{name}}",
     "find": "Find friends",
     "remove": "Remove friend",
     "removeConfirm": "Remove {{name}} as a friend?",
     "removed": "You and {{name}} aren't friends anymore.",
-    "todayTitle": "Today",
-    "doneToday": "Quest done",
-    "notYet": "No quest yet",
-    "streakOpen_one": "{{count}} day streak, not out yet today",
-    "streakOpen_other": "{{count}} day streak, not out yet today",
-    "nudge": "Nudge",
-    "nudged": "Nudged",
-    "suggestions": "Know them?",
-    "todaySummary_one": "{{done}} of {{count}} friend was out today.",
-    "todaySummary_other": "{{done}} of {{count}} friends were out today."
+    "suggestions": "Know them?"
   },
   "feed": {
-    "retry": "Refresh feed",
-    "title": "Feed",
     "you": "You",
-    "placeReached": "Place reached",
     "photoA11y": "Photo for {{quest}}",
     "moreA11y": "More options",
-    "flameA11y_one": "Like, {{count}} heart",
-    "flameA11y_other": "Like, {{count}} hearts",
     "commentsA11y_one": "{{count}} comment",
     "commentsA11y_other": "{{count}} comments",
     "openComments": "View comments",
@@ -393,11 +259,16 @@
     "emptyTitle": "Nothing yet today",
     "emptyText": "When one of your friends does a quest, it shows up here for {{hours}} hours.",
     "emptyNoFriendsTitle": "Get your friends in here",
-    "emptyNoFriendsText": "You'll see their photos in the feed.",
+    "emptyNoFriendsText": "The feed shows their photos. If you don't know anyone yet, have a look at the groups in your city.",
     "openProfileA11y": "Open {{name}}'s profile",
     "with": "with {{names}}",
-    "streakShort_one": "{{count}} day streak",
-    "streakShort_other": "{{count}} day streak"
+    "emptyGroup": "When someone in the group does a quest, you see it here for {{hours}} hours.",
+    "end": "That's it for today.",
+    "endDone": "There are new photos tomorrow. Put your phone away.",
+    "endOpen": "Now it's your turn.",
+    "toQuests": "To your quests",
+    "likeA11y_one": "Like, {{count}} heart",
+    "likeA11y_other": "Like, {{count}} hearts"
   },
   "comments": {
     "title": "Comments",
@@ -407,26 +278,6 @@
     "send": "Send comment",
     "delete": "Delete comment",
     "optionsA11y": "Options for this comment"
-  },
-  "duel": {
-    "title": "XP duel",
-    "empty": "Challenge someone. Whoever has more XP by Sunday wins.",
-    "challenge": "Start a duel",
-    "vs": "vs",
-    "waiting": "{{name}} hasn't answered yet.",
-    "invited": "{{name}} challenges you.",
-    "until": "Runs until {{date}}.",
-    "won": "You won!",
-    "lost": "You lost this one.",
-    "draw": "Draw",
-    "accept": "Accept",
-    "decline": "Decline",
-    "scoreA11y": "You have {{me}} XP, {{name}} has {{them}} XP.",
-    "newTitle": "Start a duel",
-    "newText": "The duel runs until Sunday.",
-    "send": "Challenge",
-    "emptyShort": "Most XP by Sunday wins.",
-    "tied": "Tied. Runs until {{date}}."
   },
   "report": {
     "title": "What's wrong with it?",
@@ -467,39 +318,18 @@
     "settings": "Settings",
     "open": "Open map",
     "openHint": "Opens the map full screen to pan and zoom.",
-    "approx": "approximate place"
+    "approx": "approximate place",
+    "empty": "Do a quest and your photo sticks here."
   },
   "profile": {
     "title": "Profile",
     "memberSince": "member since {{date}}",
     "level": "Level",
-    "xp": "XP",
     "streak": "Streak",
-    "longestStreak_one": "Longest streak: {{count}} day",
-    "longestStreak_other": "Longest streak: {{count}} days",
-    "statsTitle": "Stats",
-    "explorerTitle": "Discovered",
-    "places": "Places",
-    "monthTitle": "Your {{month}}",
-    "monthQuests": "Quests",
-    "monthXp": "XP",
-    "monthDays": "active days",
-    "weekTitle": "This week",
-    "streakDays_one": "{{count}} day in a row",
-    "streakDays_other": "{{count}} days in a row",
-    "glanceLevel": "Level",
-    "glanceStreak": "day streak",
-    "glanceMonth": "quests in {{month}}",
-    "toNextLevel": "{{xp}} XP to level {{level}}",
-    "freezesShort": "{{count}}/{{max}} streak protection",
-    "week": "Your last 7 days",
     "todayOpen": "Not yet today",
     "photosTitle": "All your photos",
-    "photosNote": "Only you see them here. In the feed your friends can see them for {{hours}} hours.",
+    "photosNote": "Only you see them here. In the feed they stay for {{hours}} hours for the people you share them with.",
     "photosEmpty": "Your quest photos end up here.",
-    "detailsTitle": "Details",
-    "streakLabel_one": "{{count}} day streak",
-    "streakLabel_other": "{{count}} day streak",
     "dayA11yOpen": "{{day}}: no quest"
   },
   "settings": {
@@ -509,7 +339,7 @@
     "editProfile": "Edit profile",
     "changeAvatar": "Change profile picture",
     "usernameFixed": "You can't change your username.",
-    "changesFromTomorrow": "Your new city applies now, your courage level from tomorrow.",
+    "changesFromTomorrow": "The new city applies right away.",
     "blockedUsers": "Blocked people",
     "blockedText": "They can't find you or see anything from you.",
     "blockedEmpty": "You haven't blocked anyone.",
@@ -520,11 +350,10 @@
       "en": "English"
     },
     "notifications": "Notifications",
-    "reminders": "Reminders",
-    "remindersText": "At 10 am, and again in the evening if you're about to lose your streak.",
+    "reminders": "Daily reminder",
+    "remindersText": "Once a day at 10. The app sends nothing else.",
     "remindersDenied": "Notifications are turned off in your phone settings.",
     "helpAndLegal": "Help and legal",
-    "legal": "Legal",
     "terms": "Terms",
     "privacy": "Privacy policy",
     "support": "Help",
@@ -533,28 +362,12 @@
     "deleteTitle": "Really delete your account?",
     "deleteText": "Your photos and data will be gone and we can't get them back.",
     "deleteConfirm": "Delete account",
-    "pushCategories": "Push messages",
-    "pushCategoriesText": "What should we send you a push for?",
-    "push": {
-      "social": "Reactions and comments",
-      "socialText": "Someone reacts to your quest.",
-      "friends": "Friends",
-      "friendsText": "Requests and tags.",
-      "duels": "Duels",
-      "duelsText": "Challenges and results.",
-      "nudges": "Nudges",
-      "nudgesText": "Friends remind you about your quest.",
-      "news": "News",
-      "newsText": "When there's something new in the app or in your city."
-    },
     "appearance": "Appearance",
     "themes": {
       "system": "Automatic",
       "light": "Light",
       "dark": "Dark"
     },
-    "shop": "XP shop",
-    "quickReaction": "Quick reaction",
     "travel": "Travel mode",
     "travelText": "Quests and events come from the city you are in. Your friends still see your home city.",
     "travelDenied": "The app needs your location for this. You can allow it in your phone settings.",
@@ -563,17 +376,12 @@
     "sharePlaces": "Share places with friends",
     "sharePlacesText": "Your friends see roughly where you were (within 500 m), {{hours}} hours later.",
     "sharePlacesFailed": "That didn't work. Try again later.",
-    "colorTitle": "App colour",
-    "stories": "Stories in the feed"
+    "colorTitle": "App colour"
   },
   "notifications": {
     "channelName": "Reminders",
-    "dailyTitle": "Your quest for today",
-    "dailyBody": "See what's up today.",
-    "eveningTitle": "You haven't done your quest yet",
-    "eveningBody": "You still have time for an easy one.",
-    "eveningBodyStreak_one": "Or your {{count}}-day streak is gone. You still have time for an easy one.",
-    "eveningBodyStreak_other": "Or your {{count}}-day streak is gone. You still have time for an easy one.",
+    "dailyTitle": "Today's quests are here",
+    "dailyBody": "Pick one.",
     "pushChannelName": "Friends and news"
   },
   "errors": {
@@ -585,7 +393,7 @@
     "INVALID_BIRTHDATE": "That birthday doesn't look right.",
     "NO_QUESTS_AVAILABLE": "There are no quests in your city right now.",
     "QUEST_NOT_ASSIGNED": "This quest is out of date.",
-    "ALREADY_COMPLETED": "You already did a quest today.",
+    "ALREADY_COMPLETED": "You have already done this quest today.",
     "INVALID_PHOTO_PATH": "The photo wasn't saved. Try again.",
     "PHOTO_NOT_UPLOADED": "The photo didn't upload. Try again.",
     "LOCATION_REQUIRED": "You need to allow location for this quest.",
@@ -628,26 +436,22 @@
     "LOCATION_UNAVAILABLE": "Your phone can't find your location. Are location services on?",
     "LOCATION_INACCURATE": "GPS is still too inaccurate. It works better outside.",
     "EVENT_DATE": "That date does not work. It has to be within the next 120 days.",
-    "EVENT_LIMIT": "Five of your events are still being checked. After that you can suggest more."
+    "EVENT_LIMIT": "Five of your events are still being checked. After that you can suggest more.",
+    "TOO_CLOSE_TO_HOME": "You are still too close to home.",
+    "DAY_FULL": "You have done two quests today. More tomorrow.",
+    "NO_SICK_DAYS_LEFT": "This only works three times a month.",
+    "NO_FREE_DAYS_LEFT": "You have no days off left this week.",
+    "EVENT_NOT_NOW": "This works from one hour before the event until one hour after it.",
+    "GROUP_NOT_FOUND": "This group doesn't exist. Did you mistype the code?",
+    "GROUP_NAME": "The name needs 2 to 40 characters.",
+    "GROUP_LIMIT": "You are already in a lot of groups. Leave one first.",
+    "GROUP_FULL": "The group is full."
   },
   "boost": {
-    "title": "{{multiplier}}× XP",
-    "text": "All quests give {{multiplier}}× XP until {{until}}.",
-    "textTier": "“{{tier}}” quests give {{multiplier}}× XP until {{until}}."
+    "title": "{{multiplier}}× XP"
   },
   "challenges": {
-    "title": "Together",
-    "everyone": "All cities",
-    "until": "until {{date}}",
-    "ended": "over",
-    "mine_one": "You: {{count}} quest",
-    "mine_other": "You: {{count}} quests",
-    "claim": "Collect {{xp}} XP",
-    "claimed": "Collected",
-    "claimedTitle": "Done",
-    "claimedText": "+{{xp}} XP for you.",
-    "notJoined": "Goal reached, but without you this time.",
-    "progressA11y": "{{progress}} of {{target}} quests"
+    "everyone": "All cities"
   },
   "tags": {
     "title": "Who was with you? (max. {{max}})"
@@ -656,70 +460,37 @@
     "title": "Share",
     "button": "Share story",
     "dialogTitle": "Share the app",
-    "cardStreak_one": "{{count}} day",
-    "cardStreak_other": "{{count}} days",
-    "cardMilestone_one": "{{count}} day in a row",
-    "cardMilestone_other": "{{count}} days in a row",
     "cardInvite": "Join me · code {{code}}",
-    "inviteMessage": "This gives you one small thing to do in your city every day. Join me: {{link}} (code: {{code}}) {{hashtag}}",
-    "questMessage": "My quest today: {{quest}}. Join me, my code is {{code}}",
-    "previewNote": "This is what it looks like. It doesn't show your location.",
+    "inviteMessage": "You get small tasks in your city every day. Join in: {{link}} (code: {{code}}) {{hashtag}}",
     "withPhoto": "With my photo",
-    "resultMessage": "Made +{{xp}} XP today. Join me, my code is {{code}}"
+    "resultMessage": "Done today: {{quest}}. Join in, my code is {{code}}"
   },
   "invite": {
     "title": "Invite friends",
     "cardTitle": "Invite your friends",
-    "cardText": "When someone does their first quest with your code, you get {{xp}} XP and they get {{friendXp}} XP.",
+    "cardText": "Whoever enters your code is your friend right away.",
     "codeA11y": "Your code: {{code}}",
     "copy": "Copy code",
     "copied": "Copied",
     "share": "Share invite",
-    "stats_one": "{{count}} invited, {{rewarded}} have done a quest",
-    "stats_other": "{{count}} invited, {{rewarded}} have done a quest",
+    "stats_one": "{{count}} person invited",
+    "stats_other": "{{count}} people invited",
     "openButton": "Invite friends",
-    "howTitle": "How it works",
-    "how1": "Send your code to friends.",
-    "how2": "They enter it when they sign up and get {{xp}} XP for their first quest.",
-    "how3": "Then you get {{xp}} XP too.",
-    "how3Freezes_one": "Then you get {{xp}} XP and {{count}} streak shield.",
-    "how3Freezes_other": "Then you get {{xp}} XP and {{count}} streak shields.",
     "redeemTitle": "Got a code?",
     "redeemLabel": "Invite code or username",
     "redeemHint": "Only works in your first few days.",
     "redeemButton": "Redeem",
     "redeemedTitle": "You're friends now",
-    "redeemedText": "You get {{xp}} extra XP after your first quest."
-  },
-  "leaderboard": {
-    "title": "Leaderboard",
-    "weekTitle": "This week's leaderboard",
-    "week": "Week",
-    "month": "Month",
-    "all": "All time",
-    "hint": "You and your friends",
-    "showAll": "Full leaderboard",
-    "you": "You",
-    "rowA11y": "Rank {{rank}}: {{name}}, {{xp}} XP"
-  },
-  "achievements": {
-    "title": "Badges",
-    "showAll": "All badges",
-    "unlocked": "unlocked",
-    "unlockedOn": "Unlocked on {{date}}",
-    "progressA11y": "{{progress}} of {{target}}",
-    "summary_one": "{{count}} of {{total}} badges unlocked",
-    "summary_other": "{{count}} of {{total}} badges unlocked",
-    "earnedShort": "Earned"
+    "redeemedText": "{{name}} now sees your photos when you share them with friends."
   },
   "userProfile": {
     "mutual_one": "{{count}} mutual friend",
     "mutual_other": "{{count}} mutual friends",
     "private": "You'll see more once you're friends.",
-    "challenge": "Challenge to a duel",
-    "weekXp": "XP this week",
     "quests": "Quests",
-    "recent": "Recent quests"
+    "recent": "Recent quests",
+    "questsDone_one": "{{count}} quest done",
+    "questsDone_other": "{{count}} quests done"
   },
   "inbox": {
     "title": "Notifications",
@@ -732,15 +503,9 @@
       "friend_accepted": "{{name}} accepted your request",
       "flame": "{{name}} reacted to your quest",
       "comment": "{{name}} commented on your quest",
-      "duel_challenge": "{{name}} challenges you to a duel",
-      "duel_accepted": "{{name}} accepted your duel",
       "nudge": "{{name}} is waiting for your quest",
       "tagged": "{{name}} tagged you in a quest",
-      "coop_bonus": "Team bonus with {{name}}: +{{xp}} XP",
       "referral_joined": "{{name}} joined through your invite",
-      "referral_reward": "{{name}} finished their first quest: +{{xp}} XP for you",
-      "achievement": "New badge",
-      "challenge_reached": "Community goal reached",
       "broadcast": "News"
     }
   },
@@ -748,7 +513,6 @@
     "updateTitle": "There's a new version",
     "updateText": "This one no longer works.",
     "updateButton": "Update",
-    "softUpdateTitle": "There's a new version.",
     "maintenanceTitle": "Down for a moment",
     "maintenanceText": "We're working on the app. Check back in a few minutes.",
     "bannedTitle": "Account suspended",
@@ -1126,35 +890,12 @@
       "reject": "Reject"
     }
   },
-  "week": {
-    "a11y": "This week",
-    "status": {
-      "complete": "done",
-      "today": "today, not done yet",
-      "missed": "missed",
-      "frozen": "saved by a streak shield",
-      "future": "still to come",
-      "before": "before you joined"
-    },
-    "barA11y": "Week: {{done}} of 7 days done",
-    "barHint": "Tap to see the days"
-  },
   "photo": {
     "rear": "Photo of the place",
     "selfie": "Selfie",
     "open": "Open full screen",
     "close": "Close",
     "swap": "Show {{name}} large"
-  },
-  "emoji": {
-    "reactions": "Reactions",
-    "quick": "Quick reaction",
-    "done": "Done",
-    "searchLabel": "Emoji or keyword",
-    "searchPlaceholder": "e.g. 🔥, heart, smile",
-    "all": "All",
-    "noMatch": "No match. Paste an emoji.",
-    "open": "Pick an emoji"
   },
   "cityPicker": {
     "choose": "Choose city",
@@ -1166,13 +907,6 @@
   },
   "calendar": {
     "linkUnavailable": "Link unavailable",
-    "noLive": "We don't have a calendar for this city yet. You can search the web.",
-    "showEvents": "‹ Events",
-    "showGuides": "Sources and programmes ›",
-    "unavailable": "The calendar isn't loading right now",
-    "changeCity": "Change your profile city for local quests",
-    "university": "University",
-    "campusCalendar": "Campus calendar",
     "filter": {
       "all": "All",
       "campus": "Uni & clubs",
@@ -1182,104 +916,10 @@
       "market": "Markets",
       "personal": "Mine"
     },
-    "search": {
-      "today": "Events today",
-      "campus": "University clubs and campus events",
-      "music": "Concerts and parties",
-      "film": "Cinema listings",
-      "market": "Weekend flea markets"
-    },
-    "saved": "saved",
     "group": {
       "today": "Today",
-      "tomorrow": "Tomorrow",
-      "later": "Later",
-      "allDay": "all day",
-      "more": "Show more",
-      "a11y": "{{title}}, {{when}}"
-    },
-    "emptyTitle": "Nothing on right now",
-    "sourcesTitle": "Where the events come from"
-  },
-  "stories": {
-    "failed": "The story didn't work. Try again.",
-    "yours": "Your story",
-    "retry": "Retry",
-    "close": "Close",
-    "delete": "Delete",
-    "deleteTitle": "Delete story?",
-    "cancel": "Cancel",
-    "back": "Back",
-    "next": "Next",
-    "done": "Done"
-  },
-  "storyCamera": {
-    "selfie": "Selfie",
-    "swap": "Swap photos",
-    "photo": "Photo",
-    "video": "Video",
-    "pickVideo": "Choose an MP4 or MOV up to 15 seconds and 25 MB.",
-    "captureFailed": "That didn't record. Try again.",
-    "allowBrowser": "Allow the camera in your browser settings.",
-    "retry": "Try again",
-    "allowCamera": "Allow camera",
-    "friendsOnly": "Friends only · 24 hours",
-    "retakeSelfie": "Retake selfie",
-    "post": "Post story",
-    "silent": "15 seconds · silent",
-    "nowSelfie": "Now your selfie",
-    "library": "Library",
-    "back": "back",
-    "close": "Close",
-    "retakeVideo": "Retake video",
-    "retakePhoto": "Retake photo"
-  },
-  "suggest": {
-    "open": "Suggest a quest",
-    "label": "What should people in your city try?",
-    "submit": "Submit",
-    "close": "Close",
-    "thanks": "Thanks, we'll take a look.",
-    "failed": "Submission failed. Limit of 5 ideas per day."
-  },
-  "puzzle": {
-    "start": "Solve a puzzle instead",
-    "solvedBadge": "✓ Mini sudoku",
-    "back": "Back to quest",
-    "solved": "Daily puzzle solved!",
-    "rules": "Use 1 to 4 once in each row, column and 2×2 box.",
-    "almost": "Almost. Tap a cell to change it.",
-    "saveFailed": "Save failed",
-    "deviceOnly": "On this device only · no XP or streak credit",
-    "cell": "Row {{row}}, column {{col}}, {{value}}",
-    "empty": "empty",
-    "title": "Mini sudoku"
-  },
-  "selfieReply": {
-    "title": "Selfie replies",
-    "available": "{{title}} available",
-    "failed": "Selfie unavailable. Please try again.",
-    "allowCamera": "Allow camera access in settings.",
-    "ownHint": "Only you and each sender see their reply.",
-    "otherHint": "Only for you and {{name}}",
-    "remove": "Remove",
-    "removeTitle": "Remove reply?",
-    "cancel": "Cancel",
-    "none": "No selfie replies yet.",
-    "send": "Send selfie"
-  },
-  "pager": {
-    "previous": "Previous",
-    "next": "Next"
-  },
-  "shop": {
-    "title": "XP shop",
-    "intro": "XP unlocks designs. You don't lose any by picking one.",
-    "remaining": "{{count}} XP to {{name}}",
-    "stamps": "Quest stamps",
-    "colours": "App colour",
-    "select": "select",
-    "link": "XP shop ›"
+      "tomorrow": "Tomorrow"
+    }
   },
   "places": {
     "title": "Share places with friends?",
@@ -1297,85 +937,18 @@
     "note": "Even if you say no, you can see places from friends who share.",
     "notSaved": "Your choice to share places wasn't saved. Turn it on again in the settings."
   },
-  "roll": {
-    "eyebrow": "Different quest",
-    "title": "Not feeling this one?",
-    "text": "Roll for a different one. That's your quest for today.",
-    "button": "Roll",
-    "hint": "Picks a different quest at random",
-    "again": "Roll again",
-    "left_one": "{{count}} roll left today",
-    "left_other": "{{count}} rolls left today",
-    "none": "You've already rolled today.",
-    "rolling": "Rolling",
-    "landed": "Your quest: {{title}}",
-    "againLeft_one": "Roll again · {{count}} left",
-    "againLeft_other": "Roll again · {{count}} left",
-    "againTest": "Roll again · unlimited (test)"
-  },
   "events": {
-    "keep": "Keep",
-    "skip": "Next",
-    "cardHint": "Tap the right side for the next event, the left side for the previous one.",
-    "savedA11y": "Kept: {{title}}",
-    "allSeen": "That's all of them.",
-    "allSeenText": "New ones get added all the time.",
-    "restart": "Show skipped ones again",
-    "left_one": "{{count}} left",
-    "left_other": "{{count}} left",
-    "savedTitle_one": "Kept ({{count}})",
-    "savedTitle_other": "Kept ({{count}})",
-    "more_one": "and {{count}} more",
-    "more_other": "and {{count}} more",
-    "remove": "Stop keeping {{title}}",
     "openLink": "Open website",
-    "alsoThatDay": "Same day",
-    "allCount": "All {{count}} events",
-    "allTitle": "All events",
-    "nothingDay": "We didn't find anything on that day.",
-    "savedSheet": "Saved",
-    "savedEmpty": "Tap the bookmark on an event and it'll be here.",
-    "save": "Save",
-    "unsave": "Remove",
-    "moreThatDay_one": "1 more that day",
-    "moreThatDay_other": "{{count}} more that day",
-    "onlyThatDay": "Nothing else that day",
-    "allDays": "All days",
-    "add": "Add event",
-    "addTitle": "New event",
-    "fieldTitle": "What",
-    "fieldDay": "Day",
-    "fieldTime": "Time (e.g. 19:30)",
-    "fieldPlace": "Where (optional)",
-    "fieldUrl": "Link (optional, with https://)",
-    "fieldKind": "Type",
-    "modeMine": "Just for me",
-    "modeSubmit": "Suggest for everyone",
-    "modeMineText": "Only you see this.",
-    "modeSubmitText": "We'll take a quick look, then everyone in your city can see it.",
-    "saveMine": "Save",
-    "submit": "Submit",
-    "submitted": "Thanks! We will take a look.",
-    "badTime": "Write the time like this: 19:30",
-    "badTitle": "The name needs at least 3 characters.",
-    "badUrl": "The link has to start with https://.",
-    "pending": "In review",
-    "deleteMine": "Delete",
-    "week": "My week",
-    "weekEmpty": "You haven't saved anything for this week yet.",
-    "exportCalendar": "Add to my calendar",
-    "exportFile": "Share as calendar file",
-    "exportDone_one": "1 event added.",
-    "exportDone_other": "{{count}} events added.",
-    "exportNoCalendar": "There's no calendar on your phone for this.",
-    "exportDenied": "You need to allow calendar access in the settings.",
-    "exportHint": "You can open the file in Google Calendar or Outlook.",
-    "community": "Suggested by others",
-    "previous": "Previous event",
-    "next": "Next event",
-    "position": "{{index}} of {{count}}",
-    "category": "Category",
-    "details": "Details"
+    "weekTitle": "This week",
+    "weekText": "Picked by what you like. Going there counts as a quest.",
+    "weekTextOpen": "Going there counts as a quest.",
+    "setInterests": "Say what I like",
+    "none": "We found nothing this week",
+    "noneText": "Have another look in a few days.",
+    "here": "I'm here",
+    "hereText": "Take a photo there. You get your time when the event is over.",
+    "laterText": "You can take your photo here from one hour before the start. Then it counts as a quest.",
+    "photoText": "Take a photo of the event and then a selfie."
   },
   "crash": {
     "title": "Something broke",
@@ -1389,32 +962,192 @@
     "stepA11y": "Page {{step}} of {{total}}",
     "example": {
       "quest": "Find a red door",
-      "start": "Start quest",
       "flea": "Flea market",
       "concert": "Concert in the park",
-      "film": "Film night",
-      "you": "You",
-      "level": "Level 3"
+      "film": "Film night"
     },
     "today": {
       "title": "Today",
-      "text": "This is where you find your quest every day. You do it outside and send a photo and a selfie. If you don't like it, roll a different one below."
+      "text": "There are three quests here every day. Pick one, go out and take a photo and a selfie."
     },
     "feed": {
       "title": "Feed",
-      "text": "This is where you see your friends' photos. They disappear after {{hours}} hours. Add new friends at the top right."
+      "text": "Here you see photos from friends and your groups. They are gone after {{hours}} hours."
     },
     "map": {
       "title": "Map",
-      "text": "This shows where you did your quests. You see places from friends if they turned on sharing, and only after {{hours}} hours."
+      "text": "Your photos stick where you took them. You only see friends' places if they switched on sharing, and only after {{hours}} hours."
     },
     "events": {
       "title": "Events",
-      "text": "This shows what's on in your city. You can save events you like and add them to your calendar."
-    },
-    "profile": {
-      "title": "Profile",
-      "text": "Your photos, your level and your streak are here. The streak counts how many days in a row you did a quest. Settings are at the top right."
+      "text": "Up to five events for this week. Going there counts as a quest."
     }
+  },
+  "rules": {
+    "title": "Your rules",
+    "timeTitle": "Time per quest",
+    "timeText": "This is how long your locked apps open after a quest. Time only counts while you use them.",
+    "timeZero": "Your locked apps then stay closed even after a quest.",
+    "minutesLong_one": "{{count}} minute",
+    "minutesLong_other": "{{count}} minutes",
+    "unit": "min",
+    "goalTitle": "Quests per week",
+    "goalA11y_one": "{{count}} quest a week",
+    "goalA11y_other": "{{count}} quests a week",
+    "goalText_one": "You can take {{count}} day off each week and still get your time.",
+    "goalText_other": "You can take {{count}} days off each week and still get your time.",
+    "goalNone": "Then you have no days off.",
+    "opennessTitle": "How open are you?",
+    "openness": {
+      "1": "Quiet",
+      "2": "Medium",
+      "3": "Open"
+    },
+    "opennessText": {
+      "1": "You get quests you can easily do alone.",
+      "2": "Now and then a quest asks you to talk to someone.",
+      "3": "You often get quests where you talk to strangers."
+    },
+    "interestsTitle": "What do you like?",
+    "interestsText": "We use this to pick one of your quests and the events.",
+    "nearby": "Quests with friends",
+    "nearbyText": "When a friend is close, you sometimes get a quest for the two of you. You both have to switch it on. The app then sends roughly where you are (to about 1 km) and deletes it after 3 hours. Your friends don't see the place.",
+    "notSaved": "Your rules were not saved. You can find them in your profile."
+  },
+  "interests": {
+    "music": "Music",
+    "food": "Food",
+    "art": "Art",
+    "sport": "Sport",
+    "nature": "Nature",
+    "party": "Parties",
+    "free": "Free stuff",
+    "creative": "Creative"
+  },
+  "choice": {
+    "kind": {
+      "home": "At home",
+      "friends": "With friends",
+      "city": "For everyone in {{city}}",
+      "own": "For you",
+      "brave": "A bit braver"
+    },
+    "atHome": "Works at home",
+    "start": "Start quest",
+    "decline": "Not today",
+    "badWeather": "The weather is bad, so there is a quest for home today too.",
+    "sick": "Get well soon. A quest at home is enough today."
+  },
+  "ring": {
+    "title": "Your week",
+    "progress": "{{done}} of {{count}} quests this week",
+    "free": "Take today off",
+    "freeOn": "You have today off.",
+    "freeLeft_one": "{{count}} day off left this week",
+    "freeLeft_other": "{{count}} days off left this week",
+    "freeAsk": "Take today off?",
+    "freeAskText_one": "You get {{count}} minute without a quest.",
+    "freeAskText_other": "You get {{count}} minutes without a quest.",
+    "freeYes": "Take it off",
+    "sick": "I'm sick",
+    "sickOn": "You have quests for home today.",
+    "sickLeft_one": "{{count}} more time this month",
+    "sickLeft_other": "{{count}} more times this month",
+    "sickAsk": "Are you sick today?",
+    "sickAskText": "Then you get quests you can do at home today.",
+    "sickYes": "Yes, I'm sick",
+    "rulesText": "Time, quests per week and what you like",
+    "state": {
+      "done": "quest done",
+      "free": "day off",
+      "sick": "sick"
+    }
+  },
+  "time": {
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "now_one": "You have {{count}} minute today.",
+    "now_other": "You have {{count}} minutes today.",
+    "later_one": "You get {{count}} minute after the event.",
+    "later_other": "You get {{count}} minutes after the event.",
+    "earn_one": "A quest gives you {{count}} minute.",
+    "earn_other": "A quest gives you {{count}} minutes.",
+    "untilMidnight": "Valid until midnight.",
+    "fromEvent": "From {{time}}, when the event is over."
+  },
+  "home": {
+    "title": "Home",
+    "missing": "Save your home so the app knows when you are out.",
+    "text": "Tap the button while you are at home. Outdoor quests then count from {{meters}} metres away. The place stays on this phone.",
+    "saved": "Saved. Outdoor quests count from {{meters}} metres away. The place stays on this phone.",
+    "save": "I'm at home right now",
+    "move": "Move home to this place",
+    "forget": "Delete home",
+    "rule": "You have to be at least {{meters}} metres away from home.",
+    "nearTitle": "You are still too close to home",
+    "near": "Walk about {{meters}} metres further, then the quest counts.",
+    "farTitle": "You are not there yet",
+    "unknownTitle": "Your location is missing",
+    "again": "Check again"
+  },
+  "lock": {
+    "title": "Lock apps",
+    "soon": "The lock comes with a later update. Until then nothing is locked.",
+    "offTitle": "Turn off the lock",
+    "offText": "Type this sentence, then you can turn off the lock.",
+    "sentence": "I am fully aware that I am using social media now.",
+    "field": "Type the sentence",
+    "offConfirm": "Turn off",
+    "keep": "Keep the lock"
+  },
+  "camera": {
+    "wide": "0.5×",
+    "zoom": "Zoom {{factor}}",
+    "timerOn": "Timer on, 3 seconds",
+    "timerOff": "Timer off",
+    "flash": {
+      "off": "Flash off",
+      "auto": "Flash automatic",
+      "on": "Flash on"
+    }
+  },
+  "audience": {
+    "title": "Who should see this?",
+    "hours": "They see it for {{hours}} hours.",
+    "nobody": "Only you see it.",
+    "strangers": "“{{name}}” also has people you don't know.",
+    "tag": "Tag friends"
+  },
+  "groups": {
+    "title": "Groups",
+    "find": "Find a group",
+    "mine": "Your groups",
+    "city": "In your city",
+    "cityText": "Anyone can join these. Your photos only show up there if you choose it when sending.",
+    "new": "New group",
+    "newText": "Only people with your code can join.",
+    "name": "Name",
+    "namePlaceholder": "e.g. Flat 12",
+    "create": "Create group",
+    "join": "Do you have a code?",
+    "joinButton": "Join",
+    "code": "Group code",
+    "members_one": "{{count}} person",
+    "members_other": "{{count}} people",
+    "posts_one": "{{count}} photo today",
+    "posts_other": "{{count}} photos today",
+    "aboutCity_one": "Open group with {{count}} person. Anyone in your city can join.",
+    "aboutCity_other": "Open group with {{count}} people. Anyone in your city can join.",
+    "aboutPrivate_one": "Private group with {{count}} person.",
+    "aboutPrivate_other": "Private group with {{count}} people.",
+    "share": "Send the code",
+    "shareText": "Join my group “{{name}}” on Obliko. The code is {{code}}.",
+    "rename": "Rename",
+    "owner": "created the group",
+    "remove": "Remove from the group",
+    "leave": "Leave group",
+    "leaveAsk": "Leave “{{name}}”?",
+    "leaveText": "Your photos then disappear from the group.",
+    "leaveOwner": "Your photos then disappear from the group. Whoever has been there longest takes over."
   }
 }

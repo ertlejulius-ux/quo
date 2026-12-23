@@ -1,0 +1,108 @@
+import { type QueryClient, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Alert } from 'react-native';
+
+import { type Choices, fetchChoices, fetchPhotoMap, fetchRules, type Rules, saveRules, sendNearbyPosition } from '@/api/choices';
+import { fetchGroup, fetchGroupFeed, fetchGroups } from '@/api/groups';
+import { errorMessage } from '@/lib/errors';
+import { getRoughLocation } from '@/lib/location';
+import { queryKeys } from '@/lib/queryClient';
+import { badWeatherIn } from '@/lib/weather';
+import { useUserId } from '@/store/session';
+
+import { useLanguage, useMyProfile } from './queries';
+
+const NEARBY_EVERY = 15 * 60_000;
+let nearbySentAt = 0;
+
+// Only for people who switched on "friends nearby": the server keeps about one kilometre
+// for three hours and only ever answers whether a friend is close.
+async function shareNearby(client: QueryClient) {
+  if (Date.now() - nearbySentAt < NEARBY_EVERY) return;
+  try {
+    const rules = await client.fetchQuery({ queryKey: queryKeys.rules, queryFn: fetchRules, staleTime: 10 * 60_000 });
+    if (!rules.nearby) return;
+    const position = await getRoughLocation();
+    if (!position) return;
+    await sendNearbyPosition(position.latitude, position.longitude);
+    nearbySentAt = Date.now();
+  } catch {
+    // No friend card today then. Everything else still works.
+  }
+}
+
+const within = <T,>(work: Promise<T>, ms: number) =>
+  Promise.race([work, new Promise<undefined>((resolve) => setTimeout(() => resolve(undefined), ms))]);
+
+export function useChoices() {
+  const lang = useLanguage();
+  const client = useQueryClient();
+  const city = useMyProfile().data?.city_id;
+  return useQuery({
+    queryKey: queryKeys.choices(lang),
+    enabled: !!city,
+    queryFn: async () => {
+      // Weather and position may take a moment. The quests do not wait longer than that.
+      const [bad] = await Promise.all([badWeatherIn(city), within(shareNearby(client), 3000)]);
+      return fetchChoices(lang, bad);
+    },
+  });
+}
+
+export function useSetChoices() {
+  const lang = useLanguage();
+  const client = useQueryClient();
+  return (next: Choices) => client.setQueryData(queryKeys.choices(lang), next);
+}
+
+export function useRules() {
+  return useQuery({ queryKey: queryKeys.rules, queryFn: fetchRules, staleTime: 5 * 60_000 });
+}
+
+// Shows the new value at once and takes it back when saving fails.
+export function useSaveRules() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: saveRules,
+    onMutate: async (changes: Partial<Rules>) => {
+      await client.cancelQueries({ queryKey: queryKeys.rules });
+      const before = client.getQueryData<Rules>(queryKeys.rules);
+      if (before) client.setQueryData(queryKeys.rules, { ...before, ...changes });
+      return { before };
+    },
+    onError: (error, _changes, context) => {
+      if (context?.before) client.setQueryData(queryKeys.rules, context.before);
+      Alert.alert(errorMessage(error));
+    },
+    onSettled: () => {
+      if (client.isMutating() > 1) return; // the last change reloads
+      void client.invalidateQueries({ queryKey: queryKeys.rules });
+      void client.invalidateQueries({ queryKey: ['choices'] });
+    },
+  });
+}
+
+export function useGroups() {
+  const user = useUserId();
+  return useQuery({ queryKey: queryKeys.groups, queryFn: fetchGroups, enabled: !!user });
+}
+
+export function useGroup(id: string) {
+  return useQuery({ queryKey: queryKeys.group(id), queryFn: () => fetchGroup(id) });
+}
+
+export function useGroupFeed(id: string | null) {
+  const lang = useLanguage();
+  return useInfiniteQuery({
+    queryKey: ['feed', 'group', id, lang],
+    enabled: !!id,
+    queryFn: ({ pageParam }) => fetchGroupFeed(id!, lang, pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) => (last.length < 20 ? undefined : last[last.length - 1].created_at),
+  });
+}
+
+export function usePhotoMap() {
+  const lang = useLanguage();
+  const user = useUserId();
+  return useQuery({ queryKey: queryKeys.photoMap(lang), queryFn: () => fetchPhotoMap(lang), enabled: !!user });
+}

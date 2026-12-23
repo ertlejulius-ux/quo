@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { saveRules } from '@/api/choices';
 import { completeOnboarding } from '@/api/profile';
 import { setPlaceSharing } from '@/api/places';
 import { AppText } from '@/components/AppText';
@@ -20,7 +21,7 @@ import { useUserId } from '@/store/session';
 import { makeStyles, spacing } from '@/theme';
 import i18n from '@/i18n';
 
-// Everyone starts in the middle; the level can be changed under "edit profile".
+// Everyone starts in the middle; "openness" can be changed under "your rules".
 const START_LEVEL = 2;
 
 // Last step: accept the terms, then everything is sent in one go.
@@ -32,7 +33,8 @@ export default function TermsScreen() {
   const links = useLinks();
   const invitesEnabled = useFlag('invites');
   const setPendingCode = useInviteStore((s) => s.setPendingCode);
-  const { cityId, displayName, username, inviteCode, acceptedTerms, setAcceptedTerms, sharePlaces } =
+  const { cityId, displayName, username, inviteCode, acceptedTerms, setAcceptedTerms, sharePlaces,
+    interests, minutes, weeklyGoal, lockWanted } =
     useOnboardingStore();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +42,8 @@ export default function TermsScreen() {
   // Someone opened this step directly (e.g. after restarting the app): go back to what is missing.
   if (!cityId) return <Redirect href="/city" />;
   if (!displayName.trim()) return <Redirect href="/name" />;
-  if (!username) return <Redirect href="/username" />;
+  if (!username) return <Redirect href="/name" />;
+  if (lockWanted === null) return <Redirect href="/lock" />;
   if (sharePlaces === null) return <Redirect href="/places" />;
 
   async function onFinish() {
@@ -63,6 +66,9 @@ export default function TermsScreen() {
       const share = sharePlaces === true;
       const saved = await setPlaceSharing(share).catch(() => setPlaceSharing(share)).then(() => true, () => false);
       if (share && !saved) Alert.alert(t('places.notSaved'));
+      const rules = { interests, minutes, weekly_goal: weeklyGoal, lock_wanted: lockWanted === true };
+      const kept = await saveRules(rules).catch(() => saveRules(rules)).then(() => true, () => false);
+      if (!kept) Alert.alert(t('rules.notSaved'));
       // The root layout sees the finished onboarding and opens the app.
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });
     } catch (e) {

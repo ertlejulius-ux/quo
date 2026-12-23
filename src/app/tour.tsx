@@ -1,4 +1,4 @@
-import { CalendarDays, House, Map, PanelsTopLeft, User, X } from 'lucide-react-native';
+import { CalendarDays, House, Map, PanelsTopLeft, X } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { type LayoutChangeEvent, ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -18,11 +18,11 @@ import { useSettingsStore } from '@/store/settings';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
 // In the order of the tab bar. The tour starts with Today and then goes left to right.
-const BAR = ['feed', 'map', 'today', 'events', 'profile'] as const;
-const ORDER = ['today', 'feed', 'map', 'events', 'profile'] as const;
+const BAR = ['feed', 'map', 'today', 'events'] as const;
+const ORDER = ['today', 'feed', 'map', 'events'] as const;
 type Tab = (typeof BAR)[number];
 
-const icons = { today: House, feed: PanelsTopLeft, map: Map, events: CalendarDays, profile: User };
+const icons = { today: House, feed: PanelsTopLeft, map: Map, events: CalendarDays };
 
 // Short tour of the tabs. Opens once after the sign-up and again from the settings.
 export default function TourScreen() {

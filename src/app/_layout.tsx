@@ -120,16 +120,15 @@ function RootNavigator() {
           <Stack.Screen name="tour" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="map-full" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="friends/add" options={{ presentation: 'modal' }} />
-          <Stack.Screen name="duel/new" options={{ presentation: 'modal' }} />
           <Stack.Screen name="settings/index" />
-          <Stack.Screen name="settings/shop" />
           <Stack.Screen name="settings/edit-profile" />
           <Stack.Screen name="settings/blocked" />
-          <Stack.Screen name="settings/notifications" />
           <Stack.Screen name="notifications" />
           <Stack.Screen name="user/[id]" />
-          <Stack.Screen name="leaderboard" />
-          <Stack.Screen name="achievements" />
+          <Stack.Screen name="profile" />
+          <Stack.Screen name="rules" />
+          <Stack.Screen name="groups/index" />
+          <Stack.Screen name="groups/[id]" />
           <Stack.Screen name="invite-friends" options={{ presentation: 'modal' }} />
         </Stack.Protected>
 

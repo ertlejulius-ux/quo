@@ -6,32 +6,27 @@ import { useTranslation } from 'react-i18next';
 
 import { redeemInvite } from '@/api/growth';
 import { getErrorCode } from '@/lib/errors';
-import { openNotificationTarget, registerForPush } from '@/lib/push';
+import { openNotificationTarget } from '@/lib/push';
 import { useInviteStore } from '@/store/invite';
 import { useFlag } from '@/store/remote';
 
 // Background jobs that run while the main app is open (logged in + onboarded):
-// push registration, opening tapped notifications, redeeming invite links.
+// reloading after a break, opening tapped notifications, redeeming invite links.
 export function AppEffects() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const pushEnabled = useFlag('push_notifications');
   const invitesEnabled = useFlag('invites');
   const pendingCode = useInviteStore((s) => s.pendingCode);
   const setPendingCode = useInviteStore((s) => s.setPendingCode);
   const lastResponse = Notifications.useLastNotificationResponse();
   const handled = useRef<string | null>(null);
 
-  useEffect(() => {
-    if (pushEnabled) registerForPush();
-  }, [pushEnabled]);
-
   // Back from the background (maybe after midnight): reload today's quests and progress,
-  // so the assignment and the week line are never a day old.
+  // so the choice and the week are never a day old.
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
       if (state !== 'active') return;
-      queryClient.invalidateQueries({ queryKey: ['today'] });
+      queryClient.invalidateQueries({ queryKey: ['choices'] });
       queryClient.invalidateQueries({ queryKey: ['progress'] });
     });
     return () => sub.remove();
@@ -66,7 +61,7 @@ export function AppEffects() {
         if (cancelled) return;
         queryClient.invalidateQueries({ queryKey: ['friends'] });
         queryClient.invalidateQueries({ queryKey: ['invite'] });
-        Alert.alert(t('invite.redeemedTitle'), t('invite.redeemedText', { name: result.display_name, xp: result.reward_xp }));
+        Alert.alert(t('invite.redeemedTitle'), t('invite.redeemedText', { name: result.display_name }));
       })
       .catch((e) => {
         const code = getErrorCode(e);

@@ -8,42 +8,28 @@ import { Pressable } from '@/components/Pressable';
 import { useTranslation } from 'react-i18next';
 
 import { respondFriendRequest, sendFriendRequest } from '@/api/social';
-import type { StatName } from '@/api/types';
 import { ActionSheet } from '@/components/ActionSheet';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
-import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
-import { FlameIcon } from '@/components/marks';
-import { StatBar } from '@/components/StatBar';
 import { SubScreen } from '@/components/SubScreen';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { useProfile, useSignedUrl } from '@/hooks/queries';
 import { postClosesAt, useOpenPosts } from '@/hooks/useOpenPosts';
 import { useSafetyActions } from '@/hooks/useSafetyActions';
-import { formatDate, formatNumber } from '@/i18n/format';
+import { formatDate } from '@/i18n/format';
 import { errorMessage } from '@/lib/errors';
-import { useFlag } from '@/store/remote';
-import { type Colors, fonts, makeStyles, radius, spacing, useColors } from '@/theme';
-
-const statList = (colors: Colors): { key: StatName; color: string }[] => [
-  { key: 'courage', color: colors.accent },
-  { key: 'curiosity', color: colors.accent },
-  { key: 'social', color: colors.accent },
-  { key: 'explorer', color: colors.accent },
-];
+import { makeStyles, radius, spacing, useColors } from '@/theme';
 
 // Someone else's profile. Strangers only see name and mutual friends;
-// friends see level, streak, badges and recent quests.
+// friends see how many quests someone did, and the recent ones.
 export default function UserProfileScreen() {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const queryClient = useQueryClient();
-  const duelsEnabled = useFlag('duels');
-  const achievementsEnabled = useFlag('achievements');
   const profile = useProfile(id);
   const safety = useSafetyActions();
   const [busy, setBusy] = useState(false);
@@ -97,8 +83,6 @@ export default function UserProfileScreen() {
     safety.openMenu(p.display_name, options);
   }
 
-  const maxStat = Math.max(10, ...Object.values(p.stats ?? {}));
-
   return (
     <SubScreen title={p.relationship === 'self' ? t('profile.title') : ''}>
       <View style={styles.identity}>
@@ -143,8 +127,6 @@ export default function UserProfileScreen() {
             style={styles.flex}
           />
         </View>
-      ) : p.relationship === 'friends' && duelsEnabled ? (
-        <Button title={t('userProfile.challenge')} variant="secondary" onPress={() => router.push('/duel/new')} />
       ) : null}
 
       {!isFriendOrSelf ? (
@@ -156,55 +138,7 @@ export default function UserProfileScreen() {
         </View>
       ) : (
         <>
-          <View style={styles.section}>
-            <View style={styles.between}>
-              <AppText style={styles.levelNumber}>{t('progress.level', { level: p.level ?? 1 })}</AppText>
-              <View style={styles.row}>
-                <FlameIcon size={20} color={colors.warm} filled={(p.current_streak ?? 0) > 0} />
-                <AppText variant="bodyStrong" style={styles.tabular}>
-                  {t('profile.streakDays', { count: p.current_streak ?? 0 })}
-                </AppText>
-              </View>
-            </View>
-            <View style={styles.between}>
-              <AppText variant="body">{t('userProfile.weekXp')}</AppText>
-              <AppText variant="bodyStrong" style={styles.tabular}>{formatNumber(p.week_xp ?? 0)}</AppText>
-            </View>
-            <View style={styles.between}>
-              <AppText variant="body">{t('userProfile.quests')}</AppText>
-              <AppText variant="bodyStrong" style={styles.tabular}>{formatNumber(p.quests_count ?? 0)}</AppText>
-            </View>
-            <AppText variant="secondary">{t('profile.longestStreak', { count: p.longest_streak ?? 0 })}</AppText>
-          </View>
-
-          {p.stats ? (
-            <View style={styles.section}>
-              <AppText variant="heading" accessibilityRole="header">
-                {t('profile.statsTitle')}
-              </AppText>
-              {statList(colors).map((s) => (
-                <StatBar key={s.key} label={t(`stats.${s.key}`)} value={p.stats![s.key]} max={maxStat} color={s.color} />
-              ))}
-            </View>
-          ) : null}
-
-          {achievementsEnabled && p.achievements?.length ? (
-            <View style={styles.section}>
-              <AppText variant="heading" accessibilityRole="header">
-                {t('achievements.title')}
-              </AppText>
-              <View style={styles.badges}>
-                {p.achievements.map((a) => (
-                  <View key={a.id} style={styles.badge} accessible accessibilityLabel={`${a.title}. ${t('achievements.unlocked')}`}>
-                    <Badge icon={a.icon} earned size={48} />
-                    <AppText variant="label" numberOfLines={2} style={styles.center}>
-                      {a.title}
-                    </AppText>
-                  </View>
-                ))}
-              </View>
-            </View>
-          ) : null}
+          <AppText variant="bodyStrong">{t('userProfile.questsDone', { count: p.quests_count ?? 0 })}</AppText>
 
           {shownPosts.length ? (
             <View style={styles.section}>
@@ -252,12 +186,6 @@ const useStyles = makeStyles((colors) => ({
   flex: { flex: 1, gap: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   buttons: { flexDirection: 'row', gap: spacing.sm },
-  levelNumber: { fontFamily: fonts.headingBold, fontSize: 28, lineHeight: 34, color: colors.text },
-  tabular: { fontVariant: ['tabular-nums'] },
-  between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
-  badges: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md },
-  badge: { width: '25%', alignItems: 'center', gap: 4 },
-  center: { textAlign: 'center' },
   section: { gap: spacing.md, paddingTop: spacing.xl, borderTopWidth: 1, borderTopColor: colors.line },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   tile: {

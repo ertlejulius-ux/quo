@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { requestNotificationPermission } from '@/lib/notifications';
-import { registerForPush } from '@/lib/push';
 import { useSettingsStore } from '@/store/settings';
 import { makeStyles, radius, spacing } from '@/theme';
 
@@ -27,7 +26,6 @@ export function ReminderOffer() {
     try {
       const granted = await requestNotificationPermission();
       setEnabled(granted); // the Today screen schedules them
-      if (granted) void registerForPush();
     } catch {
       // Not possible on this device: the settings stay the way to try again.
     } finally {

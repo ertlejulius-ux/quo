@@ -10,7 +10,7 @@ import { GlassSurface } from '@/components/GlassSurface';
 import { type MapLayer, PlacesMap } from '@/components/PlacesMap';
 import { Screen } from '@/components/Screen';
 import { ErrorView } from '@/components/StateViews';
-import { useMyMap } from '@/hooks/queries';
+import { usePhotoMap } from '@/hooks/choices';
 import { feedback } from '@/lib/haptics';
 import { useGlassEnabled } from '@/lib/glass';
 import { makeStyles, spacing, useColors, radius } from '@/theme';
@@ -24,7 +24,7 @@ export default function MapScreen() {
   const colors = useColors();
   const glass = useGlassEnabled();
   const { t } = useTranslation();
-  const map = useMyMap();
+  const map = usePhotoMap();
   const [layer, setLayer] = useState<MapLayer>('all');
   const openFull = () => router.push({ pathname: '/map-full', params: { layer } });
 
@@ -66,6 +66,15 @@ export default function MapScreen() {
           {glass ? <GlassSurface radius={18} /> : null}
           <Maximize2 size={16} color={colors.text} />
         </Pressable>
+
+        {map.data ? (
+          <View style={[styles.count, !glass && styles.solid]} pointerEvents="none">
+            {glass ? <GlassSurface radius={20} /> : null}
+            <AppText variant="bodyStrong">
+              {map.data.places_in_city ? t('success.places', { count: map.data.places_in_city, city: t(`cities.${map.data.city_id}`) }) : t('map.empty')}
+            </AppText>
+          </View>
+        ) : null}
       </View>
 
       {map.isError ? <ErrorView error={map.error} onRetry={() => map.refetch()} /> : null}
@@ -99,6 +108,10 @@ const useStyles = makeStyles((colors) => ({
     borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  count: {
+    position: 'absolute', left: spacing.md, bottom: spacing.md, maxWidth: '90%', minHeight: 40, justifyContent: 'center',
+    paddingHorizontal: spacing.lg, borderRadius: 20,
   },
   solid: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
 }));

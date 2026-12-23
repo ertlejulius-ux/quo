@@ -20,6 +20,11 @@ AppState.addEventListener('change', (status) => {
 // All cache keys in one place, so invalidation is easy.
 export const queryKeys = {
   myProfile: ['myProfile'] as const,
+  choices: (lang: string) => ['choices', lang] as const,
+  rules: ['rules'] as const,
+  groups: ['groups'] as const,
+  group: (id: string) => ['groups', id] as const,
+  photoMap: (lang: string) => ['photoMap', lang] as const,
   today: (lang: string) => ['today', lang] as const,
   progress: ['progress'] as const,
   friends: ['friends'] as const,

@@ -3,24 +3,21 @@ import { useMemo, useState } from 'react';
 import { Animated, useWindowDimensions } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
 
-import { useFlag } from '@/store/remote';
+import { useEventsTab } from '@/hooks/useEventsTab';
 
 import { nativeGlass } from './glass';
 import { feedback } from './haptics';
 import { swipeEnded, swipeStarted } from './swipeGuard';
 
 // Left to right, as in the tab bar.
-const ORDER = ['/friends', '/map', '/', '/events', '/profile'];
+const ORDER = ['/friends', '/map', '/', '/events'];
 
 // With Apple's own tab bar (iOS 26) the tabs cannot slide as pages. Instead the page
 // follows the finger a little and fades, then the next tab opens. Vertical scrolling
 // wins as soon as the finger moves up or down first.
 export function useTabSwipe(allowed = true) {
   const pathname = usePathname();
-  const campus = useFlag('campus');
-  const cityEvents = useFlag('city_events');
-  const weekend = useFlag('weekend');
-  const showEvents = campus || cityEvents || weekend;
+  const showEvents = useEventsTab();
   const { width } = useWindowDimensions();
   const [x] = useState(() => new Animated.Value(0));
 

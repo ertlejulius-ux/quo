@@ -2,28 +2,22 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
 import {
-  fetchAchievements,
-  fetchChallenges,
   fetchFriendSuggestions,
   fetchInviteInfo,
-  fetchLeaderboard,
-  fetchNotificationPrefs,
   fetchNotifications,
   fetchProfile,
   NOTIFICATIONS_PAGE,
 } from '@/api/growth';
 import { fetchMyProfile } from '@/api/profile';
-import { fetchMyMap, fetchProgress, fetchToday } from '@/api/quests';
+import { fetchMyMap, fetchProgress } from '@/api/quests';
 import {
   fetchBlockedUsers,
   fetchComments,
-  fetchDuels,
   fetchFeed,
   fetchFriends,
   searchUsers,
 } from '@/api/social';
 import { getSignedUrl, type Bucket } from '@/api/storage';
-import type { LeaderboardScope } from '@/api/types';
 import { queryKeys } from '@/lib/queryClient';
 import { useFlag } from '@/store/remote';
 import { useUserId } from '@/store/session';
@@ -42,11 +36,6 @@ export function useMyProfile() {
 export function useLanguage() {
   const { i18n } = useTranslation();
   return i18n.language;
-}
-
-export function useToday(enabled = true) {
-  const lang = useLanguage();
-  return useQuery({ queryKey: queryKeys.today(lang), queryFn: () => fetchToday(lang), enabled });
 }
 
 export function useProgress() {
@@ -92,11 +81,6 @@ export function useComments(completionId: string) {
   });
 }
 
-export function useDuels() {
-  const enabled = useFlag('duels');
-  return useQuery({ queryKey: queryKeys.duels, queryFn: fetchDuels, enabled });
-}
-
 // Temporary image link for private photos. Cached for 50 minutes (links live 60).
 // A friend's photo passes the time its post closes, so its link never outlives the post.
 export function useSignedUrl(bucket: Bucket, path: string | null | undefined, closesAt?: number) {
@@ -132,35 +116,6 @@ export function useProfile(userId: string) {
   });
 }
 
-export function useLeaderboard(scope: LeaderboardScope) {
-  const enabled = useFlag('leaderboard');
-  return useQuery({
-    queryKey: queryKeys.leaderboard(scope),
-    queryFn: () => fetchLeaderboard(scope),
-    enabled,
-  });
-}
-
-export function useAchievements(userId?: string) {
-  const lang = useLanguage();
-  const enabled = useFlag('achievements');
-  return useQuery({
-    queryKey: queryKeys.achievements(lang, userId ?? 'me'),
-    queryFn: () => fetchAchievements(lang, userId),
-    enabled,
-  });
-}
-
-export function useChallenges() {
-  const lang = useLanguage();
-  const enabled = useFlag('community_challenges');
-  return useQuery({
-    queryKey: queryKeys.challenges(lang),
-    queryFn: () => fetchChallenges(lang),
-    enabled,
-  });
-}
-
 export function useNotifications() {
   const lang = useLanguage();
   return useInfiniteQuery({
@@ -172,6 +127,3 @@ export function useNotifications() {
   });
 }
 
-export function useNotificationPrefs() {
-  return useQuery({ queryKey: queryKeys.notificationPrefs, queryFn: fetchNotificationPrefs });
-}

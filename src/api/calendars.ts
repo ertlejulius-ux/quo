@@ -28,7 +28,14 @@ export const calendars: Calendar[] = [
   { city: 'vienna', name: 'ESN Uni Wien', kind: 'campus', home: 'https://tickets.esnuniwien.com/uw/', url: 'https://tickets.esnuniwien.com/uw/events/ical/' },
 ];
 
-export type Listing = { personalId?: string; pending?: boolean; saved?: boolean; venue?: string; kind?: Calendar['kind']; title: string; time: number; url: string; source: Calendar; dayOnly?: boolean };
+export type Listing = { personalId?: string; pending?: boolean; saved?: boolean; venue?: string; kind?: Calendar['kind']; title: string; time: number; end?: number; url: string; source: Calendar; dayOnly?: boolean };
+
+// Without an end we count two hours, like the server does.
+export const EVENT_HOURS = 2;
+export const eventEnd = (e: { time: number; end?: number }) => e.end ?? e.time + EVENT_HOURS * 3600000;
+// An end only counts when it can be true: after the start and within a day.
+export const cleanEnd = (time: number, end: number) => (end > time && end - time <= 24 * 3600000 ? end : undefined);
+const STARTED = 6 * 3600000; // events that are running right now stay in the list
 const vienna = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vienna', hourCycle: 'h23', hour: '2-digit' });
 function start(raw: string) {
   const match = /^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)(Z?)$/.exec(raw);
@@ -46,10 +53,10 @@ function start(raw: string) {
 export function parseCalendar(source: Calendar, body: string, now = Date.now()) {
   if (source.format==='venue' || source.format==='bremen' || source.format==='schema' || source.format==='tribe') return publicEvents(source,body,now);
   const out: Listing[] = [];
-  function add(title: string, time: number, url?: string, dayOnly = false) {
+  function add(title: string, time: number, url?: string, dayOnly = false, end = NaN) {
     if (!title || !Number.isFinite(time) || time < now || /abgesagt|verschoben|cancelled|postponed/i.test(title)) return;
     const clean = title.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, '&').replace(/\\([,;])/g, '$1').trim();
-    out.push({ source, time, dayOnly, title: clean.replace(/&#x27;/g, "'"), url: url?.startsWith('https://'+new URL(source.home).host+'/') ? url : source.home });
+    out.push({ source, time, end: dayOnly ? undefined : cleanEnd(time, end), dayOnly, title: clean.replace(/&#x27;/g, "'"), url: url?.startsWith('https://'+new URL(source.home).host+'/') ? url : source.home });
   }
   if (source.format && source.format !== 'ics') {
     readProgramme(source,body,now,(name,raw,url,dayOnly)=>add(name,start(raw),url,dayOnly));
@@ -61,16 +68,16 @@ export function parseCalendar(source: Calendar, body: string, now = Date.now()) 
         const line = fields.find(f => f.startsWith(key + ':') || f.startsWith(key + ';')) ?? '';
         return line.slice(line.indexOf(':')+1);
       };
-      if (get('STATUS') !== 'CANCELLED') add(get('SUMMARY'), start(get('DTSTART')), get('URL'));
+      if (get('STATUS') !== 'CANCELLED') add(get('SUMMARY'), start(get('DTSTART')), get('URL'), false, start(get('DTEND')));
     }
   } else {
     const data = JSON.parse(body);
     if (Array.isArray(data)) {
-      for (const item of data) add(item.title, item.start_datetime * 1000, source.home + 'event/' + encodeURIComponent(item.slug));
+      for (const item of data) add(item.title, item.start_datetime * 1000, source.home + 'event/' + encodeURIComponent(item.slug), false, (item.end_datetime ?? NaN) * 1000);
     } else {
       for (const item of data.events) {
         if (item.venue?.city && !/^(graz|wien|vienna)$/i.test(item.venue.city.trim())) continue;
-        add(item.title, Date.parse(item.utc_start_date.replace(' ', 'T') + 'Z'), item.url);
+        add(item.title, Date.parse(item.utc_start_date.replace(' ', 'T') + 'Z'), item.url, false, Date.parse(String(item.utc_end_date).replace(' ', 'T') + 'Z'));
       }
     }
   }
@@ -83,7 +90,7 @@ const bundled = snapshot.cache as Record<string,Saved['rows']>;
 export function cachedCalendar(source:Calendar, saved?:Saved, now=Date.now()):Listing[] {
   const local = saved && now-saved.now < 72*3600000;
   const rows = local ? saved.rows : (now - snapshot.now < 7*86400000 ? bundled[source.url] : []);
-  return (rows ?? []).filter(e=>e.dayOnly ? dayKey(e.time)>=dayKey(now) : e.time>=now)
+  return (rows ?? []).filter(e=>e.dayOnly ? dayKey(e.time)>=dayKey(now) : eventEnd(e)>now)
     .map(e=>({...e,source,saved:true}));
 }
 
@@ -104,7 +111,7 @@ export async function fetchCalendar(source: Calendar, signal: AbortSignal) {
   const pages = await Promise.allSettled(urls.map(async url => {
     const response = await fetch(url, { signal:controller.signal, credentials:'omit' });
     if (!response.ok) throw Error(source.name);
-    return parseCalendar(source, await response.text());
+    return parseCalendar(source, await response.text(), Date.now() - STARTED);
   }));
   clearTimeout(timeout);
   signal.removeEventListener('abort',stop);

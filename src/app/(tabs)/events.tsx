@@ -1,151 +1,150 @@
-import { CalendarRange, Library, Plus } from 'lucide-react-native';
-import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { router } from 'expo-router';
+import { ChevronRight, Clock, ExternalLink, MapPin } from 'lucide-react-native';
+import { useMemo, useState } from 'react';
+import { Alert, Linking, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import type { Listing } from '@/api/calendars';
-import { fetchSubmittedEvents } from '@/api/eventSubmissions';
-import type { CityId } from '@/api/types';
+import { eventEnd, type Listing } from '@/api/calendars';
 import { dayKey, plusDays } from '@/api/vienna';
 import { AppText } from '@/components/AppText';
-import { CategoryDial, type EventFilter, SourcesSheet, useCityEvents } from '@/components/CityCalendar';
-import { feedback } from '@/lib/haptics';
-import { CityPicker } from '@/components/CityPicker';
-import {
-  DayStrip, EventDetails, Highlight, type Item, toItem,
-} from '@/components/EventPlanner';
-import { AddEventSheet, WeekSheet } from '@/components/EventForms';
-import { IconButton } from '@/components/IconButton';
+import { Button } from '@/components/Button';
+import { PosterChip, PosterFact, PosterFrame, usePosterStyles } from '@/components/Poster';
+import { Pressable } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
+import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
+import { Sheet } from '@/components/Sheet';
+import { useChoices, useRules } from '@/hooks/choices';
 import { useMyProfile } from '@/hooks/queries';
-import { useFlag } from '@/store/remote';
-import { usePersonalEvents } from '@/store/personalEvents';
-import { useSavedEvents } from '@/store/savedEvents';
-import { makeStyles, spacing, useColors } from '@/theme';
+import { useCityEvents } from '@/hooks/useCityEvents';
+import { formatDate } from '@/i18n/format';
+import { feedback } from '@/lib/haptics';
+import { pickEvents } from '@/lib/pickEvents';
+import { kindColors, posterText } from '@/lib/tierColors';
+import { fonts, layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
-// Events as a small planner: seven days on top, the chosen day's best event as a poster,
-// the rest of the day as a short list below, all days in a sheet. Bookmarks keep events on this phone.
-// The page does not scroll and has no sideways gestures, so swiping always changes the tab.
+const ZONE = 'Europe/Vienna';
+const kindOf = (e: Listing) => e.kind ?? e.source.kind;
+const placeOf = (e: Listing) => e.venue || e.source.name;
+
+// Someone can check in from an hour before the start until an hour after the end.
+// Events without a time count from morning to night.
+function times(e: Listing) {
+  if (!e.dayOnly) return { start: e.time, end: eventEnd(e), known: e.end };
+  const start = new Date(e.time);
+  start.setHours(8, 0, 0, 0);
+  return { start: start.getTime(), end: start.getTime() + 14 * 3600000, known: start.getTime() + 14 * 3600000 };
+}
+
+// Up to five events for this week that fit someone. Being there counts as a quest.
 export default function EventsScreen() {
-  const { t } = useTranslation();
-  const colors = useColors();
-  const ownEvents = useFlag('own_events');
   const styles = useStyles();
-  const profile = useMyProfile().data;
-  const [picked, pick] = useState<CityId>();
-  const city = picked ?? profile?.city_id ?? 'vienna';
-  const { events: listed, today, loading, failed } = useCityEvents(city, 'all');
-  const submitted = useQuery({ queryKey: ['eventSubmissions', city], queryFn: () => fetchSubmittedEvents(city), staleTime: 5 * 60_000 });
-  const personal = usePersonalEvents((s) => s.items);
-  const prunePersonal = usePersonalEvents((s) => s.prune);
-  // Calendar events, approved suggestions (and your own pending ones) and your private plans in one list.
-  const events = useMemo<Listing[]>(() => {
-    const mine = { city, name: t('calendar.filter.personal'), url: '', home: '', kind: 'personal' as const };
-    const own: Listing[] = personal.map((p) => ({ title: p.title, time: p.time, url: p.url ?? '', venue: p.place, kind: 'personal', source: mine, personalId: p.id }));
-    const sent: Listing[] = (submitted.data ?? []).filter((e) => e.status !== 'rejected').map((e) => ({
-      title: e.title, time: Date.parse(e.starts_at), url: e.url ?? '', venue: e.place ?? undefined, kind: e.kind,
-      source: { city, name: t('events.community'), url: '', home: '', kind: e.kind }, pending: e.status === 'pending',
-    }));
-    return [...listed, ...own, ...sent].sort((a, b) => a.time - b.time);
-  }, [listed, personal, submitted.data, city, t]);
-  const [day, setDay] = useState(today);
-  const [filter, setFilter] = useState<EventFilter>('all');
-  const [index, setIndex] = useState(0);
-  const [open, setOpen] = useState<Item | null>(null);
-  const [sheet, setSheet] = useState<'week' | 'add' | 'sources' | null>(null);
-  const saved = useSavedEvents((s) => s.saved);
-  const prune = useSavedEvents((s) => s.prune);
-  useEffect(() => { prune(); prunePersonal(); }, [prune, prunePersonal]);
-  // "Meine Woche": what you kept plus your own plans, for the next seven days.
-  const week = useMemo<Item[]>(() => {
-    const end = plusDays(today, 7);
-    const own = events.filter((e) => e.personalId).map(toItem);
-    return [...saved, ...own].filter((e) => { const k = dayKey(e.time); return k >= today && k < end; }).sort((a, b) => a.time - b.time);
-  }, [saved, events, today]);
-  const savedCount = week.length;
+  const colors = useColors();
+  const { t } = useTranslation();
+  const city = useMyProfile().data?.city_id ?? 'vienna';
+  const liked = useRules().data?.interests;
+  const { events, now, loading, failed, reload } = useCityEvents(city);
+  const week = useMemo(() => pickEvents(events, liked ?? [], now), [events, liked, now]);
+  const [open, setOpen] = useState<Listing | null>(null);
+  const today = dayKey(now);
 
-  const counts = useMemo(() => {
-    const out: Record<string, number> = {};
-    for (const e of events) { const k = dayKey(e.time); out[k] = (out[k] ?? 0) + 1; }
-    return out;
-  }, [events]);
-  // The chosen day in the chosen category, campus first (that is who the app is for), then by time.
-  const ofDay = useMemo(() => events
-    .filter((e) => dayKey(e.time) === day && (filter === 'all' || (e.kind ?? e.source.kind) === filter))
-    .map(toItem)
-    .sort((a, b) => Number(b.kind === 'campus') - Number(a.kind === 'campus') || a.time - b.time), [events, day, filter]);
-  const current = ofDay[Math.min(index, ofDay.length - 1)];
-  const step = (by: number) => {
-    const next = Math.max(0, Math.min(ofDay.length - 1, index + by));
-    if (next !== index) { feedback('tick'); setIndex(next); }
+  const dayName = (e: Listing) => {
+    const day = dayKey(e.time);
+    return day === today ? t('calendar.group.today') : day === plusDays(today, 1) ? t('calendar.group.tomorrow')
+      : formatDate(new Date(e.time), { weekday: 'long', timeZone: ZONE });
   };
-  const showOpen = (e: Item) => { setSheet(null); setOpen(e); };
+  const clock = (e: Listing) => (e.dayOnly ? null : formatDate(new Date(e.time), { hour: '2-digit', minute: '2-digit', timeZone: ZONE }));
 
   return (
-    <Screen
-      scroll={false}
-      title={t('tabs.events')}
-      headerRight={
-        <View style={styles.actions}>
-          <CityPicker compact value={city} onChange={pick} />
-          {ownEvents ? (
-            <IconButton icon={<Plus size={24} color={colors.text} />} accessibilityLabel={t('events.add')} onPress={() => setSheet('add')} />
-          ) : null}
+    <Screen title={t('tabs.events')} onRefresh={reload}>
+      {!week.length ? (
+        loading ? <LoadingView />
+          : failed ? <ErrorView error={new Error('NETWORK')} onRetry={() => void reload()} />
+          : <EmptyView title={t('events.none')} text={t('events.noneText')} />
+      ) : (
+        <>
           <View>
-            <IconButton icon={<CalendarRange size={24} color={colors.text} />} accessibilityLabel={t('events.week')} onPress={() => setSheet('week')} />
-            {savedCount ? (
-              <View style={styles.badge} pointerEvents="none">
-                <AppText variant="label" style={styles.badgeText}>{savedCount}</AppText>
+            <AppText variant="title" accessibilityRole="header">{t('events.weekTitle')}</AppText>
+            <AppText variant="secondary">{t(liked?.length ? 'events.weekText' : 'events.weekTextOpen')}</AppText>
+          </View>
+          {week.map((e) => (
+            <Pressable key={e.source.url + e.time + e.title} accessibilityRole="button" onPress={() => { feedback('tick'); setOpen(e); }}
+              style={({ pressed }) => [styles.card, pressed && { opacity: 0.7 }]}>
+              <View style={[styles.date, { backgroundColor: kindColors[kindOf(e)] }]}>
+                <AppText variant="label" style={{ color: posterText.soft }}>{formatDate(new Date(e.time), { weekday: 'short', timeZone: ZONE }).replace('.', '')}</AppText>
+                <AppText style={styles.number}>{formatDate(new Date(e.time), { day: 'numeric', timeZone: ZONE }).replace('.', '')}</AppText>
               </View>
-            ) : null}
-          </View>
-        </View>
-      }
-    >
-      <View style={styles.page}>
-        <DayStrip today={today} value={day} onChange={(d) => { setDay(d); setIndex(0); }} counts={counts} />
-        <View style={styles.filterRow}>
-          <View style={styles.side} />
-          <CategoryDial value={filter} onChange={(f) => { setFilter(f); setIndex(0); }} />
-          <IconButton icon={<Library size={20} color={colors.muted} />} accessibilityLabel={t('calendar.sourcesTitle')} onPress={() => setSheet('sources')} />
-        </View>
-        {loading && !events.length ? (
-          <View style={styles.center}><ActivityIndicator color={colors.accent} /></View>
-        ) : current ? (
-          <>
-            <Highlight event={current} today={today} onOpen={setOpen} onStep={step}
-              position={ofDay.length > 1 ? t('events.position', { index: index + 1, count: ofDay.length }) : undefined} />
-          </>
-        ) : (
-          <View style={styles.center}>
-            <AppText variant="secondary" style={styles.centerText}>
-              {failed.length && !events.length ? t('calendar.unavailable') : t('events.nothingDay')}
-            </AppText>
-          </View>
-        )}
-      </View>
+              <View style={styles.text}>
+                <AppText variant="bodyStrong" numberOfLines={2}>{e.title}</AppText>
+                <AppText variant="secondary" numberOfLines={1}>{[clock(e), placeOf(e)].filter(Boolean).join(' · ')}</AppText>
+              </View>
+              <ChevronRight size={18} color={colors.muted} />
+            </Pressable>
+          ))}
+          {liked?.length ? null : <Button title={t('events.setInterests')} variant="ghost" onPress={() => router.push('/rules')} />}
+        </>
+      )}
 
-      <WeekSheet visible={sheet === 'week'} onClose={() => setSheet(null)} today={today} items={week} onOpen={showOpen} />
-      {ownEvents ? <AddEventSheet key={day} visible={sheet === 'add'} onClose={() => { setSheet(null); void submitted.refetch(); }} city={city} today={today} day={day} /> : null}
-      <SourcesSheet city={city} visible={sheet === 'sources'} onClose={() => setSheet(null)} />
-      <EventDetails event={open} today={today} onClose={() => setOpen(null)} />
+      <Sheet visible={!!open} title="" onClose={() => setOpen(null)}>
+        {open ? <Details event={open} day={dayName(open)} clock={clock(open)} now={now} onClose={() => setOpen(null)} /> : null}
+      </Sheet>
     </Screen>
   );
 }
 
-const useStyles = makeStyles((c) => ({
-  page: { flex: 1, gap: spacing.md },
-  filterRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  side: { width: 44 },
-  grow: { flex: 1 },
-  pager: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  counter: { fontVariant: ['tabular-nums'] },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  badge: { position: 'absolute', top: 2, right: 2, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4,
-    backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' },
-  badgeText: { color: c.onDeep, fontSize: 11, lineHeight: 14 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
-  centerText: { textAlign: 'center' },
-  muted: { color: c.muted },
+function Details({ event, day, clock, now, onClose }: { event: Listing; day: string; clock: string | null; now: number; onClose: () => void }) {
+  const styles = useStyles();
+  const colors = useColors();
+  const poster = usePosterStyles();
+  const { t } = useTranslation();
+  const choices = useChoices().data;
+  const { start, end, known } = times(event);
+  const hour = 3600000;
+  const here = now >= start - hour && now <= end + hour;
+  const full = !!choices && choices.done >= choices.max;
+
+  function checkIn() {
+    onClose();
+    router.push({
+      pathname: '/quest/[id]',
+      params: {
+        id: 'event', title: event.title, startsAt: new Date(start).toISOString(),
+        ...(known ? { endsAt: new Date(known).toISOString() } : {}), ...(event.venue ? { place: event.venue } : {}),
+      },
+    });
+  }
+
+  return (
+    <View style={styles.details}>
+      <PosterFrame color={kindColors[kindOf(event)]} style={styles.poster}>
+        <PosterChip label={t(`calendar.filter.${kindOf(event)}`)} />
+        <View style={{ gap: spacing.md }}>
+          <AppText variant="label" style={poster.soft}>{day}</AppText>
+          <AppText style={poster.headline}>{event.title}</AppText>
+          <View style={poster.facts}>
+            {clock ? <PosterFact icon={<Clock size={13} color={posterText.soft} />} text={clock} /> : null}
+            {placeOf(event) ? <PosterFact icon={<MapPin size={13} color={posterText.soft} />} text={placeOf(event)} /> : null}
+          </View>
+        </View>
+      </PosterFrame>
+      <AppText variant="secondary" style={{ textAlign: 'center' }}>
+        {full ? t('errors.DAY_FULL') : here ? t('events.hereText') : t('events.laterText')}
+      </AppText>
+      <View style={{ gap: spacing.sm }}>
+        {here && !full ? <Button title={t('events.here')} cue="start" onPress={checkIn} /> : null}
+        {event.url ? (
+          <Button title={t('events.openLink')} variant="secondary" icon={<ExternalLink size={18} color={colors.text} />}
+            onPress={() => Linking.openURL(event.url).catch(() => Alert.alert(t('calendar.linkUnavailable')))} />
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+const useStyles = makeStyles((colors) => ({
+  card: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.md, paddingRight: spacing.lg, borderRadius: radius.card, backgroundColor: colors.surface },
+  date: { width: 60, height: 64, borderRadius: radius.chip, alignItems: 'center', justifyContent: 'center' },
+  number: { color: posterText.strong, fontFamily: fonts.headingBold, fontSize: 26, lineHeight: 30 },
+  text: { flex: 1, gap: 2 },
+  details: { flex: 1, justifyContent: 'center', gap: spacing.xl, paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xl },
+  poster: { flex: 0, minHeight: 320 },
 }));
