@@ -6,9 +6,11 @@ import { useChoices } from '@/hooks/choices';
 import { type Picked, useAppPicker } from '@/hooks/useAppPicker';
 import { useLock } from '@/hooks/useLock';
 import { type AppCount, dropDraft, total } from '@/lib/lock/phone';
-import { lockAgain, lockSupported, openUntilMidnight, saveChosenApps, turnLockOff, turnLockOn } from '@/store/lock';
+import { untilWords } from '@/lib/lock/words';
+import { closeCompletely, endClosed, lockAgain, lockSupported, openUntilMidnight, saveChosenApps, turnLockOff, turnLockOn } from '@/store/lock';
 
 import { Button } from './Button';
+import { ClosedSheet } from './ClosedSheet';
 import { LockSheet } from './LockSheet';
 import { SettingsRow } from './SettingsRow';
 
@@ -22,10 +24,11 @@ export function LockSection(props: Props) {
 
 function Lock({ onWanted }: Props) {
   const { t } = useTranslation();
-  const { on, status, left, count } = useLock();
+  const { on, status, left, count, until, complete } = useLock();
   const day = useChoices().data;
-  const [mode, setMode] = useState<'open' | 'remove'>('open');
+  const [mode, setMode] = useState<'open' | 'remove' | 'complete'>('open');
   const [sheet, setSheet] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [draft, setDraft] = useState<AppCount>();
   const { pick, picker, asking } = useAppPicker(onPicked);
 
@@ -63,6 +66,7 @@ function Lock({ onWanted }: Props) {
   const text = status === 'off' ? t('lock.off')
     : status === 'lost' ? t('lock.lost')
     : status === 'paused' ? t('lock.paused')
+    : status === 'shut' && until ? t(complete ? 'lock.complete.on' : 'lock.hours.now', { time: untilWords(until) })
     : status === 'open' ? t('lock.left', { count: left })
     : day && day.done >= day.max ? t('lock.usedUp')
     : t(day?.rules.minutes === 0 ? 'lock.closedZero' : 'lock.closed');
@@ -85,14 +89,21 @@ function Lock({ onWanted }: Props) {
       {on && status !== 'lost' ? (
         <SettingsRow label={t('lock.choose')} description={chosen} onPress={() => { if (!asking) void pick(); }} />
       ) : null}
+      {on && status !== 'lost' ? (
+        <SettingsRow label={t('lock.complete.title')} description={t(complete ? 'lock.complete.stop' : 'lock.complete.row')}
+          onPress={() => { if (complete) { setMode('complete'); setSheet(true); } else setClosing(true); }} />
+      ) : null}
       {status === 'paused' ? <Button title={t('lock.again')} variant="secondary" onPress={() => void attempt(lockAgain)} /> : null}
       {picker}
+      <ClosedSheet visible={closing} onClose={() => setClosing(false)}
+        onConfirm={(end) => { setClosing(false); void attempt(() => closeCompletely(end)); }} />
       <LockSheet
         visible={sheet}
         mode={mode}
         onClose={() => { if (mode === 'remove') dropDraft(); setSheet(false); }}
         onToday={mode === 'open' && status !== 'paused' ? () => { setSheet(false); void attempt(openUntilMidnight); } : undefined}
         onOff={mode === 'open' ? off : undefined}
+        onEnd={mode === 'complete' ? () => { setSheet(false); void attempt(endClosed); } : undefined}
         onRemove={mode === 'remove' ? saveFewer : undefined}
       />
     </>

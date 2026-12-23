@@ -2,7 +2,7 @@ import { type QueryClient, useInfiniteQuery, useMutation, useQuery, useQueryClie
 import { useCallback } from 'react';
 import { Alert } from 'react-native';
 
-import { type Choices, fetchChoices, fetchPhotoMap, fetchRules, type Rules, saveRules, sendNearbyPosition } from '@/api/choices';
+import { type Choices, fetchChoices, fetchPhotoMap, fetchRules, fetchWeekReview, type Rules, saveRules, sendNearbyPosition } from '@/api/choices';
 import { fetchGroup, fetchGroupFeed, fetchGroups } from '@/api/groups';
 import { errorMessage, getErrorCode } from '@/lib/errors';
 import { lastDay, rememberDay } from '@/lib/lastDay';
@@ -10,7 +10,7 @@ import { getRoughLocation } from '@/lib/location';
 import { queryKeys } from '@/lib/queryClient';
 import { withVisits } from '@/lib/visit';
 import { badWeatherIn } from '@/lib/weather';
-import { useOutbox } from '@/store/outbox';
+import { capWaiting, useOutbox } from '@/store/outbox';
 import { useUserId } from '@/store/session';
 
 import { useLanguage, useMyProfile } from './queries';
@@ -76,7 +76,8 @@ export function useRules() {
   return useQuery({ queryKey: queryKeys.rules, queryFn: fetchRules, staleTime: 5 * 60_000 });
 }
 
-// Shows the new value at once and takes it back when saving fails.
+// Shows the new value at once and takes it back when saving fails. Minutes wait for the
+// server: more of them only count from tomorrow.
 export function useSaveRules() {
   const client = useQueryClient();
   return useMutation({
@@ -84,8 +85,13 @@ export function useSaveRules() {
     onMutate: async (changes: Partial<Rules>) => {
       await client.cancelQueries({ queryKey: queryKeys.rules });
       const before = client.getQueryData<Rules>(queryKeys.rules);
-      if (before) client.setQueryData(queryKeys.rules, { ...before, ...changes });
+      if (before) client.setQueryData(queryKeys.rules, { ...before, ...changes, minutes: before.minutes });
       return { before };
+    },
+    onSuccess: (rules, changes) => {
+      if (client.isMutating() <= 1) client.setQueryData(queryKeys.rules, rules);
+      // Quests whose photos are still on the way earn no more than the rules allow now.
+      if (changes.minutes !== undefined) capWaiting(rules.minutes);
     },
     onError: (error, _changes, context) => {
       if (context?.before) client.setQueryData(queryKeys.rules, context.before);
@@ -94,7 +100,7 @@ export function useSaveRules() {
     onSettled: () => {
       if (client.isMutating() > 1) return; // the last change reloads
       void client.invalidateQueries({ queryKey: queryKeys.rules });
-      void client.invalidateQueries({ queryKey: ['choices'] });
+      return client.invalidateQueries({ queryKey: ['choices'] }); // the lock follows from it
     },
   });
 }
@@ -123,4 +129,10 @@ export function usePhotoMap() {
   const lang = useLanguage();
   const user = useUserId();
   return useQuery({ queryKey: queryKeys.photoMap(lang), queryFn: () => fetchPhotoMap(lang), enabled: !!user });
+}
+
+export function useWeekReview(week: string | null) {
+  const lang = useLanguage();
+  const user = useUserId();
+  return useQuery({ queryKey: ['weekReview', user, week, lang], queryFn: () => fetchWeekReview(week, lang), enabled: !!user });
 }

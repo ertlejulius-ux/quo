@@ -17,6 +17,7 @@ import { NotificationBell } from '@/components/NotificationBell';
 import { Pressable } from '@/components/Pressable';
 import { QuestStack } from '@/components/QuestStack';
 import { Screen } from '@/components/Screen';
+import { ReviewHint } from '@/components/ReviewHint';
 import { ErrorView, LoadingView } from '@/components/StateViews';
 import { WeekRing } from '@/components/WeekRing';
 import { WeekSheet } from '@/components/WeekSheet';
@@ -26,6 +27,7 @@ import { useLock } from '@/hooks/useLock';
 import { useReminderSync } from '@/hooks/useReminderSync';
 import { errorMessage } from '@/lib/errors';
 import { freeTime } from '@/lib/freeTime';
+import { untilWords } from '@/lib/lock/words';
 import { feedback } from '@/lib/haptics';
 import { useHome } from '@/lib/home';
 import { guideRef, setGuideScroll } from '@/store/guide';
@@ -129,6 +131,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
   const locked = lock.on && lock.status !== 'lost';
   // With the lock on, the phone knows what is really left.
   const timeLine = lock.status === 'paused' ? t('lock.paused')
+    : lock.status === 'shut' && lock.until ? t(lock.complete ? 'lock.complete.on' : 'lock.hours.now', { time: untilWords(lock.until) })
     : lock.status === 'open' ? t('time.left', { count: lock.left })
     : !locked && minutes ? t('time.now', { count: minutes })
     : later ? t('time.later', { count: later.minutes })
@@ -163,6 +166,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
             <ChevronRight size={16} color={colors.muted} />
           </Pressable>
         ) : null}
+        <ReviewHint />
         {current ? (
           <QuestStack
             cards={cards}
@@ -191,6 +195,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
         onFreeDay={() => confirm(t('ring.freeAsk'), t('ring.freeAskText', { count: earns }), t('ring.freeYes'), () => run(() => takeFreeDay(lang)))}
         onSick={() => confirm(t('ring.sickAsk'), t('ring.sickAskText'), t('ring.sickYes'), () => run(() => setSickDay(lang), () => { setPicked(undefined); setWeek(false); }))}
         onRules={() => { setWeek(false); router.push('/rules'); }}
+        onReview={() => { setWeek(false); router.push('/review'); }}
       />
     </>
   );

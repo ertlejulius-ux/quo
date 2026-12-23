@@ -192,11 +192,11 @@ function Arrow({ line, head, length, width, height, color }: { line: string; hea
   const drawn = useSharedValue(0);
   useEffect(() => {
     drawn.value = 0;
-    drawn.value = withDelay(120, withTiming(1, { duration: 280, easing: Easing.out(Easing.cubic) }));
+    drawn.value = withDelay(160, withTiming(1, { duration: 420, easing: Easing.inOut(Easing.cubic) }));
   }, [drawn, line]);
   const body = useAnimatedProps(() => ({ strokeDashoffset: length * (1 - drawn.value) }));
   const tip = useAnimatedProps(() => ({ opacity: Math.max(0, drawn.value * 4 - 3) }));
-  const stroke = { fill: 'none', stroke: color, strokeWidth: 3.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+  const stroke = { fill: 'none', stroke: color, strokeWidth: 2.25, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
   return (
     <Svg width={width} height={height} style={StyleSheet.absoluteFill} pointerEvents="none">
       <Line d={line} {...stroke} strokeDasharray={[length, length]} animatedProps={body} />

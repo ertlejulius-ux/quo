@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { arrowPath, bubbleTop } from '../src/lib/guidePath.ts';
-import { creditOf, resultOf, viennaMidnight, waitAfter, withVisits } from '../src/lib/visit.ts';
+import { regionFor } from '../src/lib/mapRegion.ts';
+import { lastWeek, pickPhotos, reviewDay, rowsFor } from '../src/lib/review.ts';
+import { creditOf, resultOf, viennaDay, viennaMidnight, waitAfter, withVisits } from '../src/lib/visit.ts';
 
 const visit = (next = {}) => ({ id: 'v1', at: '2027-01-20T14:00:00.000Z', questId: 'q1', title: 'Quest', minutes: 45, event: null, ...next });
 const day = (next = {}) => ({
@@ -72,4 +74,29 @@ test('the text of the guide stays on the screen and never covers small things', 
       assert.ok(arrow && !/NaN/.test(arrow.line + arrow.head));
     }
   }
+});
+
+test('the map shows every place of friends, however far apart', () => {
+  assert.equal(regionFor([]), null);
+  const graz = { latitude: 47.07, longitude: 15.44 };
+  const berlin = { latitude: 52.52, longitude: 13.4 };
+  assert.equal(regionFor([graz]).latitudeDelta, 0.04);
+  const r = regionFor([graz, berlin]);
+  for (const p of [graz, berlin]) {
+    assert.ok(Math.abs(p.latitude - r.latitude) < r.latitudeDelta / 2);
+    assert.ok(Math.abs(p.longitude - r.longitude) < r.longitudeDelta / 2);
+  }
+});
+
+test('the week in photos: Sunday and Monday, at most six photos, first and last included', () => {
+  const at = (s) => viennaDay(Date.parse(s));
+  assert.equal(reviewDay(at('2026-12-20T10:00Z')), 'sunday');
+  assert.equal(reviewDay(at('2026-12-20T23:30Z')), 'monday'); // half past midnight in Vienna
+  assert.equal(reviewDay(at('2026-12-22T10:00Z')), null);
+  assert.equal(lastWeek(at('2026-12-21T10:00Z')), '2026-12-14');
+  assert.deepEqual(pickPhotos([1, 2, 3]), [1, 2, 3]);
+  const picked = pickPhotos(Array.from({ length: 14 }, (_, i) => i));
+  assert.equal(new Set(picked).size, 6);
+  assert.deepEqual([picked[0], picked[5]], [0, 13]);
+  for (let n = 1; n <= 6; n++) assert.equal(rowsFor(n).reduce((a, b) => a + b, 0), n);
 });

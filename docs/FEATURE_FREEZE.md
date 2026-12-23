@@ -8,9 +8,10 @@ Stand: 23. Dezember 2026. Der Satz dazu: **Erst raus, dann Insta.** Zuerst für 
 - Zeit pro Quest, Wochenziel als Ring, freie Tage
 - Feed mit Ende, Freunde und Gruppen, Karte mit den eigenen Fotos
 - Höchstens fünf Events pro Woche
-- Apps sperren auf dem iPhone, bis eine Quest gemacht ist
+- Apps sperren auf dem iPhone, bis eine Quest gemacht ist, dazu feste Sperrzeiten und „Komplett sperren“
+- Die Woche in Fotos zum Teilen
 - Eine Seite „Deine Regeln“
-- Höchstens eine Erinnerung am Tag, Uhrzeit selbst gewählt
+- Höchstens eine Erinnerung am Tag, Uhrzeit selbst gewählt, und ein Hinweis fünf Minuten vor Schluss
 - Erklärung mit Pfeilen direkt in der App
 
 ## Ist weg

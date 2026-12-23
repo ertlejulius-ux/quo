@@ -1,6 +1,6 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { ChevronRight, Clock, ExternalLink, MapPin } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Alert, Linking, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +19,7 @@ import { useCityEvents } from '@/hooks/useCityEvents';
 import { formatDate } from '@/i18n/format';
 import { feedback } from '@/lib/haptics';
 import { pickEvents } from '@/lib/pickEvents';
+import { useQuestions } from '@/lib/questions';
 import { kindColors, posterText } from '@/lib/tierColors';
 import { fonts, layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
@@ -46,6 +47,13 @@ export default function EventsScreen() {
   const week = useMemo(() => pickEvents(events, liked ?? [], now), [events, liked, now]);
   const [open, setOpen] = useState<Listing | null>(null);
   const today = dayKey(now);
+  const { again } = useQuestions();
+  const ask = () => router.push({ pathname: '/ask', params: { about: 'interests' } });
+  useFocusEffect(useCallback(() => {
+    if (!again) return;
+    const timer = setTimeout(() => router.push({ pathname: '/ask', params: { about: 'interests' } }), 500);
+    return () => clearTimeout(timer);
+  }, [again]));
 
   const dayName = (e: Listing) => {
     const day = dayKey(e.time);
@@ -80,7 +88,7 @@ export default function EventsScreen() {
               <ChevronRight size={18} color={colors.muted} />
             </Pressable>
           ))}
-          {liked?.length ? null : <Button title={t('events.setInterests')} variant="ghost" onPress={() => router.push('/rules')} />}
+          {liked?.length ? null : <Button title={t('events.setInterests')} variant="ghost" onPress={ask} />}
         </>
       )}
 

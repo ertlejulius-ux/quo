@@ -73,8 +73,8 @@
   },
   "verify": {
     "title": "Enter code",
-    "subtitleEmail": "Your code is on its way to {{target}}.",
-    "subtitlePhone": "Your code is coming by text to {{target}}.",
+    "subtitleEmail": "We sent the code to {{target}}.",
+    "subtitlePhone": "We texted the code to {{target}}.",
     "codeLabel": "Code",
     "submit": "Confirm",
     "wrongCode": "That code is wrong or has expired.",
@@ -89,7 +89,7 @@
     },
     "reminders": {
       "title": "Do you want a reminder?",
-      "subtitle": "Once a day, as long as you haven't done a quest yet. The app sends nothing else.",
+      "subtitle": "Once a day, as long as you haven't done a quest yet.",
       "allow": "Yes, remind me",
       "notNow": "Not now"
     },
@@ -100,12 +100,12 @@
     },
     "time": {
       "title": "How much social media per quest?",
-      "subtitle": "This is how long your locked apps open once you have been out."
+      "subtitle": "This is how long your locked apps open once you have been out. We tell you five minutes before they close."
     },
     "lock": {
       "title": "Out first, then Insta",
       "subtitle": "Obliko can lock Instagram, TikTok and other apps until you have been out.",
-      "closed": "You choose which apps are closed.",
+      "closed": "You choose which apps should be closed.",
       "out": "You go out and do a quest.",
       "yes": "Yes, lock them",
       "no": "No, without the lock",
@@ -183,7 +183,7 @@
     "friendsSheet": "Already out today",
     "friendsSheetEmpty": "Nobody has been out yet today.",
     "suggestionsTitle": "Know them?",
-    "suggestionsEmpty": "People show up here once you have friends in common.",
+    "suggestionsEmpty": "You see people here once you have friends in common.",
     "addFriend": "Add",
     "requested": "Requested",
     "findFriends": "Find friends",
@@ -316,7 +316,9 @@
     "open": "Open map",
     "openHint": "Opens the map full screen to pan and zoom.",
     "approx": "approximate place",
-    "empty": "Do a quest and your photo sticks here."
+    "empty": "Do a quest and your photo sticks here.",
+    "friendsCount_one": "Places of {{count}} friend",
+    "friendsCount_other": "Places of {{count}} friends"
   },
   "profile": {
     "title": "Profile",
@@ -326,7 +328,7 @@
     "todayOpen": "Not yet today",
     "photosTitle": "All your photos",
     "photosNote": "Only you see them here. In the feed they stay for {{hours}} hours for the people you share them with.",
-    "photosEmpty": "Your quest photos end up here.",
+    "photosEmpty": "Your quest photos go here.",
     "dayA11yOpen": "{{day}}: no quest"
   },
   "settings": {
@@ -348,7 +350,7 @@
     },
     "notifications": "Notifications",
     "reminders": "Daily reminder",
-    "remindersText": "Once a day, as long as you haven't done a quest yet. The app sends nothing else.",
+    "remindersText": "Once a day, as long as you haven't done a quest yet. Apart from that, the app only tells you shortly before your apps close.",
     "remindersDenied": "Notifications are turned off in your phone settings.",
     "helpAndLegal": "Help and legal",
     "terms": "Terms",
@@ -390,10 +392,10 @@
     "TERMS_NOT_ACCEPTED": "You need to accept the terms and the privacy policy first.",
     "INVALID_BIRTHDATE": "That birthday doesn't look right.",
     "NO_QUESTS_AVAILABLE": "There are no quests in your city right now.",
-    "QUEST_NOT_ASSIGNED": "This quest is out of date.",
+    "QUEST_NOT_ASSIGNED": "This quest was for another day. The new ones are under “Today”.",
     "ALREADY_COMPLETED": "You have already done this quest today.",
     "INVALID_PHOTO_PATH": "The photo wasn't saved. Try again.",
-    "PHOTO_NOT_UPLOADED": "The photo didn't upload. Try again.",
+    "PHOTO_NOT_UPLOADED": "The photo didn't arrive. Try again.",
     "LOCATION_REQUIRED": "You need to allow location for this quest.",
     "OUT_OF_RANGE": "You're not there yet.",
     "MOCK_LOCATION": "Your location comes from a fake GPS app. Turn it off.",
@@ -420,7 +422,7 @@
     "TITLE_REQUIRED": "Please enter a title.",
     "INVALID_SLUG": "The short name may only contain a–z, 0–9 and hyphens (3–60 characters).",
     "INVALID_TIER": "Unknown difficulty.",
-    "INVALID_VALUE": "A value is invalid.",
+    "INVALID_VALUE": "One of the entries isn't right.",
     "INVALID_ROLE": "Unknown role.",
     "INVALID_AMOUNT": "Invalid number.",
     "INVALID_SLOT": "Invalid slot.",
@@ -495,11 +497,11 @@
     "bellUnread_one": "Notifications, {{count}} new",
     "bellUnread_other": "Notifications, {{count}} new",
     "emptyTitle": "Nothing here yet",
-    "emptyText": "When someone reacts or comments, it shows up here.",
+    "emptyText": "You see hearts, comments and requests here.",
     "types": {
       "friend_request": "{{name}} wants to be friends",
       "friend_accepted": "{{name}} accepted your request",
-      "flame": "{{name}} reacted to your quest",
+      "flame": "{{name}} gave you a heart",
       "comment": "{{name}} commented on your quest",
       "nudge": "{{name}} is waiting for your quest",
       "tagged": "{{name}} tagged you in a quest",
@@ -509,7 +511,7 @@
   },
   "gate": {
     "updateTitle": "There's a new version",
-    "updateText": "This one no longer works.",
+    "updateText": "Your version no longer works. Get the new one from the store.",
     "updateButton": "Update",
     "maintenanceTitle": "Down for a moment",
     "maintenanceText": "We're working on the app. Check back in a few minutes.",
@@ -899,12 +901,12 @@
     "choose": "Choose city",
     "search": "Search places",
     "placeholder": "Vienna, Graz, Munich …",
-    "noMatch": "No match. Try a nearby town.",
+    "noMatch": "We don't have that place. Search for a bigger one nearby.",
     "campus": "Events & quests",
     "attribution": "Adapted places · GeoNames · CC BY 4.0"
   },
   "calendar": {
-    "linkUnavailable": "Link unavailable",
+    "linkUnavailable": "The link doesn't work",
     "filter": {
       "all": "All",
       "campus": "Uni & clubs",
@@ -933,8 +935,8 @@
     "photoText": "Take a photo of the event and then a selfie."
   },
   "crash": {
-    "title": "Something broke",
-    "text": "Reload. If it happens again, close the app and open it again.",
+    "title": "Something went wrong",
+    "text": "Reload the page. If it happens again, close the app and open it again.",
     "reload": "Reload"
   },
   "rules": {
@@ -966,7 +968,20 @@
     "interestsText": "We use this to pick one of your quests and the events.",
     "nearby": "Quests with friends",
     "nearbyText": "When a friend is close, you sometimes get a quest for the two of you. You both have to switch it on. The app then sends roughly where you are (to about 1 km) and deletes it after 3 hours. Your friends don't see the place.",
-    "notSaved": "Your rules were not saved. You can find them in your profile."
+    "notSaved": "Your rules were not saved. Set them again in your profile.",
+    "saved": "Saved.",
+    "savedMinutes_one": "You now have {{count}} minute per quest.",
+    "savedMinutes_other": "You now have {{count}} minutes per quest.",
+    "savedMore_one": "The {{count}} minute counts from tomorrow.",
+    "savedMore_other": "The {{count}} minutes count from tomorrow.",
+    "savedZero": "Your apps stay closed from now on.",
+    "savedHours": "The new locked hours count from tomorrow.",
+    "savedQuests": "Your quests change from tomorrow.",
+    "timeTomorrow_zero": "This counts from tomorrow. Your apps stay closed today.",
+    "timeTomorrow_one": "This counts from tomorrow. Today you still have {{count}} minute per quest.",
+    "timeTomorrow_other": "This counts from tomorrow. Today you still have {{count}} minutes per quest.",
+    "leaveTitle": "Do you want to save the changes?",
+    "leaveDrop": "Don't save"
   },
   "interests": {
     "music": "Music",
@@ -1061,7 +1076,7 @@
   },
   "lock": {
     "title": "Lock apps",
-    "none": "The lock doesn't work on this phone yet, so nothing is locked.",
+    "none": "The lock doesn't work on this phone yet, so your apps stay open.",
     "off": "Pick apps that stay closed until you've done a quest.",
     "closed": "Your apps are closed until you do a quest.",
     "closedZero": "Your apps are closed.",
@@ -1102,7 +1117,44 @@
     "shieldClose": "Okay",
     "shieldQuests": "See quests",
     "noticeTitle": "Your quests for today",
-    "noticeText": "Tap here and pick one."
+    "noticeText": "Tap here and pick one.",
+    "soonTitle": "{{count}} minutes left",
+    "soonText": "Then your apps close again.",
+    "clock": "{{time}}",
+    "tomorrow": "tomorrow",
+    "dayAt": "{{day}} at {{time}}",
+    "hours": {
+      "title": "Fixed locked hours",
+      "text": "Your apps stay closed during these hours, even if you have minutes left.",
+      "from": "From",
+      "to": "Until",
+      "night": "The lock then runs until {{time}} the next day.",
+      "now": "Your apps are closed until {{time}} because of your locked hours.",
+      "quest": "These are your locked hours. You can use the minutes from {{time}} until midnight.",
+      "askTitle": "When should your apps always be closed?",
+      "askText": "At night or during lectures, for example. They stay closed then, even if you have minutes left.",
+      "none": "I don't want locked hours",
+      "questLate": "These are your locked hours, so your apps stay closed until {{time}}."
+    },
+    "complete": {
+      "title": "Lock completely",
+      "row": "Your apps stay closed for a few days, even after a quest.",
+      "text": "Your apps stay closed for that long, even if you do a quest. To open them earlier you have to type the sentence again.",
+      "for": {
+        "tomorrow": "Until tomorrow",
+        "days": "3 days",
+        "week": "One week",
+        "date": "Until a certain day"
+      },
+      "after": "From {{day}} on, a quest opens your apps again.",
+      "confirm": "Lock completely now",
+      "on": "Your apps are locked completely until {{time}}.",
+      "quest": "Your apps still stay closed until {{time}}, as you set it.",
+      "stop": "Tap here if you want to end it earlier.",
+      "endTitle": "End the complete lock",
+      "endText": "Type this sentence. After that a quest opens your apps again.",
+      "end": "End the lock"
+    }
   },
   "camera": {
     "wide": "0.5×",
@@ -1208,5 +1260,21 @@
       "textLock": "Set where you live and which apps should stay closed. Then you can do your first quest.",
       "go": "Set up"
     }
+  },
+  "review": {
+    "title": "Your week in photos",
+    "row": "To look at and share",
+    "hint": "Look at your week in photos.",
+    "hintLast": "Look at your last week in photos.",
+    "cardTitle": "My week in {{city}}",
+    "range": "{{from}} to {{to}}",
+    "quests_one": "{{count}} quest",
+    "quests_other": "{{count}} quests",
+    "days_one": "Out on {{count}} day",
+    "days_other": "Out on {{count}} days",
+    "empty": "No photos this week yet",
+    "emptyText": "Do a quest and it shows up here.",
+    "message_one": "I did {{count}} quest with Obliko this week.",
+    "message_other": "I did {{count}} quests with Obliko this week."
   }
 }

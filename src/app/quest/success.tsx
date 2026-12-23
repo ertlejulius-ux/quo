@@ -13,10 +13,11 @@ import { ReminderOffer } from '@/components/ReminderOffer';
 import { ShareCard } from '@/components/ShareCard';
 import { Sheet } from '@/components/Sheet';
 import { WeekRing } from '@/components/WeekRing';
+import { useLock } from '@/hooks/useLock';
 import { formatDate } from '@/i18n/format';
+import { untilWords } from '@/lib/lock/words';
 import { closeAll } from '@/lib/nav';
 import { shareViewAsImage } from '@/lib/share';
-import { useLockStore } from '@/store/lock';
 import { useOutbox } from '@/store/outbox';
 import { useFlag } from '@/store/remote';
 import { useSettingsStore } from '@/store/settings';
@@ -33,7 +34,8 @@ export default function SuccessScreen() {
   const stuck = useOutbox((s) => s.waiting.some((w) => w.id === params.id && w.tries > 0 && !w.sent));
   const result = answer ?? local;
   const shareEnabled = useFlag('share_cards');
-  const locked = useLockStore((s) => s.on && s.allowed);
+  const lock = useLock();
+  const locked = lock.on && lock.status !== 'lost';
   const invitesEnabled = useFlag('invites');
   const cardRef = useRef<ViewInstance>(null);
   const [sharing, setSharing] = useState(false);
@@ -49,6 +51,7 @@ export default function SuccessScreen() {
   const text = !minutes ? result.title
     : result.time?.source === 'event'
       ? t('time.fromEvent', { time: formatDate(new Date(result.time.starts_at), { hour: '2-digit', minute: '2-digit' }) })
+      : lock.status === 'shut' && lock.until ? t(lock.complete ? 'lock.complete.quest' : new Date(lock.until).toDateString() === new Date().toDateString() ? 'lock.hours.quest' : 'lock.hours.questLate', { time: untilWords(lock.until) })
       : t(locked ? 'time.appsOpen' : 'time.untilMidnight');
 
   useEffect(() => {

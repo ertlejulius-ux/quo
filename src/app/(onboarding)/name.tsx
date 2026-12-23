@@ -18,6 +18,7 @@ import { queryKeys } from '@/lib/queryClient';
 import { useOnboardingStore } from '@/store/onboarding';
 import { useLinks } from '@/store/remote';
 import { useUserId } from '@/store/session';
+import { useSettingsStore } from '@/store/settings';
 import { makeStyles } from '@/theme';
 
 const USERNAME_PATTERN = /^[a-z0-9_.]{3,20}$/;
@@ -31,6 +32,7 @@ export default function NameScreen() {
   const userId = useUserId();
   const queryClient = useQueryClient();
   const links = useLinks();
+  const setAsked = useSettingsStore((s) => s.setAsked);
   const { cityId, interests, displayName, username, set, reset } = useOnboardingStore();
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -78,6 +80,8 @@ export default function NameScreen() {
       if (interests.length) {
         const kept = await saveRules({ interests }).catch(() => saveRules({ interests })).then(() => true, () => false);
         if (!kept) Alert.alert(t('rules.notSaved'));
+      } else {
+        setAsked(userId, { interests: 1 }); // skipped once already
       }
       // The root layout sees the finished sign-up and opens the app.
       await queryClient.invalidateQueries({ queryKey: queryKeys.myProfile });

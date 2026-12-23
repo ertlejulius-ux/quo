@@ -5,7 +5,8 @@ import type * as DeviceActivity from 'react-native-device-activity';
 import i18n from '@/i18n';
 import { darkColors } from '@/theme/colors';
 
-import { earliest, type Fired, type Session, steps, watchEnd } from './plan';
+import type { Span } from './block';
+import { earliest, type Fired, type LockState, type Session, steps, type Wall, WARN, warnAt, watchEnd } from './plan';
 
 // Everything the lock asks of the iPhone (Apple's Screen Time API). Which apps were chosen
 // stays with iOS: the app only gets sealed tokens and how many there are.
@@ -110,26 +111,49 @@ const parts = (ms: number) => {
 const MINUTE = 60_000;
 const close = (notBefore: number) => ({ type: 'blockSelection' as const, familyActivitySelectionId: CHOSEN, neverTriggerBefore: new Date(notBefore) });
 
-// The actions run in the extension, also when the app is closed.
+// What the extension does on its own, also when the app is closed. Written again after every
+// change, because it depends on the closed hours.
+export function arm({ session, upcoming, walls = [] }: LockState, closed: Span[]) {
+  const st = screenTime();
+  // Used up before the closed hours are over: they must not open the apps again.
+  const opening = walls.filter((w) => w.reopen).map((w) => w.name);
+  for (const s of [...(session ? [session] : []), ...upcoming]) {
+    const { name, from, minutes } = s;
+    st.configureActions({ activityName: name, callbackName: 'intervalDidEnd', actions: [close(s.end - MINUTE)] });
+    if (from > Date.now()) {
+      const shut = closed.some((c) => c.from <= from && c.to > from);
+      st.configureActions({
+        activityName: name, callbackName: 'intervalDidStart',
+        actions: shut ? [] : [{ type: 'resetBlocks', neverTriggerBefore: new Date(from - MINUTE) }],
+      });
+    }
+    if (s.byClock) continue;
+    st.configureActions({
+      activityName: name, callbackName: 'eventDidReachThreshold', eventName: `m${minutes}`,
+      actions: [
+        close(earliest(s, minutes)),
+        ...(opening.length ? [{ type: 'stopMonitoring' as const, activityNames: opening, neverTriggerBefore: new Date(earliest(s, minutes)) }] : []),
+      ],
+    });
+    const warn = warnAt(s);
+    if (warn) {
+      st.configureActions({
+        activityName: name, callbackName: 'eventDidReachThreshold', eventName: `m${warn}`,
+        actions: [{
+          type: 'sendNotification', neverTriggerBefore: new Date(earliest(s, warn)),
+          payload: { title: i18n.t('lock.soonTitle', { count: WARN }), body: i18n.t('lock.soonText'), identifier: 'lock-soon' },
+        }],
+      });
+    }
+  }
+}
+
 export async function watch(session: Session) {
   const st = screenTime();
   const apps = st.getFamilyActivitySelectionId(CHOSEN);
   if (!apps) throw new Error('No apps chosen');
-  const { name, from, minutes } = session;
+  const { name, from } = session;
   const end = watchEnd(from, session.end);
-  st.configureActions({ activityName: name, callbackName: 'intervalDidEnd', actions: [close(session.end - MINUTE)] });
-  if (from > Date.now()) {
-    st.configureActions({
-      activityName: name, callbackName: 'intervalDidStart',
-      actions: [{ type: 'resetBlocks', neverTriggerBefore: new Date(from - MINUTE) }],
-    });
-  }
-  if (!session.byClock) {
-    st.configureActions({
-      activityName: name, callbackName: 'eventDidReachThreshold', eventName: `m${minutes}`,
-      actions: [close(earliest(session, minutes))],
-    });
-  }
   await st.startMonitoring(
     name,
     { intervalStart: parts(from), intervalEnd: parts(end), repeats: false },
@@ -137,6 +161,19 @@ export async function watch(session: Session) {
       eventName: `m${m}`, familyActivitySelection: apps, threshold: { hour: Math.floor(m / 60), minute: m % 60 },
     })),
   );
+}
+
+// Closed hours: shut at the start, open again at the end when time is left.
+export async function buildWall({ name, from, to, reopen }: Wall) {
+  const st = screenTime();
+  const now = Date.now();
+  if (from > now) st.configureActions({ activityName: name, callbackName: 'intervalDidStart', actions: [close(from - MINUTE)] });
+  st.configureActions({
+    activityName: name, callbackName: 'intervalDidEnd',
+    actions: reopen ? [{ type: 'resetBlocks', neverTriggerBefore: new Date(to - MINUTE) }] : [],
+  });
+  const start = Math.max(from, now);
+  await st.startMonitoring(name, { intervalStart: parts(start), intervalEnd: parts(watchEnd(start, to)), repeats: false }, []);
 }
 
 export async function watchPause(name: string, until: number) {

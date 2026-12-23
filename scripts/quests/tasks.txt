@@ -6,14 +6,14 @@ q|e|5|Muster im Boden|Such im Pflaster ein Muster und fotografier es so, dass de
 q|e|10|Das älteste Haus|Rate, welches Haus am Platz das älteste ist, und fotografier es.|The oldest one|Guess which building on the square is the oldest and photograph it.
 q|e|5|Nur Dächer|Fotografier nur die Dächer rund um den Platz und den Himmel darüber.|Only roofs|Photograph only the roofs around the square and the sky above them.
 q|e|10|Zwei Minuten sitzen|Setz dich zwei Minuten hin, ohne aufs Handy zu schauen. Fotografier dann, was dir als Erstes aufgefallen ist.|Two minutes|Sit down for two minutes without looking at your phone. Then photograph the first thing you noticed.
-q|e|10|Bühne frei|Überleg dir, wo hier die Bühne für ein Konzert stehen müsste. Fotografier die Stelle und spiel im Selfie die Vorband.|Stage plan|Decide where a stage for a concert should go. Photograph the spot and play the opening act in your selfie.
+q|e|10|Bühne frei|Überleg dir, wo hier die Bühne für ein Konzert stehen könnte, und fotografier die Stelle.|Stage plan|Think about where a concert stage could go here and photograph the spot.
 q|e|5|Etwas Rotes|Such am Platz etwas Rotes und fotografier es so, dass man trotzdem erkennt, wo du bist.|Something red|Find something red on the square and photograph it so that people can still tell where you are.
 q|s|10|Treffpunkt|Frag jemanden, wo ihr euch hier verabreden würdet, und fotografier genau diese Stelle.|Meeting point|Ask someone where on this square you two should meet and photograph exactly that spot.
 q|s|10|Links oder rechts|Schick jemandem „links oder rechts?“ und geh vom Platz aus in die Richtung, die zurückkommt. Fotografier die nächste Ecke.|Left or right|Text someone “left or right?” and leave the square in the direction they pick. Photograph the next corner.
 q|s|15|Pause zu zweit|Mach hier mit jemandem Pause und fotografier, was ihr gerade esst oder trinkt, mit dem Platz dahinter.|Break for two|Take a break here with someone and photograph what you are eating or drinking with the square behind it.
 s|e|10|Schönste Tür|Geh die Straße entlang und fotografier die Tür, durch die du am liebsten gehen würdest.|Best door|Walk along the street and photograph the door you would most like to go through.
 s|e|10|Dein Buchstabe|Such auf den Schildern den ersten Buchstaben deines Namens und fotografier ihn.|Your letter|Find the first letter of your name on the signs and photograph it.
-s|e|10|Über den Schaufenstern|Schau über die Erdgeschosse hinweg nach oben und fotografier das schönste Stück Fassade.|Above the shops|Look up past the ground floors and photograph the best piece of facade.
+s|e|10|Über den Schaufenstern|Schau über die Schaufenster nach oben und fotografier das schönste Haus.|Above the shops|Look up above the shop windows and photograph the best building.
 s|e|15|Bis ans Ende|Geh bis ans Ende der Straße, dreh dich um und fotografier den Weg, den du gekommen bist.|To the end|Walk to the end of the street, turn around and photograph the way you came.
 s|e|10|Hausnummern|Fotografier die Hausnummer, die am schönsten gemacht ist.|House numbers|Photograph the house number with the best design.
 s|e|5|Linien|Stell dich so hin, dass alle Häuserkanten auf einen Punkt zulaufen, und mach dann dein Foto.|Lines|Stand so that the edges of all the buildings run towards one point, then take your photo.
@@ -25,12 +25,12 @@ s|s|10|Rate mal, wo|Fotografier ein kleines Stück der Straße, schick es jemand
 s|s|15|Lieblingsladen|Frag jemanden nach einem Lieblingsladen in der Nähe und fotografier ihn von außen.|Favourite shop|Ask someone for a favourite shop nearby and photograph it from outside.
 c|e|5|Steil nach oben|Stell dich nah an die Mauer und fotografier gerade nach oben.|Straight up|Stand close to the wall and photograph straight up.
 c|e|10|Gesicht im Stein|Such außen ein Gesicht oder ein Tier und fotografier es.|A face in stone|Find a face or an animal on the outside and photograph it.
-c|e|10|Einmal rundherum|Geh einmal um das Gebäude, soweit der Weg offen ist, und fotografier die Seite, die kaum jemand anschaut.|All the way round|Walk around the building as far as the path is open and photograph the side hardly anyone looks at.
+c|e|10|Einmal rundherum|Geh einmal um das Gebäude, soweit man darf, und fotografier die Seite, die dir am besten gefällt.|All the way round|Walk around the building as far as you can and photograph the side you like best.
 c|e|5|Der Eingang|Fotografier den Haupteingang so, dass man merkt, wie groß die Tür ist.|The entrance|Photograph the main entrance so that you can tell how big the door is.
 c|e|10|Aus der Ferne|Geh so weit weg, dass die ganze Kirche auf ein Foto passt.|From far away|Walk far enough away for the whole church to fit in one photo.
 c|e|5|Fensterform|Fotografier das Fenster mit der schönsten Form von außen.|Window shape|Photograph the window with the best shape from outside.
 c|e|10|Zwischen den Häusern|Such eine Gasse, von der aus du nur ein Stück der Kirche siehst, und fotografier sie von dort.|Between the houses|Find a street where you can see only part of the church and photograph it from there.
-c|e|5|Uhr oder Kreuz|Fotografier, was ganz oben ist. Zoomen ist erlaubt.|At the very top|Photograph whatever is at the very top. You may zoom in.
+c|e|5|Uhr oder Kreuz|Fotografier, was ganz oben auf der Kirche ist. Du kannst dafür zoomen.|At the very top|Photograph what is at the very top of the church. You can zoom in for it.
 c|e|10|Alter Stein|Such den Stein, der am ältesten aussieht, und fotografier ihn von ganz nah.|Old stone|Find the stone that looks the oldest and photograph it from very close up.
 c|s|10|Wie alt?|Lass jemanden raten, wie alt die Kirche ist. Such dann die Jahreszahl und fotografier sie oder den Eingang.|How old?|Let someone guess how old the church is. Then look for the year and photograph it or the entrance.
 c|s|10|Karte für Oma|Fotografier die Kirche wie auf einer alten Postkarte und schick das Bild jemandem aus deiner Familie.|Card for grandma|Photograph the church like an old postcard and send the picture to someone in your family.
@@ -44,10 +44,10 @@ p|e|10|Tierspuren|Such eine Spur von einem Tier, zum Beispiel eine Feder oder ei
 p|e|10|Kein Haus zu sehen|Such eine Stelle, an der du kein einziges Haus siehst, und mach dort dein Foto.|No buildings|Find a spot where you cannot see a single building and take your photo there.
 p|e|5|Froschblick|Leg dein Handy ins Gras oder auf den Weg und fotografier nach vorne.|Frog's view|Put your phone down on the grass or the path and take a photo facing forward.
 p|e|15|Zehn Minuten ohne Musik|Geh zehn Minuten ohne Kopfhörer durch den Park. Fotografier, was du dabei gehört hast.|Ten minutes without music|Walk through the park for ten minutes without headphones. Photograph something you heard.
-p|s|15|Runde zu zweit|Geh mit jemandem eine Runde und lass die andere Person das Motiv aussuchen.|A lap for two|Walk a lap with someone and let them choose what you photograph.
+p|s|15|Runde zu zweit|Geh mit jemandem eine Runde durch den Park. Die andere Person sucht aus, was du fotografierst.|A lap for two|Walk through the park with someone. The other person picks what you photograph.
 p|s|10|Picknickplatz|Schick jemandem ein Foto von dem Platz, an dem ihr im Sommer picknicken könntet.|Picnic spot|Send someone a photo of the spot where you could have a picnic in summer.
 p|s|10|Wer wirft weiter?|Werft zu zweit einen Zapfen oder ein Stöckchen auf eine freie Wiese. Fotografier den weitesten Wurf.|Who throws further?|Two of you throw a pine cone or a small stick onto an empty lawn. Photograph the longest throw.
-w|e|5|Spiegelbild|Fotografier etwas, das sich im Wasser spiegelt, und dreh das Bild in Gedanken um.|Reflection|Photograph something that is reflected in the water and picture it upside down.
+w|e|5|Spiegelbild|Fotografier etwas, das sich im Wasser spiegelt.|Reflection|Photograph something that is reflected in the water.
 w|e|15|Am Ufer entlang|Geh zehn Minuten am Wasser entlang und fotografier die Stelle, an der du umdrehst.|Along the bank|Walk along the water for ten minutes and photograph the spot where you turn back.
 w|e|5|Das andere Ufer|Fotografier das andere Ufer so, dass die Hälfte des Bildes Wasser ist.|The other side|Photograph the other side so that half the picture is water.
 w|e|10|Was treibt da?|Schau zwei Minuten aufs Wasser und fotografier das Erste, was vorbeikommt.|What is floating by?|Watch the water for two minutes and photograph the first thing that comes past.
@@ -58,16 +58,16 @@ w|e|10|Glitzern|Fotografier das Wasser dort, wo sich gerade das meiste Licht spi
 w|e|10|Boot gesucht|Such ein Boot, einen Steg oder ein Geländer am Wasser und fotografier es von der Seite.|Boat wanted|Find a boat, a jetty or a railing by the water and photograph it from the side.
 w|s|10|Schick die Aussicht|Fotografier das Wasser für jemanden, der gerade drinnen sitzt, und schick das Bild gleich los.|Send the view|Photograph the water for someone who is stuck inside and send it to them right away.
 w|s|15|Zu zweit am Wasser|Setz dich mit jemandem ans Ufer und fotografier euren Platz, bevor ihr geht.|Two by the water|Sit by the water with someone and photograph your spot before you leave.
-w|s|10|Schätzfrage|Lass jemanden schätzen, wie viele Schritte es bis zur nächsten Brücke sind oder bis zur nächsten Bank. Zähl nach und fotografier das Ziel.|Take a guess|Let someone guess how many steps it is to the next bridge or the next bench. Count them and photograph where you end up.
+w|s|10|Schätzfrage|Lass jemanden schätzen, wie viele Schritte es bis zur nächsten Brücke oder Bank sind. Zähl mit und fotografier das Ziel.|Take a guess|Have someone guess how many steps it is to the next bridge or bench. Count them and photograph where you end up.
 b|e|5|Genau in der Mitte|Geh auf dem Gehweg bis zur Mitte und fotografier, was du von dort siehst.|Right in the middle|Walk along the footpath to the middle and photograph what you see from there.
 b|e|10|Von der Seite|Such einen Weg, von dem aus du die ganze Brücke von der Seite siehst, und fotografier sie.|From the side|Find a path with a side view of the whole bridge and photograph it.
-b|e|5|Das Geländer|Fotografier am Geländer entlang, bis es im Bild ganz klein wird.|The railing|Photograph along the railing until it gets very small in the picture.
-b|e|10|Darunter|Schau dir die Brücke von unten an, wenn dort ein Weg ist, sonst vom Rand aus. Fotografier, was sie trägt.|Underneath|Look at the bridge from below if there is a path, or from the edge if not. Photograph what holds it up.
+b|e|5|Das Geländer|Halt dein Handy ans Geländer und fotografier daran entlang.|The railing|Hold your phone against the railing and take a photo along it.
+b|e|10|Darunter|Geh unter die Brücke, wenn dort ein Weg ist, und fotografier sie von unten. Sonst geht es auch vom Rand aus.|Underneath|Go under the bridge if there is a path and photograph it from below. If not, the edge is fine too.
 b|e|10|Hin und zurück|Geh über die Brücke und wieder zurück. Fotografier die Seite, die dir besser gefällt.|There and back|Cross the bridge and come back. Photograph the side you like better.
 b|e|5|Schrauben und Steine|Fotografier von ganz nah, woraus die Brücke gebaut ist.|Bolts and stones|Photograph from very close up what the bridge is made of.
 b|e|5|Durch die Lücke|Fotografier durch eine Lücke im Geländer nach draußen.|Through the gap|Photograph the view through a gap in the railing.
-b|e|10|Was kommt durch?|Warte auf dem Gehweg, bis unter der Brücke etwas durchkommt, und fotografier es. Nach drei Minuten zählt auch das, was unter dir liegt.|What comes through?|Wait on the footpath until something passes under the bridge and photograph it. After three minutes, whatever is below you counts too.
-b|e|10|Zeichen gesucht|Such auf der Brücke einen Aufkleber, ein Schloss oder einen eingeritzten Buchstaben und fotografier das Schönste davon.|Looking for marks|Find a sticker, a padlock or a carved letter on the bridge and photograph the best one.
+b|e|10|Was kommt durch?|Warte auf dem Gehweg, bis unter der Brücke etwas durchkommt, und fotografier es. Wenn nach drei Minuten nichts kommt, fotografier, was unten ist.|What comes through?|Wait on the footpath until something passes under the bridge and photograph it. If nothing comes for three minutes, photograph what is down there.
+b|e|10|Aufkleber und Schlösser|Such auf der Brücke einen Aufkleber oder ein Schloss und fotografier, was dir am besten gefällt.|Stickers and locks|Look for a sticker or a padlock on the bridge and photograph the one you like best.
 b|s|10|Zwei Enden|Stellt euch an zwei Enden der Brücke und winkt euch zu. Fotografier den Weg dazwischen.|Two ends|Stand at opposite ends of the bridge and wave to each other. Photograph the path between you.
 b|s|10|Treffen in der Mitte|Triff jemanden genau in der Mitte der Brücke und fotografier die Aussicht, die ihr beide besser findet.|Meet in the middle|Meet someone right in the middle of the bridge and photograph the view you both prefer.
 b|s|5|Welche Seite?|Frag jemanden, ob du nach links oder rechts schauen sollst, und fotografier diese Seite.|Which side?|Ask someone whether you should look left or right and photograph that side.
@@ -79,7 +79,7 @@ t|e|10|Hinter der Ecke|Such eine Stelle, an der nur die Spitze zu sehen ist, und
 t|e|5|Das kleinste Fenster|Such das kleinste Fenster oder Loch in der Mauer und fotografier es.|The smallest window|Find the smallest window or hole in the wall and photograph it.
 t|e|5|Alt neben neu|Fotografier es zusammen mit dem neuesten Ding, das daneben steht.|Old next to new|Photograph it together with the newest thing standing next to it.
 t|e|10|Der Rahmen|Fotografier es durch einen Rahmen, zum Beispiel durch Äste, ein Fahrrad oder einen Torbogen.|The frame|Photograph it through a frame, such as branches, a bike or an archway.
-t|e|5|Wächter|Stell dir vor, du stehst hier Wache. Fotografier, was du im Auge behalten müsstest, und schau im Selfie streng.|On guard|Imagine you are on guard duty here. Photograph what you would have to watch and look strict in your selfie.
+t|e|5|Wächter|Stell dir vor, du stehst hier Wache. Fotografier, was du von hier aus siehst, und schau im Selfie streng.|On guard|Imagine you are on guard here. Photograph what you see from here and look strict in the selfie.
 t|s|10|Wie hoch?|Lass jemanden schätzen, wie viele Meter das sind. Fotografier es von unten und schau dann nach.|How tall?|Let someone guess how many metres tall it is. Photograph it from below, then look it up.
 t|s|10|Wer wohnt da oben?|Denk dir mit jemandem aus, wer da oben wohnt. Fotografier das Fenster oder die Spitze.|Who lives up there?|Make up with someone who lives up there. Photograph the window or the top.
 t|s|10|Wegweiser|Beschreib jemandem nur mit Worten, wie man von hier zum nächsten Bäcker kommt. Fotografier die erste Ecke auf dem Weg.|Giving directions|Describe to someone in words how to get from here to the nearest bakery. Photograph the first corner on the way.
@@ -91,14 +91,14 @@ v|e|10|Etwas Unbekanntes|Such in der Aussicht etwas, das du nicht kennst, und fo
 v|e|5|Mit Vordergrund|Fotografier die Aussicht mit einem Ast, einem Zaun oder einer Bank ganz vorne im Bild.|With a foreground|Photograph the view with a branch, a fence or a bench at the very front.
 v|e|10|Fünf Minuten oben|Bleib fünf Minuten oben und fotografier, was sich in der Zeit verändert hat.|Five minutes up here|Stay up here for five minutes and photograph what changed in that time.
 v|e|10|Andere Richtung|Dreh der bekannten Aussicht den Rücken zu und fotografier, was dahinter liegt.|The other way|Turn your back on the famous view and photograph what is behind you.
-v|e|10|Der Wind|Fotografier etwas, an dem man den Wind sieht. Wenn keiner geht, zeig, wie still es ist.|The wind|Photograph something that shows the wind. If there is none, show how still it is.
+v|e|10|Der Wind|Fotografier etwas, an dem man den Wind sieht, zum Beispiel einen Baum oder eine Fahne.|The wind|Photograph something that shows the wind, a tree or a flag for example.
 v|s|15|Oben treffen|Verabrede dich oben mit jemandem und fotografier, was die andere Person dir zuerst zeigt.|Meet at the top|Meet someone at the top and photograph the first thing they point out to you.
 v|s|10|Ich sehe was|Spiel mit jemandem eine Runde „Ich sehe was, was du nicht siehst“ und fotografier das Gesuchte.|I spy|Play a round of I spy with someone and photograph the answer.
 v|s|10|Grüße von oben|Such das Haus oder die Gegend, wo jemand aus deinem Freundeskreis wohnt. Fotografier sie und schick das Bild hin.|Hello from above|Find the building or area where a friend lives. Photograph it and send them the picture.
 u|e|10|Bester Lernplatz|Such draußen oder im offenen Bereich den Platz, an dem du am ehesten lernen würdest, und fotografier ihn.|Best place to study|Find the place outside or in the public area where you would be most likely to study and photograph it.
 u|e|10|Schwarzes Brett|Such einen Aushang, der dich neugierig macht, und fotografier ihn ohne Namen und Nummern.|Notice board|Find a notice that makes you curious and photograph it without names or numbers.
-u|e|5|Der Haupteingang|Fotografier den Eingang so, als wäre er der Anfang einer Serie.|The main entrance|Photograph the entrance as if a TV series started here.
-u|e|10|Unbekannter Weg|Geh über den Campus, wie du noch nie gegangen bist, und fotografier die überraschendste Ecke.|A new way|Cross the campus on a route you have never taken and photograph the most surprising corner.
+u|e|5|Der Haupteingang|Fotografier den Haupteingang so, wie er in einer Serie aussehen würde.|The main entrance|Photograph the main entrance the way it would look in a TV series.
+u|e|10|Unbekannter Weg|Geh einen Weg über den Campus, den du noch nie gegangen bist, und fotografier etwas, das du dort nicht erwartet hättest.|A new way|Take a way across campus you have never taken and photograph something you didn't expect there.
 u|e|10|Fahrradmeer|Such die Stelle mit den meisten Fahrrädern und fotografier sie von der Seite.|Sea of bikes|Find the spot with the most bikes and photograph it from the side.
 u|e|5|Alt oder neu|Fotografier eine Wand, an der man sieht, aus welcher Zeit das Gebäude ist.|Old or new|Photograph a wall that shows when the building is from.
 u|e|10|Kaffeepreis|Such den nächsten Kaffeeautomaten oder das nächste Café und fotografier deinen Becher oder die Tür.|Coffee run|Find the nearest coffee machine or café and photograph your cup or the door.
@@ -106,28 +106,28 @@ u|e|10|Kunst am Bau|Such auf dem Gelände eine Skulptur, ein Wandbild oder eine 
 u|e|5|Erster Tag|Fotografier das Gebäude so, wie es für jemanden am ersten Tag aussieht. Schau im Selfie leicht verloren.|First day|Photograph the building the way it looks to someone on their first day. Look a bit lost in your selfie.
 u|s|15|Zusammen in die Pause|Triff jemanden zwischen zwei Terminen und fotografier, wo ihr eure Pause macht.|Break together|Meet someone between classes and photograph where you spend your break.
 u|s|10|Tipp gesucht|Frag jemanden, der hier studiert, nach dem besten Platz auf dem Campus. Fotografier ihn.|Tip wanted|Ask someone who studies here for the best spot on campus. Photograph it.
-u|s|10|Anderes Fach|Frag jemanden aus einem anderen Fach, wo die Person die meiste Zeit verbringt. Fotografier das Gebäude.|Another subject|Ask someone from another subject where they spend most of their time. Photograph the building.
+u|s|10|Anderes Fach|Frag jemanden aus einem anderen Fach, in welchem Gebäude die Person am meisten ist, und fotografier es.|Another subject|Ask someone from another subject which building they spend the most time in and photograph it.
 n|e|10|Dein Filmplakat|Fotografier das Gebäude wie auf einem Filmplakat und lass oben Platz für den Titel.|Your film poster|Photograph the building like a film poster and leave room for the title at the top.
 n|e|5|Nur eine Form|Such an der Fassade einen Kreis, ein Dreieck oder ein Viereck und fotografier nur diese Form.|Just one shape|Find a circle, a triangle or a square on the facade and photograph only that shape.
 n|e|10|Was läuft gerade?|Such ein Plakat vom aktuellen Programm und fotografier das, wo du am ehesten hingehen würdest.|What is on?|Find a poster for the current programme and photograph the one you would be most likely to see.
-n|e|10|Die Rückseite|Geh hinter das Gebäude, soweit es erlaubt ist, und fotografier die Seite ohne Glanz.|The back|Walk behind the building as far as you are allowed and photograph the less polished side.
+n|e|10|Die Rückseite|Geh hinter das Gebäude, wenn man dort hindarf, und fotografier es von hinten.|The back|Go behind the building if you are allowed to and photograph it from the back.
 n|e|5|Schief|Kipp dein Handy so, dass eine Kante des Gebäudes genau in die Bildecke läuft.|Tilted|Tilt your phone so that one edge of the building runs right into the corner of the picture.
 n|e|10|Spiegelung|Such eine Scheibe, in der man die Umgebung sieht, und fotografier beides zusammen.|In the glass|Find a pane of glass that shows the surroundings and photograph both together.
-n|e|5|Drei Wörter|Überleg dir drei Wörter für das Gebäude und fotografier die Stelle, die am besten dazu passt.|Three words|Think of three words for the building and photograph the part that fits them best.
-n|e|10|Treppe oder Tür|Fotografier den Weg hinein so, dass man Lust bekommt mitzugehen.|Stairs or door|Photograph the way in so that people feel like coming along.
-n|e|5|Kunstkritik|Fotografier etwas Alltägliches vor dem Gebäude, als wäre es ein Kunstwerk. Schau im Selfie wie jemand, der es versteht.|Art critic|Photograph something ordinary in front of the building as if it were art. In your selfie, look like you understand it.
+n|e|5|Ein Wort|Überleg dir ein Wort für das Gebäude und fotografier die Stelle, die am besten dazu passt.|One word|Think of one word for the building and photograph the part that fits it best.
+n|e|10|Treppe oder Tür|Geh zum Eingang und fotografier die Treppe oder die Tür von ganz nah.|Stairs or door|Go to the entrance and photograph the stairs or the door from very close.
+n|e|5|Kunstkritik|Fotografier etwas ganz Normales vor dem Gebäude, als wäre es ein Kunstwerk.|Art critic|Photograph something ordinary in front of the building as if it were a work of art.
 n|s|10|Wer kommt mit?|Schick jemandem ein Foto vom Programm oder vom Eingang und frag, ob ihr zusammen hingeht.|Who is coming?|Send someone a photo of the programme or the entrance and ask if you should go together.
 n|s|10|Eintritt frei|Frag jemanden, was hier drinnen wohl zu sehen ist, ohne nachzuschauen. Fotografier das Gebäude dazu.|Free entry|Ask someone to guess what is inside without looking it up. Photograph the building to go with it.
-n|s|10|Schön oder nicht?|Schick jemandem ein Foto vom Gebäude und frag: schön oder nicht? Fotografier danach die Seite, über die ihr euch einig seid.|Nice or not?|Send someone a photo of the building and ask: nice or not? Then photograph the side you agree on.
+n|s|10|Schön oder nicht?|Frag jemanden, ob das Gebäude schön ist oder nicht. Fotografier, was du selbst am schönsten daran findest.|Nice or not?|Ask someone whether the building is beautiful or not. Photograph the part you like best yourself.
 h|e|10|Wappen gesucht|Such ein Wappen, eine Figur oder eine Inschrift am Gebäude und fotografier sie.|Coat of arms|Find a coat of arms, a figure or an inscription on the building and photograph it.
 h|e|5|Genau symmetrisch|Stell dich in die Mitte und fotografier das Gebäude so, dass beide Hälften gleich aussehen.|Perfectly even|Stand in the middle and photograph the building so that both halves look the same.
 h|e|10|Vor hundert Jahren|Fotografier das Gebäude so, dass nichts Modernes im Bild ist.|A hundred years ago|Photograph the building with nothing modern in the picture.
 h|e|5|Fenster zählen|Zähl die Fenster in einer Reihe und fotografier genau diese Reihe.|Counting windows|Count the windows in one row and photograph exactly that row.
 h|e|10|Von schräg hinten|Such eine Ecke, von der aus das Gebäude fast niemand fotografiert, und mach dort dein Foto.|From the odd angle|Find a corner from which hardly anyone photographs the building and take your photo there.
-h|e|5|Königlich|Fotografier den Eingang, der dir zustehen würde, und schau im Selfie entsprechend.|Royal|Photograph the entrance you deserve and look the part in your selfie.
+h|e|5|Als würdest du hier wohnen|Fotografier den schönsten Eingang und schau im Selfie so, als würdest du hier wohnen.|As if you lived here|Photograph the best entrance and look in the selfie as if you lived here.
 h|e|10|Türgriff|Such eine alte Tür oder ein altes Tor und fotografier den Griff oder das Schloss.|Door handle|Find an old door or gate and photograph the handle or the lock.
-h|e|10|Was wurde repariert?|Such eine Stelle, an der Alt und Neu zusammenkommen, und fotografier die Grenze.|What was repaired?|Find a spot where old and new meet and photograph the line between them.
-h|e|10|Vom Rand aus|Geh so weit zurück, dass das ganze Gebäude ins Bild passt und davor noch viel Boden bleibt.|From the edge|Step back until the whole building fits in the picture with plenty of ground in front.
+h|e|10|Was wurde repariert?|Such eine Stelle, an der man sieht, dass etwas repariert wurde, und fotografier sie.|What was repaired?|Find a spot where you can tell something was repaired and photograph it.
+h|e|10|Vom Rand aus|Geh so weit zurück, dass das ganze Gebäude aufs Foto passt.|From the edge|Step back until the whole building fits in the photo.
 h|s|10|Stadtführung|Erklär jemandem in einer Sprachnachricht, was du hier siehst. Fotografier das, womit du angefangen hast.|City guide|Describe what you see here to someone in a voice message. Photograph the thing you started with.
 h|s|10|Dein Zimmer|Lass jemanden ein Stockwerk aussuchen, in dem ihr wohnen würdet, und fotografier es von außen.|Your room|Let someone pick a floor for the two of you to live on and photograph it from outside.
 h|s|10|Wahr oder erfunden|Erzähl jemandem zwei Dinge über das Gebäude, eins davon erfunden. Fotografier das wahre.|True or made up|Tell someone two things about the building, one of them made up. Photograph the true one.
@@ -146,14 +146,14 @@ z|s|10|Wer war am weitesten?|Frag drei Leute, die du kennst, nach ihrer längste
 d|e|10|Die Rückseite|Geh einmal rundherum und fotografier die Seite, die sonst niemand fotografiert.|The back side|Walk all the way around and photograph the side nobody else photographs.
 d|e|5|Nachmachen|Fotografier, was du hier siehst, und mach im Selfie die Haltung oder die Form nach.|Copy it|Photograph what you see here and copy the pose or the shape in your selfie.
 d|e|5|Ganz nah|Geh so nah ran, dass man auf dem Foto nicht sofort erkennt, was es ist.|Very close|Get so close that people cannot tell right away what your photo shows.
-d|e|5|Wer schaut wohin?|Fotografier genau das, worauf man von hier aus schaut, wenn man mit dem Rücken davor steht.|The same view|Stand with your back to it and photograph exactly what you see from there.
+d|e|5|Wer schaut wohin?|Stell dich mit dem Rücken davor und fotografier, was du siehst.|The same view|Stand with your back to it and photograph what you see.
 d|e|10|Die Inschrift|Such eine Jahreszahl, einen Namen oder ein Zeichen und fotografier es.|The inscription|Find a year, a name or a symbol and photograph it.
 d|e|5|Zu klein|Fotografier es von so weit weg, dass es kleiner wirkt als dein Daumen.|Too small|Photograph it from so far away that it looks smaller than your thumb.
 d|e|10|Neuer Titel|Denk dir einen neuen Namen dafür aus, schreib ihn auf einen Zettel und fotografier beides zusammen.|New title|Make up a new name for it, write it on a piece of paper and photograph both together.
 d|e|5|Mit Himmel|Geh in die Hocke und fotografier so, dass hinter der Spitze nur Himmel ist.|Against the sky|Crouch down and take a photo with nothing but sky behind the top.
 d|e|10|Der beste Hintergrund|Geh so lange herum, bis der Hintergrund passt, und mach erst dann dein Foto.|The best background|Keep walking around it until the background is right, and only then take your photo.
 d|s|10|Was denkt es?|Frag jemanden, was hier in einer Sprechblase stehen müsste. Fotografier es so, dass Platz für die Blase bleibt.|Speech bubble|Ask someone what the speech bubble should say here. Take the photo so that there is room for it.
-d|s|10|Kennst du das?|Schick jemandem ein Foto davon und frag, ob die Person weiß, was es ist. Nimm für die Quest den schwierigsten Ausschnitt.|Do you know this?|Send someone a photo of it and ask if they know what it is. For the quest, use the most difficult close-up.
+d|s|10|Kennst du das?|Schick jemandem ein Foto davon und frag, ob die Person weiß, was es ist.|Do you know this?|Send someone a photo of it and ask if they know what it is.
 d|s|10|Treffen um drei|Verabrede dich hier mit jemandem und fotografier, von welcher Seite die Person gekommen ist.|Meet you here|Meet someone here and photograph the direction they came from.
 k|e|15|Drei Mal abbiegen|Bieg im Viertel dreimal ab, ohne nachzudenken, und fotografier, wo du gelandet bist.|Three turns|Turn three times in this neighbourhood without thinking and photograph where you end up.
 k|e|10|Aufkleber|Such den besten Aufkleber an einem Laternenmast oder Schild und fotografier ihn.|Stickers|Find the best sticker on a lamp post or a sign and photograph it.

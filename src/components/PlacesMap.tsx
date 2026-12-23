@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,7 @@ import { getSignedUrls } from '@/api/storage';
 import { usePhotoMap } from '@/hooks/choices';
 import { useMyProfile } from '@/hooks/queries';
 import { formatDate } from '@/i18n/format';
+import { regionFor } from '@/lib/mapRegion';
 import { cities } from '@/lib/cities';
 import { makeStyles, useColors, useScheme } from '@/theme';
 
@@ -50,17 +51,35 @@ export function PlacesMap({ layer, interactive }: { layer: MapLayer; interactive
   const last = map.data?.places.find((p) => Math.abs(p.latitude - center.latitude) < 0.1 && Math.abs(p.longitude - center.longitude) < 0.14);
   const delta = last ? 0.04 : 0.12;
 
+  // "Friends" and "mine" show every place of that kind, however far apart. "All" is the city.
+  const view = useRef<MapView>(null);
+  const start = { latitude: last?.latitude ?? center.latitude, longitude: last?.longitude ?? center.longitude, latitudeDelta: delta, longitudeDelta: delta };
+  const wanted = (layer === 'all' ? null : regionFor(layer === 'mine' ? mine : friends)) ?? start;
+  const key = [layer, wanted.latitude, wanted.longitude, wanted.latitudeDelta, wanted.longitudeDelta].join();
+  const shown = useRef<string | null>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!ready || shown.current === key) return;
+    // New photos on the same view do not move a map someone is looking around on.
+    const moved = shown.current?.split(',')[0] === layer && interactive;
+    shown.current = key;
+    if (!moved) view.current?.animateToRegion(wanted, 450);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, key]);
+
   if (map.isPending) return null; // so the map can start at the right place
   return (
     <MapView
+      ref={view}
       key={cityId + (interactive ? '-full' : '-preview')}
+      onMapReady={() => setReady(true)}
       style={StyleSheet.absoluteFill}
       pointerEvents={interactive ? 'auto' : 'none'}
       scrollEnabled={interactive}
       zoomEnabled={interactive}
       rotateEnabled={interactive}
       pitchEnabled={interactive}
-      initialRegion={{ latitude: last?.latitude ?? center.latitude, longitude: last?.longitude ?? center.longitude, latitudeDelta: delta, longitudeDelta: delta }}
+      initialRegion={start}
       showsPointsOfInterests={false}
       toolbarEnabled={false}
       userInterfaceStyle={scheme}

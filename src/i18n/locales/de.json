@@ -73,8 +73,8 @@
   },
   "verify": {
     "title": "Code eingeben",
-    "subtitleEmail": "Der Code ist unterwegs an {{target}}.",
-    "subtitlePhone": "Der Code kommt per SMS an {{target}}.",
+    "subtitleEmail": "Wir haben den Code an {{target}} geschickt.",
+    "subtitlePhone": "Wir haben den Code per SMS an {{target}} geschickt.",
     "codeLabel": "Code",
     "submit": "Bestätigen",
     "wrongCode": "Der Code ist falsch oder abgelaufen.",
@@ -89,7 +89,7 @@
     },
     "reminders": {
       "title": "Willst du eine Erinnerung?",
-      "subtitle": "Einmal am Tag, solange du noch keine Quest gemacht hast. Mehr schickt die App nicht.",
+      "subtitle": "Einmal am Tag, solange du noch keine Quest gemacht hast.",
       "allow": "Ja, erinner mich",
       "notNow": "Nicht jetzt"
     },
@@ -100,12 +100,12 @@
     },
     "time": {
       "title": "Wie viel Social Media pro Quest?",
-      "subtitle": "So lange sind deine gesperrten Apps offen, wenn du draußen warst."
+      "subtitle": "So lange sind deine gesperrten Apps offen, wenn du draußen warst. Fünf Minuten vor Schluss sagen wir dir Bescheid."
     },
     "lock": {
       "title": "Erst raus, dann Insta",
       "subtitle": "Obliko kann Instagram, TikTok und andere Apps sperren, bis du draußen warst.",
-      "closed": "Du suchst aus, welche Apps zu sind.",
+      "closed": "Du suchst aus, welche Apps zu sein sollen.",
       "out": "Du gehst raus und machst eine Quest.",
       "yes": "Ja, sperr sie",
       "no": "Nein, ohne Sperre",
@@ -183,7 +183,7 @@
     "friendsSheet": "Heute schon draußen",
     "friendsSheetEmpty": "Heute war noch keiner draußen.",
     "suggestionsTitle": "Kennst du die?",
-    "suggestionsEmpty": "Wenn ihr gemeinsame Freunde habt, tauchen Leute hier auf.",
+    "suggestionsEmpty": "Sobald ihr gemeinsame Freunde habt, siehst du Leute hier.",
     "addFriend": "Hinzufügen",
     "requested": "Angefragt",
     "findFriends": "Freunde suchen",
@@ -316,7 +316,9 @@
     "open": "Karte öffnen",
     "openHint": "Öffnet die Karte im Vollbild zum Verschieben und Zoomen.",
     "approx": "ungefährer Ort",
-    "empty": "Mach eine Quest, dann klebt hier dein Foto."
+    "empty": "Mach eine Quest, dann klebt hier dein Foto.",
+    "friendsCount_one": "Orte von {{count}} Freund",
+    "friendsCount_other": "Orte von {{count}} Freunden"
   },
   "profile": {
     "title": "Profil",
@@ -326,7 +328,7 @@
     "todayOpen": "Heute fehlt noch",
     "photosTitle": "Alle deine Fotos",
     "photosNote": "Hier siehst nur du sie. Im Feed sind sie {{hours}} Stunden lang für die Leute da, mit denen du sie teilst.",
-    "photosEmpty": "Hier sammeln sich deine Quest-Fotos.",
+    "photosEmpty": "Deine Quest-Fotos kommen hierher.",
     "dayA11yOpen": "{{day}}: keine Quest"
   },
   "settings": {
@@ -348,7 +350,7 @@
     },
     "notifications": "Benachrichtigungen",
     "reminders": "Tägliche Erinnerung",
-    "remindersText": "Einmal am Tag, solange du noch keine Quest gemacht hast. Mehr schickt die App nicht.",
+    "remindersText": "Einmal am Tag, solange du noch keine Quest gemacht hast. Sonst sagt dir die App nur Bescheid, kurz bevor deine Apps zugehen.",
     "remindersDenied": "Du hast Mitteilungen in den Handy-Einstellungen ausgeschaltet.",
     "helpAndLegal": "Hilfe und Rechtliches",
     "terms": "AGB",
@@ -390,10 +392,10 @@
     "TERMS_NOT_ACCEPTED": "Du musst zuerst den AGB und der Datenschutzerklärung zustimmen.",
     "INVALID_BIRTHDATE": "Das Geburtsdatum stimmt so nicht.",
     "NO_QUESTS_AVAILABLE": "In deiner Stadt gibt es gerade keine Quests.",
-    "QUEST_NOT_ASSIGNED": "Die Quest ist nicht mehr aktuell.",
+    "QUEST_NOT_ASSIGNED": "Diese Quest war für einen anderen Tag. Schau bei „Heute“ nach den neuen.",
     "ALREADY_COMPLETED": "Diese Quest hast du heute schon gemacht.",
     "INVALID_PHOTO_PATH": "Das Foto wurde nicht gespeichert. Versuch es nochmal.",
-    "PHOTO_NOT_UPLOADED": "Das Foto ist nicht hochgeladen. Versuch es nochmal.",
+    "PHOTO_NOT_UPLOADED": "Das Foto ist nicht angekommen. Versuch es nochmal.",
     "LOCATION_REQUIRED": "Für diese Quest musst du den Standort erlauben.",
     "OUT_OF_RANGE": "Du bist noch nicht dort.",
     "MOCK_LOCATION": "Dein Standort kommt von einer Fake-GPS-App. Schalte sie aus.",
@@ -420,7 +422,7 @@
     "TITLE_REQUIRED": "Der Titel fehlt noch.",
     "INVALID_SLUG": "Der Kurzname darf nur a–z, 0–9 und Bindestriche enthalten (3–60 Zeichen).",
     "INVALID_TIER": "Unbekannte Schwierigkeit.",
-    "INVALID_VALUE": "Ein Wert ist ungültig.",
+    "INVALID_VALUE": "Da stimmt eine Angabe nicht.",
     "INVALID_ROLE": "Unbekannte Rolle.",
     "INVALID_AMOUNT": "Ungültige Zahl.",
     "INVALID_SLOT": "Ungültiger Platz.",
@@ -495,11 +497,11 @@
     "bellUnread_one": "Benachrichtigungen, {{count}} neu",
     "bellUnread_other": "Benachrichtigungen, {{count}} neu",
     "emptyTitle": "Noch nichts da",
-    "emptyText": "Wenn jemand reagiert oder kommentiert, steht es hier.",
+    "emptyText": "Herzen, Kommentare und Anfragen siehst du hier.",
     "types": {
       "friend_request": "{{name}} will mit dir befreundet sein",
       "friend_accepted": "{{name}} hat deine Anfrage angenommen",
-      "flame": "{{name}} hat auf deine Quest reagiert",
+      "flame": "{{name}} hat dir ein Herz gegeben",
       "comment": "{{name}} hat deine Quest kommentiert",
       "nudge": "{{name}} wartet auf deine Quest",
       "tagged": "{{name}} hat dich bei einer Quest markiert",
@@ -509,7 +511,7 @@
   },
   "gate": {
     "updateTitle": "Es gibt eine neue Version",
-    "updateText": "Mit dieser hier geht es nicht mehr weiter.",
+    "updateText": "Deine Version funktioniert nicht mehr. Hol dir die neue im Store.",
     "updateButton": "Aktualisieren",
     "maintenanceTitle": "Gerade geht nichts",
     "maintenanceText": "Wir arbeiten an der App. Schau in ein paar Minuten nochmal rein.",
@@ -899,12 +901,12 @@
     "choose": "Stadt wählen",
     "search": "Ort suchen",
     "placeholder": "Wien, Graz, München …",
-    "noMatch": "Kein Treffer. Versuch einen Nachbarort.",
+    "noMatch": "Den Ort haben wir nicht. Such einen größeren in der Nähe.",
     "campus": "Events & Quests",
     "attribution": "Ortsdaten bearbeitet · GeoNames · CC BY 4.0"
   },
   "calendar": {
-    "linkUnavailable": "Link nicht verfügbar",
+    "linkUnavailable": "Der Link geht nicht",
     "filter": {
       "all": "Alle",
       "campus": "Uni & Clubs",
@@ -933,8 +935,8 @@
     "photoText": "Mach ein Foto vom Event und danach ein Selfie."
   },
   "crash": {
-    "title": "Hier ist was kaputt",
-    "text": "Lad neu. Wenn es nochmal passiert, mach die App zu und wieder auf.",
+    "title": "Da ist etwas schiefgegangen",
+    "text": "Lad die Seite neu. Wenn es nochmal passiert, mach die App zu und wieder auf.",
     "reload": "Neu laden"
   },
   "rules": {
@@ -966,7 +968,20 @@
     "interestsText": "Danach suchen wir eine deiner Quests und die Events aus.",
     "nearby": "Quests mit Freunden",
     "nearbyText": "Ist ein Freund in der Nähe, kommt manchmal eine Quest für euch beide. Ihr müsst es beide einschalten. Dafür schickt die App ungefähr mit, wo du bist (auf 1 km genau), und löscht es nach 3 Stunden. Deine Freunde sehen den Ort nicht.",
-    "notSaved": "Deine Regeln wurden nicht gespeichert. Du findest sie in deinem Profil."
+    "notSaved": "Deine Regeln wurden nicht gespeichert. Stell sie im Profil nochmal ein.",
+    "saved": "Gespeichert.",
+    "savedMinutes_one": "Du hast ab jetzt {{count}} Minute pro Quest.",
+    "savedMinutes_other": "Du hast ab jetzt {{count}} Minuten pro Quest.",
+    "savedMore_one": "Die {{count}} Minute gilt ab morgen.",
+    "savedMore_other": "Die {{count}} Minuten gelten ab morgen.",
+    "savedZero": "Deine Apps bleiben ab jetzt zu.",
+    "savedHours": "Die neuen Sperrzeiten gelten ab morgen.",
+    "savedQuests": "Deine Quests ändern sich ab morgen.",
+    "timeTomorrow_zero": "Das gilt ab morgen. Heute bleiben deine Apps zu.",
+    "timeTomorrow_one": "Das gilt ab morgen. Heute hast du noch {{count}} Minute pro Quest.",
+    "timeTomorrow_other": "Das gilt ab morgen. Heute hast du noch {{count}} Minuten pro Quest.",
+    "leaveTitle": "Willst du die Änderungen speichern?",
+    "leaveDrop": "Nicht speichern"
   },
   "interests": {
     "music": "Musik",
@@ -1061,7 +1076,7 @@
   },
   "lock": {
     "title": "Apps sperren",
-    "none": "Auf diesem Handy geht die Sperre noch nicht. Es ist also nichts gesperrt.",
+    "none": "Auf diesem Handy geht die Sperre noch nicht, deine Apps bleiben also offen.",
     "off": "Such dir Apps aus, die zu bleiben, bis du eine Quest gemacht hast.",
     "closed": "Deine Apps sind zu, bis du eine Quest machst.",
     "closedZero": "Deine Apps sind zu.",
@@ -1102,7 +1117,44 @@
     "shieldClose": "Okay",
     "shieldQuests": "Quests ansehen",
     "noticeTitle": "Deine Quests für heute",
-    "noticeText": "Tipp hier und such dir eine aus."
+    "noticeText": "Tipp hier und such dir eine aus.",
+    "soonTitle": "Noch {{count}} Minuten",
+    "soonText": "Dann gehen deine Apps wieder zu.",
+    "clock": "{{time}} Uhr",
+    "tomorrow": "morgen",
+    "dayAt": "{{day}} um {{time}}",
+    "hours": {
+      "title": "Feste Sperrzeiten",
+      "text": "In dieser Zeit bleiben deine Apps zu, auch wenn du noch Minuten übrig hast.",
+      "from": "Von",
+      "to": "Bis",
+      "night": "Die Sperre geht dann bis {{time}} Uhr am nächsten Tag.",
+      "now": "Deine Apps sind bis {{time}} zu, weil gerade Sperrzeit ist.",
+      "quest": "Gerade ist Sperrzeit. Ab {{time}} kannst du die Minuten nutzen, bis Mitternacht.",
+      "askTitle": "Wann sollen deine Apps immer zu sein?",
+      "askText": "Zum Beispiel nachts oder während der Uni. Dann bleiben sie zu, auch wenn du noch Minuten übrig hast.",
+      "none": "Ich will keine Sperrzeiten",
+      "questLate": "Gerade ist Sperrzeit, deine Apps bleiben bis {{time}} zu."
+    },
+    "complete": {
+      "title": "Komplett sperren",
+      "row": "Deine Apps bleiben ein paar Tage zu, auch nach einer Quest.",
+      "text": "Deine Apps bleiben so lange zu, auch wenn du eine Quest machst. Früher aufmachen kannst du sie nur, wenn du wieder den Satz abtippst.",
+      "for": {
+        "tomorrow": "Bis morgen",
+        "days": "3 Tage",
+        "week": "Eine Woche",
+        "date": "Bis zu einem bestimmten Tag"
+      },
+      "after": "Ab {{day}} öffnet eine Quest deine Apps wieder.",
+      "confirm": "Jetzt komplett sperren",
+      "on": "Deine Apps sind bis {{time}} komplett gesperrt.",
+      "quest": "Deine Apps bleiben trotzdem bis {{time}} zu, so wie du es eingestellt hast.",
+      "stop": "Tipp hier, wenn du sie früher aufmachen willst.",
+      "endTitle": "Komplette Sperre beenden",
+      "endText": "Schreib diesen Satz ab. Danach öffnet eine Quest deine Apps wieder.",
+      "end": "Sperre beenden"
+    }
   },
   "camera": {
     "wide": "0,5×",
@@ -1208,5 +1260,21 @@
       "textLock": "Leg fest, wo du wohnst und welche Apps zu sein sollen. Danach kannst du deine erste Quest machen.",
       "go": "Einrichten"
     }
+  },
+  "review": {
+    "title": "Deine Woche in Fotos",
+    "row": "Zum Ansehen und Teilen",
+    "hint": "Schau dir deine Woche in Fotos an.",
+    "hintLast": "Schau dir deine letzte Woche in Fotos an.",
+    "cardTitle": "Meine Woche in {{city}}",
+    "range": "{{from}} bis {{to}}",
+    "quests_one": "{{count}} Quest",
+    "quests_other": "{{count}} Quests",
+    "days_one": "An {{count}} Tag unterwegs",
+    "days_other": "An {{count}} Tagen unterwegs",
+    "empty": "Diese Woche hast du noch keine Fotos",
+    "emptyText": "Mach eine Quest, dann ist sie hier dabei.",
+    "message_one": "Ich hab diese Woche {{count}} Quest mit Obliko gemacht.",
+    "message_other": "Ich hab diese Woche {{count}} Quests mit Obliko gemacht."
   }
 }

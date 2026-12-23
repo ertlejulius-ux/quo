@@ -14,7 +14,7 @@ export function LockEscape({ onDark = false }: { onDark?: boolean }) {
   const { t } = useTranslation();
   const { status } = useLock();
   const [open, setOpen] = useState(false);
-  if (status !== 'closed') return null;
+  if (status !== 'closed' && status !== 'shut') return null;
   return (
     <>
       <Button title={t('lock.escape')} variant={onDark ? 'ghostLight' : 'ghost'} onPress={() => setOpen(true)} />

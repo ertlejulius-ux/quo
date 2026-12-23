@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
 import { Guide, useGuiding } from '@/components/Guide';
+import { Questions } from '@/components/Questions';
 import { useEventsTab } from '@/hooks/useEventsTab';
 import { useTravelCity } from '@/hooks/useTravelCity';
 import { swipeEnded, swipeStarted } from '@/lib/swipeGuard';
@@ -253,6 +254,7 @@ export default function TabsLayout() {
         <TabNavigator showEvents={showEvents} />
       </View>
       <Guide />
+      <Questions />
     </View>
   );
 }

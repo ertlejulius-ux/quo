@@ -128,6 +128,8 @@ function RootNavigator() {
           <Stack.Screen name="user/[id]" />
           <Stack.Screen name="profile" />
           <Stack.Screen name="rules" />
+          <Stack.Screen name="ask" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+          <Stack.Screen name="review" options={{ presentation: 'modal' }} />
           <Stack.Screen name="home" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="setup" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="groups/index" />

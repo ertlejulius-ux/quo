@@ -15,6 +15,7 @@ export type ChoiceCard = { kind: CardKind; done: boolean; quest: ChoiceQuest };
 
 export type Rules = {
   minutes: number; // how long one quest unlocks, 0 to 120
+  minutes_next?: number | null; // more minutes, from tomorrow
   weekly_goal: number; // 2 to 7
   interests: Interest[];
   openness: Openness;
@@ -128,6 +129,14 @@ export const completeEvent = (event: { title: string; startsAt: string; endsAt: 
     p_starts_at: event.startsAt,
     p_ends_at: event.endsAt,
   });
+
+// ---------- The week in photos ----------
+
+export type WeekPhoto = { id: string; day: string; back: string; title: string };
+export type WeekReview = { week: string; quests: number; days: number; places: number; photos: WeekPhoto[] };
+
+// `week`: any day of it. Null is this week.
+export const fetchWeekReview = (week: string | null, lang: string) => call<WeekReview>('get_week_review', { p_week: week, p_lang: lang });
 
 // ---------- Photos on the city map ----------
 

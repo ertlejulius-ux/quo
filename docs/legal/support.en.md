@@ -19,6 +19,14 @@ On "Today", tap the circle at the top and then "I'm staying home today". You the
 ### How do I open my locked apps without a quest?
 Go to "Your rules" and turn off "Lock apps". You need to copy out a sentence for this. Then you can open the apps until midnight or turn the lock off completely. If you cannot get into the app, you can remove its access under "Screen Time" in the iPhone settings.
 
+### Can I lock my apps for longer?
+
+Yes, under "Your rules". With "Lock completely" they stay closed for as long as you want, even after a quest. With "Fixed locked hours" they are closed every night, for example. You can end both earlier by copying out the sentence.
+
+### Why don't I have more minutes today?
+
+If you raise the time per quest, it counts from tomorrow. Fewer minutes count right away.
+
 ### Can you see which apps I lock?
 No. Only your iPhone knows that.
 

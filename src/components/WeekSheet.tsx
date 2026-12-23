@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Coffee, SlidersHorizontal, House } from 'lucide-react-native';
+import { Check, ChevronRight, Coffee, Images, SlidersHorizontal, House } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -20,10 +20,11 @@ type Props = {
   onFreeDay: () => void;
   onSick: () => void;
   onRules: () => void;
+  onReview: () => void;
 };
 
 // The week in full, and what to do on a day without a quest.
-export function WeekSheet({ visible, data, busy, onClose, onFreeDay, onSick, onRules }: Props) {
+export function WeekSheet({ visible, data, busy, onClose, onFreeDay, onSick, onRules, onReview }: Props) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -40,6 +41,7 @@ export function WeekSheet({ visible, data, busy, onClose, onFreeDay, onSick, onR
           {days.map((day) => <Day key={day.date} day={day} today={data.date} />)}
         </View>
         <View>
+          {done > 0 ? <Row icon={<Images size={20} color={colors.text} />} title={t('review.title')} text={t('review.row')} onPress={onReview} /> : null}
           <Row icon={<Coffee size={20} color={colors.text} />} title={t('ring.free')}
             text={data.free_day ? t('ring.freeOn') : t('ring.freeLeft', { count: data.free_left })}
             disabled={busy || data.free_day || data.free_left === 0 || data.done > 0} onPress={onFreeDay} />

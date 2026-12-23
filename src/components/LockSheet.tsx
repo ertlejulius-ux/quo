@@ -11,20 +11,23 @@ import { TextField } from './TextField';
 
 const plain = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-type Mode = 'open' | 'remove'; // open the apps, or save a list with fewer apps
-type Props = { mode: Mode; onClose: () => void; onToday?: () => void; onOff?: () => void; onRemove?: () => void };
+type Mode = 'open' | 'remove' | 'complete'; // open the apps, save a list with fewer apps, or end "closed completely"
+type Props = { mode: Mode; onClose: () => void; onToday?: () => void; onOff?: () => void; onRemove?: () => void; onEnd?: () => void };
+
+const titles = { open: 'lock.offTitle', remove: 'lock.removeTitle', complete: 'lock.complete.endTitle' } as const;
+const texts = { open: 'lock.offText', remove: 'lock.removeText', complete: 'lock.complete.endText' } as const;
 
 // Opening the lock takes a sentence, typed by hand. Pasting does not work.
 export function LockSheet({ visible, ...props }: Props & { visible: boolean }) {
   const { t } = useTranslation();
   return (
-    <Sheet visible={visible} title={t(props.mode === 'open' ? 'lock.offTitle' : 'lock.removeTitle')} onClose={props.onClose}>
+    <Sheet visible={visible} title={t(titles[props.mode])} onClose={props.onClose}>
       {visible ? <Typing {...props} /> : null}
     </Sheet>
   );
 }
 
-function Typing({ mode, onClose, onToday, onOff, onRemove }: Props) {
+function Typing({ mode, onClose, onToday, onOff, onRemove, onEnd }: Props) {
   const styles = useStyles();
   const { t } = useTranslation();
   const [text, setText] = useState('');
@@ -33,7 +36,7 @@ function Typing({ mode, onClose, onToday, onOff, onRemove }: Props) {
   return (
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <AppText variant="body">{t(mode === 'open' ? 'lock.offText' : 'lock.removeText')}</AppText>
+        <AppText variant="body">{t(texts[mode])}</AppText>
         <AppText variant="heading" selectable={false}>{sentence}</AppText>
         <TextField
           label={t('lock.field')}
@@ -53,7 +56,8 @@ function Typing({ mode, onClose, onToday, onOff, onRemove }: Props) {
         {onToday ? <Button title={t('lock.today')} disabled={!right} onPress={onToday} /> : null}
         {onOff ? <Button title={t('lock.offConfirm')} variant="danger" disabled={!right} onPress={onOff} /> : null}
         {onRemove ? <Button title={t('lock.removeConfirm')} variant="danger" disabled={!right} onPress={onRemove} /> : null}
-        <Button title={t(mode === 'open' ? 'lock.keep' : 'lock.removeKeep')} variant="ghost" onPress={onClose} />
+        {onEnd ? <Button title={t('lock.complete.end')} disabled={!right} onPress={onEnd} /> : null}
+        <Button title={t(mode !== 'remove' ? 'lock.keep' : 'lock.removeKeep')} variant="ghost" onPress={onClose} />
       </View>
     </KeyboardAvoidingView>
   );

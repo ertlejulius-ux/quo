@@ -19,6 +19,14 @@ Tipp auf „Heute“ oben auf den Kreis und dann auf „Ich bleib heute daheim�
 ### Wie öffne ich meine gesperrten Apps ohne Quest?
 Geh auf „Deine Regeln“ und schalte „Apps sperren“ aus. Du musst dafür einen Satz abschreiben. Danach kannst du die Apps bis Mitternacht öffnen oder die Sperre ganz ausschalten. Kommst du nicht in die App, kannst du ihr in den iPhone-Einstellungen unter „Bildschirmzeit“ den Zugriff entziehen.
 
+### Kann ich meine Apps auch länger sperren?
+
+Ja, unter „Deine Regeln“. Mit „Komplett sperren“ bleiben sie so lange zu, wie du willst, auch nach einer Quest. Mit „Feste Sperrzeiten“ sind sie zum Beispiel jede Nacht zu. Beides kannst du früher beenden, wenn du den Satz abschreibst.
+
+### Warum habe ich heute nicht mehr Minuten?
+
+Wenn du die Zeit pro Quest erhöhst, gilt das ab morgen. Weniger Minuten gelten sofort.
+
 ### Seht ihr, welche Apps ich sperre?
 Nein. Das weiß nur dein iPhone.
 

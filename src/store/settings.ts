@@ -17,6 +17,9 @@ export type HomeMeters = (typeof homeDistances)[number];
 
 export const guideDone = 99;
 
+// `interests`: how often someone was asked without choosing any. Twice is enough.
+export type Asked = { hours?: boolean; interests?: number };
+
 type SettingsState = {
   haptics: HapticMode;
   setHaptics: (haptics: HapticMode) => void;
@@ -27,6 +30,7 @@ type SettingsState = {
   stamps: number; // finished quests on this phone: the stamp gets shorter after the first few
   remindersAsked: boolean; // offered once, after the first quest
   guide: Record<string, number>; // by account: the step of the explanation someone is at
+  asked: Record<string, Asked>; // by account: questions that came up later
   homes: Record<string, HomePosition>; // by account. Never leaves the phone.
   oldHomes: Record<string, HomePosition & { until: number }>; // also counts until midnight after moving
   homeMeters: HomeMeters; // how far away a quest outside has to be
@@ -41,6 +45,7 @@ type SettingsState = {
   setRemindersAsked: () => void;
   setGuide: (userId: string, step: number) => void;
   setReminderHour: (hour: number) => void;
+  setAsked: (userId: string, next: Asked) => void;
   forgetUser: (userId: string) => void;
 };
 
@@ -57,6 +62,7 @@ export const useSettingsStore = create<SettingsState>()(
       stamps: 0,
       remindersAsked: false,
       guide: {},
+      asked: {},
       homes: {},
       oldHomes: {},
       homeMeters: 300,
@@ -85,14 +91,15 @@ export const useSettingsStore = create<SettingsState>()(
       setRemindersAsked: () => set({ remindersAsked: true }),
       setGuide: (userId, step) => set(({ guide }) => ({ guide: { ...guide, [userId]: step } })),
       setReminderHour: (reminderHour) => set({ reminderHour }),
+      setAsked: (userId, next) => set(({ asked }) => ({ asked: { ...asked, [userId]: { ...asked[userId], ...next } } })),
       // The account is gone: so is everything this phone knew about it.
-      forgetUser: (userId) => set(({ homes: { [userId]: _h, ...homes }, oldHomes: { [userId]: _o, ...oldHomes }, guide: { [userId]: _g, ...guide } }) => (
-        { homes, oldHomes, guide, shareWithFriends: true, shareWithGroups: [] })),
+      forgetUser: (userId) => set(({ homes: { [userId]: _h, ...homes }, oldHomes: { [userId]: _o, ...oldHomes }, guide: { [userId]: _g, ...guide }, asked: { [userId]: _a, ...asked } }) => (
+        { homes, oldHomes, guide, asked, shareWithFriends: true, shareWithGroups: [] })),
     }),
     {
       name: 'quo-settings',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked, guide: s.guide, reminderHour: s.reminderHour, stamps: s.stamps, homes: s.homes, oldHomes: s.oldHomes, homeMeters: s.homeMeters, shareWithFriends: s.shareWithFriends, shareWithGroups: s.shareWithGroups }),
+      partialize: (s) => ({ haptics: s.haptics, language: s.language, themeMode: s.themeMode, remindersEnabled: s.remindersEnabled, remindersAsked: s.remindersAsked, guide: s.guide, asked: s.asked, reminderHour: s.reminderHour, stamps: s.stamps, homes: s.homes, oldHomes: s.oldHomes, homeMeters: s.homeMeters, shareWithFriends: s.shareWithFriends, shareWithGroups: s.shareWithGroups }),
       onRehydrateStorage: () => (state) => {
         if (state) {
           applyLanguage(state.language);

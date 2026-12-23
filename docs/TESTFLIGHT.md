@@ -51,7 +51,12 @@ Sperre (geht nur in der echten App, nicht in Expo Go):
 12. Event mit Foto: Zeit kommt erst nach dem Ende.
 13. Erklärung: Der Pfeil muss bei Feed, Karte und Events genau auf das Symbol in Apples Leiste zeigen.
 14. Quest im Flugmodus fertig machen: Apps gehen sofort auf. Obliko schließen, Flugmodus aus, Obliko öffnen: Die Fotos kommen an.
-15. Zuhause auf der Karte verschieben und speichern. Zu nah dran: Die Quest zählt nicht.
+15. Fünf Minuten vor Schluss kommt eine Mitteilung, auch wenn Obliko geschlossen ist.
+16. Zeit offen haben, dann die Zeit pro Quest auf 0 stellen und speichern: Die Apps gehen sofort zu.
+17. „Komplett sperren“ bis morgen, Quest machen: Die Apps bleiben zu. Mit dem Satz beenden: Die Zeit von der Quest gilt.
+18. Feste Sperrzeit in einer Viertelstunde anfangen lassen, vorher Zeit holen: Die Apps gehen zu, danach mit den übrigen Minuten wieder auf.
+19. Karte, „Freunde“: Alle Orte sind zu sehen. Herauszoomen geht bis ganz Europa.
+20. Zuhause auf der Karte verschieben und speichern. Zu nah dran: Die Quest zählt nicht.
 
 Rest: Anmelden mit Apple, Google und E-Mail-Code, unter 18 wird blockiert, Kamera mit Zoom und Blitz, Quest daheim wird
 abgelehnt, Feed mit Freunden und Gruppen, Melden und Blockieren, Beitrag nach 24 Stunden weg, Konto löschen.

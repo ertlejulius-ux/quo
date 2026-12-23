@@ -45,8 +45,23 @@ Zielgruppe: 18 bis 25, neu in der Stadt, Start in Wien und Graz. Mindestalter 18
 - **Zeit:** iOS meldet in Schritten, wie lange die gesperrten Apps benutzt wurden. Meldet es viel zu früh (Fehler in
   iOS 26), fängt die Zählung einmal neu an. Beim zweiten Mal läuft die Zeit nach der Uhr weiter.
 - **Ausschalten:** Satz abschreiben, dann bis Mitternacht offen oder ganz aus. Auch weniger Apps brauchen den Satz, mehr Apps nicht.
+- **Komplett sperren:** bis morgen, 3 Tage, eine Woche oder bis zu einem Tag. Eine Quest öffnet dann nichts. Früher beenden mit dem Satz.
+- **Feste Sperrzeiten:** ein Zeitraum mit Wochentagen. Minuten, die übrig sind, gelten danach weiter, höchstens bis Mitternacht.
+  Strenger gilt sofort, lockerer ab morgen. Beides steht nur auf dem Handy (`src/lib/lock/block.ts`).
+- **Zeit ändern:** weniger gilt sofort, auch für Zeit von heute. Mehr gilt ab morgen (`minutes_next`).
+- **Fünf Minuten vor Schluss** kommt eine Mitteilung, auch wenn Obliko zu ist.
 - **Wenn die App nicht geht** (kein Internet, Wartung, Update nötig), kann man die Apps dort mit dem Satz öffnen. Abmelden macht alles auf.
 - Welche Apps gesperrt sind, weiß nur das iPhone. Auf dem Server steht nur `lock_wanted`.
+
+## Deine Regeln und Nachfragen
+
+Auf „Deine Regeln“ gilt eine Änderung erst mit „Speichern“. Der Schalter für die Sperre selbst wirkt sofort. Wer nie nach Sperrzeiten oder Interessen
+gefragt wurde, bekommt die Fragen einmal beim nächsten Öffnen (`src/lib/questions.ts`), Interessen noch einmal im Events-Tab.
+
+## Rückblick
+
+Sonntag und Montag steht auf Heute ein Hinweis auf die Woche in Fotos, sonst findet man sie unter dem Wochenring (`src/app/review.tsx`).
+Das Bild zeigt nur Fotos vom Ort, keine Selfies, keine Karte und keine Namen.
 
 ## Gruppen
 

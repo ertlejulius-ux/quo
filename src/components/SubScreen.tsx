@@ -11,7 +11,7 @@ import { IconButton } from './IconButton';
 import { goBack } from '@/lib/nav';
 
 // Layout for screens you open from somewhere (settings etc.): back arrow + title.
-export function SubScreen({ title, right, children }: { title: string; right?: ReactNode; children: ReactNode }) {
+export function SubScreen({ title, right, footer, children }: { title: string; right?: ReactNode; footer?: ReactNode; children: ReactNode }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -31,6 +31,7 @@ export function SubScreen({ title, right, children }: { title: string; right?: R
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
+      {footer ? <View style={styles.footer}>{footer}</View> : null}
     </SafeAreaView>
   );
 }
@@ -45,6 +46,7 @@ const useStyles = makeStyles((colors) => ({
     paddingVertical: spacing.sm,
   },
   title: { flex: 1 },
+  footer: { paddingHorizontal: layout.screenPadding, paddingVertical: spacing.md, borderTopWidth: 1, borderTopColor: colors.line, gap: spacing.sm },
   content: {
     flexGrow: 1,
     paddingHorizontal: layout.screenPadding,

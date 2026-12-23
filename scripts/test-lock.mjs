@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { earliest, emptyLock, minutesLeft, nextMidnight, plan, steps, watchEnd } from '../src/lib/lock/plan.ts';
+import { changeTimes, closedFor, closedUntil, nextChange, noBlock, softer, spans } from '../src/lib/lock/block.ts';
+import { earliest, emptyLock, minutesLeft, nextMidnight, plan, steps, warnAt, watchEnd } from '../src/lib/lock/plan.ts';
 
 const MIN = 60_000;
 const T = Date.parse('2027-01-20T14:00:00Z');
@@ -158,4 +159,141 @@ test('a watch is never shorter than 15 minutes, midnight is the next one', () =>
   const m = nextMidnight(T);
   assert.ok(m > T && m - T <= 24 * 60 * MIN);
   assert.equal(new Date(m).getHours(), 0);
+});
+
+// ---------- Closed hours ----------
+
+const at = (day, hour, minute = 0) => new Date(2027, 0, day, hour, minute).getTime(); // 18 January 2027 is a Monday
+const NIGHT = { from: 22 * 60, to: 8 * 60, days: [7, 1, 2, 3, 4] };
+const UNI = { from: 8 * 60, to: 16 * 60, days: [1, 2, 3, 4, 5] };
+const only = (times) => ({ ...noBlock, times });
+const look = (block, state, credits, fired, now) => plan(state, credits, fired, now, false, spans(block, now, now + 4 * 86400_000));
+const today = (id, minutes, from) => credit(id, minutes, from, at(21, 0)); // Wednesday the 20th
+
+test('fixed hours: over midnight, only on the chosen days', () => {
+  const b = only(NIGHT);
+  assert.equal(closedUntil(b, at(20, 21, 59)), null);
+  assert.equal(closedUntil(b, at(20, 22)), at(21, 8));
+  assert.equal(closedUntil(b, at(21, 7, 59)), at(21, 8));
+  assert.equal(closedUntil(b, at(21, 8)), null);
+  assert.equal(closedUntil(b, at(22, 23)), null); // Friday evening
+  assert.equal(closedUntil(b, at(24, 23)), at(25, 8)); // Sunday evening
+  assert.equal(nextChange(b, at(22, 23)), at(24, 22));
+  assert.equal(nextChange(noBlock, at(22, 23)), null);
+});
+
+test('closed completely goes on into the fixed hours', () => {
+  assert.equal(closedUntil({ ...only({ ...NIGHT, from: 0 }), until: at(21, 0) }, at(20, 12)), at(21, 8));
+  assert.equal(closedFor(at(20, 23, 50), 1), at(21, 0));
+});
+
+test('softer hours count from tomorrow, stricter ones at once', () => {
+  assert.equal(softer(NIGHT, { ...NIGHT, from: 21 * 60 }), false);
+  assert.equal(softer(NIGHT, { ...NIGHT, to: 7 * 60 }), true);
+  assert.equal(softer(NIGHT, null), true);
+  assert.equal(softer(null, NIGHT), false);
+  const now = at(20, 12);
+  const gone = changeTimes(only(UNI), null, now);
+  assert.equal(closedUntil(gone, now), at(20, 16));
+  assert.equal(closedUntil(gone, at(21, 12)), null);
+  const more = changeTimes(only(UNI), { ...UNI, to: 18 * 60 }, now);
+  assert.deepEqual(more.old, []);
+  assert.equal(closedUntil(more, now), at(20, 18));
+  // Taken away in two steps: the first hours still count today.
+  const twice = changeTimes(changeTimes(only(UNI), { ...UNI, to: 10 * 60 }, now), null, now);
+  assert.equal(closedUntil(twice, now), at(20, 16));
+});
+
+test('time earned before the lecture: shut at 8, open again at 16', () => {
+  const c = [today('a', 45, at(20, 7))];
+  const p = look(only(UNI), emptyLock, c, [], at(20, 7));
+  assert.equal(p.open, true);
+  assert.deepEqual(p.build.map((w) => [w.from, w.to, w.reopen]), [[at(20, 8), at(20, 16), true]]);
+  const during = look(only(UNI), p.state, c, [], at(20, 12));
+  assert.deepEqual([during.open, during.start, during.stop, during.build], [false, [], [], []]);
+  const after = look(only(UNI), during.state, c, [], at(20, 16, 1));
+  assert.deepEqual([after.open, after.start, after.build], [true, [], []]);
+  assert.deepEqual(after.stop, [p.build[0].name]);
+});
+
+test('used up before the lecture: nothing opens afterwards', () => {
+  const c = [today('a', 45, at(20, 7))];
+  const p = look(only(UNI), emptyLock, c, [], at(20, 7));
+  const s = p.start[0];
+  const b = look(only(UNI), p.state, c, [hit(s, 45, at(20, 7, 50))], at(20, 7, 51));
+  assert.deepEqual([b.open, b.state.walls], [false, []]);
+  assert.deepEqual(b.stop.sort(), [s.name, p.build[0].name].sort());
+});
+
+test('a quest during the closed hours keeps its time for later', () => {
+  const c = [today('a', 45, at(20, 12))];
+  const p = look(only(UNI), emptyLock, c, [], at(20, 12));
+  assert.equal(p.open, false);
+  assert.equal(p.start.length, 1);
+  assert.deepEqual(p.build.map((w) => w.reopen), [true]);
+  assert.equal(minutesLeft(p.state, [], at(20, 12)), 45);
+});
+
+test('the night closes and does not open again: the time ends at midnight', () => {
+  const c = [today('a', 45, at(20, 18))];
+  const p = look(only(NIGHT), emptyLock, c, [], at(20, 18));
+  assert.equal(p.open, true);
+  assert.deepEqual(p.build.map((w) => [w.from, w.reopen]), [[at(20, 22), false]]);
+});
+
+test('closed completely: nothing opens, also not by a quest', () => {
+  const b = { ...noBlock, until: closedFor(at(20, 12), 1) };
+  const c = [today('a', 45, at(20, 9))];
+  const before = look(noBlock, emptyLock, c, [], at(20, 9));
+  const p = look(b, before.state, c, [], at(20, 12));
+  assert.deepEqual([p.open, p.build], [false, []]);
+  // Ended with the sentence: the rest is still there.
+  assert.equal(look(noBlock, p.state, c, [], at(20, 13)).open, true);
+});
+
+test('an event that ends during the closed hours opens after them', () => {
+  const e = credit('e', 30, at(20, 14), at(22, 0));
+  const p = look(only(UNI), emptyLock, [e], [], at(20, 10));
+  assert.deepEqual(p.build.map((w) => [w.from, w.reopen]), [[at(20, 8), true], [at(21, 8), true]]);
+  const later = look(only(UNI), p.state, [e], [], at(20, 15));
+  assert.equal(later.open, false);
+  assert.equal(later.state.session.name, p.start[0].name);
+  assert.equal(look(only(UNI), later.state, [e], [], at(20, 16, 5)).open, true);
+});
+
+test('counted by the clock: stops at the closed hours and starts again after them', () => {
+  const c = [today('a', 45, at(20, 7, 40))];
+  const clock = { ...emptyLock, session: { name: 's1', shares: [{ id: 'a', minutes: 45 }], from: at(20, 7, 40), end: at(20, 8), minutes: 45, byClock: true, tries: 2 } };
+  const p = look(only(UNI), clock, c, [], at(20, 8, 1));
+  assert.deepEqual([p.open, p.state.session, p.state.used.a], [false, null, 21]);
+  const b = look(only(UNI), p.state, c, [], at(20, 16, 1));
+  assert.equal(b.open, true);
+  assert.equal(b.start[0].minutes, 24);
+});
+
+test('the sentence opens also during closed hours', () => {
+  const p = look(only(UNI), { ...emptyLock, pause: { name: 'p', until: at(21, 0) } }, [], [], at(20, 12));
+  assert.equal(p.open, true);
+});
+
+test('fewer minutes count for the time of today, too', () => {
+  const a = run(emptyLock, [credit('a', 45), credit('e', 45, T + 120 * MIN)]);
+  const fired = [hit(a.state.session, 10, T + 30 * MIN)];
+  const less = run(a.state, [credit('a', 30), credit('e', 30, T + 120 * MIN)], fired, T + 31 * MIN);
+  assert.equal(less.open, true);
+  assert.deepEqual(less.start.map((s) => s.minutes), [20, 30]);
+  const none = run(a.state, [credit('a', 0), credit('e', 0, T + 120 * MIN)], fired, T + 31 * MIN);
+  assert.deepEqual([none.open, none.start, none.stop.length], [false, [], 2]);
+});
+
+test('five minutes before the end there is a notice', () => {
+  const s = run(emptyLock, [credit('a', 45)]).start[0];
+  assert.equal(warnAt(s), 40);
+  assert.ok(steps(s).includes(40));
+  assert.equal(warnAt(run(emptyLock, [credit('a', 5)]).start[0]), null);
+});
+
+test('state saved by an older version has no walls', () => {
+  const { walls: _w, ...old } = emptyLock;
+  assert.equal(run(old, [credit('a', 45)]).open, true);
 });

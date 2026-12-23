@@ -67,6 +67,9 @@ export async function finishVisit(userId: string, { back, front, ...visit }: New
   return entry;
 }
 
+export const capWaiting = (minutes: number) =>
+  useOutbox.setState((s) => ({ waiting: s.waiting.map((w) => (w.minutes > minutes ? { ...w, minutes } : w)) }));
+
 export function retryVisit(id: string) {
   change(id, { failed: null, tries: 0, nextAt: 0 });
   void sendWaiting();

@@ -5,7 +5,8 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { TimeCredit } from '@/api/choices';
 import * as phone from '@/lib/lock/phone';
-import { type Credit, emptyLock, type LockState, minutesLeft, nextMidnight, plan } from '@/lib/lock/plan';
+import { type Block, changeTimes, closedUntil, nextChange, noBlock, spans, type Times } from '@/lib/lock/block';
+import { type Credit, emptyLock, HORIZON, type LockState, minutesLeft, nextMidnight, plan } from '@/lib/lock/plan';
 
 export const { lockSupported } = phone;
 
@@ -17,14 +18,17 @@ type LockStore = {
   count: phone.AppCount;
   credits: Credit[]; // last known, so the lock also works without internet
   state: LockState;
+  block: Block; // fixed hours and "closed completely"
+  shutUntil: number | null; // closed by that right now, until when
+  change: number | null; // when that changes next
 };
 
-const off = { on: false, allowed: true, open: false, left: 0, credits: [], state: emptyLock };
+const off = { on: false, allowed: true, open: false, left: 0, credits: [], state: emptyLock, shutUntil: null, change: null };
 
 // The app lock on this phone. Whether someone wants it is also saved in their rules,
 // but only this phone knows the apps.
 export const useLockStore = create<LockStore>()(
-  persist((): LockStore => ({ ...off, count: { apps: 0, groups: 0, sites: 0 } }), {
+  persist((): LockStore => ({ ...off, count: { apps: 0, groups: 0, sites: 0 }, block: noBlock }), {
     name: 'quo-lock',
     storage: createJSONStorage(() => AsyncStorage),
   }),
@@ -56,9 +60,11 @@ async function run(fresh = false) {
   }
   const now = Date.now();
   const fired = phone.fired();
-  const next = plan(get().state, get().credits, fired, now, fresh);
+  const { block } = get();
+  const closed = spans(block, now, now + HORIZON);
+  const next = plan(get().state, get().credits, fired, now, fresh, closed);
   next.stop.forEach(phone.unwatch);
-  let { session, upcoming } = next.state;
+  let { session, upcoming, walls = [] } = next.state;
   for (const s of next.start) {
     try {
       await phone.watch(s);
@@ -68,8 +74,19 @@ async function run(fresh = false) {
       else upcoming = upcoming.filter((u) => u !== s);
     }
   }
-  const state = { ...next.state, session, upcoming };
-  set({ allowed, state, open: next.open, left: minutesLeft(state, fired, now) });
+  for (const w of next.build) {
+    try {
+      await phone.buildWall(w);
+    } catch {
+      walls = walls.filter((x) => x !== w); // tried again the next time the app opens
+    }
+  }
+  const state = { ...next.state, session, upcoming, walls };
+  phone.arm(state, closed);
+  set({
+    allowed, state, open: next.open, left: minutesLeft(state, fired, now),
+    shutUntil: state.pause ? null : closedUntil(block, now), change: nextChange(block, now),
+  });
   if (next.open) phone.openApps();
   else phone.closeApps(fresh);
 }
@@ -101,7 +118,7 @@ export const turnLockOn = () => inTurn(async () => {
 
 export const turnLockOff = () => inTurn(() => {
   if (!get().on) return;
-  set(off);
+  set({ ...off, block: { ...get().block, until: null } });
   phone.release();
 });
 
@@ -127,4 +144,25 @@ export const lockAgain = () => inTurn(async () => {
 export const saveChosenApps = () => inTurn(async () => {
   set({ count: phone.keepDraft() });
   await run(true);
+});
+
+// ---------- Closed no matter how much time is left ----------
+
+export const closeCompletely = (until: number) => inTurn(async () => {
+  if (!get().on) return;
+  const { state, block } = get();
+  if (state.pause) phone.unwatch(state.pause.name);
+  set({ block: { ...block, until }, state: { ...state, pause: null } });
+  await run();
+});
+
+// Only after the sentence.
+export const endClosed = () => inTurn(async () => {
+  set({ block: { ...get().block, until: null } });
+  await run();
+});
+
+export const setTimes = (times: Times | null) => inTurn(async () => {
+  set({ block: changeTimes(get().block, times, Date.now()) });
+  await run();
 });

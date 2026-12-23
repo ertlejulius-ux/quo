@@ -10,6 +10,7 @@ import { GlassSurface } from '@/components/GlassSurface';
 import { type MapLayer, PlacesMap } from '@/components/PlacesMap';
 import { Screen } from '@/components/Screen';
 import { ErrorView } from '@/components/StateViews';
+import { useFriendsMap } from '@/api/places';
 import { usePhotoMap } from '@/hooks/choices';
 import { feedback } from '@/lib/haptics';
 import { useGlassEnabled } from '@/lib/glass';
@@ -25,7 +26,11 @@ export default function MapScreen() {
   const glass = useGlassEnabled();
   const { t } = useTranslation();
   const map = usePhotoMap();
+  const friends = useFriendsMap().data;
   const [layer, setLayer] = useState<MapLayer>('all');
+  const people = new Set(friends?.map((p) => p.user_id)).size;
+  const line = layer === 'friends' ? (!friends ? null : people ? t('map.friendsCount', { count: people }) : t('map.emptyFriends'))
+    : !map.data ? null : map.data.places_in_city ? t('success.places', { count: map.data.places_in_city, city: t(`cities.${map.data.city_id}`) }) : t('map.empty');
   const openFull = () => router.push({ pathname: '/map-full', params: { layer } });
 
   return (
@@ -67,12 +72,10 @@ export default function MapScreen() {
           <Maximize2 size={16} color={colors.text} />
         </Pressable>
 
-        {map.data ? (
+        {line ? (
           <View style={[styles.count, !glass && styles.solid]} pointerEvents="none">
             {glass ? <GlassSurface radius={20} /> : null}
-            <AppText variant="bodyStrong">
-              {map.data.places_in_city ? t('success.places', { count: map.data.places_in_city, city: t(`cities.${map.data.city_id}`) }) : t('map.empty')}
-            </AppText>
+            <AppText variant="bodyStrong">{line}</AppText>
           </View>
         ) : null}
       </View>
