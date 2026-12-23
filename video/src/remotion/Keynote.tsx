@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Archive, Bell, CloudOff, Languages, Lock, MoonStar, Plane, Share2, Users } from 'lucide-react';
-import { Audio, Img, Sequence, useCurrentFrame } from 'remotion';
+import { Audio, Freeze, Img, Sequence, useCurrentFrame } from 'remotion';
 
-import { day, Fade, focus, Keyboard, KH, KPhone, KStage, KW, type Look, Mark, night, Pic, Reel, s, Say, Sheet, SheetPic, Tap } from './keynote-ui';
+import { day, Fade, focus, Keyboard, KH, KPhone, KStage, KW, type Look, Mark, night, Pic, Reel, s, Say, Scroll, Sheet, SheetPic, Tap } from './keynote-ui';
 import { asset, DISPLAY } from './theme';
 import { inOut, LockPage, PT_H, PT_W, tween } from './ui';
 
@@ -34,9 +34,9 @@ function Hello() {
   const up = tween(f, s(1.5), 34, 0, 1, inOut);
   return (
     <>
-      <div style={{ position: 'absolute', left: KW / 2 - 90, top: 390 - 200 * up, transform: `scale(${1 - 0.22 * up})` }}><Mark size={180} at={6} color={night.green} /></div>
-      <Say look={night} at={s(1.6)} title={['Obliko']} x={0} y={545} width={KW} align="center" size={170} />
-      <Say look={night} at={s(2.4)} title={['Erst raus, dann scrollen.']} x={0} y={730} width={KW} align="center" size={62} />
+      <div style={{ position: 'absolute', left: KW / 2 - 90, top: 0, willChange: 'transform', transform: `translateY(${390 - 200 * up}px) scale(${1 - 0.22 * up})` }}><Mark size={180} at={6} color={night.green} /></div>
+      <Say look={night} at={s(2.1)} title={['Obliko']} x={0} y={545} width={KW} align="center" size={170} />
+      <Say look={night} at={s(2.8)} title={['Erst raus, dann scrollen.']} x={0} y={730} width={KW} align="center" size={62} />
     </>
   );
 }
@@ -63,7 +63,7 @@ function Steps() {
     const at = 8 + i * 24, p = tween(f, at, 22);
     return (
       <div key={c.n}>
-        <div style={{ position: 'absolute', left: c.x - 270, width: 540, top: 92, textAlign: 'center', opacity: p, transform: `translateY(${(1 - p) * 24}px)` }}>
+        <div style={{ position: 'absolute', left: c.x - 270, width: 540, top: 92, textAlign: 'center', opacity: p, willChange: 'transform', transform: `translateY(${(1 - p) * 24}px)` }}>
           <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 40, color: day.green }}>{i + 1}</div>
           <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 44, letterSpacing: -1, color: day.text, marginTop: 8 }}>{c.n}</div>
         </div>
@@ -83,7 +83,7 @@ function Today() {
       <Say look={day} at={a + 3} to={b} eyebrow="Heute" title={['Nichts dabei?', 'Dann würfle.']} text={['Dreimal am Tag bekommst du', 'eine andere Quest.']} />
       <Say look={day} at={b + 3} eyebrow="Heute" title={['Jede ist eine', 'kleine Aufgabe.']} text={['Manche führt dich an einen bestimmten Ort,', 'andere gehen überall. Wie lange sie dauert,', 'steht dabei.']} />
       <KPhone light poses={[{ at: 0, x: R, y: M, k: 1 }, { at: s(1.9), x: R, y: focus(560, 1.36), k: 1.36 }, { at: a - 10, x: R, y: focus(500, 1.12), k: 1.12 }, { at: b - 6, x: R, y: focus(330, 1.5), k: 1.5 }]}>
-        <Reel dir="dice" count={96} at={a + 24} />
+        <Reel dir="dice" count={190} at={a + 24} />
         <Tap at={a + 22} x={201} y={744} />
       </KPhone>
     </>
@@ -136,7 +136,7 @@ function Away() {
   return (
     <>
       <div style={{ position: 'absolute', left: 930, top: 0, width: 990, height: KH, overflow: 'hidden', opacity: open }}>
-        <div style={{ position: 'absolute', left: 495 - 640 * k + 20, top: -150, width: 1080, height: 1080, transform: `scale(${k * (1.06 - 0.06 * open)})`, transformOrigin: '0 0' }}>
+        <div style={{ position: 'absolute', left: 495 - 640 * k + 20, top: -150, width: 1080, height: 1080, willChange: 'transform', transform: `scale(${k * (1.06 - 0.06 * open)})`, transformOrigin: '0 0' }}>
           <Img src={asset('keynote/walk.webp')} style={{ position: 'absolute', width: 1080, height: 1080 }} />
           <svg width={1080} height={1080} style={{ position: 'absolute', overflow: 'visible' }}>
             <circle cx={WAY[0][0]} cy={WAY[0][1]} r={300 * METRE * open} fill={day.green} fillOpacity={0.13} stroke={day.green} strokeWidth={3.5} />
@@ -197,7 +197,7 @@ function Time() {
       <Say look={day} at={a + 3} eyebrow="Deine Zeit" title={['Von 0 Minuten', 'bis 2 Stunden.']} text={['Du stellst selbst ein, wie viel', 'eine Quest bringt.']} />
       <KPhone light poses={[{ at: 0, x: R, y: M, k: 1 }, { at: a + 2, x: R, y: focus(265, 1.5), k: 1.5, dur: 36 }]}>
         <Fade at={-20} to={a + 4}><Pic src="success_light" /></Fade>
-        <Fade at={a}><Reel dir="wheel" count={130} at={a + 26} speed={1.05} /></Fade>
+        <Fade at={a}><Reel dir="wheel" count={270} at={a + 20} /></Fade>
       </KPhone>
     </>
   );
@@ -207,8 +207,7 @@ function Time() {
 function Clock() {
   const f = useCurrentFrame();
   const on = (g: number) => (g >= s(1) && g < s(2.7)) || g >= s(4.3);
-  let run = 0;
-  for (let g = 0; g < f; g++) if (on(g)) run += 1;
+  const run = Math.max(0, Math.min(f, s(2.7)) - s(1)) + Math.max(0, f - s(4.3));
   const left = 30 * 60 - Math.round(run * 7);
   const active = on(f);
   const p = tween(f, 4, 20);
@@ -230,7 +229,7 @@ function Soon() {
   const p = tween(f, 16, 24);
   return (
     <>
-      <div style={{ position: 'absolute', left: KW / 2 - 480, top: 300 - (1 - p) * 90, width: 960, height: 190, borderRadius: 54, background: '#F1F0EC', opacity: p, transform: `scale(${0.94 + 0.06 * p})`, boxShadow: '0 30px 70px rgba(20,24,22,.14)' }}>
+      <div style={{ position: 'absolute', left: KW / 2 - 480, top: 300, width: 960, height: 190, borderRadius: 54, background: '#F1F0EC', opacity: p, willChange: 'transform', transform: `translateY(${-(1 - p) * 90}px) scale(${0.94 + 0.06 * p})`, boxShadow: '0 30px 70px rgba(20,24,22,.14)' }}>
         <div style={{ position: 'absolute', left: 38, top: 39, width: 112, height: 112, borderRadius: 27, background: day.green, display: 'grid', placeItems: 'center' }}><Mark size={60} at={-60} color="#FFFFFF" /></div>
         <div style={{ position: 'absolute', left: 184, top: 46, fontWeight: 600, fontSize: 37, letterSpacing: -0.7, color: day.text }}>Noch 5 Minuten</div>
         <div style={{ position: 'absolute', left: 184, top: 97, fontWeight: 500, fontSize: 34, letterSpacing: -0.6, color: '#3B3B38' }}>Dann gehen deine Apps wieder zu.</div>
@@ -301,7 +300,7 @@ function Rules() {
   return (
     <>
       <Say look={day} at={8} eyebrow="Deine Regeln" title={['Alles, was du', 'einstellen kannst,', 'auf einer Seite.']} text={['Auch, was du magst und ob du gern', 'fremde Leute ansprichst. Danach', 'suchen wir deine Quests aus.']} />
-      <KPhone light poses={[{ at: 0, x: R, y: M, k: 1.1 }]}><Reel dir="rules" count={90} at={s(1)} speed={0.72} /></KPhone>
+      <KPhone light poses={[{ at: 0, x: R, y: M, k: 1.1 }]}><Scroll name="rules" h={2304} top={122} moves={[[s(1), 42, 430], [s(2.6), 42, 900], [s(4.2), 42, 1430]]} /></KPhone>
     </>
   );
 }
@@ -314,7 +313,7 @@ function Feed() {
     <>
       <Say look={day} at={8} to={a} eyebrow="Feed" title={['Schau, wo die', 'anderen waren.']} text={['Fotos von Freunden und Gruppen,', '24 Stunden lang. Mit Herz und Kommentaren.']} />
       <Say look={day} at={a + 3} eyebrow="Feed" title={['Und dann ist', 'Schluss.']} text={['Der Feed hat ein Ende.', 'Danach bist du dran.']} />
-      <KPhone light poses={[{ at: 0, x: R, y: M, k: 1 }]}><Reel dir="feed" count={72} at={s(1.6)} speed={0.68} /></KPhone>
+      <KPhone light poses={[{ at: 0, x: R, y: M, k: 1 }]}><Scroll name="feed" h={2296} top={62} bar moves={[[s(1.2), 42, 589], [s(2.8), 42, 1178], [s(4.3), 36, 1422]]} /></KPhone>
     </>
   );
 }
@@ -352,7 +351,6 @@ function MapScene() {
 function Events() {
   const f = useCurrentFrame();
   const a = s(4.4), b = s(8.6), tap = a + 26, go = tap + 36, show = go + 36;
-  const at = Math.round(39 * (tween(f, s(1.2), 42, 0, 1, inOut) - tween(f, s(3.3), 36, 0, 1, inOut))); // down the list and back
   const pic = f < go ? 'event_light' : f < show ? 'eventgo_light' : 'eventshare_light';
   return (
     <>
@@ -360,7 +358,7 @@ function Events() {
       <Say look={day} at={a + 3} to={b} eyebrow="Events" title={['Ich geh hin.']} text={['Zwei Stunden vorher bekommst du Bescheid.', 'Wenn du willst, sehen deine Freunde,', 'dass du hingehst.']} />
       <Say look={day} at={b + 3} eyebrow="Events" title={['Ein Event zählt', 'als Quest.']} text={['Foto vor Ort machen, Event genießen.', 'Deine Zeit kommt, wenn es vorbei ist.']} />
       <KPhone light poses={[{ at: 0, x: R, y: M, k: 1 }, { at: a + 4, x: R, y: focus(400, 1.22), k: 1.22 }, { at: b, x: R, y: M, k: 1 }]}>
-        <Sheet at={tap} to={b - 4} page={f < tap + 30 ? <Pic src={`events/${String(at).padStart(3, '0')}`} /> : <Pic src="eventsgoing_light" />} bg={LIGHT_APP}>
+        <Sheet at={tap} to={b - 4} page={f < tap + 30 ? <Scroll name="events" h={1115} top={62} bar moves={[[s(1.2), 40, 241], [s(3), 40, 0]]} /> : <Pic src="eventsgoing_light" />} bg={LIGHT_APP}>
           <SheetPic src={pic} />
           <Tap at={go - 1} x={201} y={476} /><Tap at={show - 1} x={359} y={549} />
         </Sheet>
@@ -384,11 +382,11 @@ function Share() {
       <Say look={day} at={a + 3} eyebrow="Teilen" title={['Oder die ganze', 'Woche.']} text={['Der genaue Ort und die Namen von', 'anderen stehen nie auf dem Bild.']} width={760} x={130} />
       {cards.map(([src, x, r], i) => {
         const p = tween(f, 10 + i * 8, 28);
-        return <Card key={src} src={src} w={305} style={{ left: x - 152, top: M - 271 + Math.abs(r) * 6 + (1 - p) * 140 - leave * 60, transform: `rotate(${r * p}deg)`, opacity: Math.min(1, p * 1.6) * (1 - leave), zIndex: i === 1 ? 2 : 1 }} />;
+        return <Card key={src} src={src} w={305} style={{ left: x - 152, top: M - 271 + Math.abs(r) * 6, willChange: 'transform', transform: `translateY(${(1 - p) * 140 - leave * 60}px) rotate(${r * p}deg)`, opacity: Math.min(1, p * 1.6) * (1 - leave), zIndex: i === 1 ? 2 : 1 }} />;
       })}
       {week.map(([src, x, r], i) => {
         const p = tween(f, a + 4 + i * 9, 28);
-        return <Card key={src} src={src} w={400} style={{ left: x - 200, top: M - 356 + (1 - p) * 140, transform: `rotate(${r * p}deg)`, opacity: Math.min(1, p * 1.6) }} />;
+        return <Card key={src} src={src} w={400} style={{ left: x - 200, top: M - 356, willChange: 'transform', transform: `translateY(${(1 - p) * 140}px) rotate(${r * p}deg)`, opacity: Math.min(1, p * 1.6) }} />;
       })}
     </>
   );
@@ -411,7 +409,7 @@ function Privacy() {
       {rows.map(([a, b], i) => {
         const p = tween(f, 26 + i * 11, 22);
         return (
-          <div key={a} style={{ position: 'absolute', left: 200, right: 200, top: 340 + i * 118, height: 118, borderTop: `1.5px solid ${night.line}`, display: 'flex', alignItems: 'center', opacity: p, transform: `translateY(${(1 - p) * 22}px)`, fontSize: 40, letterSpacing: -0.8 }}>
+          <div key={a} style={{ position: 'absolute', left: 200, right: 200, top: 340 + i * 118, height: 118, borderTop: `1.5px solid ${night.line}`, display: 'flex', alignItems: 'center', opacity: p, willChange: 'transform', transform: `translateY(${(1 - p) * 22}px)`, fontSize: 40, letterSpacing: -0.8 }}>
             <div style={{ width: 620, fontWeight: 600, color: night.text }}>{a}</div><div style={{ fontWeight: 500, color: night.muted }}>{b}</div>
           </div>
         );
@@ -429,7 +427,7 @@ function Nothing() {
     <>
       {rows.map((r, i) => {
         const p = tween(f, 8 + i * 15, 20);
-        return <div key={r} style={{ position: 'absolute', left: 0, width: KW, top: 226 + i * 157, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 600, fontSize: 132, lineHeight: 1.1, letterSpacing: -3.4, color: day.text, opacity: p * (1 - gone), transform: `translateY(${(1 - p) * 30 - gone * 16}px)` }}>{r}</div>;
+        return <div key={r} style={{ position: 'absolute', left: 0, width: KW, top: 226 + i * 157, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 600, fontSize: 132, lineHeight: 1.1, letterSpacing: -3.4, color: day.text, opacity: p * (1 - gone), willChange: 'transform', transform: `translateY(${(1 - p) * 30 - gone * 16}px)` }}>{r}</div>;
       })}
       <Say look={{ ...day, text: day.green }} at={end + 3} title={['Du sammelst nur Orte.']} x={0} width={KW} align="center" size={132} />
     </>
@@ -488,7 +486,7 @@ function Overview() {
         const p = tween(f, 10 + (t.c[0] + t.r[0]) * 5, 24);
         const cut = i === 6 ? { width: W } : null;
         return (
-          <div key={i} style={{ position: 'absolute', left: L + t.c[0] * (W + G), top: Y + t.r[0] * (T + G), width: t.c[1] * W + (t.c[1] - 1) * G, height: t.r[1] * T + (t.r[1] - 1) * G, borderRadius: 30, overflow: 'hidden', background: t.green ? day.green : day.tile, opacity: p, transform: `translateY(${(1 - p) * 34}px)`, ...cut }}>{t.node}</div>
+          <div key={i} style={{ position: 'absolute', left: L + t.c[0] * (W + G), top: Y + t.r[0] * (T + G), width: t.c[1] * W + (t.c[1] - 1) * G, height: t.r[1] * T + (t.r[1] - 1) * G, borderRadius: 30, overflow: 'hidden', background: t.green ? day.green : day.tile, opacity: p, willChange: 'transform', transform: `translateY(${(1 - p) * 34}px)`, ...cut }}>{t.node}</div>
         );
       })}
     </>
@@ -525,13 +523,15 @@ function Scene({ look, first, children }: { look: Look; first: boolean; children
 }
 
 export function Keynote() {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame() / 2;
   return (
     <KStage>
       <Audio src={asset('sfx/keynote.wav')} volume={0.55} />
+      <Freeze frame={f}>
       {SCENES.map(([name, d, look, Part], i) => (
         <Sequence key={name} name={name} from={STARTS[i]} durationInFrames={s(d) + (i === SCENES.length - 1 ? 0 : MIX)} layout="none"><Scene look={look} first={i === 0}><Part /></Scene></Sequence>
       ))}
+      </Freeze>
       <div style={{ position: 'absolute', inset: 0, background: '#000', opacity: tween(f, KEYNOTE_FRAMES - 20, 19) }} />
     </KStage>
   );

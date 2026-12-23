@@ -31,6 +31,7 @@ npm run explainer   # out/obliko-explainer-4k.mp4  (2160x3840)
 `npm run keynote` renders `OblikoKeynote` in 3840 x 2160. It explains every feature, one thought at a time. There is no music on purpose, only a few quiet sounds from `scripts/sfx_keynote.py`, which reads the scene lengths from `Keynote.tsx`.
 
 - `src/remotion/Keynote.tsx` holds the scenes and, in `SCENES`, their order and length. `keynote-ui.tsx` holds text, phone, sheet, keyboard and touch.
+- It runs at 60 pictures per second, while all times in the scenes count in thirtieths of a second. To keep it from stuttering: long pages are one picture that really scrolls (`Scroll`), and the phone is drawn once at its biggest size and only made smaller (`KPhone`).
 - `public/assets/keynote/` are pages of the real app with made-up people, groups and events. Their photos are listed in the two manifests.
 - Redrawn, because iOS draws them and they cannot be filmed here: the lock page, the keyboard, the notification and the maps.
 - `walk.webp` and the maps in the app pages: map data (c) OpenStreetMap contributors, Overture Maps Foundation, ODbL. The credit is on screen in both scenes.

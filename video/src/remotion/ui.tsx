@@ -177,13 +177,12 @@ export function LockPage() {
 // The dots from src/components/marks/RevealMark.tsx. `at` lets them appear one by one.
 export function Dots({ size, at, color = c.accent }: { size: number; at: number; color?: string }) {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const order = [0, 1, 2, 5, 8, 7, 6, 3];
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" style={{ overflow: 'visible' }}>
       {order.map((n, i) => {
         const row = Math.floor(n / 3), col = n % 3;
-        const p = f < at + i * 1.5 ? 0 : spring({ frame: f - at - i * 1.5, fps, config: POP });
+        const p = f < at + i * 1.5 ? 0 : spring({ frame: f - at - i * 1.5, fps: 30, config: POP });
         return <rect key={n} x={col * 17.5} y={row * 17.5} width={13} height={13} rx={4} fill={color} opacity={((row + col) % 2 ? 0.42 : 1) * Math.min(1, p)} style={{ transform: `scale(${p})`, transformOrigin: `${col * 17.5 + 6.5}px ${row * 17.5 + 6.5}px` }} />;
       })}
     </svg>
