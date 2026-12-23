@@ -16,3 +16,12 @@ npm run explainer   # out/obliko-explainer-4k.mp4  (2160x3840)
 - `scripts/sfx.py`: makes all sounds (needs numpy and scipy)
 - `scripts/manifests.py`: sources and licences of every picture, clip and app screen
 - `START_URL` in `OblikoExplainer.tsx`: where the QR code leads
+
+## UGC ad (15 s)
+
+`npm run ugc` makes `out/obliko-ugc-4k.mp4` (needs numpy and scipy for the sounds).
+
+- `src/remotion/UgcAd.tsx`, sounds from `scripts/sfx_ugc.py`
+- `public/assets/ugc/0*.png`: the five photos from Julius. Their C2PA data says they were made with OpenAI image generation. Label the video as AI content when posting, or replace them with real photos (the screen corners in `UgcAd.tsx` and the hand cut-outs belong to these photos).
+- `public/assets/ugc/app_*.png`: screens recorded from the real app with demo data. The lock screen is rebuilt from `src/lib/lock/phone.ts`.
+- Caption font: TikTok Sans (SIL Open Font License).
