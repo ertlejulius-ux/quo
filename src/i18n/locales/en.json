@@ -283,7 +283,12 @@
     "placeholder": "Write a comment",
     "send": "Send comment",
     "delete": "Delete comment",
-    "optionsA11y": "Options for this comment"
+    "optionsA11y": "Options for this comment",
+    "edit": "Edit",
+    "editing": "Edit comment",
+    "cancelEdit": "Stop editing",
+    "edited": "edited",
+    "save": "Save change"
   },
   "report": {
     "title": "What's wrong with it?",
@@ -461,7 +466,8 @@
     "LOCATION_REDUCED": "Precise Location is off. Turn it on in Settings under Location.",
     "TOO_MANY_COMMENTS": "That was a lot of comments. Try again later.",
     "RATE_LIMIT": "You have sent a lot of requests today. You can send more tomorrow.",
-    "ONBOARDING_INCOMPLETE": "Finish signing up first."
+    "ONBOARDING_INCOMPLETE": "Finish signing up first.",
+    "COLLECT_FAILED": "Collecting did not work. Is the function uploaded yet?"
   },
   "boost": {
     "title": "{{multiplier}}× XP"
@@ -923,7 +929,15 @@
     "events": {
       "empty": "Nothing to review.",
       "approve": "Approve",
-      "reject": "Reject"
+      "reject": "Reject",
+      "sources": "Sources",
+      "count": "{{count}} events, last {{when}}",
+      "never": "Has not run yet",
+      "collect": "Collect now",
+      "collected": "{{count}} events saved.",
+      "waiting": "{{count}} events saved. The server reads {{waiting}} pages later.",
+      "noKey": "The Ticketmaster key is still missing.",
+      "suggestions": "Suggestions"
     }
   },
   "archive": {
@@ -962,12 +976,13 @@
     "filter": {
       "all": "All",
       "campus": "Uni & clubs",
-      "music": "Concerts & parties",
+      "music": "Concerts",
       "film": "Film",
       "culture": "Culture",
       "sport": "Sports",
-      "market": "Markets",
-      "personal": "Mine"
+      "market": "Markets & stalls",
+      "personal": "Mine",
+      "party": "Parties"
     },
     "group": {
       "today": "Today",
@@ -1003,7 +1018,23 @@
     "hereText": "Take a photo there. You get your time when the event is over.",
     "laterText": "Going there counts as a quest. You can take your photo here from one hour before the start.",
     "photoText": "Take a photo of the event and then a selfie.",
-    "done": "You have already been to this event."
+    "done": "You have already been to this event.",
+    "source": "Source: {{name}}",
+    "add": "Add a stall or party",
+    "addTitle": "Add an event",
+    "addHint": "A spritzer stall, a punch stall, a party or something else: add it. We take a look, then everyone in your city sees it.",
+    "addName": "What is on?",
+    "addNamePlaceholder": "e.g. Punch stall on Lendplatz",
+    "addPlace": "Where?",
+    "addPlacePlaceholder": "e.g. Lendplatz",
+    "addDay": "When?",
+    "addTime": "Time",
+    "addLink": "Link (if there is one)",
+    "addSend": "Send",
+    "addThanks": "Thank you",
+    "addThanksText": "We will take a look.",
+    "addBadTime": "Write the time like this: 18:00",
+    "addBadLink": "The link has to start with https://."
   },
   "crash": {
     "title": "Something went wrong",
@@ -1079,7 +1110,6 @@
     "decline": "Not today",
     "badWeather": "The weather is bad. You can do this one at home.",
     "dark": "It's already dark outside. You can do this one at home.",
-    "or": "Or this one",
     "min": "{{count}} min",
     "swapHint": "Tap to see this quest in full"
   },

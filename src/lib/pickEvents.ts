@@ -10,7 +10,7 @@ import { eventKey, kindOf, sportWords, stillOn } from './events';
 export const WEEK_EVENTS = 5;
 
 const byKind: Partial<Record<NonNullable<Listing['kind']>, Interest[]>> = {
-  music: ['music', 'party'], culture: ['art'], film: ['art'], market: ['food', 'free'],
+  music: ['music', 'party'], party: ['party', 'music'], culture: ['art'], film: ['art'], market: ['food', 'free'],
 };
 const byWord: [RegExp, Interest][] = [
   [/party|rave|techno|club|\bdj\b|\bdisco\b|afterwork|hip.?hop|\brnb\b/i, 'party'],

@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { ChevronRight, Clock, MapPin } from 'lucide-react-native';
+import { ChevronRight, Clock, MapPin, Plus } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -13,10 +13,12 @@ import { EventSheet } from '@/components/EventSheet';
 import { PosterChip, PosterFact, PosterFrame, usePosterStyles } from '@/components/Poster';
 import { Pressable } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
+import { SuggestEvent } from '@/components/SuggestEvent';
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
 import { useRules } from '@/hooks/choices';
 import { useMyProfile } from '@/hooks/queries';
 import { useCityEvents } from '@/hooks/useCityEvents';
+import { useFlag } from '@/store/remote';
 import { usePlans } from '@/hooks/usePlans';
 import { eventKey, HOUR, kindOf, placeOf, times } from '@/lib/events';
 import { feedback } from '@/lib/haptics';
@@ -37,6 +39,8 @@ export default function EventsScreen() {
   const plans = usePlans();
   const { mine, planOf, friendsAt } = plans;
   const [open, setOpen] = useState<Listing | null>(null);
+  const [adding, setAdding] = useState(false);
+  const canAdd = useFlag('own_events');
   const dayName = useDayName(now);
 
   const going = mine.filter((p) => times(p.event).end + HOUR > now);
@@ -100,7 +104,15 @@ export default function EventsScreen() {
         </>
       )}
 
+      {canAdd ? (
+        <Pressable accessibilityRole="button" onPress={() => setAdding(true)} style={({ pressed }) => [styles.all, pressed && { opacity: 0.6 }]}>
+          <Plus size={18} color={colors.text} />
+          <AppText variant="bodyStrong" style={styles.flex}>{t('events.add')}</AppText>
+        </Pressable>
+      ) : null}
+
       <EventSheet event={open} now={now} plans={plans} gone={!!open && !!planOf(open) && isGone(open)} onClose={() => setOpen(null)} />
+      <SuggestEvent city={city} visible={adding} onClose={() => setAdding(false)} />
     </Screen>
   );
 }

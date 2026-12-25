@@ -5,7 +5,7 @@ import { publicEvents } from './publicEvents';
 import { readProgramme, dayKey, plusDays } from './vienna';
 import type { CityId } from './types';
 
-export type Calendar = { city: CityId; name: string; url: string; kind: 'campus' | 'music' | 'culture' | 'market' | 'film' | 'personal'; format?: 'venue' | 'bremen' | 'schema' | 'tribe' | 'film' | 'ics' | 'market' | 'jazz' | 'club' | 'sass'; home: string };
+export type Calendar = { city: CityId; name: string; url: string; kind: 'campus' | 'music' | 'party' | 'culture' | 'market' | 'film' | 'sport' | 'personal'; format?: 'venue' | 'bremen' | 'schema' | 'tribe' | 'film' | 'ics' | 'market' | 'jazz' | 'club' | 'sass'; home: string };
 const tribe = '/wp-json/tribe/events/v1/events';
 export const calendars: Calendar[] = [
   ...(feeds as Calendar[]),
@@ -16,8 +16,8 @@ export const calendars: Calendar[] = [
   {city:'vienna',kind:'culture',name:'Metalab',format:'ics',home:'https://metalab.at/calendar/',url:'https://metalab.at/calendar/export/ical/'},
   {city:'graz',kind:'culture',name:'Graz Social',format:'ics',home:'https://events.graz.social/',url:'https://events.graz.social/feed/instance/ics'},
   {city:'vienna',kind:'music',name:'Porgy & Bess',format:'jazz',home:'https://www.porgy.at/',url:'https://www.porgy.at/events/upcoming'},
-  {city:'vienna',kind:'music',name:'SASS',format:'sass',home:'https://www.sassvienna.com/',url:'https://www.sassvienna.com/'},
-  {city:'vienna',kind:'music',name:'ohschonhell',format:'club',home:'https://ohschonhell.at/',url:'https://ohschonhell.at/'},
+  {city:'vienna',kind:'party',name:'SASS',format:'sass',home:'https://www.sassvienna.com/',url:'https://www.sassvienna.com/'},
+  {city:'vienna',kind:'party',name:'ohschonhell',format:'club',home:'https://ohschonhell.at/',url:'https://ohschonhell.at/'},
   {city:'vienna',kind:'market',name:'flohmarkt.at',format:'market',home:'https://www.flohmarkt.at/maerkte/wien',url:'https://www.flohmarkt.at/maerkte/wien'},
 
   { city: 'vienna', name: 'HTU Wien', kind: 'campus', home: 'https://events.htu.at/', url: 'https://events.htu.at/feed/instance/ics' },

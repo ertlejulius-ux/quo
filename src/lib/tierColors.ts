@@ -28,6 +28,7 @@ export const posterText = { strong: '#FFFFFA', soft: '#E6E8E1', ink: '#161615', 
 export const kindColors = {
   campus: '#0C5563',
   music: '#45268A',
+  party: '#86205F',
   film: '#7A1D38',
   culture: '#8A4B12',
   market: '#17583C',

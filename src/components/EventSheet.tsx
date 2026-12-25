@@ -114,6 +114,7 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
       ) : null}
 
       <AppText variant="secondary">{text}</AppText>
+      {event.source.url.startsWith('server:') ? <AppText variant="label">{t('events.source', { name: event.source.name })}</AppText> : null}
 
       <View style={{ gap: spacing.sm }}>
         {visited ? null

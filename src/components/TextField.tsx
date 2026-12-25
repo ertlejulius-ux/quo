@@ -10,10 +10,11 @@ type Props = TextInputProps & {
   label: string;
   hint?: string;
   error?: string | null;
+  hideLabel?: boolean; // the label is only read out, for a field whose place says enough
 };
 
 export const TextField = forwardRef<TextInputInstance, Props>(function TextField(
-  { label, hint, error, style, ...rest },
+  { label, hint, error, hideLabel, style, ...rest },
   ref,
 ) {
   const styles = useStyles();
@@ -21,7 +22,7 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
   const colors = useColors();
   return (
     <View style={styles.wrapper}>
-      <AppText variant="label">{label}</AppText>
+      {hideLabel ? null : <AppText variant="label">{label}</AppText>}
       <View>
         {glass && <GlassSurface radius={radius.button} />}
       <TextInput

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, Dices, MapPin, PencilLine, Share2 } from 'lucide-react-native';
 import { type ReactNode, useEffect, useState } from 'react';
-import { AccessibilityInfo, Alert, Animated, Easing, View } from 'react-native';
+import { AccessibilityInfo, Alert, Animated, Easing, useWindowDimensions, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
@@ -77,7 +77,6 @@ export function TodayQuests({ cards, rolls, unlimited, onRolled, onOwn, ...card 
       )}
       {others.length || (!card.full && (rolls !== null || onOwn)) ? (
         <View ref={guideRef('others')} collapsable={false}>
-          {others.length && !card.full ? <AppText variant="label" style={styles.or}>{t('choice.or')}</AppText> : null}
           {others.map((c) => (
             <Pressable key={c.quest.id} accessibilityRole="button" accessibilityHint={t('choice.swapHint')} disabled={rolling} onPress={() => onPick(c.quest.id)}
               style={({ pressed }) => [styles.line, pressed && { opacity: 0.6 }]}>
@@ -131,6 +130,7 @@ function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onS
   const styles = useStyles();
   const poster = usePosterStyles();
   const { t } = useTranslation();
+  const { height } = useWindowDimensions(); // small phones: a shorter description
   const color = cardColors[kind];
   const place = quest.indoor ? t('choice.atHome') : quest.place ?? quest.district_name ?? t('quest.anywhere');
   return (
@@ -141,8 +141,8 @@ function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onS
       <View style={styles.texts}>
         <View ref={guideRef('quest')} collapsable={false} style={styles.texts}>
           <AppText variant="label" style={poster.soft}>{t(`choice.kind.${kind}`, { city })}</AppText>
-          <AppText style={poster.headline} accessibilityRole="header">{quest.title}</AppText>
-          <AppText variant="body" style={poster.description}>{kind === 'mine' ? t('own.text') : quest.description}</AppText>
+          <AppText style={[poster.headline, styles.headline]} accessibilityRole="header" numberOfLines={2} adjustsFontSizeToFit>{quest.title}</AppText>
+          <AppText variant="body" style={[poster.description, styles.description]} numberOfLines={height < 700 ? 2 : undefined}>{kind === 'mine' ? t('own.text') : quest.description}</AppText>
         </View>
         <View style={poster.facts}>
           <PosterFact icon={<MapPin size={13} color={posterText.soft} />} text={place} />
@@ -176,16 +176,18 @@ function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onS
 }
 
 const useStyles = makeStyles((colors) => ({
-  wrap: { flexGrow: 1, gap: spacing.md },
+  wrap: { flexGrow: 1, gap: spacing.sm },
   flex: { flex: 1 },
   big: { flexGrow: 1 },
-  card: { flexGrow: 1, minHeight: 280, borderRadius: radius.poster, padding: spacing.xl, gap: spacing.lg, justifyContent: 'space-between', overflow: 'hidden' },
+  // As small as its content, so that the other quests fit below without scrolling.
+  card: { flexGrow: 1, borderRadius: radius.poster, padding: spacing.lg, gap: spacing.md, justifyContent: 'space-between', overflow: 'hidden' },
+  headline: { fontSize: 28, lineHeight: 32 },
+  description: { fontSize: 15, lineHeight: 20 },
   mark: { position: 'absolute', right: -64, bottom: 72, opacity: 0.08 },
-  texts: { gap: spacing.md },
+  texts: { gap: spacing.sm },
   strong: { color: posterText.strong },
   done: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, minHeight: 54 },
   decline: { marginTop: spacing.xs, marginBottom: -spacing.sm },
-  or: { color: colors.muted, paddingBottom: spacing.xs },
-  line: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48, borderTopWidth: 1, borderTopColor: colors.line },
+  line: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 44, borderTopWidth: 1, borderTopColor: colors.line },
   bar: { width: 4, height: 22, borderRadius: 2 },
 }));

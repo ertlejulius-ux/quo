@@ -3,6 +3,7 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 
 import { calendars, fetchCalendar, type Listing } from '@/api/calendars';
+import { fetchCityEvents } from '@/api/cityEvents';
 import { fetchSubmittedEvents } from '@/api/eventSubmissions';
 import type { CityId } from '@/api/types';
 import { eventKey, HOUR, stillOn } from '@/lib/events';
@@ -11,7 +12,8 @@ import { eventKey, HOUR, stillOn } from '@/lib/events';
 const MIN_SOURCES = 2;
 export const hasEvents = (city: CityId | null | undefined) => !!city && calendars.filter((c) => c.city === city).length >= MIN_SOURCES;
 
-// Everything that is on in a city from now on, from its live calendars and the approved suggestions.
+// Everything that is on in a city from now on: what the server collected, the live calendars
+// and the approved suggestions.
 export function useCityEvents(city: CityId) {
   const focused = useIsFocused();
   const sources = useMemo(() => calendars.filter((c) => c.city === city), [city]);
@@ -24,6 +26,7 @@ export function useCityEvents(city: CityId) {
       retry: 1,
     })),
   });
+  const collected = useQuery({ queryKey: ['cityEvents', city], enabled: focused, queryFn: () => fetchCityEvents(city), staleTime: 30 * 60_000, retry: 1 });
   const submitted = useQuery({ queryKey: ['eventSubmissions', city], enabled: focused, queryFn: () => fetchSubmittedEvents(city), staleTime: 5 * 60_000 });
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -37,7 +40,7 @@ export function useCityEvents(city: CityId) {
     source: { city, name: '', url: 'submitted', home: '', kind: e.kind },
   }));
   const seen = new Set<string>();
-  const events = [...results.flatMap((r) => r.data ?? []), ...extra]
+  const events = [...results.flatMap((r) => r.data ?? []), ...(collected.data ?? []), ...extra]
     .filter((e) => stillOn(e, now))
     .sort((a, b) => a.time - b.time)
     .filter((e) => {
@@ -56,8 +59,8 @@ export function useCityEvents(city: CityId) {
     events,
     isGone,
     now,
-    loading: results.some((r) => r.isPending),
-    failed: results.length > 0 && results.every((r) => r.isError),
-    reload: () => Promise.all([...results.map((r) => r.refetch()), submitted.refetch()]),
+    loading: collected.isPending || results.some((r) => r.isPending),
+    failed: results.length > 0 && results.every((r) => r.isError) && !collected.data?.length,
+    reload: () => Promise.all([...results.map((r) => r.refetch()), collected.refetch(), submitted.refetch()]),
   };
 }

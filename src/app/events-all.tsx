@@ -21,7 +21,7 @@ import { goBack } from '@/lib/nav';
 import { thisWeek } from '@/lib/pickEvents';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
 
-const ORDER: EventKind[] = ['music', 'culture', 'sport', 'campus', 'film', 'market'];
+const ORDER: EventKind[] = ['party', 'music', 'culture', 'sport', 'campus', 'film', 'market'];
 
 // Everything that is on in the next seven days, by day. One kind at a time if someone wants.
 export default function AllEventsScreen() {

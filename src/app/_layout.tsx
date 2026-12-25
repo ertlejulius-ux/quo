@@ -119,7 +119,8 @@ function RootNavigator() {
           <Stack.Screen name="quest/[id]" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="quest/new" options={{ presentation: 'modal' }} />
           <Stack.Screen name="quest/success" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-          <Stack.Screen name="completion/[id]" options={{ presentation: 'modal' }} />
+          {/* Full screen: inside a card the keyboard is measured wrongly and covers the field. */}
+          <Stack.Screen name="completion/[id]" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="map-full" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="friends/add" options={{ presentation: 'modal' }} />
           <Stack.Screen name="settings/index" />

@@ -189,6 +189,7 @@ export type Comment = {
   body: string;
   created_at: string;
   is_own: boolean;
+  edited?: boolean;
 };
 
 export type Duel = {

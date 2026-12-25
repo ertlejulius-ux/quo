@@ -2,7 +2,7 @@ import { supabase } from '@/lib/supabase';
 
 import type { CityId } from './types';
 
-export type EventKind = 'campus' | 'music' | 'film' | 'culture' | 'market';
+export type EventKind = 'campus' | 'music' | 'party' | 'film' | 'culture' | 'market' | 'sport';
 
 export type SubmittedEvent = {
   id: string;

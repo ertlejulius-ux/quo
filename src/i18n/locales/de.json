@@ -283,7 +283,12 @@
     "placeholder": "Kommentar schreiben",
     "send": "Kommentar senden",
     "delete": "Kommentar löschen",
-    "optionsA11y": "Optionen für diesen Kommentar"
+    "optionsA11y": "Optionen für diesen Kommentar",
+    "edit": "Bearbeiten",
+    "editing": "Kommentar bearbeiten",
+    "cancelEdit": "Nicht mehr bearbeiten",
+    "edited": "bearbeitet",
+    "save": "Änderung speichern"
   },
   "report": {
     "title": "Was stimmt nicht?",
@@ -461,7 +466,8 @@
     "LOCATION_REDUCED": "„Genauer Standort“ ist ausgeschaltet. Schalte ihn in den Einstellungen bei Standort ein.",
     "TOO_MANY_COMMENTS": "Das waren gerade sehr viele Kommentare. Versuch es später nochmal.",
     "RATE_LIMIT": "Du hast heute schon sehr viele Anfragen geschickt. Morgen geht es wieder.",
-    "ONBOARDING_INCOMPLETE": "Schließ zuerst die Anmeldung ab."
+    "ONBOARDING_INCOMPLETE": "Schließ zuerst die Anmeldung ab.",
+    "COLLECT_FAILED": "Das Sammeln hat nicht geklappt. Ist die Funktion schon hochgeladen?"
   },
   "boost": {
     "title": "{{multiplier}}× XP"
@@ -923,7 +929,15 @@
     "events": {
       "empty": "Nichts zu prüfen.",
       "approve": "Freigeben",
-      "reject": "Ablehnen"
+      "reject": "Ablehnen",
+      "sources": "Quellen",
+      "count": "{{count}} Events, zuletzt {{when}}",
+      "never": "Noch nie gelaufen",
+      "collect": "Jetzt sammeln",
+      "collected": "{{count}} Events gespeichert.",
+      "waiting": "{{count}} Events gespeichert. {{waiting}} Seiten liest der Server später.",
+      "noKey": "Der Schlüssel von Ticketmaster fehlt noch.",
+      "suggestions": "Vorschläge"
     }
   },
   "archive": {
@@ -962,12 +976,13 @@
     "filter": {
       "all": "Alle",
       "campus": "Uni & Clubs",
-      "music": "Konzerte & Partys",
+      "music": "Konzerte",
       "film": "Kino",
       "culture": "Kultur",
       "sport": "Sport",
-      "market": "Märkte",
-      "personal": "Meins"
+      "market": "Märkte & Stände",
+      "personal": "Meins",
+      "party": "Partys"
     },
     "group": {
       "today": "Heute",
@@ -1003,7 +1018,23 @@
     "hereText": "Mach vor Ort ein Foto. Deine Zeit bekommst du, wenn das Event vorbei ist.",
     "laterText": "Wenn du hingehst, zählt das als Quest. Dein Foto kannst du ab einer Stunde vor Beginn hier machen.",
     "photoText": "Mach ein Foto vom Event und danach ein Selfie.",
-    "done": "Bei diesem Event warst du schon."
+    "done": "Bei diesem Event warst du schon.",
+    "source": "Quelle: {{name}}",
+    "add": "Stand oder Party eintragen",
+    "addTitle": "Event eintragen",
+    "addHint": "Spritzerstand, Punschstand, Party oder etwas anderes: Trag es ein. Wir schauen es an, dann sehen es alle in deiner Stadt.",
+    "addName": "Was ist los?",
+    "addNamePlaceholder": "z. B. Punschstand am Lendplatz",
+    "addPlace": "Wo?",
+    "addPlacePlaceholder": "z. B. Lendplatz",
+    "addDay": "Wann?",
+    "addTime": "Uhrzeit",
+    "addLink": "Link (wenn es einen gibt)",
+    "addSend": "Abschicken",
+    "addThanks": "Danke",
+    "addThanksText": "Wir schauen es uns an.",
+    "addBadTime": "Schreib die Uhrzeit so: 18:00",
+    "addBadLink": "Der Link muss mit https:// anfangen."
   },
   "crash": {
     "title": "Da ist etwas schiefgegangen",
@@ -1079,7 +1110,6 @@
     "decline": "Geht heute nicht",
     "badWeather": "Das Wetter ist schlecht. Die Quest hier geht auch daheim.",
     "dark": "Draußen ist es schon dunkel. Die Quest hier geht auch daheim.",
-    "or": "Oder lieber",
     "min": "{{count}} Min.",
     "swapHint": "Tippen, um die Quest groß zu sehen"
   },

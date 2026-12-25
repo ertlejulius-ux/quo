@@ -64,7 +64,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "check": "tsc --noEmit && expo lint",
-    "test:lock": "node --test scripts/test-lock.mjs scripts/test-visit.mjs scripts/test-calendar.cjs",
+    "test:lock": "node --test scripts/test-lock.mjs scripts/test-visit.mjs scripts/test-calendar.cjs scripts/test-collect.cjs",
     "test:db": "./supabase/tests/run.sh",
     "update:preview": "npx eas-cli@latest update --channel preview",
     "update:production": "npx eas-cli@latest update --channel production",

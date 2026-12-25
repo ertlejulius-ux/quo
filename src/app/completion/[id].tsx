@@ -1,12 +1,12 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
-import { MoreHorizontal, Send } from 'lucide-react-native';
+import { Check, MoreHorizontal, Send, X } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, type TextInputInstance, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { addComment, deleteComment } from '@/api/social';
+import { addComment, deleteComment, editComment } from '@/api/social';
 import type { Comment } from '@/api/types';
 import { ActionSheet } from '@/components/ActionSheet';
 import { AppText } from '@/components/AppText';
@@ -48,6 +48,9 @@ export default function CompletionScreen() {
   const photoOptions = usePhotoActions(() => { if (open.current) goBack(); });
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
+  const [editing, setEditing] = useState<Comment | null>(null); // the own comment being changed
+  const field = useRef<TextInputInstance>(null);
+  const list = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   // A friend's post closes while you look at it: photos and comments go away.
   const posts = useMemo(() => (post.data && !post.data.is_own ? [post.data] : []), [post.data]);
@@ -58,8 +61,10 @@ export default function CompletionScreen() {
     if (!userId || !text.trim()) return;
     setSending(true);
     try {
-      await addComment(id, userId, text);
+      if (editing) await editComment(editing.id, text);
+      else await addComment(id, userId, text);
       setText('');
+      setEditing(null);
       queryClient.invalidateQueries({ queryKey: ['comments', id] });
       queryClient.invalidateQueries({ queryKey: ['feed'] });
     } catch (e) {
@@ -69,9 +74,22 @@ export default function CompletionScreen() {
     }
   }
 
+  function startEdit(comment: Comment) {
+    setEditing(comment);
+    setText(comment.body);
+    // The menu has to be gone before the keyboard can come up.
+    setTimeout(() => field.current?.focus(), 400);
+  }
+
+  function stopEdit() {
+    setEditing(null);
+    setText('');
+  }
+
   function onCommentMenu(comment: Comment) {
     const canDelete = comment.is_own || item?.is_own;
     safety.openMenu(undefined, [
+      ...(comment.is_own && !item?.archived ? [{ label: t('comments.edit'), onPress: () => startEdit(comment) }] : []),
       ...(canDelete
         ? [
             {
@@ -80,6 +98,7 @@ export default function CompletionScreen() {
               onPress: async () => {
                 try {
                   await deleteComment(comment.id);
+                  if (editing?.id === comment.id) stopEdit();
                   queryClient.invalidateQueries({ queryKey: ['comments', id] });
                   queryClient.invalidateQueries({ queryKey: ['feed'] });
                 } catch (e) {
@@ -105,11 +124,14 @@ export default function CompletionScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        {/* The close button stays at the top while the page scrolls. */}
+        <View style={styles.header}>
           <ModalHeader title={item?.title ?? t('comments.title')} right={item?.is_own ? (
             <IconButton icon={<MoreHorizontal size={22} color={colors.text} />} accessibilityLabel={t('photo.optionsA11y')}
               onPress={() => safety.openMenu(undefined, photoOptions(item))} />
           ) : null} />
+        </View>
+        <ScrollView ref={list} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
           {item?.archived ? <AppText variant="secondary">{t('archive.note')}</AppText> : null}
           {item ? (
             <ProofPhoto closesAt={item.is_own ? undefined : postClosesAt(item.created_at)} backPath={item.back} frontPath={item.front} questTitle={item.title} />
@@ -138,7 +160,7 @@ export default function CompletionScreen() {
                   <View style={styles.flex}>
                     <AppText variant="bodyStrong">{c.is_own ? t('feed.you') : c.display_name}</AppText>
                     {/* Their times would tell a stranger roughly when the photo was taken. */}
-                    {item?.time_hidden ? null : <AppText variant="label">{formatPostTime(c.created_at)}</AppText>}
+                    <AppText variant="label">{[item?.time_hidden ? null : formatPostTime(c.created_at), c.edited ? t('comments.edited') : null].filter(Boolean).join(' · ')}</AppText>
                   </View>
                   <IconButton
                     icon={<MoreHorizontal size={20} color={colors.muted} />}
@@ -152,26 +174,39 @@ export default function CompletionScreen() {
           )}
         </ScrollView>
 
-        {item && !item.archived ? <View style={styles.inputRow}>
-          <View style={styles.flex}>
-            <TextField
-              label={t('comments.inputLabel')}
-              placeholder={t('comments.placeholder')}
-              value={text}
-              onChangeText={setText}
-              maxLength={MAX_LENGTH}
-              multiline
-            />
+        {item && !item.archived ? (
+          <View style={styles.inputBox}>
+            {editing ? (
+              <View style={styles.editing}>
+                <AppText variant="label" style={styles.flex}>{t('comments.editing')}</AppText>
+                <IconButton icon={<X size={18} color={colors.muted} />} onPress={stopEdit} accessibilityLabel={t('comments.cancelEdit')} />
+              </View>
+            ) : null}
+            <View style={styles.inputRow}>
+              <View style={styles.flex}>
+                <TextField
+                  ref={field}
+                  hideLabel
+                  label={t('comments.inputLabel')}
+                  placeholder={t('comments.placeholder')}
+                  value={text}
+                  onChangeText={setText}
+                  maxLength={MAX_LENGTH}
+                  multiline
+                  style={styles.input}
+                  // With the keyboard up, the last comments should still be in view.
+                  onFocus={() => setTimeout(() => list.current?.scrollToEnd({ animated: true }), 300)}
+                />
+              </View>
+              <IconButton
+                icon={editing ? <Check size={22} color={text.trim() ? colors.text : colors.muted} /> : <Send size={22} color={text.trim() ? colors.text : colors.muted} />}
+                onPress={onSend}
+                disabled={!text.trim() || sending}
+                accessibilityLabel={t(editing ? 'comments.save' : 'comments.send')}
+              />
+            </View>
           </View>
-          <View style={styles.send}>
-            <IconButton
-              icon={<Send size={22} color={text.trim() ? colors.text : colors.muted} />}
-              onPress={onSend}
-              disabled={!text.trim() || sending}
-              accessibilityLabel={t('comments.send')}
-            />
-          </View>
-        </View> : null}
+        ) : null}
       </KeyboardAvoidingView>
       <ActionSheet
         visible={!!safety.sheet}
@@ -186,6 +221,7 @@ export default function CompletionScreen() {
 const useStyles = makeStyles((colors) => ({
   safe: { flex: 1, backgroundColor: colors.bg },
   flex: { flex: 1 },
+  header: { paddingHorizontal: layout.screenPadding },
   content: {
     paddingHorizontal: layout.screenPadding,
     paddingBottom: spacing.xl,
@@ -201,17 +237,14 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  inputRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: spacing.sm,
+  inputBox: {
     paddingHorizontal: layout.screenPadding,
     paddingVertical: spacing.sm,
     borderTopWidth: 1,
     borderTopColor: colors.line,
     backgroundColor: colors.bg,
   },
-  send: {
-    paddingBottom: 4,
-  },
+  editing: { flexDirection: 'row', alignItems: 'center' },
+  inputRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  input: { minHeight: 44, maxHeight: 110, paddingVertical: spacing.sm + 2 },
 }));

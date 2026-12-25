@@ -68,6 +68,7 @@ const KNOWN_CODES = [
   'NOT_FOUND', // last: it is part of longer codes like USER_NOT_FOUND
   'EVENT_DATE',
   'EVENT_LIMIT',
+  'COLLECT_FAILED',
 ] as const;
 
 export type ErrorCode = (typeof KNOWN_CODES)[number];

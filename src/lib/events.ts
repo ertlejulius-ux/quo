@@ -4,14 +4,14 @@ import { dayKey } from '@/api/vienna';
 
 export const HOUR = 3600000;
 export const sportWords = /lauf|\brun\b|yoga|sport|turnier|klettern|boulder|fußball|soccer|kickerl|volleyball|basketball|fitness|pilates/i;
-const partyWords = /hip.?hop|\brnb\b|\brave\b|techno|\bdj\b/i;
+const partyWords = /party|clubbing|hip.?hop|\brnb\b|\brave\b|techno|\bdj\b|\bdisco\b/i;
 
 // Calendars where anyone can add something call everything culture. The title often knows better.
 export type EventKind = NonNullable<Listing['kind']> | 'sport';
 export function kindOf(e: Listing): EventKind {
   const kind = e.kind ?? e.source.kind;
-  if (kind !== 'culture') return kind;
-  return sportWords.test(e.title) ? 'sport' : partyWords.test(e.title) ? 'music' : kind;
+  if (kind === 'culture' && sportWords.test(e.title)) return 'sport';
+  return (kind === 'music' || kind === 'culture') && partyWords.test(e.title) ? 'party' : kind;
 }
 
 // The same event in two calendars, or on the phone of a friend, has the same key.
@@ -32,7 +32,7 @@ export function times(e: Listing) {
   const start = new Date(e.time);
   start.setHours(8, 0, 0, 0);
   // A party goes on after midnight: until six in the morning.
-  const end = start.getTime() + (kindOf(e) === 'music' ? 22 : 14) * HOUR;
+  const end = start.getTime() + (['music', 'party'].includes(kindOf(e)) ? 22 : 14) * HOUR;
   return { start: start.getTime(), end, known: end };
 }
 

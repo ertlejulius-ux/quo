@@ -54,7 +54,7 @@ export default function TodayScreen() {
     </View>
   );
   return (
-    <Screen title={t('today.title')} headerRight={header} scroll={false}>
+    <Screen title={t('today.title')} headerRight={header} scroll={false} bleed>
       {day.data ? <Day data={day.data} onReload={() => day.refetch()} />
         : day.isError ? <><ErrorView error={day.error} onRetry={() => day.refetch()} /><LockEscape /></>
         : <LoadingView />}
@@ -144,7 +144,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
     <>
       <Pressable ref={guideRef('week')} accessibilityRole="button" accessibilityHint={t('ring.title')} onPress={() => setWeek(true)}
         style={({ pressed }) => [styles.week, pressed && { opacity: 0.6 }]}>
-        <WeekRing goal={data.week.goal} done={data.week.done} size={48} />
+        <WeekRing goal={data.week.goal} done={data.week.done} size={40} />
         <View style={styles.flex}>
           <AppText variant="bodyStrong">{t('ring.progress', { done: data.week.done, count: data.week.goal })}</AppText>
           {timeLine ? <AppText variant="secondary">{timeLine}</AppText> : null}
@@ -205,9 +205,9 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
 const useStyles = makeStyles((colors) => ({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
-  week: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, minHeight: 56 },
+  week: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 44 },
   scroll: { flex: 1 },
-  stage: { flexGrow: 1, gap: spacing.md },
+  stage: { flexGrow: 1, gap: spacing.sm },
   hint: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: layout.minTouchSize,
     paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderRadius: radius.control, backgroundColor: colors.tint,
