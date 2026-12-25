@@ -274,7 +274,8 @@
     "endOpen": "Jetzt bist du dran.",
     "toQuests": "Zu deinen Quests",
     "likeA11y_one": "Herz geben, {{count}} Herz",
-    "likeA11y_other": "Herz geben, {{count}} Herzen"
+    "likeA11y_other": "Herz geben, {{count}} Herzen",
+    "together": "Zu zweit mit {{name}}"
   },
   "comments": {
     "title": "Kommentare",
@@ -467,7 +468,11 @@
     "TOO_MANY_COMMENTS": "Das waren gerade sehr viele Kommentare. Versuch es später nochmal.",
     "RATE_LIMIT": "Du hast heute schon sehr viele Anfragen geschickt. Morgen geht es wieder.",
     "ONBOARDING_INCOMPLETE": "Schließ zuerst die Anmeldung ab.",
-    "COLLECT_FAILED": "Das Sammeln hat nicht geklappt. Ist die Funktion schon hochgeladen?"
+    "COLLECT_FAILED": "Das Sammeln hat nicht geklappt. Ist die Funktion schon hochgeladen?",
+    "OTHER_CITY": "Diese Quest ist an einem bestimmten Ort, und ihr wohnt in verschiedenen Städten.",
+    "ALREADY_PAIRED": "Bei dieser Quest ist schon jemand dabei oder eingeladen.",
+    "INVITE_LIMIT": "Für heute hast du genug Einladungen verschickt.",
+    "INVITE_DECLINED": "Für diese Quest wurde schon abgesagt."
   },
   "boost": {
     "title": "{{multiplier}}× XP"
@@ -544,7 +549,11 @@
       "nudge": "{{name}} wartet auf deine Quest",
       "tagged": "{{name}} hat dich bei einer Quest markiert",
       "referral_joined": "{{name}} ist über deine Einladung dabei",
-      "broadcast": "Neuigkeiten"
+      "broadcast": "Neuigkeiten",
+      "event_invite": "{{name}} lädt dich zu einem Event ein",
+      "event_yes": "{{name}} ist beim Event dabei",
+      "quest_invite": "{{name}} will eine Quest mit dir machen",
+      "quest_yes": "{{name}} macht die Quest mit dir"
     }
   },
   "gate": {
@@ -1034,7 +1043,18 @@
     "addThanks": "Danke",
     "addThanksText": "Wir schauen es uns an.",
     "addBadTime": "Schreib die Uhrzeit so: 18:00",
-    "addBadLink": "Der Link muss mit https:// anfangen."
+    "addBadLink": "Der Link muss mit https:// anfangen.",
+    "invite": "Freunde einladen",
+    "invitedTitle": "Einladungen",
+    "invitedBy": "{{name}} lädt dich ein",
+    "coming": "Dabei",
+    "notComing": "Diesmal nicht",
+    "sent_one": "Die Einladung ist verschickt.",
+    "sent_other": "{{count}} Einladungen sind verschickt.",
+    "sentNone": "Die hast du schon eingeladen.",
+    "answerYes": "{{name}} ist dabei.",
+    "answerNo": "{{name}} kann diesmal nicht.",
+    "answerOpen": "{{name}} hat noch nicht geantwortet."
   },
   "crash": {
     "title": "Da ist etwas schiefgegangen",
@@ -1103,7 +1123,8 @@
       "city": "Für alle in {{city}}",
       "own": "Für dich",
       "brave": "Etwas mutiger",
-      "mine": "Deine Idee"
+      "mine": "Deine Idee",
+      "together": "Zu zweit"
     },
     "atHome": "Geht zu Hause",
     "start": "Quest starten",
@@ -1111,7 +1132,8 @@
     "badWeather": "Das Wetter ist schlecht. Die Quest hier geht auch daheim.",
     "dark": "Draußen ist es schon dunkel. Die Quest hier geht auch daheim.",
     "min": "{{count}} Min.",
-    "swapHint": "Tippen, um die Quest groß zu sehen"
+    "swapHint": "Tippen, um die Quest groß zu sehen",
+    "with": "mit {{name}}"
   },
   "roll": {
     "button": "Andere Quest würfeln",
@@ -1408,5 +1430,31 @@
   "notFound": {
     "title": "Die Seite gibt es nicht",
     "home": "Zur Startseite"
+  },
+  "pick": {
+    "send": "Einladen",
+    "none": "Du hast noch keine Freunde in der App."
+  },
+  "out": {
+    "button": "Ich bin draußen",
+    "hint": "Deine Freunde sehen das zwei Stunden lang.",
+    "show": "Zeigen",
+    "stop": "Beenden",
+    "askTitle": "Zwei Stunden lang zeigen?",
+    "askText": "Deine Freunde sehen, dass du draußen bist, und ungefähr wo. Der Ort ist nur auf etwa einen Kilometer genau.",
+    "yes": "Ja, zeigen",
+    "on": "Du bist draußen bis {{time}}",
+    "near": "Nähe {{place}}, bis {{time}}",
+    "until": "Draußen bis {{time}}",
+    "map": "Öffnet die Karte"
+  },
+  "pair": {
+    "button": "Zu zweit",
+    "title": "Wer macht mit?",
+    "hint": "Ihr macht beide die Quest mit eigenen Fotos und bekommt beide Zeit. Im Feed stehen eure Fotos nebeneinander.",
+    "sent": "Eingeladen. Sobald {{name}} dabei ist, steht das auf der Karte.",
+    "asks": "{{name}} will „{{title}}“ mit dir machen.",
+    "yes": "Dabei",
+    "no": "Diesmal nicht"
   }
 }

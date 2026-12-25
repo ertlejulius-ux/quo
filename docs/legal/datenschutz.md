@@ -41,6 +41,8 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 - **Wer es sieht:** die Leute, die du beim Abschicken auswählst, also deine Freunde, einzelne deiner Gruppen, beide oder niemand. Sie sehen den Beitrag 24 Stunden lang. In Stadtgruppen kann jedes Mitglied der App beitreten, dort sehen ihn also auch Leute, die du nicht kennst. Deshalb erscheint er dort erst nach 3 Stunden und ohne Uhrzeit. Nach den 24 Stunden siehst nur noch du den Beitrag mit Fotos und Kommentaren. Unser Moderationsteam sieht Fotos nur, wenn etwas gemeldet wurde: das Foto selbst, ein Kommentar darunter oder du als Person. Wird deine Person gemeldet, kann es bis zur Entscheidung die Beiträge sehen, die du mit anderen geteilt hast. Wenn du einen Inhalt teilst (zum Beispiel als Bild in eine andere App), entscheidest du das selbst.
 - **Ohne Internet:** Die Fotos bleiben auf deinem Handy, bis sie hochgeladen sind, höchstens 4 Tage. Danach löscht die App sie dort. Mit den Fotos schickt sie uns, wann du die Quest gemacht hast.
 - **Archivieren und löschen:** Beides geht bei jedem deiner Fotos über die drei Punkte. Ein archiviertes Foto siehst nur noch du, und du kannst es zurückholen. Löschst du es, löschen wir Foto, Selfie, deinen Text dazu, Ort, Kommentare und Reaktionen sofort. Gespeichert bleibt nur, dass du an dem Tag eine Quest gemacht hast und welche. Bei einer eigenen Quest löschen wir auch den Namen. Das behalten wir, damit dein Wochenziel und deine Zeit stimmen. Ein gemeldetes Foto kannst du erst löschen, wenn wir die Meldung geprüft haben.
+- **Kommentare ändern:** Eigene Kommentare kannst du bearbeiten. Andere sehen dann den neuen Text und den Hinweis „bearbeitet“, den alten speichern wir nicht.
+- **Quest zu zweit:** Lädst du jemanden ein oder sagst du zu, speichern wir, wer mit wem welche Quest an welchem Tag macht. Macht ihr sie beide, stehen eure Fotos für die nebeneinander, die ohnehin beide Beiträge sehen dürfen.
 - **Speicherung:** Fotos liegen in einem nicht öffentlichen Speicher und werden nur über Links ausgeliefert, die nach einer Stunde ablaufen.
 - **Rechtsgrundlage:** Vertrag (lit. b).
 - **Bitte beachte:** Auf Fotos dürfen fremde Menschen höchstens im Hintergrund zu sehen sein (siehe Nutzungsbedingungen).
@@ -57,6 +59,8 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 
 **Quests mit Freunden:** Schaltest du sie in „Deine Regeln“ ein, schickt die App beim Öffnen deinen ungefähren Standort an uns, auf etwa einen Kilometer gerundet. Ist ein Freund in der Nähe, der das auch eingeschaltet hat, bekommt ihr eine Quest für zwei. Wir benutzen den Standort höchstens 3 Stunden lang. Es gibt immer nur einen Eintrag pro Person, er wird beim nächsten Öffnen überschrieben und gelöscht, sobald du die Funktion ausschaltest. Freunde sehen deinen Standort nicht, sie können aus der Quest aber schließen, dass jemand in der Nähe ist. Rechtsgrundlage: deine Einwilligung (lit. a), die du jederzeit durch Ausschalten widerrufen kannst.
 
+**„Ich bin draußen“:** Nur wenn du im Feed darauf tippst und bestätigst, schickt die App einmal deinen ungefähren Standort an uns. Wir speichern ihn auf etwa einen Kilometer gerundet, dazu den Bezirk, falls bekannt. Deine Freunde sehen ihn zwei Stunden lang, sonst niemand. Du kannst es jederzeit vorher beenden, dann löschen wir den Eintrag sofort. Abgelaufene Einträge werden gelöscht, sobald jemand die Funktion das nächste Mal benutzt. Rechtsgrundlage: deine Einwilligung (lit. a).
+
 ### 3.6 Freunde, Gruppen und Einladungen
 - **Daten:** wer mit wem befreundet ist, offene Anfragen, Blockierungen, Einladungscodes, deine Gruppen und wann du beigetreten bist.
 - **Wer es sieht:** Alle Mitglieder einer Gruppe sehen, wer sonst noch dabei ist. In private Gruppen kommt man nur mit einem Code, in Stadtgruppen kann jedes Mitglied der App beitreten.
@@ -66,6 +70,9 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt.
 - **Wenn du hingehst:** Machst du bei einem Event dein Foto, speichern wir den Titel mit deinem Beitrag und wann das Event endet.
 - **„Ich geh hin“:** Welche Events du dir vormerkst, bleibt auf deinem Handy. Dein Handy erinnert dich vor dem Event selbst daran.
 - **Freunden zeigen:** Nur wenn du das bei einem Event einschaltest, speichern wir Titel und Beginn des Events mit deinem Konto. Deine Freunde sehen dann beim Event, dass du hingehst. Schaltest du es aus oder gehst du doch nicht hin, löschen wir das sofort. Einen Tag nach dem Beginn sieht es niemand mehr, danach löschen wir es. Rechtsgrundlage dafür ist deine Einwilligung (lit. a), die du jederzeit durch Ausschalten widerrufen kannst.
+- **Einladungen:** Lädst du Freunde oder eine private Gruppe zu einem Event ein, speichern wir Name, Zeit, Ort und Link des Events, wen du eingeladen hast und wer zugesagt hat. Du und die eingeladene Person sehen das. Zwei Tage nach dem Beginn löschen wir es beim nächsten Aufräumen. Rechtsgrundlage: Vertrag (lit. b).
+- **Events vorschlagen:** Trägst du einen Stand oder eine Party ein, speichern wir deine Angaben mit deinem Konto. Wir prüfen sie, danach sehen Mitglieder in deiner Stadt das Event ohne deinen Namen.
+- **Events von unserem Server:** Ein Teil der Events holt unser Server einmal am Tag von öffentlichen Kalendern, etwa von der Stadt Wien („Wien erleben“, CC BY 4.0) und von Ticketmaster. Dabei schicken wir keine Daten über dich dorthin.
 - **Weg dorthin:** Tippst du darauf, öffnet sich die Karten-App deines Handys mit dem Namen des Ortes.
 - **Event-Kalender von Dritten:** Die App lädt öffentliche Veranstaltungskalender direkt von den Webseiten der Veranstalter, von Hochschulen und von Eventseiten wie Eventbrite, Meetup und Songkick. Welche das sind, hängt von deiner Stadt ab. Dabei sieht der jeweilige Anbieter deine IP-Adresse, wie bei jedem Website-Besuch.
 - **Wetter:** Die App fragt beim norwegischen Wetterdienst MET Norway nach dem Wetter in deiner Stadt. Sie schickt dafür die Koordinaten der Stadtmitte und nicht deinen Standort. Der Dienst sieht dabei deine IP-Adresse. Die Wetterdaten stehen unter der Lizenz CC BY 4.0.
@@ -138,4 +145,4 @@ Verbindungen sind verschlüsselt (HTTPS). Der Zugriff auf Daten ist in der Daten
 
 Wenn sich die App ändert, passen wir diese Erklärung an. Bei wesentlichen Änderungen informieren wir dich in der App.
 
-Stand: 23. Dezember 2026
+Stand: 25. Dezember 2026

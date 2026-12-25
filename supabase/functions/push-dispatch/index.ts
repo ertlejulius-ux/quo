@@ -41,6 +41,10 @@ const TEXTS: Record<Lang, Record<string, { title: string; body: string }>> = {
     achievement: { title: 'Neues Badge', body: '{badge}' },
     challenge_reached: { title: 'Ziel erreicht', body: 'Deine Stadt hat es geschafft. Du kannst dir deine XP abholen.' },
     broadcast: { title: 'Neuigkeiten', body: '' },
+    event_invite: { title: 'Einladung', body: '{name} lädt dich ein: {event}' },
+    event_yes: { title: '{name} ist dabei', body: '{event}' },
+    quest_invite: { title: 'Quest zu zweit', body: '{name} will „{quest}“ mit dir machen.' },
+    quest_yes: { title: '{name} macht mit', body: '{quest}' },
   },
   en: {
     friend_request: { title: 'New friend request', body: '{name} wants to be friends.' },
@@ -57,6 +61,10 @@ const TEXTS: Record<Lang, Record<string, { title: string; body: string }>> = {
     achievement: { title: 'New badge', body: '{badge}' },
     challenge_reached: { title: 'Goal reached', body: 'Your city made it. You can collect your XP.' },
     broadcast: { title: 'News', body: '' },
+    event_invite: { title: 'Invitation', body: '{name} invites you: {event}' },
+    event_yes: { title: '{name} is coming', body: '{event}' },
+    quest_invite: { title: 'A quest together', body: '{name} wants to do “{quest}” with you.' },
+    quest_yes: { title: '{name} is in', body: '{quest}' },
   },
 };
 
@@ -124,6 +132,7 @@ Deno.serve(async (req) => {
         xp: String(d.xp ?? ''),
         quest: String(d.quest_title ?? ''),
         comment: String(d.preview ?? d.body ?? '').slice(0, 120),
+        event: String(d.event_title ?? ''),
         badge: pick(d.title, lang),
       };
       let title = overrides.get(`${lang}:push.${row.type}.title`) ?? base.title;

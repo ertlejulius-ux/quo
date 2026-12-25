@@ -53,6 +53,7 @@ export function FeedCard({ item, hideTime, onReact, onOpenComments, onOpenMenu }
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
+  const partner = item.partner;
 
   return (
     <View style={styles.post}>
@@ -81,7 +82,16 @@ export function FeedCard({ item, hideTime, onReact, onOpenComments, onOpenMenu }
       </View>
 
       <View style={styles.print}>
-        <ProofPhoto closesAt={item.is_own ? undefined : postClosesAt(item.created_at)} onDoubleTap={likeByTap} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+        <View style={styles.pair}>
+          <View style={styles.half}>
+            <ProofPhoto closesAt={item.is_own ? undefined : postClosesAt(item.created_at)} onDoubleTap={likeByTap} backPath={item.photo_back_path} frontPath={item.photo_front_path} questTitle={item.quest_title} />
+          </View>
+          {partner ? (
+            <View style={styles.half}>
+              <ProofPhoto closesAt={postClosesAt(partner.created_at)} backPath={partner.back_path} frontPath={partner.front_path} questTitle={item.quest_title} />
+            </View>
+          ) : null}
+        </View>
         <Animated.View pointerEvents="none" style={[styles.burst, { opacity: burst, transform: [{ scale: burst.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1.1] }) }] }]}>
           <Heart size={88} color={posterText.strong} fill={posterText.strong} strokeWidth={1.5} />
         </Animated.View>
@@ -90,6 +100,12 @@ export function FeedCard({ item, hideTime, onReact, onOpenComments, onOpenMenu }
       <View style={styles.footer}>
         <View style={styles.titleBlock}>
           <AppText variant="bodyStrong">{item.quest_title}</AppText>
+          {partner ? (
+            // Opens the other one's post, with its own comments.
+            <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/completion/[id]', params: { id: partner.partner_post } })} hitSlop={8}>
+              <AppText variant="secondary" style={{ color: colors.accent }}>{t('feed.together', { name: partner.display_name })}</AppText>
+            </Pressable>
+          ) : null}
           {item.tagged_users?.length ? (
             <AppText variant="secondary">
               {t('feed.with', { names: item.tagged_users.map((u) => u.display_name).join(', ') })}
@@ -124,6 +140,8 @@ export function FeedCard({ item, hideTime, onReact, onOpenComments, onOpenMenu }
 
 const useStyles = makeStyles((colors) => ({
   print: { alignSelf: 'center', width: '100%' },
+  pair: { flexDirection: 'row', gap: spacing.xs },
+  half: { flex: 1 },
   burst: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   post: {
     gap: spacing.sm,

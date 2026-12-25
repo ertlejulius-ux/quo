@@ -42,6 +42,7 @@ export function AppEffects() {
       if (state !== 'active') return;
       queryClient.invalidateQueries({ queryKey: ['choices'] });
       queryClient.invalidateQueries({ queryKey: ['progress'] });
+      queryClient.invalidateQueries({ queryKey: ['eventInvites'] });
     });
     return () => sub.remove();
   }, [queryClient]);

@@ -1,15 +1,17 @@
 import { router } from 'expo-router';
-import { Check, Clock, ExternalLink, MapPin, Navigation } from 'lucide-react-native';
+import { Check, Clock, ExternalLink, MapPin, Navigation, UserPlus } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, Linking, Platform, ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Listing } from '@/api/calendars';
+import { inviteToEvent } from '@/api/together';
 import { useChoices } from '@/hooks/choices';
+import { useEventInvites } from '@/hooks/useEventInvites';
 import type { usePlans } from '@/hooks/usePlans';
 import { wayTo } from '@/lib/directions';
 import { errorMessage } from '@/lib/errors';
-import { HOUR, kindOf, placeOf, remindAt, times } from '@/lib/events';
+import { eventKey, HOUR, kindOf, placeOf, remindAt, times } from '@/lib/events';
 import { feedback } from '@/lib/haptics';
 import { requestNotificationPermission } from '@/lib/notifications';
 import { kindColors, posterText } from '@/lib/tierColors';
@@ -19,6 +21,7 @@ import { AppText } from './AppText';
 import { Avatar } from './Avatar';
 import { Button } from './Button';
 import { clockOf, useDayName, useGoingWords } from './EventRow';
+import { FriendPickSheet } from './FriendPickSheet';
 import { PosterChip, PosterFact, PosterFrame, usePosterStyles } from './Poster';
 import { SettingsRow } from './SettingsRow';
 import { Sheet } from './Sheet';
@@ -46,6 +49,9 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
   const who = useGoingWords()(friends);
   const [busy, setBusy] = useState(false);
   const [silent, setSilent] = useState(false); // notifications are not allowed
+  const [picking, setPicking] = useState(false);
+  const { enabled: canInvite, invites, reload: reloadInvites } = useEventInvites();
+  const asked = invites.filter((i) => i.mine && i.event_key === eventKey(event));
   const { start, end, known } = times(event);
   const clock = clockOf(event);
   const place = placeOf(event);
@@ -90,6 +96,11 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
     : t(event.dayOnly ? 'events.remindMorning' : 'events.remind');
 
   const open = (url: string) => Linking.openURL(url).catch(() => Alert.alert(t('calendar.linkUnavailable')));
+  async function invite(people: string[], group: string | null) {
+    const sent = await inviteToEvent(eventKey(event), event, start, people, group);
+    await reloadInvites();
+    Alert.alert(sent ? t('events.sent', { count: sent }) : t('events.sentNone'));
+  }
   return (
     <ScrollView contentContainerStyle={styles.details}>
       <PosterFrame color={kindColors[kindOf(event)]} style={styles.poster}>
@@ -113,6 +124,14 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
         </View>
       ) : null}
 
+      {asked.length ? (
+        <View>
+          {asked.map((i) => (
+            <AppText key={i.id} variant="secondary">{t(i.coming === null ? 'events.answerOpen' : i.coming ? 'events.answerYes' : 'events.answerNo', { name: i.display_name })}</AppText>
+          ))}
+        </View>
+      ) : null}
+
       <AppText variant="secondary">{text}</AppText>
       {event.source.url.startsWith('server:') ? <AppText variant="label">{t('events.source', { name: event.source.name })}</AppText> : null}
 
@@ -125,6 +144,9 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
         {plan ? (
           <SettingsRow label={t('events.share')} description={t('events.shareText')} value={plan.friends} onValueChange={(on) => { if (!busy) void run(() => plans.share(plan, on)); }} />
         ) : null}
+        {canInvite && !gone && end > now ? (
+          <Button title={t('events.invite')} variant="secondary" icon={<UserPlus size={18} color={colors.text} />} onPress={() => setPicking(true)} />
+        ) : null}
         <View style={styles.links}>
           {place ? (
             <Button title={t('events.way')} variant="secondary" style={styles.flex} icon={<Navigation size={18} color={colors.text} />}
@@ -135,6 +157,7 @@ function Details({ event, now, plans, gone, onClose }: Props & { event: Listing 
           ) : null}
         </View>
       </View>
+      <FriendPickSheet visible={picking} title={t('events.invite')} groups onClose={() => setPicking(false)} onSend={invite} />
     </ScrollView>
   );
 }

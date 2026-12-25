@@ -7,11 +7,12 @@ import type { CityId, Quest } from './types';
 
 export const interests = ['music', 'food', 'art', 'sport', 'nature', 'party', 'free', 'creative'] as const;
 export type Interest = (typeof interests)[number];
-export type CardKind = 'home' | 'friends' | 'city' | 'own' | 'brave' | 'mine'; // mine: made up by the person
+export type CardKind = 'home' | 'friends' | 'city' | 'own' | 'brave' | 'mine' | 'together'; // mine: made up by the person
 export type Openness = 1 | 2 | 3;
 
 export type ChoiceQuest = Quest & { indoor: boolean; needs_company: boolean; interests: Interest[]; question?: string };
-export type ChoiceCard = { kind: CardKind; done: boolean; quest: ChoiceQuest };
+export type ChoiceCard = { kind: CardKind; done: boolean; quest: ChoiceQuest; with?: string }; // with: done as a pair
+export type QuestInvite = { id: string; name: string; title: string };
 
 export type Rules = {
   minutes: number; // how long one quest unlocks, 0 to 120
@@ -26,15 +27,17 @@ export type Rules = {
 // Never more than three to choose from. What is done stays, then the braver one goes first
 // and after that the one for the city. Once the personal one is done the dice change the
 // braver one, so then it stays and the city one goes.
-export function threeOf(cards: ChoiceCard[]) {
+export function threeOf(all: ChoiceCard[]) {
+  // A quest as a pair is always one of them, and first.
+  const cards = [...all.filter((c) => c.with), ...all.filter((c) => !c.with)];
   const ownDone = cards.some((c) => c.kind === 'own' && c.done);
   let left = cards;
   for (const kind of ownDone ? (['city', 'brave', 'own'] as const) : (['brave', 'city', 'own'] as const)) {
-    if (left.length > 3) left = left.filter((c) => c.kind !== kind || c.done);
+    if (left.length > 3) left = left.filter((c) => c.kind !== kind || c.done || c.with);
   }
   // A day at home with many cards: the last open ones wait.
   for (let i = left.length - 1; i >= 0 && left.length > 3; i--) {
-    if (!left[i].done) left = left.filter((_, n) => n !== i);
+    if (!left[i].done && !left[i].with) left = left.filter((_, n) => n !== i);
   }
   return left;
 }
@@ -55,6 +58,7 @@ export type Choices = {
   rolls_left?: number; // the dice, today
   month?: number; // days outside this month
   offline?: boolean; // the last known list, there was no internet
+  invites?: QuestInvite[]; // friends who ask to do a quest together
   events?: { title: string; day: string; at: string }[]; // events done in the last weeks
   free_day: boolean;
   free_left: number;

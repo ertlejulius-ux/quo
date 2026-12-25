@@ -160,6 +160,7 @@ export type BlockedUser = { user_id: string; username: string; display_name: str
 export type FeedEmoji = { post: string; glyph: string; total: number; mine: boolean };
 export type FeedItem = {
   reactions?: FeedEmoji[];
+  partner?: import('./together').Partner; // done as a pair
   completion_id: string;
   user_id: string;
   username: string;
@@ -337,7 +338,11 @@ export type NotificationType =
   | 'referral_reward'
   | 'achievement'
   | 'challenge_reached'
-  | 'broadcast';
+  | 'broadcast'
+  | 'event_invite'
+  | 'event_yes'
+  | 'quest_invite'
+  | 'quest_yes';
 
 export type AppNotification = {
   id: string;

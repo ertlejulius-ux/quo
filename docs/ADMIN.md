@@ -69,6 +69,10 @@ nicht die App. Jede Änderung eines Admins landet im **Audit-Log**.
 | `friend_suggestions` | Freunde von Freunden beim Hinzufügen |
 | `push_notifications` | Push-Anmeldung und Versand |
 | `notifications_inbox` | Glocke mit Benachrichtigungen in der App |
+| `own_events` | Stände und Partys vorschlagen (Freigabe unter Admin → Events) |
+| `event_invites` | Freunde oder Gruppen zu Events einladen |
+| `out_now` | „Ich bin draußen“ |
+| `quest_together` | Quest zu zweit |
 
 Ist ein Flag aus, ist die Funktion in der App ausgeblendet **und** der Server lehnt sie ab.
 Das Ausrollen nach Prozent ist pro Nutzer stabil: Wer bei 10 % dabei ist, bleibt bei 20 % dabei.
@@ -214,3 +218,27 @@ höchstens `referral.max_rewarded_per_month` Mal pro Monat.
    Gesperrte Nutzer sehen einen Sperrbildschirm und können die App nicht mehr nutzen.
 
 Die SQL-Befehle aus `docs/MODERATION.md` funktionieren weiterhin als Notlösung.
+
+---
+
+## 9. Events vom Server
+
+Die Funktion `collect-events` holt Events aus Quellen und speichert sie in der Datenbank. Die Datenbank ruft sie alle
+10 Minuten auf, jede Quelle ist ungefähr einmal am Tag dran.
+
+Einmal einrichten:
+
+```bash
+npx supabase db push --remote
+npx supabase functions deploy collect-events --no-verify-jwt
+```
+
+Ticketmaster (freiwillig): Auf developer.ticketmaster.com ein Konto anlegen, den „Consumer Key“ kopieren und im eigenen
+Terminal speichern:
+
+```bash
+npx supabase secrets set TICKETMASTER_KEY=DEIN_SCHLUESSEL
+```
+
+Unter Admin → Events siehst du jede Quelle mit Anzahl und letztem Lauf, kannst sie aus- und einschalten und mit
+„Jetzt sammeln“ sofort holen. **Graz-Kalender:** erst einschalten, wenn der Betreiber (MABEAL GmbH) es erlaubt hat.

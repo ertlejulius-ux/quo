@@ -10,6 +10,8 @@ export function formatDate(date: Date, options: Intl.DateTimeFormatOptions = { d
   return new Intl.DateTimeFormat(locale(), { timeZone: 'Europe/Vienna', ...options }).format(date);
 }
 
+export const formatTime = (iso: string) => formatDate(new Date(iso), { hour: '2-digit', minute: '2-digit' });
+
 export function formatNumber(value: number, options?: Intl.NumberFormatOptions) {
   return new Intl.NumberFormat(locale(), options).format(value);
 }

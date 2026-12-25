@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Dices, MapPin, PencilLine, Share2 } from 'lucide-react-native';
+import { ArrowUpRight, Check, Dices, MapPin, PencilLine, Share2, UserPlus } from 'lucide-react-native';
 import { type ReactNode, useEffect, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, Easing, useWindowDimensions, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
@@ -34,6 +34,7 @@ type Props = {
   unlimited: boolean;
   onRolled: (next: Choices) => void;
   onOwn?: () => void; // write down a quest of one's own, or change it. Missing while the dice can still be rolled.
+  onPair?: (questId: string) => void; // ask a friend to do this one too
 };
 
 // One quest is big, the others are lines below it. A tap makes one of them the big one.
@@ -126,7 +127,7 @@ function Appear({ moves, children }: { moves: boolean; children: ReactNode }) {
 
 type CardProps = Omit<Props, 'cards' | 'rolls' | 'unlimited' | 'onRolled'> & { card: ChoiceCard };
 
-function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onShare, onDecline, declining, onOwn }: CardProps) {
+function Card({ card: { kind, quest, done, with: partner }, city, day, note, full, onStart, onShare, onDecline, declining, onOwn, onPair }: CardProps) {
   const styles = useStyles();
   const poster = usePosterStyles();
   const { t } = useTranslation();
@@ -140,7 +141,16 @@ function Card({ card: { kind, quest, done }, city, day, note, full, onStart, onS
       </View>
       <View style={styles.texts}>
         <View ref={guideRef('quest')} collapsable={false} style={styles.texts}>
-          <AppText variant="label" style={poster.soft}>{t(`choice.kind.${kind}`, { city })}</AppText>
+          <View style={styles.top}>
+            <AppText variant="label" style={[poster.soft, styles.flex]}>{[t(`choice.kind.${kind}`, { city }), partner ? t('choice.with', { name: partner }) : null].filter(Boolean).join(' · ')}</AppText>
+            {onPair && !partner && kind !== 'mine' && !(full && !done) ? (
+              <Pressable accessibilityRole="button" accessibilityHint={t('pair.hint')} hitSlop={8} onPress={() => onPair(quest.id)}
+                style={({ pressed }) => [styles.pairButton, pressed && { opacity: 0.6 }]}>
+                <UserPlus size={14} color={posterText.strong} />
+                <AppText variant="label" style={styles.strong}>{t('pair.button')}</AppText>
+              </Pressable>
+            ) : null}
+          </View>
           <AppText style={[poster.headline, styles.headline]} accessibilityRole="header" numberOfLines={2} adjustsFontSizeToFit>{quest.title}</AppText>
           <AppText variant="body" style={[poster.description, styles.description]} numberOfLines={height < 700 ? 2 : undefined}>{kind === 'mine' ? t('own.text') : quest.description}</AppText>
         </View>
@@ -186,6 +196,8 @@ const useStyles = makeStyles((colors) => ({
   mark: { position: 'absolute', right: -64, bottom: 72, opacity: 0.08 },
   texts: { gap: spacing.sm },
   strong: { color: posterText.strong },
+  top: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 28 },
+  pairButton: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: 28, paddingHorizontal: spacing.md, borderRadius: radius.pill, borderWidth: 1, borderColor: posterText.line },
   done: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, minHeight: 54 },
   decline: { marginTop: spacing.xs, marginBottom: -spacing.sm },
   line: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 44, borderTopWidth: 1, borderTopColor: colors.line },

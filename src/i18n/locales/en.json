@@ -274,7 +274,8 @@
     "endOpen": "Now it's your turn.",
     "toQuests": "To your quests",
     "likeA11y_one": "Like, {{count}} heart",
-    "likeA11y_other": "Like, {{count}} hearts"
+    "likeA11y_other": "Like, {{count}} hearts",
+    "together": "Together with {{name}}"
   },
   "comments": {
     "title": "Comments",
@@ -467,7 +468,11 @@
     "TOO_MANY_COMMENTS": "That was a lot of comments. Try again later.",
     "RATE_LIMIT": "You have sent a lot of requests today. You can send more tomorrow.",
     "ONBOARDING_INCOMPLETE": "Finish signing up first.",
-    "COLLECT_FAILED": "Collecting did not work. Is the function uploaded yet?"
+    "COLLECT_FAILED": "Collecting did not work. Is the function uploaded yet?",
+    "OTHER_CITY": "This quest is at a certain place, and you live in different cities.",
+    "ALREADY_PAIRED": "Someone is already in or invited for this quest.",
+    "INVITE_LIMIT": "You have sent enough invitations for today.",
+    "INVITE_DECLINED": "The answer for this quest was already no."
   },
   "boost": {
     "title": "{{multiplier}}× XP"
@@ -544,7 +549,11 @@
       "nudge": "{{name}} is waiting for your quest",
       "tagged": "{{name}} tagged you in a quest",
       "referral_joined": "{{name}} joined through your invite",
-      "broadcast": "News"
+      "broadcast": "News",
+      "event_invite": "{{name}} invites you to an event",
+      "event_yes": "{{name}} is coming to the event",
+      "quest_invite": "{{name}} wants to do a quest with you",
+      "quest_yes": "{{name}} is doing the quest with you"
     }
   },
   "gate": {
@@ -1034,7 +1043,18 @@
     "addThanks": "Thank you",
     "addThanksText": "We will take a look.",
     "addBadTime": "Write the time like this: 18:00",
-    "addBadLink": "The link has to start with https://."
+    "addBadLink": "The link has to start with https://.",
+    "invite": "Invite friends",
+    "invitedTitle": "Invitations",
+    "invitedBy": "{{name}} invites you",
+    "coming": "I’m in",
+    "notComing": "Not this time",
+    "sent_one": "The invitation is sent.",
+    "sent_other": "{{count}} invitations are sent.",
+    "sentNone": "You have already invited them.",
+    "answerYes": "{{name}} is coming.",
+    "answerNo": "{{name}} can’t make it this time.",
+    "answerOpen": "{{name}} has not answered yet."
   },
   "crash": {
     "title": "Something went wrong",
@@ -1103,7 +1123,8 @@
       "city": "For everyone in {{city}}",
       "own": "For you",
       "brave": "A bit braver",
-      "mine": "Your idea"
+      "mine": "Your idea",
+      "together": "Together"
     },
     "atHome": "Works at home",
     "start": "Start quest",
@@ -1111,7 +1132,8 @@
     "badWeather": "The weather is bad. You can do this one at home.",
     "dark": "It's already dark outside. You can do this one at home.",
     "min": "{{count}} min",
-    "swapHint": "Tap to see this quest in full"
+    "swapHint": "Tap to see this quest in full",
+    "with": "with {{name}}"
   },
   "roll": {
     "button": "Roll another quest",
@@ -1408,5 +1430,31 @@
   "notFound": {
     "title": "This page doesn’t exist",
     "home": "Back to start"
+  },
+  "pick": {
+    "send": "Invite",
+    "none": "You have no friends in the app yet."
+  },
+  "out": {
+    "button": "I’m out",
+    "hint": "Your friends see it for two hours.",
+    "show": "Show",
+    "stop": "Stop",
+    "askTitle": "Show it for two hours?",
+    "askText": "Your friends see that you are out, and roughly where. The place is only about one kilometre exact.",
+    "yes": "Yes, show it",
+    "on": "You’re out until {{time}}",
+    "near": "Near {{place}}, until {{time}}",
+    "until": "Out until {{time}}",
+    "map": "Opens the map"
+  },
+  "pair": {
+    "button": "Together",
+    "title": "Who joins you?",
+    "hint": "You both do the quest with your own photos and you both get time. In the feed your photos sit side by side.",
+    "sent": "Invited. As soon as {{name}} is in, the card says so.",
+    "asks": "{{name}} wants to do “{{title}}” with you.",
+    "yes": "I’m in",
+    "no": "Not this time"
   }
 }

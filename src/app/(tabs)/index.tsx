@@ -7,12 +7,15 @@ import { Alert, ScrollView, View, type ViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { type Choices, declineFriendsQuest, resetChoices, setSickDay, takeFreeDay, threeOf } from '@/api/choices';
+import { inviteToQuest } from '@/api/together';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
+import { FriendPickSheet } from '@/components/FriendPickSheet';
 import { LockEscape } from '@/components/LockEscape';
 import { OutboxNote } from '@/components/OutboxNote';
+import { QuestInvites } from '@/components/QuestInvites';
 import { NotificationBell } from '@/components/NotificationBell';
 import { Pressable } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
@@ -22,7 +25,7 @@ import { TodayQuests } from '@/components/TodayQuests';
 import { WeekRing } from '@/components/WeekRing';
 import { WeekSheet } from '@/components/WeekSheet';
 import { useChoices, useSetChoices } from '@/hooks/choices';
-import { useLanguage, useMyProfile, useProgress } from '@/hooks/queries';
+import { useFriends, useLanguage, useMyProfile, useProgress } from '@/hooks/queries';
 import { useLock } from '@/hooks/useLock';
 import { useReminderSync } from '@/hooks/useReminderSync';
 import { errorMessage } from '@/lib/errors';
@@ -73,6 +76,9 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
   const lock = useLock();
   const [week, setWeek] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [pairing, setPairing] = useState<string | null>(null); // the quest someone is asked to
+  const pairEnabled = useFlag('quest_together');
+  const friends = (useFriends().data ?? []).filter((f) => f.status === 'friends');
   const shareEnabled = useFlag('share_cards');
   const announcements = useAnnouncements();
   const updateAvailable = useRemoteStore((s) => s.bootstrap?.update_available ?? false);
@@ -164,6 +170,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
           </Pressable>
         ) : null}
         <ReviewHint />
+        {data.offline ? null : <QuestInvites invites={data.invites ?? []} onAnswered={setChoices} />}
         {cards.length ? (
           <TodayQuests
             cards={cards}
@@ -179,6 +186,7 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
             onStart={(id) => router.push({ pathname: '/quest/[id]', params: { id } })}
             onShare={shareEnabled ? (quest) => router.push({ pathname: '/share', params: { quest } }) : undefined}
             onDecline={() => run(() => declineFriendsQuest(lang))}
+            onPair={pairEnabled && friends.length && !data.offline ? setPairing : undefined}
           />
         ) : (
           <View style={styles.empty}><AppText variant="body">{t(full ? 'today.allDone' : 'errors.NO_QUESTS_AVAILABLE')}</AppText></View>
@@ -187,6 +195,13 @@ function Day({ data, onReload }: { data: Choices; onReload: () => Promise<unknow
         {updateAvailable && storeUrl ? <Button title={t('gate.updateButton')} variant="secondary" onPress={() => Linking.openURL(storeUrl)} /> : null}
         {data.test_mode && data.done > 0 ? <Button variant="ghost" title={t('today.testReset')} loading={busy} onPress={onReset} /> : null}
       </ScrollView>
+
+      <FriendPickSheet visible={!!pairing} title={t('pair.title')} hint={t('pair.hint')} one onClose={() => setPairing(null)}
+        onSend={async ([friend]) => {
+          const name = friends.find((f) => f.user_id === friend)?.display_name ?? '';
+          await inviteToQuest(pairing!, friend);
+          Alert.alert(t('pair.sent', { name }));
+        }} />
 
       <WeekSheet
         visible={week}

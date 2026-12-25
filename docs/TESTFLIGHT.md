@@ -76,6 +76,15 @@ Sperre (geht nur in der echten App, nicht in Expo Go):
 Rest: Anmelden mit Apple, Google und E-Mail-Code, unter 18 wird blockiert, Kamera mit Zoom und Blitz, Quest daheim wird
 abgelehnt, Feed mit Freunden und Gruppen, Melden und Blockieren, Beitrag nach 24 Stunden weg, Konto löschen.
 
+Neu seit 25. Dezember 2026:
+
+1. Kommentar schreiben: Das Feld bleibt über der Tastatur. Eigenen Kommentar bearbeiten.
+2. „Heute“: Alle Quests sind ohne Scrollen zu sehen.
+3. Zwei Handys, befreundet: zu einem Event einladen, zusagen, Antwort prüfen.
+4. „Ich bin draußen“ einschalten: Das andere Handy sieht es im Feed. Beenden.
+5. Quest zu zweit: einladen, zusagen, beide machen Fotos, im Feed stehen sie nebeneinander.
+6. Stand eintragen, im Admin-Bereich freigeben.
+
 ## Merkliste: offen, sobald der Name feststeht (Stand 22. Dezember 2026)
 
 Der Reihe nach. Der Test kann auch ohne endgültigen Namen starten. Arbeitstitel ist **Obliko**: So heißt die App auf dem Handy, Bundle-ID und Links bleiben neutral.

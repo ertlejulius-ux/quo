@@ -39,6 +39,10 @@ export const DEFAULT_FLAGS = {
   stories: false,
   selfie_replies: false,
   emoji_reactions: false,
+  // Need the database update. It switches them on.
+  event_invites: false,
+  out_now: false,
+  quest_together: false,
   quest_ideas: false,
   daily_puzzle: false,
   xp_shop: false,

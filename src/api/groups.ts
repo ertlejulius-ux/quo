@@ -1,5 +1,7 @@
 import { supabase } from '@/lib/supabase';
 
+import { withPartners } from './together';
+
 import type { FeedEmoji, FeedItem } from './types';
 
 // Private groups are made by anyone and joined with a code. City groups come from the team.
@@ -35,7 +37,7 @@ export const removeFromGroup = (id: string, userId: string) =>
   call<void>('remove_group_member', { p_group_id: id, p_user_id: userId });
 
 export async function fetchGroupFeed(id: string, lang: string, before?: string): Promise<FeedItem[]> {
-  const items = (await call<FeedItem[] | null>('get_group_feed', { p_group_id: id, p_lang: lang, p_before: before ?? null, p_limit: 20 })) ?? [];
+  const items = await withPartners((await call<FeedItem[] | null>('get_group_feed', { p_group_id: id, p_lang: lang, p_before: before ?? null, p_limit: 20 })) ?? []);
   if (!items.length) return items;
   const { data, error } = await supabase.rpc('feed_emojis', { p_ids: items.map((p) => p.completion_id) });
   if (error) return items;

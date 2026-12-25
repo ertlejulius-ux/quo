@@ -51,6 +51,21 @@ The event then stands at the top, and your phone reminds you two hours before. I
 ### Can friends see where I am?
 Only if you turn on "Share places with friends". Even then, they see the place 24 hours later and only roughly. You can turn it off in the settings at any time.
 
+### Can I change a comment?
+Yes. Tap the three dots on your own comment and then "Edit".
+
+### How do I invite friends to an event?
+Open the event and tap "Invite friends". You can pick single friends or a private group. Whoever says yes is shown on the event.
+
+### What does "I'm out" do?
+Your friends see for two hours that you are out, and roughly where, to about one kilometre. This only happens if you turn it on in the feed. You can stop it at any time.
+
+### How do I do a quest with a friend?
+On "Today", tap "Together" on the quest and pick one of your friends. You both take your own photos and you both get time. For quests at a certain place you have to live in the same city.
+
+### We have a stall or a party. How does it get into the app?
+At the bottom of the events page, tap the button to add a stall or party. We check the entry, then everyone in your city sees it.
+
 ### How do I report or block someone?
 Tap the three dots on the post, the comment or the profile. Others no longer see reported posts and comments until we have reviewed them. If someone is in danger, call 112.
 

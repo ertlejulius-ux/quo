@@ -8,6 +8,7 @@ import type { Listing } from '@/api/calendars';
 import { dayKey } from '@/api/vienna';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { EventInvites } from '@/components/EventInvites';
 import { clockOf, EventRow, useDayName, useGoingWords } from '@/components/EventRow';
 import { EventSheet } from '@/components/EventSheet';
 import { PosterChip, PosterFact, PosterFrame, usePosterStyles } from '@/components/Poster';
@@ -18,6 +19,7 @@ import { EmptyView, ErrorView, LoadingView } from '@/components/StateViews';
 import { useRules } from '@/hooks/choices';
 import { useMyProfile } from '@/hooks/queries';
 import { useCityEvents } from '@/hooks/useCityEvents';
+import { useEventInvites } from '@/hooks/useEventInvites';
 import { useFlag } from '@/store/remote';
 import { usePlans } from '@/hooks/usePlans';
 import { eventKey, HOUR, kindOf, placeOf, times } from '@/lib/events';
@@ -42,6 +44,7 @@ export default function EventsScreen() {
   const [adding, setAdding] = useState(false);
   const canAdd = useFlag('own_events');
   const dayName = useDayName(now);
+  const { invites, reload: reloadInvites } = useEventInvites();
 
   const going = mine.filter((p) => times(p.event).end + HOUR > now);
   const { tip, fits, rest } = useMemo(() => {
@@ -64,7 +67,8 @@ export default function EventsScreen() {
   }, [again]));
 
   return (
-    <Screen title={t('tabs.events')} onRefresh={() => Promise.all([reload(), plans.reload()])}>
+    <Screen title={t('tabs.events')} onRefresh={() => Promise.all([reload(), plans.reload(), reloadInvites()])}>
+      <EventInvites invites={invites} now={now} plans={plans} onOpen={setOpen} onAnswered={reloadInvites} />
       {going.length ? (
         <View style={styles.section}>
           <AppText variant="heading" accessibilityRole="header">{t('events.mine')}</AppText>

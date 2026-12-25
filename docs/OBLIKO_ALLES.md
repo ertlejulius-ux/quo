@@ -142,6 +142,9 @@ Fotos macht man direkt in der App, aus der Galerie geht nichts.
 
 - Fotos sind **24 Stunden** lang sichtbar. Der Feed hat ein Ende („Das war's für heute.“).
 - Man kann ein Herz geben (auch mit Doppeltipp) und kommentieren.
+- Eigene Kommentare kann man bearbeiten, sie tragen dann „bearbeitet“.
+- **„Ich bin draußen“:** Ein Tipp, und Freunde sehen zwei Stunden lang, dass man Zeit hat und ungefähr wo (auf etwa 1 km).
+- **Quest zu zweit:** Auf „Heute“ bei der Quest „Zu zweit“ tippen und eine Person wählen. Beide machen Fotos, beide bekommen Zeit, im Feed stehen die Fotos nebeneinander.
 - **Freunde** findet man über den Benutzernamen, einen Einladungscode oder Vorschläge. Nur der geheime Code macht euch sofort zu
   Freunden, sonst geht eine Anfrage raus.
 - **„Kennst du die?“:** Oben im Feed stehen Freunde von Freunden, mit einem Knopf zum Hinzufügen. Das Kreuz blendet jemanden dauerhaft aus.
@@ -168,6 +171,9 @@ abgesagte fallen weg.
 - **„Ich geh hin“:** Das Event steht oben, und du bekommst zwei Stunden vorher eine Mitteilung (ohne Uhrzeit am selben Tag um 10 Uhr).
 - **„Freunden zeigen“:** Nur dann sehen Freunde, dass du hingehst.
 - **Weg dorthin** öffnet die Karten-App.
+- **Freunde einladen:** einzelne oder eine private Gruppe. Sie tippen „Dabei“ oder „Diesmal nicht“.
+- **Stand oder Party eintragen:** Jeder kann vorschlagen, sichtbar erst nach Freigabe im Admin-Bereich.
+- **Vom Server gesammelt:** einmal am Tag aus „Wien erleben“ (Stadt Wien, CC BY 4.0) und Ticketmaster (braucht einen Gratis-Schlüssel). Der Graz-Kalender ist vorbereitet, aber ausgeschaltet, bis der Betreiber zustimmt.
 - **Ein Event zählt als Quest:** Du machst vor Ort ein Foto (ab einer Stunde vor Beginn). Die Zeit gibt es erst, wenn das Event vorbei ist,
   und sie gilt bis zum nächsten Abend.
 

@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { Bell, Heart, Megaphone, MessageCircle, Tag, UserPlus, Users } from 'lucide-react-native';
+import { Bell, CalendarDays, Heart, Megaphone, MessageCircle, Tag, UserPlus, Users } from 'lucide-react-native';
 import type { TFunction } from 'i18next';
 import { useEffect } from 'react';
 import { View } from 'react-native';
@@ -72,6 +72,10 @@ const ICONS: Partial<Record<AppNotification['type'], typeof Bell>> = {
   comment: MessageCircle,
   nudge: Bell,
   tagged: Tag,
+  event_invite: CalendarDays,
+  event_yes: CalendarDays,
+  quest_invite: Users,
+  quest_yes: Users,
   referral_joined: UserPlus,
   broadcast: Megaphone,
 };
@@ -82,7 +86,12 @@ function notificationText(n: AppNotification, t: TFunction) {
     case 'broadcast':
       return { title: n.data.title ?? '', body: n.data.body ?? '' };
     case 'tagged':
-      return { title: t('inbox.types.tagged', { name }), body: String(n.data.quest_title ?? '') };
+    case 'quest_invite':
+    case 'quest_yes':
+      return { title: t(`inbox.types.${n.type}`, { name }), body: String(n.data.quest_title ?? '') };
+    case 'event_invite':
+    case 'event_yes':
+      return { title: t(`inbox.types.${n.type}`, { name }), body: String(n.data.event_title ?? '') };
     default:
       return { title: t(`inbox.types.${n.type}` as 'inbox.types.flame', { name }), body: '' };
   }

@@ -1,5 +1,7 @@
 import { supabase } from '@/lib/supabase';
 
+import { withPartners } from './together';
+
 import type {
   BlockedUser,
   Comment,
@@ -70,7 +72,7 @@ export async function fetchFeed(lang: string, before?: string): Promise<FeedItem
     p_limit: 20,
   });
   if (error) throw error;
-  const items = (data ?? []) as FeedItem[];
+  const items = await withPartners((data ?? []) as FeedItem[]);
   if (!items.length) return items;
   const result = await supabase.rpc('feed_emojis', { p_ids: items.map(p => p.completion_id) });
   if (result.error) return items;

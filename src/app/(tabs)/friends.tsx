@@ -15,6 +15,7 @@ import { Button } from '@/components/Button';
 import { FeedCard } from '@/components/FeedCard';
 import { FriendSuggestions } from '@/components/FriendSuggestions';
 import { IconButton } from '@/components/IconButton';
+import { OutNow, outKey } from '@/components/OutNow';
 import { RevealMark } from '@/components/marks';
 import { Pressable } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
@@ -28,6 +29,17 @@ import { errorMessage } from '@/lib/errors';
 import { feedback } from '@/lib/haptics';
 import { TODAY } from '@/lib/nav';
 import { layout, makeStyles, radius, spacing, useColors } from '@/theme';
+
+// A pair is shown once, both photos side by side.
+function onePerPair(items: FeedItem[]) {
+  const shown = new Set<string>();
+  return items.filter((item) => {
+    if (!item.partner) return true;
+    if (shown.has(item.completion_id)) return false;
+    shown.add(item.partner.partner_post);
+    return true;
+  });
+}
 
 // Photos of the last 24 hours, from friends or from one group. The feed has an end.
 export default function FeedScreen() {
@@ -99,7 +111,7 @@ export default function FeedScreen() {
   return (
     <Screen
       title={t('tabs.friends')}
-      onRefresh={() => Promise.all([feed.refetch(), friends.refetch(), groups.refetch(), queryClient.invalidateQueries({ queryKey: ['suggestions'] })])}
+      onRefresh={() => Promise.all([feed.refetch(), friends.refetch(), groups.refetch(), queryClient.invalidateQueries({ queryKey: ['suggestions'] }), queryClient.invalidateQueries({ queryKey: outKey })])}
       headerRight={
         <>
           <IconButton icon={<UsersRound size={24} color={colors.text} />} onPress={() => router.push('/groups')} accessibilityLabel={t('groups.title')} />
@@ -139,6 +151,8 @@ export default function FeedScreen() {
         </View>
       ))}
 
+      {!group && hasFriends ? <OutNow /> : null}
+
       {group ? null : <FriendSuggestions />}
 
       {feed.isPending ? <LoadingView />
@@ -146,7 +160,7 @@ export default function FeedScreen() {
         : !items.length ? empty
         : (
           <>
-            {items.map((item) => (
+            {onePerPair(items).map((item) => (
               <FeedCard key={item.completion_id} item={item} hideTime={group?.kind === 'city' && !item.is_own} onReact={(glyph) => onReact(item, glyph)}
                 onOpenComments={() => openComments(item)} onOpenMenu={() => onOpenMenu(item)} />
             ))}

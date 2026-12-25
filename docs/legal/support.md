@@ -51,6 +51,21 @@ Das Event steht dann ganz oben, und dein Handy erinnert dich zwei Stunden vorher
 ### Sehen Freunde, wo ich bin?
 Nur, wenn du „Orte mit Freunden teilen“ einschaltest. Auch dann sehen sie den Ort erst 24 Stunden später und nur ungefähr. In den Einstellungen kannst du es jederzeit ausschalten.
 
+### Kann ich einen Kommentar ändern?
+Ja. Tipp beim eigenen Kommentar auf die drei Punkte und dann auf „Bearbeiten“.
+
+### Wie lade ich Freunde zu einem Event ein?
+Öffne das Event und tipp auf „Freunde einladen“. Du kannst einzelne Freunde oder eine private Gruppe wählen. Wer zusagt, steht danach beim Event.
+
+### Was macht „Ich bin draußen“?
+Deine Freunde sehen zwei Stunden lang, dass du draußen bist, und ungefähr wo, auf etwa einen Kilometer genau. Das passiert nur, wenn du es im Feed einschaltest. Du kannst es jederzeit beenden.
+
+### Wie mache ich eine Quest zu zweit?
+Tipp auf „Heute“ bei der Quest auf „Zu zweit“ und wähl eine Person aus deinen Freunden. Ihr macht beide eigene Fotos und bekommt beide Zeit. Bei Quests an einem bestimmten Ort müsst ihr in derselben Stadt wohnen.
+
+### Wir haben einen Stand oder eine Party. Wie kommt die in die App?
+Tipp unten bei den Events auf „Stand oder Party eintragen“. Wir schauen den Eintrag an, danach sehen ihn alle in deiner Stadt.
+
 ### Wie melde oder blockiere ich jemanden?
 Tipp beim Beitrag, beim Kommentar oder im Profil auf die drei Punkte. Gemeldete Beiträge und Kommentare sehen andere nicht mehr, bis wir sie geprüft haben. Wenn jemand in Gefahr ist, ruf die 112 an.
 

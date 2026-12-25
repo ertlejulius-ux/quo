@@ -37,7 +37,12 @@ export function routeForNotification(n: NotificationTarget): Href | string | nul
     case 'referral_joined':
       return '/friends';
     case 'nudge':
+    case 'quest_invite':
+    case 'quest_yes':
       return '/';
+    case 'event_invite':
+    case 'event_yes':
+      return '/events';
     case 'broadcast':
       return typeof data.url === 'string' && data.url ? data.url : '/notifications';
     default:
